@@ -22,13 +22,21 @@ def cmd_build(args: argparse.Namespace) -> int:
     root = Path(args.root).resolve()
     curated_path = root / "data" / "curated_sources.json"
     keyed_path = root / "data" / "keyed_templates.json"
+    seeds_path = root / "data" / "discovery_seeds.json"
+    registry_path = root / "data" / "discovered_upstreams.json"
+    prev_sub_path = root / "dist" / "subscription.json"
     extra_dir = Path(args.extra_ovmap_dir).resolve() if args.extra_ovmap_dir else None
 
-    print("[1/4] Collecting public map sources...", flush=True)
+    print("[1/4] Collecting & autonomously discovering latest public map sources...", flush=True)
     collected, origin_stats = collect_all(
         curated_path=curated_path,
         include_remote=not args.no_remote,
         extra_ovmap_dir=extra_dir,
+        enable_discover=not args.no_discover,
+        seeds_path=seeds_path,
+        registry_path=registry_path,
+        previous_subscription_path=None if args.fresh else prev_sub_path,
+        discover_max_repos=args.discover_max_repos,
     )
     print(f"      Collected {len(collected)} raw sources: {origin_stats}", flush=True)
 
@@ -96,6 +104,23 @@ def cmd_decode(args: argparse.Namespace) -> int:
     return 0
 
 
+def cmd_discover(args: argparse.Namespace) -> int:
+    from .discoverer import discover_web_sources
+
+    root = Path(args.root).resolve()
+    sources, stats = discover_web_sources(
+        seeds_path=root / "data" / "discovery_seeds.json",
+        registry_path=root / "data" / "discovered_upstreams.json",
+        max_repos=args.max_repos,
+    )
+    unique, removed = deduplicate_sources(sources)
+    print(f"Discovery complete: {len(sources)} raw -> {len(unique)} unique (removed {removed} dups)")
+    print(f"Stats: {json.dumps(stats, ensure_ascii=False)}")
+    for s in unique[:40]:
+        print(f"  - [{s.origin}] {s.name} -> {s.full_ovital_url}")
+    return 0
+
+
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(
         prog="ovital-sources",
@@ -103,17 +128,25 @@ def build_parser() -> argparse.ArgumentParser:
     )
     sub = parser.add_subparsers(dest="command", required=True)
 
-    p_build = sub.add_parser("build", help="Collect, deduplicate, probe, and publish subscription outputs")
+    p_build = sub.add_parser("build", help="Collect, discover, deduplicate, probe, and publish subscription outputs")
     p_build.add_argument("--root", default=str(_default_root()), help="Project root directory")
     p_build.add_argument("--repo", default=DEFAULT_REPO_SLUG, help="GitHub repo slug (owner/name)")
     p_build.add_argument("--branch", default=DEFAULT_BRANCH, help="Git branch for raw/CDN links")
     p_build.add_argument("--no-remote", action="store_true", help="Only load local curated sources")
+    p_build.add_argument("--no-discover", action="store_true", help="Disable autonomous GitHub/web discovery")
+    p_build.add_argument("--fresh", action="store_true", help="Ignore previous dist/subscription.json pool")
+    p_build.add_argument("--discover-max-repos", type=int, default=10, help="Max GitHub repos to crawl during discovery")
     p_build.add_argument("--extra-ovmap-dir", default="", help="Optional directory of extra .ovmap files")
     p_build.add_argument("--skip-probe", action="store_true", help="Skip live HTTP tile probing")
     p_build.add_argument("--workers", type=int, default=24, help="Concurrent probe worker threads")
     p_build.add_argument("--max-per-host", type=int, default=2, help="Max concurrent probes per host")
     p_build.add_argument("--timeout", type=float, default=8.0, help="Per-request HTTP timeout in seconds")
     p_build.set_defaults(func=cmd_build)
+
+    p_disc = sub.add_parser("discover", help="Run autonomous GitHub & web discovery and preview candidates")
+    p_disc.add_argument("--root", default=str(_default_root()), help="Project root directory")
+    p_disc.add_argument("--max-repos", type=int, default=10, help="Max GitHub repos to crawl")
+    p_disc.set_defaults(func=cmd_discover)
 
     p_dec = sub.add_parser("decode", help="Decode and inspect a native .ovmap binary file")
     p_dec.add_argument("file", help="Path to .ovmap file")

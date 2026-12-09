@@ -10,7 +10,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any
 
-from .deduplicator import CATEGORIES, CATEGORY_FILENAMES, CATEGORY_LABELS
+from .deduplicator import CATEGORIES, CATEGORY_FILENAMES, CATEGORY_LABELS, canonical_key
 from .models import FORMAT_NAMES, PROJECTION_NAMES, MapSource
 from .ovmap_codec import write_ovmap_file
 
@@ -460,18 +460,26 @@ def build_readme(
         "本项目纯 Python 标准库实现，**零第三方运行依赖**，内置原生 `.ovmap` 二进制编解码器、多源采集器、语义去重器与高并发瓦片测活引擎。",
         "",
         "```bash",
-        "# 1. 全网采集 + 去重 + 真实瓦片测活 + 生成全部订阅产物",
+        "# 1. 全网自动历寻最新图源 + 去重 + 真实瓦片测活 + 生成全部订阅产物",
         "python -m ovital_sources build",
         "",
-        "# 2. 仅使用本地精选清单快速测活构建",
+        "# 2. 单独预览全网自动发现的候选图源（GitHub 检索 / OSM Wiki / Esri Wayback）",
+        "python -m ovital_sources discover --max-repos 12",
+        "",
+        "# 3. 仅使用本地精选清单快速测活构建",
         "python -m ovital_sources build --no-remote",
         "",
-        "# 3. 解析任意 .ovmap 文件并查看内部自定义图源参数",
+        "# 4. 解析任意 .ovmap 文件并查看内部自定义图源参数",
         "python -m ovital_sources decode dist/ovmap/curated-top.ovmap",
         "",
-        "# 4. 运行完整单元测试",
+        "# 5. 运行完整单元测试",
         "python -m unittest discover -s tests -v",
         "```",
+        "",
+        "### 🔄 自动历寻与每日更新机制",
+        "- **多渠道自动发现**：每日定时通过 GitHub Search API 检索新更新的 `.ovmap` / QGIS XML / JSON / 瓦片清单仓库，并同步拉取 OpenStreetMap Wiki 瓦片目录与 Esri World Imagery Wayback 最新卫星影像发布。",
+        "- **安全与防误删保障**：内置 SSRF 内网地址拦截、私有 Token 自动过滤与脱敏、历史存活池保底回测以及每日增删差异审计（[`dist/changelog.json`](dist/changelog.json)）。",
+        "- **自定义发现种子**：编辑 [`data/discovery_seeds.json`](data/discovery_seeds.json) 即可追加自定义 GitHub 检索词或公开网页图源地址。",
         "",
         "---",
         "",
@@ -482,6 +490,62 @@ def build_readme(
         "",
     ]
     return "\n".join(lines)
+
+
+def compute_subscription_diff(
+    previous_subscription_path: Path,
+    live_sources: list[MapSource],
+    generated_at: str,
+) -> dict[str, Any]:
+    """Compute added/removed live map sources compared to the previous published subscription."""
+    prev_by_key: dict[str, dict[str, Any]] = {}
+    if previous_subscription_path.exists():
+        try:
+            prev_data = json.loads(previous_subscription_path.read_text(encoding="utf-8"))
+            for item in prev_data.get("sources", []):
+                if not isinstance(item, dict) or not item.get("host") or not item.get("url_path"):
+                    continue
+                dummy = MapSource(
+                    name=str(item.get("name", "")),
+                    host=str(item.get("host", "")),
+                    url_path=str(item.get("url_path", "")),
+                    port=int(item.get("port", 443)),
+                    use_https=str(item.get("scheme", "https")).lower() == "https",
+                )
+                prev_by_key[canonical_key(dummy)] = item
+        except Exception:
+            prev_by_key = {}
+
+    curr_by_key = {canonical_key(s): s for s in live_sources}
+    added = [
+        {
+            "name": s.name,
+            "category": s.category,
+            "origin": s.origin,
+            "ovital_url": redact_url_secrets(s.full_ovital_url),
+        }
+        for k, s in curr_by_key.items()
+        if k not in prev_by_key
+    ]
+    removed = [
+        {
+            "name": str(item.get("name", "")),
+            "category": str(item.get("category", "")),
+            "ovital_url": redact_url_secrets(str(item.get("ovital_url", ""))),
+        }
+        for k, item in prev_by_key.items()
+        if k not in curr_by_key
+    ]
+    return {
+        "generated_at": generated_at,
+        "previous_live_count": len(prev_by_key),
+        "current_live_count": len(curr_by_key),
+        "added_count": len(added),
+        "removed_count": len(removed),
+        "summary": f"+{len(added)} / -{len(removed)} (total {len(curr_by_key)})",
+        "added": added,
+        "removed": removed,
+    }
 
 
 def publish_all(
@@ -495,7 +559,7 @@ def publish_all(
     repo_slug: str = DEFAULT_REPO_SLUG,
     branch: str = DEFAULT_BRANCH,
 ) -> dict[str, Any]:
-    """Write all dist/ subscription artifacts, docs/index.html portal, and README.md."""
+    """Write all dist/ subscription artifacts, docs/index.html portal, changelog, and README.md."""
     dist_dir = root_dir / "dist"
     ovmap_dir = dist_dir / "ovmap"
     by_cat_dir = ovmap_dir / "by-category"
@@ -506,6 +570,13 @@ def publish_all(
     now = datetime.now(timezone.utc)
     generated_at = now.strftime("%Y-%m-%dT%H:%M:%SZ")
     generated_date = now.strftime("%Y-%m-%d")
+
+    # Compute diff against existing subscription.json BEFORE overwriting it
+    changelog = compute_subscription_diff(
+        dist_dir / "subscription.json",
+        live_sources,
+        generated_at,
+    )
 
     keyed_templates: list[dict[str, Any]] = []
     if keyed_templates_path.exists():
@@ -633,6 +704,10 @@ def publish_all(
     }
     (dist_dir / "report.json").write_text(
         json.dumps(report, ensure_ascii=False, indent=2) + "\n",
+        encoding="utf-8",
+    )
+    (dist_dir / "changelog.json").write_text(
+        json.dumps(changelog, ensure_ascii=False, indent=2) + "\n",
         encoding="utf-8",
     )
 

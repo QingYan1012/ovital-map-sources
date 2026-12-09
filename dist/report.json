@@ -2,30 +2,85 @@
   "meta": {
     "title": "奥维互动地图最新图源订阅源 (OvitalMap Live Sources)",
     "repo": "QingYan1012/ovital-map-sources",
-    "generated_at": "2026-12-09T03:44:49Z",
+    "generated_at": "2026-12-09T04:12:52Z",
     "generated_date": "2026-12-09",
-    "collected_count": 359,
-    "dedup_removed_count": 52,
-    "unique_count": 307,
-    "live_count": 122,
-    "dead_count": 185,
+    "collected_count": 555,
+    "dedup_removed_count": 182,
+    "unique_count": 373,
+    "live_count": 155,
+    "dead_count": 218,
     "origin_stats": {
       "curated_2026": 49,
+      "previous_live_pool": 122,
       "github:htoooth/Leaflet.ChineseTmsProviders": 12,
       "github:geopandas/xyzservices": 29,
-      "github:soneverdance/ovital": 269
+      "github:soneverdance/ovital": 269,
+      "discover:qgis-china-xyz-gist": 1,
+      "discover:esri-wayback-latest": 3,
+      "discover:osm-wiki-raster-tiles": 52,
+      "discover:github-search": 18
     }
   },
   "dead_sources": [
     {
-      "name": "腾讯卫星地图",
-      "group": "腾讯系列",
-      "origin": "github:soneverdance/ovital/腾讯地图5种.ovmap",
-      "ovital_url": "http://p{$serverpart}.map.gtimg.com/sateTiles/{$z}/{$x/16}/{$y/16}/{$x}_{$y}.jpg",
-      "tested_url": "http://p0.map.gtimg.com/sateTiles/10/52/24/843_388.jpg",
-      "http_status": null,
-      "error": "timeout",
-      "verified_at": "2026-12-09T03:43:14Z"
+      "name": "tiles.stadiamaps.com / alidade_smooth",
+      "group": "自动发现·TILES",
+      "origin": "discover:osm-wiki",
+      "ovital_url": "https://tiles.stadiamaps.com/tiles/alidade_smooth/{$z}/{$x}/{$y}.png",
+      "tested_url": "https://tiles.stadiamaps.com/tiles/alidade_smooth/10/843/388.png",
+      "http_status": 401,
+      "error": "http_401",
+      "verified_at": "2026-12-09T04:11:05Z"
+    },
+    {
+      "name": "tiles.stadiamaps.com / alidade_smooth_dark",
+      "group": "自动发现·TILES",
+      "origin": "discover:osm-wiki",
+      "ovital_url": "https://tiles.stadiamaps.com/tiles/alidade_smooth_dark/{$z}/{$x}/{$y}.png",
+      "tested_url": "https://tiles.stadiamaps.com/tiles/alidade_smooth_dark/10/843/388.png",
+      "http_status": 401,
+      "error": "http_401",
+      "verified_at": "2026-12-09T04:11:05Z"
+    },
+    {
+      "name": "tiles.stadiamaps.com / osm_bright",
+      "group": "自动发现·TILES",
+      "origin": "discover:osm-wiki",
+      "ovital_url": "https://tiles.stadiamaps.com/tiles/osm_bright/{$z}/{$x}/{$y}.png",
+      "tested_url": "https://tiles.stadiamaps.com/tiles/osm_bright/10/843/388.png",
+      "http_status": 401,
+      "error": "http_401",
+      "verified_at": "2026-12-09T04:11:05Z"
+    },
+    {
+      "name": "tiles.stadiamaps.com / outdoors",
+      "group": "自动发现·TILES",
+      "origin": "discover:osm-wiki",
+      "ovital_url": "https://tiles.stadiamaps.com/tiles/outdoors/{$z}/{$x}/{$y}.png",
+      "tested_url": "https://tiles.stadiamaps.com/tiles/outdoors/10/843/388.png",
+      "http_status": 401,
+      "error": "http_401",
+      "verified_at": "2026-12-09T04:11:05Z"
+    },
+    {
+      "name": "tiles.stadiamaps.com / stamen_toner",
+      "group": "自动发现·TILES",
+      "origin": "discover:osm-wiki",
+      "ovital_url": "https://tiles.stadiamaps.com/tiles/stamen_toner/{$z}/{$x}/{$y}.png",
+      "tested_url": "https://tiles.stadiamaps.com/tiles/stamen_toner/10/843/388.png",
+      "http_status": 401,
+      "error": "http_401",
+      "verified_at": "2026-12-09T04:11:05Z"
+    },
+    {
+      "name": "tiles.stadiamaps.com / stamen_watercolor",
+      "group": "自动发现·TILES",
+      "origin": "discover:osm-wiki",
+      "ovital_url": "https://tiles.stadiamaps.com/tiles/stamen_watercolor/{$z}/{$x}/{$y}.jpg",
+      "tested_url": "https://tiles.stadiamaps.com/tiles/stamen_watercolor/10/843/388.jpg",
+      "http_status": 401,
+      "error": "http_401",
+      "verified_at": "2026-12-09T04:11:05Z"
     },
     {
       "name": "HERE卫星图",
@@ -35,7 +90,7 @@
       "tested_url": "https://1.aerial.maps.api.here.com/maptile/2.1/maptile/newest/satellite.day/10/843/388/256/png8?app_id=devportal-demo-20180625&app_code=<REDACTED>",
       "http_status": 410,
       "error": "http_410",
-      "verified_at": "2026-12-09T03:43:14Z"
+      "verified_at": "2026-12-09T04:11:07Z"
     },
     {
       "name": "HERE卫星混合图（英文）",
@@ -45,7 +100,7 @@
       "tested_url": "https://1.aerial.maps.api.here.com/maptile/2.1/maptile/newest/hybrid.day/10/843/388/256/png8?lg=mul&app_id=devportal-demo-20180625&app_code=<REDACTED>",
       "http_status": 410,
       "error": "http_410",
-      "verified_at": "2026-12-09T03:43:14Z"
+      "verified_at": "2026-12-09T04:11:07Z"
     },
     {
       "name": "MapBoxOSM卫星图V4 512",
@@ -55,7 +110,7 @@
       "tested_url": "https://a.tiles.mapbox.com/v4/mapbox.satellite/9/421/194@2x.jpg?access_token=<REDACTED>",
       "http_status": 403,
       "error": "http_403",
-      "verified_at": "2026-12-09T03:43:14Z"
+      "verified_at": "2026-12-09T04:11:07Z"
     },
     {
       "name": "Mapbox卫星图512V4",
@@ -65,7 +120,7 @@
       "tested_url": "https://api.mapbox.com/v4/mapbox.satellite/9/421/194@2x.jpg?access_token=<REDACTED>",
       "http_status": 401,
       "error": "http_401",
-      "verified_at": "2026-12-09T03:43:14Z"
+      "verified_at": "2026-12-09T04:11:07Z"
     },
     {
       "name": "MapBox卫星图V4",
@@ -75,7 +130,7 @@
       "tested_url": "http://a.tiles.mapbox.com/v4/mapbox.satellite/10/843/388.jpg?access_token=<REDACTED>",
       "http_status": 401,
       "error": "http_401",
-      "verified_at": "2026-12-09T03:43:15Z"
+      "verified_at": "2026-12-09T04:11:07Z"
     },
     {
       "name": "Mapquest卫星混合图",
@@ -85,7 +140,7 @@
       "tested_url": "https://api.mapbox.com/styles/v1/mapquest/ck62b31dq0ivo1jnvdc2kk3qa/tiles/9/421/194?access_token=<REDACTED>",
       "http_status": 401,
       "error": "http_401",
-      "verified_at": "2026-12-09T03:43:15Z"
+      "verified_at": "2026-12-09T04:11:07Z"
     },
     {
       "name": "MaxarPremium影像图",
@@ -95,7 +150,7 @@
       "tested_url": "https://services.digitalglobe.com/earthservice/tmsaccess/tms/1.0.0/DigitalGlobe:ImageryTileService@EPSG:3857@jpg/10/511/683.jpg?connectId=<REDACTED>&foo=premium",
       "http_status": null,
       "error": "<urlopen error [SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of ",
-      "verified_at": "2026-12-09T03:43:15Z"
+      "verified_at": "2026-12-09T04:11:08Z"
     },
     {
       "name": "MaxarStandard影像图",
@@ -105,7 +160,7 @@
       "tested_url": "https://services.digitalglobe.com/earthservice/tmsaccess/tms/1.0.0/DigitalGlobe:ImageryTileService@EPSG:3857@jpg/10/511/683.jpg?connectId=<REDACTED>&foo=standard",
       "http_status": null,
       "error": "<urlopen error [SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of ",
-      "verified_at": "2026-12-09T03:43:15Z"
+      "verified_at": "2026-12-09T04:11:08Z"
     },
     {
       "name": "NASAGIBS.BlueMarble3031",
@@ -115,7 +170,7 @@
       "tested_url": "https://gibs.earthdata.nasa.gov/wmts/epsg3031/best/BlueMarble_NextGeneration/default/500m/5/10/15.jpeg",
       "http_status": 400,
       "error": "http_400",
-      "verified_at": "2026-12-09T03:43:15Z"
+      "verified_at": "2026-12-09T04:11:08Z"
     },
     {
       "name": "NASAGIBS.BlueMarble3413",
@@ -125,7 +180,7 @@
       "tested_url": "https://gibs.earthdata.nasa.gov/wmts/epsg3413/best/BlueMarble_NextGeneration/default/500m/5/10/15.jpeg",
       "http_status": 400,
       "error": "http_400",
-      "verified_at": "2026-12-09T03:43:15Z"
+      "verified_at": "2026-12-09T04:11:08Z"
     },
     {
       "name": "NASAGIBS.BlueMarbleBathymetry3031",
@@ -135,7 +190,7 @@
       "tested_url": "https://gibs.earthdata.nasa.gov/wmts/epsg3031/best/BlueMarble_ShadedRelief_Bathymetry/default/500m/5/10/15.jpeg",
       "http_status": 400,
       "error": "http_400",
-      "verified_at": "2026-12-09T03:43:15Z"
+      "verified_at": "2026-12-09T04:11:08Z"
     },
     {
       "name": "NASAGIBS.BlueMarbleBathymetry3413",
@@ -145,7 +200,7 @@
       "tested_url": "https://gibs.earthdata.nasa.gov/wmts/epsg3413/best/BlueMarble_ShadedRelief_Bathymetry/default/500m/5/10/15.jpeg",
       "http_status": 400,
       "error": "http_400",
-      "verified_at": "2026-12-09T03:43:15Z"
+      "verified_at": "2026-12-09T04:11:08Z"
     },
     {
       "name": "智图广州房价专题图",
@@ -155,7 +210,7 @@
       "tested_url": "http://thematic.geoq.cn/arcgis/rest/services/ThematicMaps/Guangzhou_HousePrice/MapServer/tile/10/340/511",
       "http_status": 404,
       "error": "http_404",
-      "verified_at": "2026-12-09T03:43:16Z"
+      "verified_at": "2026-12-09T04:11:09Z"
     },
     {
       "name": "智图广州街区专题图",
@@ -165,7 +220,7 @@
       "tested_url": "http://thematic.geoq.cn/arcgis/rest/services/ThematicMaps/Guangzhou_Block/MapServer/tile/10/340/511",
       "http_status": 404,
       "error": "http_404",
-      "verified_at": "2026-12-09T03:43:16Z"
+      "verified_at": "2026-12-09T04:11:09Z"
     },
     {
       "name": "智图昆明影像图",
@@ -175,7 +230,17 @@
       "tested_url": "http://thematic.geoq.cn/arcgis/rest/services/KunMingImage/MapServer/tile/10/340/511",
       "http_status": 500,
       "error": "http_500",
-      "verified_at": "2026-12-09T03:43:16Z"
+      "verified_at": "2026-12-09T04:11:09Z"
+    },
+    {
+      "name": "api.maptiler.com / outdoor",
+      "group": "自动发现·API",
+      "origin": "discover:osm-wiki",
+      "ovital_url": "https://api.maptiler.com/maps/outdoor/{$z}/{$x}/{$y}.png",
+      "tested_url": "https://api.maptiler.com/maps/outdoor/10/843/388.png",
+      "http_status": 403,
+      "error": "http_403",
+      "verified_at": "2026-12-09T04:11:10Z"
     },
     {
       "name": "HERE地形图（英文）",
@@ -185,7 +250,97 @@
       "tested_url": "https://1.aerial.maps.api.here.com/maptile/2.1/maptile/newest/terrain.day/10/843/388/256/png8?lg=CHI&app_id=devportal-demo-20180625&app_code=<REDACTED>",
       "http_status": 410,
       "error": "http_410",
-      "verified_at": "2026-12-09T03:43:18Z"
+      "verified_at": "2026-12-09T04:11:11Z"
+    },
+    {
+      "name": "tile-cyclosm.openstreetmap.fr / cyclosm-lite",
+      "group": "自动发现·TILE-CYCLOSM",
+      "origin": "discover:osm-wiki",
+      "ovital_url": "https://{$serverpart}.tile-cyclosm.openstreetmap.fr/cyclosm-lite/{$z}/{$x}/{$y}.png",
+      "tested_url": "https://a.tile-cyclosm.openstreetmap.fr/cyclosm-lite/10/511/340.png",
+      "http_status": 200,
+      "error": "tiny_tile_116b",
+      "verified_at": "2026-12-09T04:11:11Z"
+    },
+    {
+      "name": "tile.openstreetmap.fr / cyclosm",
+      "group": "自动发现·TILE",
+      "origin": "discover:osm-wiki",
+      "ovital_url": "https://{$serverpart}.tile.openstreetmap.fr/cyclosm/{$z}/{$x}/{$y}.png",
+      "tested_url": "https://a.tile.openstreetmap.fr/cyclosm/10/511/340.png",
+      "http_status": 404,
+      "error": "http_404",
+      "verified_at": "2026-12-09T04:11:11Z"
+    },
+    {
+      "name": "tile.tracestrack.com / bicycle-route",
+      "group": "自动发现·TILE",
+      "origin": "discover:osm-wiki",
+      "ovital_url": "https://tile.tracestrack.com/bicycle-route/{$z}/{$x}/{$y}.png",
+      "tested_url": "https://tile.tracestrack.com/bicycle-route/10/843/388.png",
+      "http_status": 403,
+      "error": "http_403",
+      "verified_at": "2026-12-09T04:11:11Z"
+    },
+    {
+      "name": "api.mapsource.io / mapsource",
+      "group": "自动发现·API",
+      "origin": "discover:osm-wiki",
+      "ovital_url": "https://api.mapsource.io/tiles/styles/mapsource/{$z}/{$x}/{$y}.png",
+      "tested_url": "https://api.mapsource.io/tiles/styles/mapsource/10/843/388.png",
+      "http_status": 401,
+      "error": "http_401",
+      "verified_at": "2026-12-09T04:11:12Z"
+    },
+    {
+      "name": "api.mapsource.io / operations",
+      "group": "自动发现·API",
+      "origin": "discover:osm-wiki",
+      "ovital_url": "https://api.mapsource.io/tiles/styles/operations/{$z}/{$x}/{$y}.png",
+      "tested_url": "https://api.mapsource.io/tiles/styles/operations/10/843/388.png",
+      "http_status": 401,
+      "error": "http_401",
+      "verified_at": "2026-12-09T04:11:12Z"
+    },
+    {
+      "name": "api.mapsource.io / solarized-dark",
+      "group": "自动发现·API",
+      "origin": "discover:osm-wiki",
+      "ovital_url": "https://api.mapsource.io/tiles/styles/solarized-dark/{$z}/{$x}/{$y}.png",
+      "tested_url": "https://api.mapsource.io/tiles/styles/solarized-dark/10/843/388.png",
+      "http_status": 401,
+      "error": "http_401",
+      "verified_at": "2026-12-09T04:11:12Z"
+    },
+    {
+      "name": "api.maptiler.com / basic",
+      "group": "自动发现·API",
+      "origin": "discover:osm-wiki",
+      "ovital_url": "https://api.maptiler.com/maps/basic/{$z}/{$x}/{$y}.png",
+      "tested_url": "https://api.maptiler.com/maps/basic/10/843/388.png",
+      "http_status": 403,
+      "error": "http_403",
+      "verified_at": "2026-12-09T04:11:13Z"
+    },
+    {
+      "name": "api.maptiler.com / pastel",
+      "group": "自动发现·API",
+      "origin": "discover:osm-wiki",
+      "ovital_url": "https://api.maptiler.com/maps/pastel/{$z}/{$x}/{$y}.png",
+      "tested_url": "https://api.maptiler.com/maps/pastel/10/843/388.png",
+      "http_status": 403,
+      "error": "http_403",
+      "verified_at": "2026-12-09T04:11:13Z"
+    },
+    {
+      "name": "api.maptiler.com / streets",
+      "group": "自动发现·API",
+      "origin": "discover:osm-wiki",
+      "ovital_url": "https://api.maptiler.com/maps/streets/{$z}/{$x}/{$y}.png",
+      "tested_url": "https://api.maptiler.com/maps/streets/10/843/388.png",
+      "http_status": 403,
+      "error": "http_403",
+      "verified_at": "2026-12-09T04:11:13Z"
     },
     {
       "name": "Arcgis_地球夜景2016",
@@ -195,7 +350,37 @@
       "tested_url": "http://tiles.arcgis.com/tiles/P3ePLMYs2RVChkJx/arcgis/rest/services/Earth_at_Night_2016/MapServer/tile/10/340/511",
       "http_status": 200,
       "error": "non_image_payload:<!DOCTYPE HTML PUBLIC \"-//W3C//DTD HTML ",
-      "verified_at": "2026-12-09T03:43:20Z"
+      "verified_at": "2026-12-09T04:11:14Z"
+    },
+    {
+      "name": "cdn.lima-labs.com / tiles",
+      "group": "自动发现·CDN",
+      "origin": "discover:osm-wiki",
+      "ovital_url": "https://cdn.lima-labs.com/{$z}/{$x}/{$y}.png?api=demo",
+      "tested_url": "https://cdn.lima-labs.com/10/511/340.png?api=demo",
+      "http_status": null,
+      "error": "<urlopen error _ssl.c:1129: The handshake operation timed out>",
+      "verified_at": "2026-12-09T04:11:14Z"
+    },
+    {
+      "name": "de",
+      "group": "自动发现·TILE",
+      "origin": "discover:osm-wiki",
+      "ovital_url": "https://tile.tracestrack.com/_/{$z}/{$x}/{$y}.png",
+      "tested_url": "https://tile.tracestrack.com/_/10/843/388.png",
+      "http_status": 403,
+      "error": "http_403",
+      "verified_at": "2026-12-09T04:11:14Z"
+    },
+    {
+      "name": "de",
+      "group": "自动发现·TILE",
+      "origin": "discover:osm-wiki",
+      "ovital_url": "https://tile.tracestrack.com/en/{$z}/{$x}/{$y}.png",
+      "tested_url": "https://tile.tracestrack.com/en/10/843/388.png",
+      "http_status": 403,
+      "error": "http_403",
+      "verified_at": "2026-12-09T04:11:14Z"
     },
     {
       "name": "Esri.AntarcticBasemap",
@@ -205,7 +390,57 @@
       "tested_url": "https://tiles.arcgis.com/tiles/C8EMgrsFcRFL6LrL/arcgis/rest/services/Antarctic_Basemap/MapServer/tile/9/170/255",
       "http_status": 404,
       "error": "http_404",
-      "verified_at": "2026-12-09T03:43:20Z"
+      "verified_at": "2026-12-09T04:11:15Z"
+    },
+    {
+      "name": "maps.clockworkmicro.com / raster",
+      "group": "自动发现·MAPS",
+      "origin": "discover:osm-wiki",
+      "ovital_url": "https://maps.clockworkmicro.com/streets/v1/raster/{$z}/{$x}/{$y}.png",
+      "tested_url": "https://maps.clockworkmicro.com/streets/v1/raster/10/843/388.png",
+      "http_status": 401,
+      "error": "http_401",
+      "verified_at": "2026-12-09T04:11:15Z"
+    },
+    {
+      "name": "maps.geoapify.com / osm-bright-smooth",
+      "group": "自动发现·MAPS",
+      "origin": "discover:osm-wiki",
+      "ovital_url": "https://maps.geoapify.com/v1/tile/osm-bright-smooth/{$z}/{$x}/{$y}.png",
+      "tested_url": "https://maps.geoapify.com/v1/tile/osm-bright-smooth/10/843/388.png",
+      "http_status": 401,
+      "error": "http_401",
+      "verified_at": "2026-12-09T04:11:15Z"
+    },
+    {
+      "name": "maptiles.p.rapidapi.com / v1",
+      "group": "自动发现·MAPTILES",
+      "origin": "discover:osm-wiki",
+      "ovital_url": "https://maptiles.p.rapidapi.com/en/map/v1/{$z}/{$x}/{$y}.png",
+      "tested_url": "https://maptiles.p.rapidapi.com/en/map/v1/10/843/388.png",
+      "http_status": 401,
+      "error": "http_401",
+      "verified_at": "2026-12-09T04:11:15Z"
+    },
+    {
+      "name": "maptiles.p.rapidapi.com / v1",
+      "group": "自动发现·MAPTILES",
+      "origin": "discover:osm-wiki",
+      "ovital_url": "https://maptiles.p.rapidapi.com/fr/map/v1/{$z}/{$x}/{$y}.png",
+      "tested_url": "https://maptiles.p.rapidapi.com/fr/map/v1/10/511/340.png",
+      "http_status": 429,
+      "error": "http_429",
+      "verified_at": "2026-12-09T04:11:15Z"
+    },
+    {
+      "name": "maptiles.p.rapidapi.com / v1",
+      "group": "自动发现·MAPTILES",
+      "origin": "discover:osm-wiki",
+      "ovital_url": "https://maptiles.p.rapidapi.com/es/map/v1/{$z}/{$x}/{$y}.png",
+      "tested_url": "https://maptiles.p.rapidapi.com/es/map/v1/6/52/24.png",
+      "http_status": 401,
+      "error": "http_401",
+      "verified_at": "2026-12-09T04:11:15Z"
     },
     {
       "name": "OSM_TMS_18",
@@ -215,7 +450,57 @@
       "tested_url": "https://0.tile.osm.org/10/511/340.png",
       "http_status": null,
       "error": "<urlopen error [SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of ",
-      "verified_at": "2026-12-09T03:43:20Z"
+      "verified_at": "2026-12-09T04:11:15Z"
+    },
+    {
+      "name": "tile.openstreetmap.be / osmbe-fr",
+      "group": "自动发现·TILE",
+      "origin": "discover:osm-wiki",
+      "ovital_url": "https://tile.openstreetmap.be/osmbe-fr/{$z}/{$x}/{$y}.png",
+      "tested_url": "https://tile.openstreetmap.be/osmbe-fr/10/843/388.png",
+      "http_status": null,
+      "error": "timeout",
+      "verified_at": "2026-12-09T04:11:15Z"
+    },
+    {
+      "name": "tile.openstreetmap.be / osmbe-nl",
+      "group": "自动发现·TILE",
+      "origin": "discover:osm-wiki",
+      "ovital_url": "https://tile.openstreetmap.be/osmbe-nl/{$z}/{$x}/{$y}.png",
+      "tested_url": "https://tile.openstreetmap.be/osmbe-nl/10/843/388.png",
+      "http_status": null,
+      "error": "timeout",
+      "verified_at": "2026-12-09T04:11:15Z"
+    },
+    {
+      "name": "tile.tracestrack.com / bus-route",
+      "group": "自动发现·TILE",
+      "origin": "discover:osm-wiki",
+      "ovital_url": "https://tile.tracestrack.com/bus-route/{$z}/{$x}/{$y}.png",
+      "tested_url": "https://tile.tracestrack.com/bus-route/10/843/388.png",
+      "http_status": 403,
+      "error": "http_403",
+      "verified_at": "2026-12-09T04:11:16Z"
+    },
+    {
+      "name": "tile.tracestrack.com / subway-route",
+      "group": "自动发现·TILE",
+      "origin": "discover:osm-wiki",
+      "ovital_url": "https://tile.tracestrack.com/subway-route/{$z}/{$x}/{$y}.png",
+      "tested_url": "https://tile.tracestrack.com/subway-route/10/843/388.png",
+      "http_status": 403,
+      "error": "http_403",
+      "verified_at": "2026-12-09T04:11:16Z"
+    },
+    {
+      "name": "tile.tracestrack.com / train-route",
+      "group": "自动发现·TILE",
+      "origin": "discover:osm-wiki",
+      "ovital_url": "https://tile.tracestrack.com/train-route/{$z}/{$x}/{$y}.png",
+      "tested_url": "https://tile.tracestrack.com/train-route/10/843/388.png",
+      "http_status": 403,
+      "error": "http_403",
+      "verified_at": "2026-12-09T04:11:16Z"
     },
     {
       "name": "智图GeoQ_TMS_13",
@@ -225,7 +510,7 @@
       "tested_url": "https://map.geoq.cn/ArcGIS/rest/services/ChinaOnlineCommunity/MapServer/tile/10/340/511",
       "http_status": null,
       "error": "<urlopen error _ssl.c:1129: The handshake operation timed out>",
-      "verified_at": "2026-12-09T03:43:20Z"
+      "verified_at": "2026-12-09T04:11:16Z"
     },
     {
       "name": "智图GeoQ_TMS_14",
@@ -235,7 +520,7 @@
       "tested_url": "https://map.geoq.cn/ArcGIS/rest/services/ChinaOnlineStreetPurplishBlue/MapServer/tile/10/340/511",
       "http_status": null,
       "error": "<urlopen error _ssl.c:1129: The handshake operation timed out>",
-      "verified_at": "2026-12-09T03:43:20Z"
+      "verified_at": "2026-12-09T04:11:17Z"
     },
     {
       "name": "智图GeoQ_TMS_15",
@@ -245,7 +530,7 @@
       "tested_url": "https://map.geoq.cn/ArcGIS/rest/services/ChinaOnlineStreetGray/MapServer/tile/10/340/511",
       "http_status": null,
       "error": "<urlopen error _ssl.c:1129: The handshake operation timed out>",
-      "verified_at": "2026-12-09T03:43:21Z"
+      "verified_at": "2026-12-09T04:11:17Z"
     },
     {
       "name": "智图GeoQ_TMS_16",
@@ -255,7 +540,7 @@
       "tested_url": "https://map.geoq.cn/ArcGIS/rest/services/ChinaOnlineStreetWarm/MapServer/tile/10/340/511",
       "http_status": null,
       "error": "<urlopen error _ssl.c:1129: The handshake operation timed out>",
-      "verified_at": "2026-12-09T03:43:21Z"
+      "verified_at": "2026-12-09T04:11:17Z"
     },
     {
       "name": "OpenRailwayMap 全球铁路网（透明叠加）",
@@ -265,7 +550,7 @@
       "tested_url": "https://a.tiles.openrailwaymap.org/standard/10/843/388.png",
       "http_status": 403,
       "error": "http_403",
-      "verified_at": "2026-12-09T03:43:22Z"
+      "verified_at": "2026-12-09T04:11:17Z"
     },
     {
       "name": "Arcgis_Garmin_World_Base_Map",
@@ -275,7 +560,7 @@
       "tested_url": "http://services.arcgisonline.com/arcgis/rest/services/Specialty/DeLorme_World_Base_Map/MapServer/tile/10/340/511",
       "http_status": 404,
       "error": "http_404",
-      "verified_at": "2026-12-09T03:43:23Z"
+      "verified_at": "2026-12-09T04:11:18Z"
     },
     {
       "name": "Arcgis_彩色英文含兴趣点版中国基础地图",
@@ -285,7 +570,7 @@
       "tested_url": "http://map.geoq.cn/arcgis/rest/services/ChinaOnlineCommunityENG/MapServer/tile/10/388/843",
       "http_status": null,
       "error": "timeout",
-      "verified_at": "2026-12-09T03:43:23Z"
+      "verified_at": "2026-12-09T04:11:18Z"
     },
     {
       "name": "MapBoxV3拼图",
@@ -295,7 +580,7 @@
       "tested_url": "http://a.tiles.mapbox.com/v3/aj.1x1-degrees/10/843/388.png",
       "http_status": 410,
       "error": "http_410",
-      "verified_at": "2026-12-09T03:43:23Z"
+      "verified_at": "2026-12-09T04:11:18Z"
     },
     {
       "name": "OpenRailwayMap最高限速",
@@ -305,7 +590,7 @@
       "tested_url": "https://a.tiles.openrailwaymap.org/maxspeed/9/421/194.png",
       "http_status": 403,
       "error": "http_403",
-      "verified_at": "2026-12-09T03:43:23Z"
+      "verified_at": "2026-12-09T04:11:19Z"
     },
     {
       "name": "OpenRailwayMap标准",
@@ -315,7 +600,7 @@
       "tested_url": "https://a.tiles.openrailwaymap.org/standard/9/421/194.png",
       "http_status": 403,
       "error": "http_403",
-      "verified_at": "2026-12-09T03:43:24Z"
+      "verified_at": "2026-12-09T04:11:19Z"
     },
     {
       "name": "Openstreetmap黑白",
@@ -325,7 +610,47 @@
       "tested_url": "https://tiles.wmflabs.org/bw-mapnik/10/511/340.png",
       "http_status": null,
       "error": "<urlopen error [SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of ",
-      "verified_at": "2026-12-09T03:43:24Z"
+      "verified_at": "2026-12-09T04:11:19Z"
+    },
+    {
+      "name": "tiles.openrailwaymap.org / electrified",
+      "group": "自动发现·TILES",
+      "origin": "discover:osm-wiki",
+      "ovital_url": "https://{$serverpart}.tiles.openrailwaymap.org/electrified/{$z}/{$x}/{$y}.png",
+      "tested_url": "https://a.tiles.openrailwaymap.org/electrified/10/843/388.png",
+      "http_status": 403,
+      "error": "http_403",
+      "verified_at": "2026-12-09T04:11:19Z"
+    },
+    {
+      "name": "tiles.openrailwaymap.org / gauge",
+      "group": "自动发现·TILES",
+      "origin": "discover:osm-wiki",
+      "ovital_url": "https://{$serverpart}.tiles.openrailwaymap.org/gauge/{$z}/{$x}/{$y}.png",
+      "tested_url": "https://a.tiles.openrailwaymap.org/gauge/10/843/388.png",
+      "http_status": 403,
+      "error": "http_403",
+      "verified_at": "2026-12-09T04:11:20Z"
+    },
+    {
+      "name": "tiles.openrailwaymap.org / maxspeed",
+      "group": "自动发现·TILES",
+      "origin": "discover:osm-wiki",
+      "ovital_url": "https://{$serverpart}.tiles.openrailwaymap.org/maxspeed/{$z}/{$x}/{$y}.png",
+      "tested_url": "https://a.tiles.openrailwaymap.org/maxspeed/10/843/388.png",
+      "http_status": 403,
+      "error": "http_403",
+      "verified_at": "2026-12-09T04:11:20Z"
+    },
+    {
+      "name": "tiles.openrailwaymap.org / signals",
+      "group": "自动发现·TILES",
+      "origin": "discover:osm-wiki",
+      "ovital_url": "https://{$serverpart}.tiles.openrailwaymap.org/signals/{$z}/{$x}/{$y}.png",
+      "tested_url": "https://a.tiles.openrailwaymap.org/signals/10/843/388.png",
+      "http_status": 403,
+      "error": "http_403",
+      "verified_at": "2026-12-09T04:11:21Z"
     },
     {
       "name": "智图地铁专题图",
@@ -335,7 +660,7 @@
       "tested_url": "http://thematic.geoq.cn/arcgis/rest/services/ThematicMaps/subway/MapServer/tile/10/340/511",
       "http_status": 404,
       "error": "http_404",
-      "verified_at": "2026-12-09T03:43:25Z"
+      "verified_at": "2026-12-09T04:11:21Z"
     },
     {
       "name": "智图暖色无标注",
@@ -345,7 +670,7 @@
       "tested_url": "http://thematic.geoq.cn/arcgis/rest/services/StreetThematicMaps/Warm_OnlySymbol/MapServer/tile/10/340/511",
       "http_status": 499,
       "error": "http_499",
-      "verified_at": "2026-12-09T03:43:25Z"
+      "verified_at": "2026-12-09T04:11:21Z"
     },
     {
       "name": "智图暖色注记",
@@ -355,7 +680,7 @@
       "tested_url": "http://thematic.geoq.cn/arcgis/rest/services/StreetThematicMaps/Warm_Reference/MapServer/tile/10/340/511",
       "http_status": 499,
       "error": "http_499",
-      "verified_at": "2026-12-09T03:43:25Z"
+      "verified_at": "2026-12-09T04:11:21Z"
     },
     {
       "name": "智图灰色无注记",
@@ -365,7 +690,7 @@
       "tested_url": "http://thematic.geoq.cn/arcgis/rest/services/StreetThematicMaps/Gray_OnlySymbol/MapServer/tile/10/340/511",
       "http_status": 499,
       "error": "http_499",
-      "verified_at": "2026-12-09T03:43:25Z"
+      "verified_at": "2026-12-09T04:11:22Z"
     },
     {
       "name": "智图灰色注记",
@@ -375,7 +700,7 @@
       "tested_url": "http://thematic.geoq.cn/arcgis/rest/services/StreetThematicMaps/Gray_Reference/MapServer/tile/10/340/511",
       "http_status": 499,
       "error": "http_499",
-      "verified_at": "2026-12-09T03:43:25Z"
+      "verified_at": "2026-12-09T04:11:22Z"
     },
     {
       "name": "智图蓝黑无标注",
@@ -385,7 +710,7 @@
       "tested_url": "http://thematic.geoq.cn/arcgis/rest/services/StreetThematicMaps/PurplishBlue_OnlySymbol/MapServer/tile/10/340/511",
       "http_status": 499,
       "error": "http_499",
-      "verified_at": "2026-12-09T03:43:26Z"
+      "verified_at": "2026-12-09T04:11:23Z"
     },
     {
       "name": "智图蓝黑注记",
@@ -395,7 +720,7 @@
       "tested_url": "http://thematic.geoq.cn/arcgis/rest/services/StreetThematicMaps/PurplishBlue_Reference/MapServer/tile/10/340/511",
       "http_status": 499,
       "error": "http_499",
-      "verified_at": "2026-12-09T03:43:26Z"
+      "verified_at": "2026-12-09T04:11:23Z"
     },
     {
       "name": "智图高清版",
@@ -405,7 +730,17 @@
       "tested_url": "http://map.geoq.cn/ArcGIS/rest/services/ChinaOnlineCommunity_Mobile/MapServer/tile/9/194/421",
       "http_status": null,
       "error": "timeout",
-      "verified_at": "2026-12-09T03:43:26Z"
+      "verified_at": "2026-12-09T04:11:24Z"
+    },
+    {
+      "name": "地理院タイル(空中写真:1928年|大阪市)",
+      "group": "自动发现·CYBERJAPANDATA",
+      "origin": "discover:github:kobiwa/QGIS_XYZTiles/地理院タイル.xml",
+      "ovital_url": "https://cyberjapandata.gsi.go.jp/xyz/ort_1928/{$z}/{$x}/{$y}.png",
+      "tested_url": "https://cyberjapandata.gsi.go.jp/xyz/ort_1928/13/7273/3225.png",
+      "http_status": 404,
+      "error": "http_404",
+      "verified_at": "2026-12-09T04:11:27Z"
     },
     {
       "name": "云南天地图卫星图",
@@ -415,7 +750,7 @@
       "tested_url": "http://182.247.253.80:6080/arcgis/rest/services/TDTYN/tdtYnImg100cm84/MapServer/tile/10/438/804",
       "http_status": null,
       "error": "timeout",
-      "verified_at": "2026-12-09T03:43:30Z"
+      "verified_at": "2026-12-09T04:11:28Z"
     },
     {
       "name": "云南天地图地图",
@@ -425,7 +760,7 @@
       "tested_url": "http://182.247.253.80:6080/arcgis/rest/services/TDTYN/tdtYnVectorMap84/MapServer/tile/10/438/804",
       "http_status": null,
       "error": "timeout",
-      "verified_at": "2026-12-09T03:43:30Z"
+      "verified_at": "2026-12-09T04:11:29Z"
     },
     {
       "name": "云南天地图影像",
@@ -435,7 +770,7 @@
       "tested_url": "https://maps.ynmap.cn/services/img/map/3857//tile/10/438/804?key=<REDACTED>",
       "http_status": 403,
       "error": "http_403",
-      "verified_at": "2026-12-09T03:43:30Z"
+      "verified_at": "2026-12-09T04:11:29Z"
     },
     {
       "name": "云南天地图影像注记",
@@ -445,7 +780,7 @@
       "tested_url": "https://maps.ynmap.cn/services/img/lab/3857//tile/10/438/804?key=<REDACTED>",
       "http_status": 403,
       "error": "http_403",
-      "verified_at": "2026-12-09T03:43:30Z"
+      "verified_at": "2026-12-09T04:11:29Z"
     },
     {
       "name": "云南天地图路网图",
@@ -455,7 +790,7 @@
       "tested_url": "http://182.247.253.80:6080/arcgis/rest/services/TDTYN/tdtYnImgLable84/MapServer/tile/10/438/804",
       "http_status": null,
       "error": "timeout",
-      "verified_at": "2026-12-09T03:43:30Z"
+      "verified_at": "2026-12-09T04:11:29Z"
     },
     {
       "name": "云南森林资源一张图",
@@ -465,7 +800,7 @@
       "tested_url": "https://maps.ynmap.cn/arcgis/rest/services/FORESTRY/FORESTRY_Map/MapServer/tile/10/438/804",
       "http_status": 403,
       "error": "http_403",
-      "verified_at": "2026-12-09T03:43:30Z"
+      "verified_at": "2026-12-09T04:11:29Z"
     },
     {
       "name": "云南省2018年国情监测影像",
@@ -475,7 +810,7 @@
       "tested_url": "https://maps.ynmap.cn/arcgis/rest/services/TdtYn/tdtYnImg100cm84_2018/MapServer/tile/10/438/804",
       "http_status": 403,
       "error": "http_403",
-      "verified_at": "2026-12-09T03:43:30Z"
+      "verified_at": "2026-12-09T04:11:29Z"
     },
     {
       "name": "云南省2019年国情监测影像",
@@ -485,7 +820,7 @@
       "tested_url": "https://maps.ynmap.cn/arcgis/rest/services/TdtYn/tdtYnImg100cm84_2019/MapServer/tile/10/438/804",
       "http_status": 403,
       "error": "http_403",
-      "verified_at": "2026-12-09T03:43:30Z"
+      "verified_at": "2026-12-09T04:11:29Z"
     },
     {
       "name": "云南省2021年2月影像（部分区域）",
@@ -495,7 +830,7 @@
       "tested_url": "https://maps.ynmap.cn/arcgis/rest/services/TdtYn/tdtYnImg100cm84_202102/MapServer/tile/10/438/804",
       "http_status": 403,
       "error": "http_403",
-      "verified_at": "2026-12-09T03:43:30Z"
+      "verified_at": "2026-12-09T04:11:29Z"
     },
     {
       "name": "云南省影像服务2021年1月（部分区域）",
@@ -505,7 +840,7 @@
       "tested_url": "https://maps.ynmap.cn/arcgis/rest/services/TdtYn/tdtYnImg100cm84_202101/MapServer/tile/10/438/804",
       "http_status": 403,
       "error": "http_403",
-      "verified_at": "2026-12-09T03:43:30Z"
+      "verified_at": "2026-12-09T04:11:29Z"
     },
     {
       "name": "云南省森林资源一张图数据影像注记13-18",
@@ -515,7 +850,7 @@
       "tested_url": "https://maps.ynmap.cn/arcgis/rest/services/FORESTRY/Forestry_ImgMap/MapServer/tile/10/438/804",
       "http_status": 403,
       "error": "http_403",
-      "verified_at": "2026-12-09T03:43:30Z"
+      "verified_at": "2026-12-09T04:11:30Z"
     },
     {
       "name": "云南省高分辨率影像（部分区域）2017",
@@ -525,7 +860,7 @@
       "tested_url": "https://maps.ynmap.cn/arcgis/rest/services/HD_Images/TDTYNHDIMG_84/MapServer//tile/10/438/804",
       "http_status": 403,
       "error": "http_403",
-      "verified_at": "2026-12-09T03:43:30Z"
+      "verified_at": "2026-12-09T04:11:30Z"
     },
     {
       "name": "勐海县2020年影像",
@@ -535,7 +870,7 @@
       "tested_url": "https://maps.ynmap.cn/arcgis/rest/services/MHXNYT/MHX_2020IMG_WGS84/MapServer/tile/10/438/804",
       "http_status": 403,
       "error": "http_403",
-      "verified_at": "2026-12-09T03:43:30Z"
+      "verified_at": "2026-12-09T04:11:30Z"
     },
     {
       "name": "厦门天地图123号线",
@@ -545,7 +880,7 @@
       "tested_url": "http://222.76.242.138/arcgis/rest/services/ZTT/AMTR/MapServer/tile/11/372/1695?token=<REDACTED>",
       "http_status": null,
       "error": "timeout",
-      "verified_at": "2026-12-09T03:43:30Z"
+      "verified_at": "2026-12-09T04:11:30Z"
     },
     {
       "name": "厦门天地图2008年11月航拍影像",
@@ -555,7 +890,7 @@
       "tested_url": "http://222.76.242.138/arcgis/rest/services/DOM2008H/MapServer/tile/11/372/1695?token=<REDACTED>",
       "http_status": null,
       "error": "timeout",
-      "verified_at": "2026-12-09T03:43:30Z"
+      "verified_at": "2026-12-09T04:11:30Z"
     },
     {
       "name": "厦门天地图2012年10月卫星影像",
@@ -565,7 +900,7 @@
       "tested_url": "http://222.76.242.138/arcgis/rest/services/DOM2012/MapServer/tile/11/372/1695?token=<REDACTED>",
       "http_status": null,
       "error": "timeout",
-      "verified_at": "2026-12-09T03:43:30Z"
+      "verified_at": "2026-12-09T04:11:30Z"
     },
     {
       "name": "厦门天地图2013年10月卫星影像",
@@ -575,7 +910,7 @@
       "tested_url": "http://222.76.242.138/arcgis/rest/services/DOM2013/MapServer/tile/11/372/1695?token=<REDACTED>",
       "http_status": null,
       "error": "timeout",
-      "verified_at": "2026-12-09T03:43:30Z"
+      "verified_at": "2026-12-09T04:11:30Z"
     },
     {
       "name": "厦门天地图2014年10月航拍影像",
@@ -585,7 +920,7 @@
       "tested_url": "http://222.76.242.138/arcgis/rest/services/DOM2014H/MapServer/tile/11/372/1695?token=<REDACTED>",
       "http_status": null,
       "error": "host_unreachable:timeout",
-      "verified_at": "2026-12-09T03:43:31Z"
+      "verified_at": "2026-12-09T04:11:31Z"
     },
     {
       "name": "厦门天地图2014年2-10月卫星影像",
@@ -595,7 +930,7 @@
       "tested_url": "http://222.76.242.138/arcgis/rest/services/DOM2014/MapServer/tile/11/372/1695?token=<REDACTED>",
       "http_status": null,
       "error": "host_unreachable:timeout",
-      "verified_at": "2026-12-09T03:43:31Z"
+      "verified_at": "2026-12-09T04:11:31Z"
     },
     {
       "name": "厦门天地图2015年3月卫星影像",
@@ -605,7 +940,7 @@
       "tested_url": "http://222.76.242.138/arcgis/rest/services/DOM2015/MapServer/tile/11/372/1695?token=<REDACTED>",
       "http_status": null,
       "error": "host_unreachable:timeout",
-      "verified_at": "2026-12-09T03:43:31Z"
+      "verified_at": "2026-12-09T04:11:31Z"
     },
     {
       "name": "厦门天地图2016年11月航拍影像",
@@ -615,7 +950,7 @@
       "tested_url": "http://222.76.242.138/arcgis/rest/services/DOM2016H/MapServer/tile/11/372/1695?token=<REDACTED>",
       "http_status": null,
       "error": "host_unreachable:timeout",
-      "verified_at": "2026-12-09T03:43:31Z"
+      "verified_at": "2026-12-09T04:11:31Z"
     },
     {
       "name": "厦门天地图2016年7月卫星影像",
@@ -625,7 +960,7 @@
       "tested_url": "http://222.76.242.138/arcgis/rest/services/DOM2016/MapServer/tile/11/372/1695?token=<REDACTED>",
       "http_status": null,
       "error": "host_unreachable:timeout",
-      "verified_at": "2026-12-09T03:43:31Z"
+      "verified_at": "2026-12-09T04:11:31Z"
     },
     {
       "name": "厦门天地图2017年11月航拍影像",
@@ -635,7 +970,7 @@
       "tested_url": "http://222.76.242.138/arcgis/rest/services/DOM2017H/MapServer/tile/11/372/1695?token=<REDACTED>",
       "http_status": null,
       "error": "host_unreachable:timeout",
-      "verified_at": "2026-12-09T03:43:31Z"
+      "verified_at": "2026-12-09T04:11:31Z"
     },
     {
       "name": "厦门天地图2017年2月卫星影像",
@@ -645,7 +980,7 @@
       "tested_url": "http://222.76.242.138/arcgis/rest/services/DOM2017/MapServer/tile/11/372/1695?token=<REDACTED>",
       "http_status": null,
       "error": "host_unreachable:timeout",
-      "verified_at": "2026-12-09T03:43:31Z"
+      "verified_at": "2026-12-09T04:11:32Z"
     },
     {
       "name": "厦门天地图2018年11月航拍影像",
@@ -655,7 +990,7 @@
       "tested_url": "http://222.76.242.138/arcgis/rest/services/DOM2018H/MapServer/tile/11/372/1695?token=<REDACTED>",
       "http_status": null,
       "error": "host_unreachable:timeout",
-      "verified_at": "2026-12-09T03:43:31Z"
+      "verified_at": "2026-12-09T04:11:32Z"
     },
     {
       "name": "厦门天地图2018年3月卫星影像",
@@ -665,7 +1000,7 @@
       "tested_url": "http://222.76.242.138/arcgis/rest/services/DOM2018/MapServer/tile/11/372/1695?token=<REDACTED>",
       "http_status": null,
       "error": "host_unreachable:timeout",
-      "verified_at": "2026-12-09T03:43:31Z"
+      "verified_at": "2026-12-09T04:11:34Z"
     },
     {
       "name": "厦门天地图2019年11月航拍影像",
@@ -675,7 +1010,7 @@
       "tested_url": "http://222.76.242.138/arcgis/rest/services/DOM2019H/MapServer/tile/11/372/1695?token=<REDACTED>",
       "http_status": null,
       "error": "host_unreachable:timeout",
-      "verified_at": "2026-12-09T03:43:32Z"
+      "verified_at": "2026-12-09T04:11:34Z"
     },
     {
       "name": "厦门天地图2019年1月卫星影像",
@@ -685,7 +1020,7 @@
       "tested_url": "http://222.76.242.138/arcgis/rest/services/DOM2019/MapServer/tile/11/372/1695?token=<REDACTED>",
       "http_status": null,
       "error": "host_unreachable:timeout",
-      "verified_at": "2026-12-09T03:43:32Z"
+      "verified_at": "2026-12-09T04:11:36Z"
     },
     {
       "name": "厦门天地图2020年10月航拍影像",
@@ -695,7 +1030,7 @@
       "tested_url": "http://222.76.242.138/arcgis/rest/services/DOM2020H/MapServer/tile/11/372/1695?token=<REDACTED>",
       "http_status": null,
       "error": "host_unreachable:timeout",
-      "verified_at": "2026-12-09T03:43:32Z"
+      "verified_at": "2026-12-09T04:11:36Z"
     },
     {
       "name": "厦门天地图2020年1月卫星影像",
@@ -705,7 +1040,7 @@
       "tested_url": "http://222.76.242.138/arcgis/rest/services/DOM2020/MapServer/tile/11/372/1695?token=<REDACTED>",
       "http_status": null,
       "error": "host_unreachable:timeout",
-      "verified_at": "2026-12-09T03:43:32Z"
+      "verified_at": "2026-12-09T04:11:37Z"
     },
     {
       "name": "厦门天地图2020年三季度卫星影像",
@@ -715,7 +1050,7 @@
       "tested_url": "http://222.76.242.138/arcgis/rest/services/DOM2020J3W/MapServer/tile/11/372/1695?token=<REDACTED>",
       "http_status": null,
       "error": "host_unreachable:timeout",
-      "verified_at": "2026-12-09T03:43:32Z"
+      "verified_at": "2026-12-09T04:11:37Z"
     },
     {
       "name": "厦门天地图2020年二季度卫星影像",
@@ -725,7 +1060,7 @@
       "tested_url": "http://222.76.242.138/arcgis/rest/services/DOM2020J2W/MapServer/tile/11/372/1695?token=<REDACTED>",
       "http_status": null,
       "error": "host_unreachable:timeout",
-      "verified_at": "2026-12-09T03:43:32Z"
+      "verified_at": "2026-12-09T04:11:38Z"
     },
     {
       "name": "厦门天地图2021年1月卫星影像",
@@ -735,7 +1070,7 @@
       "tested_url": "http://222.76.242.138/arcgis/rest/services/CGCS_DOMMAP/MapServer/tile/11/372/1695?token=<REDACTED>",
       "http_status": null,
       "error": "host_unreachable:timeout",
-      "verified_at": "2026-12-09T03:43:34Z"
+      "verified_at": "2026-12-09T04:11:39Z"
     },
     {
       "name": "厦门天地图建筑物",
@@ -745,7 +1080,7 @@
       "tested_url": "http://222.76.242.138/arcgis/rest/services///RES/MapServer/tile/11/372/1695?token=<REDACTED>",
       "http_status": null,
       "error": "host_unreachable:timeout",
-      "verified_at": "2026-12-09T03:43:34Z"
+      "verified_at": "2026-12-09T04:11:39Z"
     },
     {
       "name": "厦门天地图影像注记",
@@ -755,7 +1090,7 @@
       "tested_url": "http://222.76.242.138/arcgis/rest/services/CGCS_DOMMAP_CIA/MapServer/tile/11/372/1695?token=<REDACTED>",
       "http_status": null,
       "error": "host_unreachable:timeout",
-      "verified_at": "2026-12-09T03:43:35Z"
+      "verified_at": "2026-12-09T04:11:39Z"
     },
     {
       "name": "厦门天地图晕染底图",
@@ -765,7 +1100,7 @@
       "tested_url": "http://222.76.242.138/arcgis/rest/services/CGCS_DEMMAP/MapServer/tile/11/372/1695?token=<REDACTED>",
       "http_status": null,
       "error": "host_unreachable:timeout",
-      "verified_at": "2026-12-09T03:43:38Z"
+      "verified_at": "2026-12-09T04:11:40Z"
     },
     {
       "name": "厦门天地图晕染注记",
@@ -775,7 +1110,7 @@
       "tested_url": "http://222.76.242.138/arcgis/rest/services/CGCS_DEMMAP_CVA/MapServer/tile/11/372/1695?token=<REDACTED>",
       "http_status": null,
       "error": "host_unreachable:timeout",
-      "verified_at": "2026-12-09T03:43:40Z"
+      "verified_at": "2026-12-09T04:11:40Z"
     },
     {
       "name": "厦门天地图楼门牌",
@@ -785,7 +1120,7 @@
       "tested_url": "http://222.76.242.138/arcgis/rest/services/LMP/MapServer/tile/11/372/1695?token=<REDACTED>",
       "http_status": null,
       "error": "host_unreachable:timeout",
-      "verified_at": "2026-12-09T03:43:40Z"
+      "verified_at": "2026-12-09T04:11:41Z"
     },
     {
       "name": "厦门天地图矢量地图",
@@ -795,7 +1130,7 @@
       "tested_url": "http://222.76.242.138/arcgis/rest/services/CGCS_XMMAP/MapServer/tile/11/372/1695?token=<REDACTED>",
       "http_status": null,
       "error": "host_unreachable:timeout",
-      "verified_at": "2026-12-09T03:43:40Z"
+      "verified_at": "2026-12-09T04:11:41Z"
     },
     {
       "name": "厦门天地图矢量注记",
@@ -805,7 +1140,7 @@
       "tested_url": "http://222.76.242.138/arcgis/rest/services/CGCS_XMMAP_CVA/MapServer/tile/11/372/1695?token=<REDACTED>",
       "http_status": null,
       "error": "host_unreachable:timeout",
-      "verified_at": "2026-12-09T03:43:40Z"
+      "verified_at": "2026-12-09T04:11:44Z"
     },
     {
       "name": "厦门天地图路网",
@@ -815,17 +1150,17 @@
       "tested_url": "http://222.76.242.138/arcgis/rest/services/TRA/MapServer/tile/11/372/1695?token=<REDACTED>",
       "http_status": null,
       "error": "host_unreachable:timeout",
-      "verified_at": "2026-12-09T03:43:50Z"
+      "verified_at": "2026-12-09T04:11:46Z"
     },
     {
       "name": "厦门天地图轨道交通",
       "group": "天地图厦门",
       "origin": "github:soneverdance/ovital/天地图厦门分站29种.ovmap",
       "ovital_url": "http://222.76.242.138/arcgis/rest/services/ZTT/XMGDJT/MapServer/tile/{$z}/{$y}/{$x}?token=<REDACTED>",
-      "tested_url": "",
+      "tested_url": "http://222.76.242.138/arcgis/rest/services/ZTT/XMGDJT/MapServer/tile/11/372/1695?token=<REDACTED>",
       "http_status": null,
       "error": "host_unreachable:timeout",
-      "verified_at": "2026-12-09T03:43:50Z"
+      "verified_at": "2026-12-09T04:11:47Z"
     },
     {
       "name": "天地图2008年吉林历史影像",
@@ -835,7 +1170,7 @@
       "tested_url": "https://jilin.tianditu.gov.cn/servicePreview/services/preview_key_8f91653a-c32a-4700-9dea-02d71ea6ca30/WMTS?SERVICE=WMTS&REQUEST=GetTile&VERSION=1.0.0&LAYER=JLS_DOM2008&STYLE=default&TILEMATRIXSET=guobiao&TILEMATRIX=12&TILEROW=525&TILECOL=3473&FORMAT=image%2Fjpgpng",
       "http_status": 200,
       "error": "non_image_payload:<!DOCTYPE html><html lang=\"en\"><head><ti",
-      "verified_at": "2026-12-09T03:43:50Z"
+      "verified_at": "2026-12-09T04:11:49Z"
     },
     {
       "name": "天地图2015年吉林历史影像",
@@ -845,7 +1180,7 @@
       "tested_url": "https://jilin.tianditu.gov.cn/servicePreview/rest/services/preview_key_49f37d2e-c95d-436a-94b6-d4566743b122/MAPSERVER/tile/11/525/3473",
       "http_status": 200,
       "error": "non_image_payload:<!DOCTYPE html><html lang=\"en\"><head><ti",
-      "verified_at": "2026-12-09T03:43:50Z"
+      "verified_at": "2026-12-09T04:11:50Z"
     },
     {
       "name": "天地图2015年吉林省矢量电子地图",
@@ -855,7 +1190,7 @@
       "tested_url": "https://jilin.tianditu.gov.cn/servicePreview/rest/services/preview_key_5362db34-cef3-4f88-b809-b7e4ecec5583/MAPSERVER/tile/11/525/3473",
       "http_status": 200,
       "error": "non_image_payload:<!DOCTYPE html><html lang=\"en\"><head><ti",
-      "verified_at": "2026-12-09T03:43:50Z"
+      "verified_at": "2026-12-09T04:11:50Z"
     },
     {
       "name": "天地图2017年吉林历史影像",
@@ -865,7 +1200,7 @@
       "tested_url": "https://jilin.tianditu.gov.cn/servicePreview/services/preview_key_7c1d0515-876b-4e2c-aa67-db987276142e/WMTS?SERVICE=WMTS&REQUEST=GetTile&VERSION=1.0.0&LAYER=JLS_DOM2017&STYLE=default&TILEMATRIXSET=guobiao&TILEMATRIX=12&TILEROW=525&TILECOL=3473&FORMAT=image%2Fjpgpng",
       "http_status": 200,
       "error": "non_image_payload:<!DOCTYPE html><html lang=\"en\"><head><ti",
-      "verified_at": "2026-12-09T03:43:50Z"
+      "verified_at": "2026-12-09T04:11:50Z"
     },
     {
       "name": "天地图2019年吉林历史影像",
@@ -875,7 +1210,7 @@
       "tested_url": "https://jilin.tianditu.gov.cn/servicePreview/services/preview_key_dd37cf3d-e16b-44bc-aae4-ad74d88c1746/WMTS?SERVICE=WMTS&REQUEST=GetTile&VERSION=1.0.0&LAYER=JLS_DOM2019&STYLE=default&TILEMATRIXSET=guobiao&TILEMATRIX=12&TILEROW=525&TILECOL=3473&FORMAT=image%2Fjpgpng",
       "http_status": 200,
       "error": "non_image_payload:<!DOCTYPE html><html lang=\"en\"><head><ti",
-      "verified_at": "2026-12-09T03:43:50Z"
+      "verified_at": "2026-12-09T04:11:50Z"
     },
     {
       "name": "天地图2020上半年吉林历史影像",
@@ -885,7 +1220,7 @@
       "tested_url": "https://jilin.tianditu.gov.cn/servicePreview/services/preview_key_addcf71f-fb00-429a-b294-0c8a7f8a6e1a/WMTS?SERVICE=WMTS&REQUEST=GetTile&VERSION=1.0.0&LAYER=JLS_DOM2020S&STYLE=default&TILEMATRIXSET=guobiao&TILEMATRIX=12&TILEROW=525&TILECOL=3473&FORMAT=image%2Fjpgpng",
       "http_status": 200,
       "error": "non_image_payload:<!DOCTYPE html><html lang=\"en\"><head><ti",
-      "verified_at": "2026-12-09T03:43:50Z"
+      "verified_at": "2026-12-09T04:11:50Z"
     },
     {
       "name": "天地图2021年吉林历史影像",
@@ -895,7 +1230,7 @@
       "tested_url": "https://jilin.tianditu.gov.cn/servicePreview/services/preview_key_006779c4-a727-4498-8add-2a7312d0fb3f/WMTS?SERVICE=WMTS&REQUEST=GetTile&VERSION=1.0.0&LAYER=JLS_DOM2021&STYLE=default&TILEMATRIXSET=guobiao&TILEMATRIX=12&TILEROW=525&TILECOL=3473&FORMAT=image%2Fjpgpng",
       "http_status": 200,
       "error": "non_image_payload:<!DOCTYPE html><html lang=\"en\"><head><ti",
-      "verified_at": "2026-12-09T03:43:50Z"
+      "verified_at": "2026-12-09T04:11:50Z"
     },
     {
       "name": "天地图云南2016年影像",
@@ -905,7 +1240,7 @@
       "tested_url": "https://maps.ynmap.cn/arcgis/rest/services/TdtYn/tdtYnImg100cm84_2016/MapServer/tile/10/438/804",
       "http_status": 403,
       "error": "http_403",
-      "verified_at": "2026-12-09T03:43:50Z"
+      "verified_at": "2026-12-09T04:11:50Z"
     },
     {
       "name": "天地图云南2017年影像",
@@ -915,7 +1250,7 @@
       "tested_url": "https://maps.ynmap.cn/arcgis/rest/services/TdtYn/tdtYnImg100cm84_2017/MapServer/tile/10/438/804",
       "http_status": 403,
       "error": "http_403",
-      "verified_at": "2026-12-09T03:43:50Z"
+      "verified_at": "2026-12-09T04:11:50Z"
     },
     {
       "name": "天地图云南保山2016年影像",
@@ -925,7 +1260,7 @@
       "tested_url": "https://maps.ynmap.cn/arcgis/rest/services/BS_Map/BSImg100cm84_2016/MapServer/tile/10/438/804",
       "http_status": 403,
       "error": "http_403",
-      "verified_at": "2026-12-09T03:43:50Z"
+      "verified_at": "2026-12-09T04:11:50Z"
     },
     {
       "name": "天地图云南保山2017年影像",
@@ -935,7 +1270,7 @@
       "tested_url": "https://maps.ynmap.cn/arcgis/rest/services/BS_Map/BSImg100cm84_2017/MapServer/tile/10/438/804",
       "http_status": 403,
       "error": "http_403",
-      "verified_at": "2026-12-09T03:43:50Z"
+      "verified_at": "2026-12-09T04:11:50Z"
     },
     {
       "name": "天地图云南保山影像",
@@ -945,7 +1280,7 @@
       "tested_url": "https://maps.ynmap.cn/arcgis/rest/services/BS_Map/BSImage100cm2000/MapServer/tile/10/184/804",
       "http_status": 403,
       "error": "http_403",
-      "verified_at": "2026-12-09T03:43:50Z"
+      "verified_at": "2026-12-09T04:11:50Z"
     },
     {
       "name": "天地图云南保山影像注记",
@@ -955,7 +1290,7 @@
       "tested_url": "https://maps.ynmap.cn/arcgis/rest/services/BS_Map/BSImageLable2000/MapServer/tile/10/184/804",
       "http_status": 403,
       "error": "http_403",
-      "verified_at": "2026-12-09T03:43:50Z"
+      "verified_at": "2026-12-09T04:11:50Z"
     },
     {
       "name": "天地图云南保山电子地图",
@@ -965,7 +1300,7 @@
       "tested_url": "https://maps.ynmap.cn/arcgis/rest/services/BS_Map/BSVectorMap2000/MapServer/tile/10/184/804",
       "http_status": 403,
       "error": "http_403",
-      "verified_at": "2026-12-09T03:43:50Z"
+      "verified_at": "2026-12-09T04:11:50Z"
     },
     {
       "name": "天地图云南地形晕染",
@@ -975,7 +1310,7 @@
       "tested_url": "https://maps.ynmap.cn/services/terrain/map/3857/tile/10/438/804",
       "http_status": 403,
       "error": "http_403",
-      "verified_at": "2026-12-09T03:43:50Z"
+      "verified_at": "2026-12-09T04:11:50Z"
     },
     {
       "name": "天地图云南地形晕染地图",
@@ -985,7 +1320,7 @@
       "tested_url": "https://maps.ynmap.cn/services/terrain/map/3857/WMTS/tile/1.0.0/TDTYN_tdtYnTerrain84/default/default028mm/10/438/804?key=<REDACTED>",
       "http_status": 403,
       "error": "http_403",
-      "verified_at": "2026-12-09T03:43:50Z"
+      "verified_at": "2026-12-09T04:11:50Z"
     },
     {
       "name": "天地图云南矢量地图",
@@ -995,7 +1330,7 @@
       "tested_url": "https://maps.ynmap.cn/services/vec/map/3857//tile/10/438/804?key=<REDACTED>",
       "http_status": 403,
       "error": "http_403",
-      "verified_at": "2026-12-09T03:43:50Z"
+      "verified_at": "2026-12-09T04:11:50Z"
     },
     {
       "name": "天地图动物群分布图",
@@ -1005,7 +1340,7 @@
       "tested_url": "https://jilin.tianditu.gov.cn/arcgis/rest/services/DLSQ/DongWu_Qun/MapServer/tile/7/32/217",
       "http_status": 500,
       "error": "http_500",
-      "verified_at": "2026-12-09T03:43:50Z"
+      "verified_at": "2026-12-09T04:11:50Z"
     },
     {
       "name": "天地图吉林公路图2014",
@@ -1015,7 +1350,7 @@
       "tested_url": "https://jilin.tianditu.gov.cn/arcgis/rest/services/DLSQ/GongLu/MapServer/tile/7/32/217",
       "http_status": 500,
       "error": "http_500",
-      "verified_at": "2026-12-09T03:43:50Z"
+      "verified_at": "2026-12-09T04:11:50Z"
     },
     {
       "name": "天地图吉林功能区",
@@ -1025,7 +1360,7 @@
       "tested_url": "https://jilin.tianditu.gov.cn/arcgis/rest/services/DLSQ/GongNengQu/MapServer/tile/7/32/217",
       "http_status": 500,
       "error": "http_500",
-      "verified_at": "2026-12-09T03:43:50Z"
+      "verified_at": "2026-12-09T04:11:50Z"
     },
     {
       "name": "天地图吉林动物省图",
@@ -1035,7 +1370,7 @@
       "tested_url": "https://jilin.tianditu.gov.cn/arcgis/rest/services/DLSQ/DongWu_Sheng/MapServer/tile/11/525/3473",
       "http_status": 500,
       "error": "http_500",
-      "verified_at": "2026-12-09T03:43:50Z"
+      "verified_at": "2026-12-09T04:11:50Z"
     },
     {
       "name": "天地图吉林土地类型图",
@@ -1045,7 +1380,7 @@
       "tested_url": "https://jilin.tianditu.gov.cn/arcgis/rest/services/DLSQ/TuDi/MapServer/tile/11/525/3473",
       "http_status": 500,
       "error": "http_500",
-      "verified_at": "2026-12-09T03:43:50Z"
+      "verified_at": "2026-12-09T04:11:50Z"
     },
     {
       "name": "天地图吉林地形分布图",
@@ -1055,7 +1390,7 @@
       "tested_url": "https://jilin.tianditu.gov.cn/arcgis/rest/services/DLSQ/DiXing/MapServer/tile/7/32/217",
       "http_status": 500,
       "error": "http_500",
-      "verified_at": "2026-12-09T03:43:51Z"
+      "verified_at": "2026-12-09T04:11:50Z"
     },
     {
       "name": "天地图吉林地貌类型图",
@@ -1065,7 +1400,7 @@
       "tested_url": "https://jilin.tianditu.gov.cn/arcgis/rest/services/DLSQ/DiMao/MapServer/tile/7/32/217",
       "http_status": 500,
       "error": "http_500",
-      "verified_at": "2026-12-09T03:43:51Z"
+      "verified_at": "2026-12-09T04:11:50Z"
     },
     {
       "name": "天地图吉林山脉分布图",
@@ -1075,7 +1410,7 @@
       "tested_url": "https://jilin.tianditu.gov.cn/arcgis/rest/services/DLSQ/ShanMai/MapServer/tile/11/525/3473",
       "http_status": 500,
       "error": "http_500",
-      "verified_at": "2026-12-09T03:43:51Z"
+      "verified_at": "2026-12-09T04:11:50Z"
     },
     {
       "name": "天地图吉林影像注记",
@@ -1085,7 +1420,7 @@
       "tested_url": "https://jilin.tianditu.gov.cn/servicePreview/rest/services/preview_key_e869403f-5148-47ec-87bf-bef128edc130/MAPSERVER/tile/11/525/3473",
       "http_status": 200,
       "error": "non_image_payload:<!DOCTYPE html><html lang=\"en\"><head><ti",
-      "verified_at": "2026-12-09T03:43:51Z"
+      "verified_at": "2026-12-09T04:11:50Z"
     },
     {
       "name": "天地图吉林林木分布图（叠加）",
@@ -1095,7 +1430,7 @@
       "tested_url": "https://jilin.tianditu.gov.cn/arcgis/rest/services/DLSQ/LinMu/MapServer/tile/11/525/3473",
       "http_status": 500,
       "error": "http_500",
-      "verified_at": "2026-12-09T03:43:51Z"
+      "verified_at": "2026-12-09T04:11:50Z"
     },
     {
       "name": "天地图吉林水系分布图",
@@ -1105,7 +1440,7 @@
       "tested_url": "https://jilin.tianditu.gov.cn/arcgis/rest/services/DLSQ/HuPo/MapServer/tile/11/525/3473",
       "http_status": 500,
       "error": "http_500",
-      "verified_at": "2026-12-09T03:43:51Z"
+      "verified_at": "2026-12-09T04:11:51Z"
     },
     {
       "name": "天地图吉林水系分布图",
@@ -1115,7 +1450,7 @@
       "tested_url": "https://jilin.tianditu.gov.cn/arcgis/rest/services/DLSQ/ShuiKu/MapServer/tile/11/525/3473",
       "http_status": 500,
       "error": "http_500",
-      "verified_at": "2026-12-09T03:43:51Z"
+      "verified_at": "2026-12-09T04:11:51Z"
     },
     {
       "name": "天地图吉林水系分布图",
@@ -1125,7 +1460,7 @@
       "tested_url": "https://jilin.tianditu.gov.cn/arcgis/rest/services/DLSQ/ShuiXi/MapServer/tile/11/525/3473",
       "http_status": 500,
       "error": "http_500",
-      "verified_at": "2026-12-09T03:43:51Z"
+      "verified_at": "2026-12-09T04:11:51Z"
     },
     {
       "name": "天地图吉林湿地分布图（叠加）",
@@ -1135,7 +1470,7 @@
       "tested_url": "https://jilin.tianditu.gov.cn/arcgis/rest/services/DLSQ/ShiDi/MapServer/tile/11/525/3473",
       "http_status": 500,
       "error": "http_500",
-      "verified_at": "2026-12-09T03:43:52Z"
+      "verified_at": "2026-12-09T04:11:51Z"
     },
     {
       "name": "天地图吉林省资源三号影像服务",
@@ -1145,7 +1480,7 @@
       "tested_url": "https://jilin.tianditu.gov.cn/servicePreview/rest/services/preview_key_bc3a99c5-6447-4620-89aa-50ea380bbe2e/MAPSERVER/tile/11/525/3473",
       "http_status": 200,
       "error": "non_image_payload:<!DOCTYPE html><html lang=\"en\"><head><ti",
-      "verified_at": "2026-12-09T03:43:52Z"
+      "verified_at": "2026-12-09T04:11:51Z"
     },
     {
       "name": "天地图吉林铁路图2014",
@@ -1155,7 +1490,7 @@
       "tested_url": "https://jilin.tianditu.gov.cn/arcgis/rest/services/DLSQ/TieLu/MapServer/tile/11/525/3473",
       "http_status": 500,
       "error": "http_500",
-      "verified_at": "2026-12-09T03:43:52Z"
+      "verified_at": "2026-12-09T04:11:52Z"
     },
     {
       "name": "天地图吉林铁路图（叠加）",
@@ -1165,7 +1500,7 @@
       "tested_url": "https://jilin.tianditu.gov.cn/arcgis/rest/services/JCDL/tielu/MapServer/tile/12/525/3473",
       "http_status": 500,
       "error": "http_500",
-      "verified_at": "2026-12-09T03:43:52Z"
+      "verified_at": "2026-12-09T04:11:52Z"
     },
     {
       "name": "天地图备用影像图",
@@ -1175,7 +1510,7 @@
       "tested_url": "http://kmap.ckcest.cn/DataServer7?T=img_c&X=511&Y=109&L=10&tk=<REDACTED>",
       "http_status": 503,
       "error": "http_503",
-      "verified_at": "2026-12-09T03:43:52Z"
+      "verified_at": "2026-12-09T04:11:52Z"
     },
     {
       "name": "天地图江苏省影像注记2016",
@@ -1185,7 +1520,7 @@
       "tested_url": "http://jiangsu.tianditu.gov.cn/mapjs2/rest/services/MapJS/js_yxzj_2016//12/659/3399",
       "http_status": 404,
       "error": "http_404",
-      "verified_at": "2026-12-09T03:43:53Z"
+      "verified_at": "2026-12-09T04:11:55Z"
     },
     {
       "name": "天地图浙江2000年影像",
@@ -1195,7 +1530,7 @@
       "tested_url": "https://ditu.zjzwfw.gov.cn/services/wmts/imgmap_ls1998-2003/default/oss?layer=imgmap_ls1998-2003&style=default&tilematrixset=default028mm&Service=WMTS&Request=GetTile&Version=1.0.0&Format=image%2Fjpgpng&TileMatrix=10&TileCol=853&TileRow=169&token=<REDACTED>",
       "http_status": 401,
       "error": "http_401",
-      "verified_at": "2026-12-09T03:43:53Z"
+      "verified_at": "2026-12-09T04:11:56Z"
     },
     {
       "name": "天地图浙江60年代影像",
@@ -1205,7 +1540,7 @@
       "tested_url": "https://ditu.zjzwfw.gov.cn/services/wmts/imgmap/60s/oss?layer=imgmap&style=default&tilematrixset=default028mm&Service=WMTS&Request=GetTile&Version=1.0.0&Format=image%2Fjpgpng&TileMatrix=10&TileCol=853&TileRow=169&token=<REDACTED>",
       "http_status": 401,
       "error": "http_401",
-      "verified_at": "2026-12-09T03:43:53Z"
+      "verified_at": "2026-12-09T04:11:57Z"
     },
     {
       "name": "天地图浙江70年代影像",
@@ -1215,7 +1550,7 @@
       "tested_url": "https://ditu.zjzwfw.gov.cn/services/wmts/imgmap/70s/oss?layer=imgmap&style=default&tilematrixset=default028mm&Service=WMTS&Request=GetTile&Version=1.0.0&Format=image%2Fjpgpng&TileMatrix=10&TileCol=853&TileRow=169&token=<REDACTED>",
       "http_status": 401,
       "error": "http_401",
-      "verified_at": "2026-12-09T03:43:54Z"
+      "verified_at": "2026-12-09T04:11:57Z"
     },
     {
       "name": "天地图浙江影像",
@@ -1225,7 +1560,7 @@
       "tested_url": "https://ditu.zjzwfw.gov.cn/services/wmts/imgmap/default/oss?layer=imgmap&style=default&tilematrixset=default028mm&Service=WMTS&Request=GetTile&Version=1.0.0&Format=image%2Fjpgpng&TileMatrix=10&TileCol=853&TileRow=169&token=<REDACTED>",
       "http_status": 401,
       "error": "http_401",
-      "verified_at": "2026-12-09T03:43:54Z"
+      "verified_at": "2026-12-09T04:11:58Z"
     },
     {
       "name": "天地图湖南镶嵌图2018-1M-00",
@@ -1235,7 +1570,7 @@
       "tested_url": "https://onemapserver.img.net/OneMapServer/rest/services/2018_1M_00/Transfer?token=<REDACTED>&style=default&tilematrixset=EPSG%3A3857&Service=WMTS&Request=GetTile&Version=1.0.0&Format=image%2Fwebp&TileMatrix=12&TileCol=3332&TileRow=1712",
       "http_status": null,
       "error": "Remote end closed connection without response",
-      "verified_at": "2026-12-09T03:43:54Z"
+      "verified_at": "2026-12-09T04:11:58Z"
     },
     {
       "name": "天地图湖南镶嵌图2019-1M-00",
@@ -1245,7 +1580,7 @@
       "tested_url": "https://onemapserver.img.net/OneMapServer/rest/services/2019_1M_00/Transfer?token=<REDACTED>&style=default&tilematrixset=EPSG%3A3857&Service=WMTS&Request=GetTile&Version=1.0.0&Format=image%2Fwebp&TileMatrix=12&TileCol=3332&TileRow=1712",
       "http_status": null,
       "error": "Remote end closed connection without response",
-      "verified_at": "2026-12-09T03:43:54Z"
+      "verified_at": "2026-12-09T04:11:59Z"
     },
     {
       "name": "天地图湖南镶嵌图2019年0.5M级全年",
@@ -1255,7 +1590,7 @@
       "tested_url": "https://onemapserver.img.net/OneMapServer/rest/services/2019_05M_00/Transfer?token=<REDACTED>&style=default&tilematrixset=EPSG%3A3857&Service=WMTS&Request=GetTile&Version=1.0.0&Format=image%2Fwebp&TileMatrix=12&TileCol=3332&TileRow=1712",
       "http_status": null,
       "error": "Remote end closed connection without response",
-      "verified_at": "2026-12-09T03:43:54Z"
+      "verified_at": "2026-12-09T04:11:59Z"
     },
     {
       "name": "天地图湖南镶嵌图2020-1M-06",
@@ -1265,7 +1600,7 @@
       "tested_url": "https://onemapserver.img.net/OneMapServer/rest/services/2020_1M_06/Transfer?token=<REDACTED>&style=default&tilematrixset=EPSG%3A3857&Service=WMTS&Request=GetTile&Version=1.0.0&Format=image%2Fwebp&TileMatrix=12&TileCol=3332&TileRow=1712",
       "http_status": null,
       "error": "Remote end closed connection without response",
-      "verified_at": "2026-12-09T03:43:54Z"
+      "verified_at": "2026-12-09T04:11:59Z"
     },
     {
       "name": "天地图湖南镶嵌图2020年0.5M级全年",
@@ -1275,7 +1610,7 @@
       "tested_url": "https://onemapserver.img.net/OneMapServer/rest/services/2020_0.5M_00/Transfer?token=<REDACTED>&style=default&tilematrixset=EPSG%3A3857&Service=WMTS&Request=GetTile&Version=1.0.0&Format=image%2Fwebp&TileMatrix=12&TileCol=3332&TileRow=1712",
       "http_status": null,
       "error": "Remote end closed connection without response",
-      "verified_at": "2026-12-09T03:43:54Z"
+      "verified_at": "2026-12-09T04:11:59Z"
     },
     {
       "name": "天地图湖南镶嵌图2021-1M-03",
@@ -1285,7 +1620,7 @@
       "tested_url": "https://onemapserver.img.net/OneMapServer/rest/services/2021_1M_03/Transfer?token=<REDACTED>&style=default&tilematrixset=EPSG%3A3857&Service=WMTS&Request=GetTile&Version=1.0.0&Format=image%2Fwebp&TileMatrix=12&TileCol=3332&TileRow=1712",
       "http_status": null,
       "error": "Remote end closed connection without response",
-      "verified_at": "2026-12-09T03:43:54Z"
+      "verified_at": "2026-12-09T04:12:00Z"
     },
     {
       "name": "天地图湖南镶嵌图2021-1M-04",
@@ -1295,7 +1630,7 @@
       "tested_url": "https://onemapserver.img.net/OneMapServer/rest/services/2021_1M_04/Transfer?token=<REDACTED>&style=default&tilematrixset=EPSG%3A3857&Service=WMTS&Request=GetTile&Version=1.0.0&Format=image%2Fwebp&TileMatrix=12&TileCol=3332&TileRow=1712",
       "http_status": null,
       "error": "Remote end closed connection without response",
-      "verified_at": "2026-12-09T03:43:54Z"
+      "verified_at": "2026-12-09T04:12:00Z"
     },
     {
       "name": "天地图湖南镶嵌图2021-1M-05",
@@ -1305,7 +1640,7 @@
       "tested_url": "https://onemapserver.img.net/OneMapServer/rest/services/2021_1M_05/Transfer?token=<REDACTED>&style=default&tilematrixset=EPSG%3A3857&Service=WMTS&Request=GetTile&Version=1.0.0&Format=image%2Fwebp&TileMatrix=12&TileCol=3332&TileRow=1712",
       "http_status": null,
       "error": "Remote end closed connection without response",
-      "verified_at": "2026-12-09T03:43:55Z"
+      "verified_at": "2026-12-09T04:12:00Z"
     },
     {
       "name": "天地图迪庆影像",
@@ -1315,7 +1650,7 @@
       "tested_url": "https://maps.ynmap.cn/arcgis/rest/services/TdtDQ/DQImageMap/MapServer/tile/10/184/804",
       "http_status": 403,
       "error": "http_403",
-      "verified_at": "2026-12-09T03:43:56Z"
+      "verified_at": "2026-12-09T04:12:01Z"
     },
     {
       "name": "天地图迪庆影像注记",
@@ -1325,7 +1660,7 @@
       "tested_url": "https://maps.ynmap.cn/arcgis/rest/services/TdtDQ/DQImageLabel/MapServer/tile/10/184/804",
       "http_status": 403,
       "error": "http_403",
-      "verified_at": "2026-12-09T03:43:56Z"
+      "verified_at": "2026-12-09T04:12:01Z"
     },
     {
       "name": "天地图迪庆影像道路注记",
@@ -1335,7 +1670,7 @@
       "tested_url": "https://maps.ynmap.cn/arcgis/rest/services/TdtDQ/DQImageRoad/MapServer/tile/10/184/804",
       "http_status": 403,
       "error": "http_403",
-      "verified_at": "2026-12-09T03:43:57Z"
+      "verified_at": "2026-12-09T04:12:01Z"
     },
     {
       "name": "天地图迪庆电子地图注记",
@@ -1345,7 +1680,7 @@
       "tested_url": "https://maps.ynmap.cn/arcgis/rest/services/TdtDQ/DQBasicLabel/MapServer/tile/10/184/804",
       "http_status": 403,
       "error": "http_403",
-      "verified_at": "2026-12-09T03:43:57Z"
+      "verified_at": "2026-12-09T04:12:01Z"
     },
     {
       "name": "天地图迪庆矢量电子地图",
@@ -1355,7 +1690,7 @@
       "tested_url": "https://maps.ynmap.cn/arcgis/rest/services/TdtDQ/DQBasicMap/MapServer/tile/10/184/804",
       "http_status": 403,
       "error": "http_403",
-      "verified_at": "2026-12-09T03:43:57Z"
+      "verified_at": "2026-12-09T04:12:01Z"
     },
     {
       "name": "山东天地图卫星图2008",
@@ -1365,7 +1700,7 @@
       "tested_url": "https://hi.sdmap.gov.cn/tileservice/dmc2008?key=<REDACTED>&layer=c&style=c&tilematrixset=c&Service=WMTS&Request=GetTile&Version=1.0.0&Format=image%2Fpng&TileMatrix=12&TileCol=3380&TileRow=606",
       "http_status": null,
       "error": "<urlopen error [SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of ",
-      "verified_at": "2026-12-09T03:43:57Z"
+      "verified_at": "2026-12-09T04:12:01Z"
     },
     {
       "name": "山东天地图卫星图2012",
@@ -1375,7 +1710,7 @@
       "tested_url": "https://hi.sdmap.gov.cn/tileservice/SDRasterPubMap2012?key=<REDACTED>&layer=c&style=c&tilematrixset=c&Service=WMTS&Request=GetTile&Version=1.0.0&Format=image%2Fpng&TileMatrix=12&TileCol=3380&TileRow=606",
       "http_status": null,
       "error": "<urlopen error [SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of ",
-      "verified_at": "2026-12-09T03:43:57Z"
+      "verified_at": "2026-12-09T04:12:01Z"
     },
     {
       "name": "山东天地图卫星图2014",
@@ -1385,7 +1720,7 @@
       "tested_url": "https://hi.sdmap.gov.cn/tileservice/weipian2014?key=<REDACTED>&layer=c&style=c&tilematrixset=c&Service=WMTS&Request=GetTile&Version=1.0.0&Format=image%2Fpng&TileMatrix=12&TileCol=3380&TileRow=606",
       "http_status": null,
       "error": "<urlopen error [SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of ",
-      "verified_at": "2026-12-09T03:43:57Z"
+      "verified_at": "2026-12-09T04:12:02Z"
     },
     {
       "name": "山东天地图卫星图2016",
@@ -1395,7 +1730,7 @@
       "tested_url": "https://hi.sdmap.gov.cn/tileservice/sdrasterpubmap2016?key=<REDACTED>&layer=c&style=c&tilematrixset=c&Service=WMTS&Request=GetTile&Version=1.0.0&Format=image%2Fpng&TileMatrix=12&TileCol=3380&TileRow=606",
       "http_status": null,
       "error": "<urlopen error [SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of ",
-      "verified_at": "2026-12-09T03:43:57Z"
+      "verified_at": "2026-12-09T04:12:02Z"
     },
     {
       "name": "山东天地图卫星图2017",
@@ -1405,7 +1740,7 @@
       "tested_url": "http://www.sdmap.gov.cn/tileservice/SdRasterPubMap?layer=sdimg2017&style=default&tilematrixset=img2017&Service=WMTS&Request=GetTile&Version=1.0.0&Format=image%2Fpng&TileMatrix=12&TileCol=3380&TileRow=606",
       "http_status": 404,
       "error": "http_404",
-      "verified_at": "2026-12-09T03:43:58Z"
+      "verified_at": "2026-12-09T04:12:02Z"
     },
     {
       "name": "山东天地图卫星图2017北京二号",
@@ -1415,7 +1750,7 @@
       "tested_url": "https://hi.sdmap.gov.cn/tileservice/dcjshandong_201707?key=<REDACTED>&layer=c&style=c&tilematrixset=c&Service=WMTS&Request=GetTile&Version=1.0.0&Format=image%2Fpng&TileMatrix=12&TileCol=3380&TileRow=606",
       "http_status": null,
       "error": "<urlopen error [SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of ",
-      "verified_at": "2026-12-09T03:43:58Z"
+      "verified_at": "2026-12-09T04:12:03Z"
     },
     {
       "name": "山东天地图卫星图2018",
@@ -1425,7 +1760,7 @@
       "tested_url": "https://hi.sdmap.gov.cn/tileservice/SdRasterPubMap2018?key=<REDACTED>&layer=c&style=c&tilematrixset=c&Service=WMTS&Request=GetTile&Version=1.0.0&Format=image%2Fpng&TileMatrix=12&TileCol=3380&TileRow=606",
       "http_status": null,
       "error": "<urlopen error [SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of ",
-      "verified_at": "2026-12-09T03:44:00Z"
+      "verified_at": "2026-12-09T04:12:03Z"
     },
     {
       "name": "山东天地图卫星图2019",
@@ -1435,7 +1770,7 @@
       "tested_url": "https://hi.sdmap.gov.cn/tileservice/hp2019?key=<REDACTED>&layer=c&style=c&tilematrixset=c&Service=WMTS&Request=GetTile&Version=1.0.0&Format=image%2Fpng&TileMatrix=12&TileCol=3380&TileRow=606",
       "http_status": null,
       "error": "<urlopen error [SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of ",
-      "verified_at": "2026-12-09T03:44:00Z"
+      "verified_at": "2026-12-09T04:12:03Z"
     },
     {
       "name": "山东天地图卫星图2020",
@@ -1445,7 +1780,7 @@
       "tested_url": "https://hi.sdmap.gov.cn/tileservice/SdRasterPubMap2020?key=<REDACTED>&layer=c&style=c&tilematrixset=c&Service=WMTS&Request=GetTile&Version=1.0.0&Format=image%2Fpng&TileMatrix=12&TileCol=3380&TileRow=606",
       "http_status": null,
       "error": "<urlopen error [SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of ",
-      "verified_at": "2026-12-09T03:44:01Z"
+      "verified_at": "2026-12-09T04:12:04Z"
     },
     {
       "name": "山东天地图卫星图最新",
@@ -1455,7 +1790,7 @@
       "tested_url": "https://www.sdmap.gov.cn/tileservice/SdRasterPubMap?key=<REDACTED>&layer=c&style=c&tilematrixset=c&Service=WMTS&Request=GetTile&Version=1.0.0&Format=image%2Fpng&TileMatrix=12&TileCol=3380&TileRow=606",
       "http_status": 404,
       "error": "http_404",
-      "verified_at": "2026-12-09T03:44:01Z"
+      "verified_at": "2026-12-09T04:12:04Z"
     },
     {
       "name": "山东天地图注记",
@@ -1465,7 +1800,7 @@
       "tested_url": "http://www.sdmap.gov.cn/tileservice/SDRasterPubMapDJ?layer=sdcia&style=default&tilematrixset=sdcia&Service=WMTS&Request=GetTile&Version=1.0.0&Format=image%2Fpng&TileMatrix=12&TileCol=3380&TileRow=606",
       "http_status": 404,
       "error": "http_404",
-      "verified_at": "2026-12-09T03:44:01Z"
+      "verified_at": "2026-12-09T04:12:05Z"
     },
     {
       "name": "山东天地图矢量地图",
@@ -1475,7 +1810,7 @@
       "tested_url": "https://www.sdmap.gov.cn/tileservice/SDPubMap?layer=SDPubMap&style=default&tilematrixset=default028mm&Service=WMTS&Request=GetTile&Version=1.0.0&Format=image%2Fpng&TileMatrix=12&TileCol=3380&TileRow=606",
       "http_status": 404,
       "error": "http_404",
-      "verified_at": "2026-12-09T03:44:01Z"
+      "verified_at": "2026-12-09T04:12:05Z"
     },
     {
       "name": "数字重庆卫星图2015",
@@ -1485,7 +1820,7 @@
       "tested_url": "http://www.digitalcq.com/tianditu/hrjvz/5c18f75e48df4fa2aab10846c3c6bcd1x/tile/11/687/3260",
       "http_status": 404,
       "error": "http_404",
-      "verified_at": "2026-12-09T03:44:02Z"
+      "verified_at": "2026-12-09T04:12:06Z"
     },
     {
       "name": "数字重庆卫星图2016",
@@ -1495,7 +1830,7 @@
       "tested_url": "http://www.digitalcq.com/tianditu/pzosy/fcd5332914724b93a987c5bcd38465d3x/tile/11/687/3260",
       "http_status": 404,
       "error": "http_404",
-      "verified_at": "2026-12-09T03:44:02Z"
+      "verified_at": "2026-12-09T04:12:06Z"
     },
     {
       "name": "数字重庆卫星图2017",
@@ -1505,7 +1840,7 @@
       "tested_url": "http://www.digitalcq.com/tianditu/dsrqc/8c1b2ff558fe4c27a153a11eb3be5f23x/tile/11/687/3260",
       "http_status": 404,
       "error": "http_404",
-      "verified_at": "2026-12-09T03:44:02Z"
+      "verified_at": "2026-12-09T04:12:06Z"
     },
     {
       "name": "数字重庆卫星图2018",
@@ -1515,7 +1850,7 @@
       "tested_url": "http://www.digitalcq.com/tianditu/lmqeg/a7bee6325efb4cc7bb39324ac644878fx/tile/11/687/3260",
       "http_status": 404,
       "error": "http_404",
-      "verified_at": "2026-12-09T03:44:02Z"
+      "verified_at": "2026-12-09T04:12:07Z"
     },
     {
       "name": "数字重庆卫星图2019",
@@ -1525,7 +1860,7 @@
       "tested_url": "http://www.digitalcq.com/tianditu/wpffd/fcd8cc9a47cb4ee39969386fd2a0a32cx/tile/11/687/3260",
       "http_status": 404,
       "error": "http_404",
-      "verified_at": "2026-12-09T03:44:03Z"
+      "verified_at": "2026-12-09T04:12:07Z"
     },
     {
       "name": "数字重庆卫星图2020",
@@ -1535,7 +1870,7 @@
       "tested_url": "http://www.digitalcq.com/tianditu/kyfea/9e74e12839ac48eda6d3699f7b01db47x/tile/11/687/3260",
       "http_status": 404,
       "error": "http_404",
-      "verified_at": "2026-12-09T03:44:03Z"
+      "verified_at": "2026-12-09T04:12:07Z"
     },
     {
       "name": "数字重庆影像",
@@ -1545,7 +1880,7 @@
       "tested_url": "http://www.digitalcq.com/tianditu/kxrgo/a27c0eaa9d4a4dadbcc1693b06707b4ax/tile/11/687/3260",
       "http_status": 404,
       "error": "http_404",
-      "verified_at": "2026-12-09T03:44:03Z"
+      "verified_at": "2026-12-09T04:12:07Z"
     },
     {
       "name": "数字重庆影像注记",
@@ -1555,7 +1890,7 @@
       "tested_url": "http://www.digitalcq.com/tianditu/ewfwz/fe3d897231bf452d99d4ffb77df9c7a5x/tile/11/687/3260",
       "http_status": 404,
       "error": "http_404",
-      "verified_at": "2026-12-09T03:44:04Z"
+      "verified_at": "2026-12-09T04:12:08Z"
     },
     {
       "name": "数字重庆矢量底图",
@@ -1565,7 +1900,7 @@
       "tested_url": "http://www.digitalcq.com/tianditu/hlvdl/d8c1a0c489e2426b9cfe8ff74827a2bfx/tile/11/687/3260",
       "http_status": 404,
       "error": "http_404",
-      "verified_at": "2026-12-09T03:44:04Z"
+      "verified_at": "2026-12-09T04:12:08Z"
     },
     {
       "name": "新疆天地图卫星图2020",
@@ -1575,7 +1910,7 @@
       "tested_url": "https://xinjiang.tianditu.gov.cn/service/arcgisrest/quanjingyingxiang/fdb7b315808c48080876b62ef391548d/tile/10/131/761",
       "http_status": 403,
       "error": "http_403",
-      "verified_at": "2026-12-09T03:44:04Z"
+      "verified_at": "2026-12-09T04:12:08Z"
     },
     {
       "name": "新疆天地图影像2019",
@@ -1585,7 +1920,7 @@
       "tested_url": "http://xinjiang.tianditu.gov.cn/service/arcgisrest/xjimg2020/fdb7b315808c48080876b62ef391548d/tile/12/525/3044",
       "http_status": 404,
       "error": "http_404",
-      "verified_at": "2026-12-09T03:44:04Z"
+      "verified_at": "2026-12-09T04:12:09Z"
     },
     {
       "name": "新疆天地图影像注记",
@@ -1595,7 +1930,7 @@
       "tested_url": "http://xinjiang.tianditu.gov.cn/service/arcgisrest/xjimg_lab2020/fdb7b315808c48080876b62ef391548d/tile/12/525/3044",
       "http_status": 404,
       "error": "http_404",
-      "verified_at": "2026-12-09T03:44:04Z"
+      "verified_at": "2026-12-09T04:12:09Z"
     },
     {
       "name": "智慧曲靖0.5米分辨率影像",
@@ -1605,7 +1940,7 @@
       "tested_url": "https://maps.ynmap.cn/arcgis/rest/services/ZHQJ/ZHQJ_IMG_50CM_WGS84/MapServer/tile/10/438/804",
       "http_status": 403,
       "error": "http_403",
-      "verified_at": "2026-12-09T03:44:05Z"
+      "verified_at": "2026-12-09T04:12:10Z"
     },
     {
       "name": "智慧曲靖1米分辨率影像",
@@ -1615,7 +1950,7 @@
       "tested_url": "https://maps.ynmap.cn/arcgis/rest/services/ZHQJ/ZHQJ_IMG_1M_WGS84/MapServer/tile/10/438/804",
       "http_status": 403,
       "error": "http_403",
-      "verified_at": "2026-12-09T03:44:05Z"
+      "verified_at": "2026-12-09T04:12:10Z"
     },
     {
       "name": "湖北天地图卫星图",
@@ -1625,7 +1960,7 @@
       "tested_url": "http://www.tiandituhubei.com:6080/arcgis/rest/services/IMG_HB_7_17/MapServer/tile/9/168/837",
       "http_status": null,
       "error": "timeout",
-      "verified_at": "2026-12-09T03:44:05Z"
+      "verified_at": "2026-12-09T04:12:11Z"
     },
     {
       "name": "湖北天地图卫星地名",
@@ -1635,7 +1970,7 @@
       "tested_url": "http://www.tiandituhubei.com:6080/arcgis/rest/services/IDT_L7_L20_HB/MapServer/tile/9/168/837",
       "http_status": null,
       "error": "timeout",
-      "verified_at": "2026-12-09T03:44:05Z"
+      "verified_at": "2026-12-09T04:12:11Z"
     },
     {
       "name": "湖北天地图影像地图2013",
@@ -1645,7 +1980,7 @@
       "tested_url": "http://27.17.60.13:6080/arcgis/rest/services/IMG_2013/MapServer/tile/10/168/837",
       "http_status": null,
       "error": "timeout",
-      "verified_at": "2026-12-09T03:44:05Z"
+      "verified_at": "2026-12-09T04:12:11Z"
     },
     {
       "name": "湖北天地图影像地图2015",
@@ -1655,7 +1990,7 @@
       "tested_url": "http://27.17.60.13:6080/arcgis/rest/services/IMG_2015/MapServer/tile/10/168/837",
       "http_status": null,
       "error": "timeout",
-      "verified_at": "2026-12-09T03:44:05Z"
+      "verified_at": "2026-12-09T04:12:11Z"
     },
     {
       "name": "湖北天地图影像地图2016",
@@ -1665,7 +2000,7 @@
       "tested_url": "http://27.17.60.13:6080/arcgis/rest/services/IMG_2016/MapServer/tile/10/168/837",
       "http_status": null,
       "error": "timeout",
-      "verified_at": "2026-12-09T03:44:05Z"
+      "verified_at": "2026-12-09T04:12:12Z"
     },
     {
       "name": "湖北天地图矢量底图",
@@ -1675,7 +2010,7 @@
       "tested_url": "http://www.tiandituhubei.com:6080/arcgis/rest/services/SLDT_L7_L20_HB/MapServer/tile/9/168/837",
       "http_status": null,
       "error": "timeout",
-      "verified_at": "2026-12-09T03:44:05Z"
+      "verified_at": "2026-12-09T04:12:12Z"
     },
     {
       "name": "湖北天地图矢量注记",
@@ -1685,7 +2020,7 @@
       "tested_url": "http://www.tiandituhubei.com:6080/arcgis/rest/services/SLZJ_L7_L20_HB/MapServer/tile/9/168/837",
       "http_status": null,
       "error": "timeout",
-      "verified_at": "2026-12-09T03:44:05Z"
+      "verified_at": "2026-12-09T04:12:12Z"
     },
     {
       "name": "福建天地图影像2016",
@@ -1695,7 +2030,7 @@
       "tested_url": "http://weixin.fjmap.net/Server/proxy.ashx?http://s0.fjmap.net/img_fj_2016/wmts?service=WMTS&request=GetTile&version=1.0.0&layer=img_fj&styles=&tilematrixSet=Matrix_0&format=image%2Fpng&height=256&width=256&style=default&minZoom=5&maxZoom=18&TILEMATRIX=12&TILEROW=727&TILECOL=3405",
       "http_status": 404,
       "error": "http_404",
-      "verified_at": "2026-12-09T03:44:05Z"
+      "verified_at": "2026-12-09T04:12:12Z"
     },
     {
       "name": "福建天地图影像2017",
@@ -1705,7 +2040,7 @@
       "tested_url": "http://weixin.fjmap.net/Server/proxy.ashx?http://s0.fjmap.net/img_fj_2017/wmts?service=WMTS&request=GetTile&version=1.0.0&layer=img_fj&styles=&tilematrixSet=Matrix_0&format=image%2Fpng&height=256&width=256&style=default&minZoom=5&maxZoom=18&TILEMATRIX=12&TILEROW=727&TILECOL=3405",
       "http_status": 404,
       "error": "http_404",
-      "verified_at": "2026-12-09T03:44:05Z"
+      "verified_at": "2026-12-09T04:12:12Z"
     },
     {
       "name": "福建天地图影像2018",
@@ -1715,7 +2050,7 @@
       "tested_url": "http://weixin.fjmap.net/Server/proxy.ashx?http://s0.fjmap.net/img_fj_2018/wmts?service=WMTS&request=GetTile&version=1.0.0&layer=img_fj&styles=&tilematrixSet=Matrix_0&format=image%2Fpng&height=256&width=256&style=default&minZoom=5&maxZoom=18&TILEMATRIX=12&TILEROW=727&TILECOL=3405",
       "http_status": 404,
       "error": "http_404",
-      "verified_at": "2026-12-09T03:44:06Z"
+      "verified_at": "2026-12-09T04:12:12Z"
     },
     {
       "name": "福建天地图影像2019",
@@ -1725,7 +2060,7 @@
       "tested_url": "http://service.fjmap.net/img_fj_2019/wmts?SERVICE=WMTS&REQUEST=GetTile&VERSION=1.0.0&LAYER=img_fj&STYLE=img_fj&TILEMATRIXSET=Matrix_0&TILEMATRIX=10&TILEROW=181&TILECOL=851&FORMAT=image%2Ftile",
       "http_status": 403,
       "error": "http_403",
-      "verified_at": "2026-12-09T03:44:06Z"
+      "verified_at": "2026-12-09T04:12:12Z"
     },
     {
       "name": "福建天地图影像201907",
@@ -1735,7 +2070,7 @@
       "tested_url": "http://weixin.fjmap.net/Server/proxy.ashx?http://s0.fjmap.net/img_fj_2019_his/wmts?GTOKEN=E5CBEF6965F37DC24B04B3543D0BBB29&SERVICE=WMTS&REQUEST=GetTile&VERSION=1.0.0&LAYER=img_his&STYLE=img_his&TILEMATRIXSET=Matrix_0&TILEMATRIX=12&TILEROW=727&TILECOL=3405&FORMAT=image%2Fpng&TIME=2019-07-31%2000%3A00%3A00",
       "http_status": 404,
       "error": "http_404",
-      "verified_at": "2026-12-09T03:44:06Z"
+      "verified_at": "2026-12-09T04:12:12Z"
     },
     {
       "name": "福建天地图影像2020",
@@ -1745,7 +2080,7 @@
       "tested_url": "http://service.fjmap.net/img_fj/wmts?SERVICE=WMTS&REQUEST=GetTile&VERSION=1.0.0&LAYER=img_fj&STYLE=img_fj&TILEMATRIXSET=Matrix_0&TILEMATRIX=10&TILEROW=181&TILECOL=851&FORMAT=image%2Ftile",
       "http_status": 403,
       "error": "http_403",
-      "verified_at": "2026-12-09T03:44:06Z"
+      "verified_at": "2026-12-09T04:12:13Z"
     },
     {
       "name": "福建天地图影像202007",
@@ -1755,7 +2090,7 @@
       "tested_url": "http://weixin.fjmap.net/Server/proxy.ashx?http://s0.fjmap.net/img_fj_2020_his/wmts?GTOKEN=E5CBEF6965F37DC24B04B3543D0BBB29&SERVICE=WMTS&REQUEST=GetTile&VERSION=1.0.0&LAYER=img_his&STYLE=img_his&TILEMATRIXSET=Matrix_0&TILEMATRIX=12&TILEROW=727&TILECOL=3405&FORMAT=image%2Fpng&TIME=2020-7-31%200%3A00%3A00",
       "http_status": 404,
       "error": "http_404",
-      "verified_at": "2026-12-09T03:44:06Z"
+      "verified_at": "2026-12-09T04:12:13Z"
     },
     {
       "name": "福建天地图影像202008",
@@ -1765,7 +2100,7 @@
       "tested_url": "http://weixin.fjmap.net/Server/proxy.ashx?http://s0.fjmap.net/img_fj_2020_his/wmts?GTOKEN=E5CBEF6965F37DC24B04B3543D0BBB29&SERVICE=WMTS&REQUEST=GetTile&VERSION=1.0.0&LAYER=img_his&STYLE=img_his&TILEMATRIXSET=Matrix_0&TILEMATRIX=12&TILEROW=727&TILECOL=3405&FORMAT=image%2Fpng&TIME=2020-8-31%200%3A00%3A00",
       "http_status": 404,
       "error": "http_404",
-      "verified_at": "2026-12-09T03:44:06Z"
+      "verified_at": "2026-12-09T04:12:13Z"
     },
     {
       "name": "福建天地图影像最新",
@@ -1775,7 +2110,7 @@
       "tested_url": "http://weixin.fjmap.net/Server/proxy.ashx?http://s0.fjmap.net/img_fj_2021_his/wmts?GTOKEN=E5CBEF6965F37DC24B04B3543D0BBB29&SERVICE=WMTS&REQUEST=GetTile&VERSION=1.0.0&LAYER=img_his&STYLE=img_his&TILEMATRIXSET=Matrix_0&TILEMATRIX=12&TILEROW=727&TILECOL=3405&FORMAT=image%2Fpng&TIME=2021-7-31%200%3A00%3A00",
       "http_status": 404,
       "error": "http_404",
-      "verified_at": "2026-12-09T03:44:07Z"
+      "verified_at": "2026-12-09T04:12:13Z"
     },
     {
       "name": "福建天地图影像注记",
@@ -1783,9 +2118,9 @@
       "origin": "github:soneverdance/ovital/天地图福建分站10种.ovmap",
       "ovital_url": "http://service.fjmap.net/cia_fj/wmts?SERVICE=WMTS&REQUEST=GetTile&VERSION=1.0.0&LAYER=cia_fj&STYLE=cia_fj&TILEMATRIXSET=Matrix_0&TILEMATRIX={$z}&TILEROW={$y}&TILECOL={$x}&FORMAT=image%2Fpng",
       "tested_url": "http://service.fjmap.net/cia_fj/wmts?SERVICE=WMTS&REQUEST=GetTile&VERSION=1.0.0&LAYER=cia_fj&STYLE=cia_fj&TILEMATRIXSET=Matrix_0&TILEMATRIX=10&TILEROW=181&TILECOL=851&FORMAT=image%2Fpng",
-      "http_status": null,
-      "error": "timeout",
-      "verified_at": "2026-12-09T03:44:07Z"
+      "http_status": 403,
+      "error": "http_403",
+      "verified_at": "2026-12-09T04:12:14Z"
     },
     {
       "name": "贵州天地图2018上半年影像",
@@ -1795,7 +2130,7 @@
       "tested_url": "https://61.243.3.233:8034/arcgis/rest/services/GZS2018DOM1/MapServer/tile/12/720/3261?key=<REDACTED>",
       "http_status": null,
       "error": "<urlopen error [SSL: WRONG_VERSION_NUMBER] wrong version number (_ssl.c:1147)>",
-      "verified_at": "2026-12-09T03:44:08Z"
+      "verified_at": "2026-12-09T04:12:14Z"
     },
     {
       "name": "贵州天地图2018下半年影像",
@@ -1805,7 +2140,7 @@
       "tested_url": "https://61.243.3.233:8034/arcgis/rest/services/GZS2018DOM2/MapServer/tile/12/720/3261?key=<REDACTED>",
       "http_status": null,
       "error": "<urlopen error [SSL: WRONG_VERSION_NUMBER] wrong version number (_ssl.c:1147)>",
-      "verified_at": "2026-12-09T03:44:08Z"
+      "verified_at": "2026-12-09T04:12:14Z"
     },
     {
       "name": "贵州天地图2019上半年影像",
@@ -1815,7 +2150,7 @@
       "tested_url": "https://61.243.3.233:8034/arcgis/rest/services/GZS2019DOM1/MapServer/tile/12/720/3261?key=<REDACTED>",
       "http_status": null,
       "error": "<urlopen error [SSL: WRONG_VERSION_NUMBER] wrong version number (_ssl.c:1147)>",
-      "verified_at": "2026-12-09T03:44:09Z"
+      "verified_at": "2026-12-09T04:12:16Z"
     },
     {
       "name": "贵州天地图2019下半年影像",
@@ -1825,7 +2160,7 @@
       "tested_url": "https://61.243.3.233:8034/arcgis/rest/services/GZS2019DOM2/MapServer/tile/12/720/3261?key=<REDACTED>",
       "http_status": null,
       "error": "<urlopen error [SSL: WRONG_VERSION_NUMBER] wrong version number (_ssl.c:1147)>",
-      "verified_at": "2026-12-09T03:44:09Z"
+      "verified_at": "2026-12-09T04:12:16Z"
     },
     {
       "name": "贵州天地图2020上半年影像",
@@ -1835,7 +2170,7 @@
       "tested_url": "https://61.243.3.233:8034/arcgis/rest/services/GZS2020DOM1/MapServer/tile/12/720/3261?key=<REDACTED>",
       "http_status": null,
       "error": "<urlopen error [SSL: WRONG_VERSION_NUMBER] wrong version number (_ssl.c:1147)>",
-      "verified_at": "2026-12-09T03:44:10Z"
+      "verified_at": "2026-12-09T04:12:16Z"
     },
     {
       "name": "贵州天地图2020下半年影像",
@@ -1845,7 +2180,7 @@
       "tested_url": "https://61.243.3.233:8034/arcgis/rest/services/GZS2020DOM2/MapServer/tile/12/720/3261?key=<REDACTED>",
       "http_status": null,
       "error": "<urlopen error [SSL: WRONG_VERSION_NUMBER] wrong version number (_ssl.c:1147)>",
-      "verified_at": "2026-12-09T03:44:10Z"
+      "verified_at": "2026-12-09T04:12:17Z"
     },
     {
       "name": "贵州天地图2020亚米级影像",
@@ -1855,7 +2190,7 @@
       "tested_url": "https://61.243.3.233:8034/arcgis/rest/services/GZS2020DOM3/MapServer/tile/12/720/3261?key=<REDACTED>",
       "http_status": null,
       "error": "<urlopen error [SSL: WRONG_VERSION_NUMBER] wrong version number (_ssl.c:1147)>",
-      "verified_at": "2026-12-09T03:44:10Z"
+      "verified_at": "2026-12-09T04:12:17Z"
     },
     {
       "name": "贵州天地图2021上半年影像",
@@ -1865,7 +2200,7 @@
       "tested_url": "https://guizhou.tianditu.gov.cn/imgService/rest/services/GZS2021DOM1/MapServer/tile/12/720/3261?key=<REDACTED>",
       "http_status": 503,
       "error": "http_503",
-      "verified_at": "2026-12-09T03:44:10Z"
+      "verified_at": "2026-12-09T04:12:17Z"
     }
   ]
 }

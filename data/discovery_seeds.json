@@ -1,0 +1,31 @@
+{
+  "github_queries": [
+    "ovmap",
+    "ovital 图源",
+    "奥维 图源",
+    "奥维 自定义地图",
+    "qgis xyz tiles xml",
+    "xyz tile url china map",
+    "leaflet chinese tms providers"
+  ],
+  "web_feeds": [
+    {
+      "name": "osm-wiki-raster-tiles",
+      "type": "osm_wiki",
+      "url": "https://wiki.openstreetmap.org/wiki/Raster_tile_providers"
+    },
+    {
+      "name": "esri-wayback-latest",
+      "type": "esri_wayback",
+      "url": "https://s3-us-west-2.amazonaws.com/config.maptiles.arcgis.com/waybackconfig.json"
+    },
+    {
+      "name": "qgis-china-xyz-gist",
+      "type": "text_urls",
+      "url": "https://raw.githubusercontent.com/klakar/QGIS_resources/master/collections/Geosupportsystem/python/qgis_basemaps.py"
+    }
+  ],
+  "blocked_repos": [
+    "QingYan1012/ovital-map-sources"
+  ]
+}

@@ -412,18 +412,73 @@ def collect_chinese_tms_providers(url: str = CHINESE_TMS_RAW_URL, timeout: float
     return sources
 
 
+def load_previous_live_sources(subscription_path: Path) -> list[MapSource]:
+    """Reload previously verified live sources so temporary upstream GitHub outages never drop live tiles."""
+    if not subscription_path.exists():
+        return []
+    try:
+        data = json.loads(subscription_path.read_text(encoding="utf-8"))
+    except Exception:
+        return []
+
+    sources: list[MapSource] = []
+    for item in data.get("sources", []):
+        if not isinstance(item, dict) or not item.get("host") or not item.get("url_path"):
+            continue
+        sp_s, sp_e = parse_serverpart_range(item.get("serverpart"))
+        scheme = str(item.get("scheme", "https")).lower()
+        use_https = scheme == "https"
+        fmt_str = str(item.get("format", "png")).lower()
+        sources.append(
+            MapSource(
+                name=str(item.get("name", "")),
+                host=str(item.get("host", "")),
+                url_path=str(item.get("url_path", "")),
+                group=str(item.get("group", "综合图源")),
+                category=str(item.get("category", "vector-street")),
+                map_id=int(item.get("map_id", 0)),
+                min_zoom=int(item.get("min_zoom", 1)),
+                max_zoom=int(item.get("max_zoom", 18)),
+                projection=int(item.get("projection_code", PROJ_WEBMERCATOR_GLOBAL)),
+                image_format=FMT_JPG if fmt_str in ("jpg", "jpeg") else FMT_PNG,
+                port=int(item.get("port", 443 if use_https else 80)),
+                use_https=use_https,
+                serverpart_start=sp_s,
+                serverpart_end=sp_e,
+                tile_size=int(item.get("tile_size", 256)),
+                is_satellite=bool(item.get("is_satellite", False)),
+                is_overlay=bool(item.get("is_overlay", False)),
+                origin=str(item.get("origin", "previous-live")),
+                region=str(item.get("region", "global")),
+                requires_key=bool(item.get("requires_key", False)),
+                notes=str(item.get("notes", "")),
+            )
+        )
+    return sources
+
+
 def collect_all(
     curated_path: Path,
     include_remote: bool = True,
     extra_ovmap_dir: Path | None = None,
+    enable_discover: bool = True,
+    seeds_path: Path | None = None,
+    registry_path: Path | None = None,
+    previous_subscription_path: Path | None = None,
+    discover_max_repos: int = 10,
 ) -> tuple[list[MapSource], dict[str, int]]:
-    """Collect sources from all local and public remote registries, returning (sources, stats_by_origin)."""
+    """Collect sources from local, fixed upstreams, previous live pool, and autonomous web discovery."""
     collected: list[MapSource] = []
     stats: dict[str, int] = {}
 
     curated = load_curated_sources(curated_path)
     collected.extend(curated)
     stats["curated_2026"] = len(curated)
+
+    if previous_subscription_path and previous_subscription_path.exists():
+        prev = load_previous_live_sources(previous_subscription_path)
+        collected.extend(prev)
+        stats["previous_live_pool"] = len(prev)
 
     if extra_ovmap_dir and extra_ovmap_dir.exists():
         local_ov: list[MapSource] = []
@@ -451,5 +506,16 @@ def collect_all(
                     batch = []
                 collected.extend(batch)
                 stats[name] = len(batch)
+
+        if enable_discover and seeds_path and registry_path:
+            from .discoverer import discover_web_sources
+
+            disc_batch, disc_stats = discover_web_sources(
+                seeds_path=seeds_path,
+                registry_path=registry_path,
+                max_repos=discover_max_repos,
+            )
+            collected.extend(disc_batch)
+            stats.update(disc_stats)
 
     return collected, stats
