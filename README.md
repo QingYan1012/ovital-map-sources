@@ -33,20 +33,27 @@
 
 ---
 
-## 🚀 导入使用教程
+## 🚀 导入使用教程（100% 原生可用）
 
-### 1. 奥维互动地图电脑端（PC 版）导入 `.ovmap`（最推荐）
-1. 下载上方的 [`curated-top.ovmap`](https://cdn.jsdelivr.net/gh/QingYan1012/ovital-map-sources@main/dist/ovmap/curated-top.ovmap)（推荐日常使用）或 [`all-live.ovmap`](https://cdn.jsdelivr.net/gh/QingYan1012/ovital-map-sources@main/dist/ovmap/all-live.ovmap)（全量包）。
-2. 打开奥维电脑端，直接将 `.ovmap` 文件**拖拽到软件主窗口**，或点击顶部菜单 **「自定义地图」→「自定义地图管理」→「导入」** 选择文件。
-3. 在右上角「切换地图」→「自定义地图」分组中即可按分类切换使用。
+### 1. 官方二维码扫码导入（PC 端 & 手机端通用，最推荐！）
+- **为什么优先用二维码？** 奥维新版客户端对 `.ovmap` 二进制文件末尾校验了官方闭源的 16 字节签名（第三方未签名 `.ovmap` 会提示“无效的文件”）；而奥维官方 **`ovobj?t=37` 二维码协议**无需签名，**电脑端与手机端 100% 原生直接识别导入**，且自动携带投影、HTTPS、多服务器轮询及叠加层绑定！
+- **PC 端操作**：打开奥维电脑端 → 顶部菜单 **「自定义地图」→「自定义地图管理」→ 左下角「扫描二维码」** → 选择本仓库 `dist/qr/google-road-overlay/*.png` 图片（或在 [在线门户](https://qingyan1012.github.io/ovital-map-sources/) 点击任意图源的 **「📱 扫码」** 按钮直接截屏/扫码导入）。
+- **手机端操作**：打开奥维 App → 右上角 **「扫一扫」** 扫描屏幕或相册中的二维码图片即可秒速添加。
 
-### 2. 奥维互动地图手机端（Android / iOS）导入
-1. 在手机浏览器下载 `.ovmap` 文件（或通过微信/QQ 发送到手机）。
-2. 点击文件选择 **「用其他应用打开」→「奥维互动地图」**，系统自动识别并导入全部自定义图源。
-3. 如需单个添加，可在下方表格或在线门户 `docs/index.html` 中复制对应的 Host、主机编号与 URL 路径手动添加。
+### 🛰️ 谷歌卫星 + 透明路网叠加专属二维码（直接扫码导入）
 
-### 3. 自动化订阅（脚本 / 第三方客户端）
-直接拉取 JSON 订阅源即可获取结构化最新存活图源列表：
+> 建议先导入透明叠加层（`811` / `821`），再导入对应卫星底图（`810` / `820`），底图已自动绑定透明路网叠加 ID。
+
+| `[811]` 谷歌透明路网（WGS84 叠加） | `[810]` 谷歌卫星+谷歌路网（WGS84 无偏移） | `[812]` 谷歌混合（WGS84 单层备用） |
+| :---: | :---: | :---: |
+| ![811](dist/qr/google-road-overlay/811.png) | ![810](dist/qr/google-road-overlay/810.png) | ![812](dist/qr/google-road-overlay/812.png) |
+
+| `[821]` 高德透明路网（GCJ-02 叠加） | `[820]` 谷歌卫星+高德路网（GCJ-02 对齐） | `[822]` 谷歌混合（GCJ-02 单层备用） |
+| :---: | :---: | :---: |
+| ![821](dist/qr/google-road-overlay/821.png) | ![820](dist/qr/google-road-overlay/820.png) | ![822](dist/qr/google-road-overlay/822.png) |
+
+### 2. 自动化订阅（脚本 / 第三方客户端）
+直接拉取 JSON 订阅源即可获取全部存活图源的结构化参数及 `ovobj_qr` 官方扫码协议串：
 ```bash
 curl -sL https://cdn.jsdelivr.net/gh/QingYan1012/ovital-map-sources@main/dist/subscription.json | jq '.meta'
 ```

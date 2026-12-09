@@ -80,6 +80,7 @@ def build_portal_html(
     sub_cdn = _cdn_url(repo_slug, branch, "dist/subscription.json")
     all_ovmap_cdn = _cdn_url(repo_slug, branch, "dist/ovmap/all-live.ovmap")
     top_ovmap_cdn = _cdn_url(repo_slug, branch, "dist/ovmap/curated-top.ovmap")
+    qr_base_cdn = _cdn_url(repo_slug, branch, "dist/qr/google-road-overlay")
 
     return f"""<!DOCTYPE html>
 <html lang="zh-CN">
@@ -110,6 +111,11 @@ def build_portal_html(
     .stat .lbl {{ font-size: 12px; color: var(--dim); }}
     .panel {{ background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 18px; margin-bottom: 22px; }}
     .panel h2 {{ font-size: 16px; margin-bottom: 12px; display: flex; align-items: center; gap: 8px; }}
+    .qr-grid {{ display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 12px; margin-top: 10px; }}
+    .qr-card {{ background: var(--surface-2); border: 1px solid var(--border); border-radius: 10px; padding: 12px; text-align: center; }}
+    .qr-card img {{ width: 148px; height: 148px; background: #fff; padding: 6px; border-radius: 8px; image-rendering: pixelated; }}
+    .qr-card .qt {{ font-size: 12.5px; font-weight: 700; margin-top: 8px; }}
+    .qr-card .qs {{ font-size: 11px; color: var(--dim); margin: 2px 0 8px; }}
     .sub-grid {{ display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 10px; }}
     .sub-box {{ background: var(--surface-2); border: 1px solid var(--border); border-radius: 10px; padding: 12px; display: flex; flex-direction: column; gap: 8px; }}
     .sub-box .t {{ font-size: 13px; font-weight: 700; }}
@@ -141,6 +147,16 @@ def build_portal_html(
     .b-cat {{ background: rgba(56,189,248,.14); color: #7dd3fc; }}
     .mono {{ font-family: var(--mono); font-size: 11.5px; color: #cbd5e1; max-width: 340px; word-break: break-all; }}
     .copy-mini {{ padding: 3px 8px; font-size: 11.5px; }}
+    .modal-bg {{
+      position: fixed; inset: 0; background: rgba(2,6,23,.78); display: none;
+      align-items: center; justify-content: center; z-index: 90; padding: 16px;
+    }}
+    .modal-bg.show {{ display: flex; }}
+    .modal {{
+      background: var(--surface); border: 1px solid var(--border); border-radius: 14px;
+      padding: 20px; max-width: 380px; width: 100%; text-align: center;
+    }}
+    .modal img {{ width: 240px; height: 240px; background: #fff; padding: 8px; border-radius: 10px; margin: 12px auto; display: block; }}
     .toast {{
       position: fixed; right: 20px; bottom: 20px; background: #0ea5e9; color: #fff;
       padding: 10px 16px; border-radius: 10px; font-size: 13px; font-weight: 600;
@@ -154,11 +170,11 @@ def build_portal_html(
   <header>
     <div>
       <h1>🗺️ 奥维互动地图最新图源订阅中心</h1>
-      <div class="subtitle">全网公开图源自动采集 · 语义去重 · 真实瓦片魔数测活 · 原生 .ovmap 打包 · 最后验证：{html.escape(meta["generated_at"])}</div>
+      <div class="subtitle">全网自动历寻 · 语义去重 · 真实瓦片魔数测活 · 官方 <code>ovobj?t=37</code> 扫码原生导入 · 最后验证：{html.escape(meta["generated_at"])}</div>
     </div>
     <div class="btn-row">
-      <a class="btn primary" href="{html.escape(top_ovmap_cdn)}" download>⬇ 下载精选图源包 (.ovmap)</a>
-      <a class="btn" href="{html.escape(all_ovmap_cdn)}" download>⬇ 下载全量存活包 (.ovmap)</a>
+      <a class="btn primary" href="#google-qr">📱 谷歌+路网叠加二维码</a>
+      <a class="btn" href="{html.escape(sub_cdn)}" target="_blank" rel="noopener">📡 JSON 订阅源</a>
       <a class="btn" href="https://github.com/{html.escape(repo_slug)}" target="_blank" rel="noopener">GitHub 仓库</a>
     </div>
   </header>
@@ -170,11 +186,26 @@ def build_portal_html(
     <div class="stat"><div class="val">{meta["dead_count"]}</div><div class="lbl">失效/非图像已剔除</div></div>
   </section>
 
+  <section class="panel" id="google-qr">
+    <h2>🛰️ 谷歌卫星 + 透明路网叠加专属二维码（奥维 PC「扫描二维码」/ 手机「扫一扫」原生导入）</h2>
+    <p style="font-size:13px;color:#94a3b8;margin-bottom:8px;">
+      导入顺序：先扫叠加层（<code>811</code> / <code>821</code>），再扫底图（<code>810</code> / <code>820</code>），底图已内置绑定对应透明路网叠加 ID，PC 端可直接下载图片后点击「自定义地图管理 → 扫描二维码」选中导入。每日自动测活并在节点异常时自动故障切换！
+    </p>
+    <div class="qr-grid">
+      <div class="qr-card"><img src="{html.escape(qr_base_cdn)}/811.png" alt="811" /><div class="qt">[811] 谷歌透明路网</div><div class="qs">WGS84 无偏移 · 叠加层</div><a class="btn copy-mini" href="{html.escape(qr_base_cdn)}/811.png" download="811_google_road_wgs84.png">下载二维码</a></div>
+      <div class="qr-card"><img src="{html.escape(qr_base_cdn)}/810.png" alt="810" /><div class="qt">[810] 谷歌卫星+谷歌路网</div><div class="qs">WGS84 无偏移 · 绑定 811</div><a class="btn copy-mini" href="{html.escape(qr_base_cdn)}/810.png" download="810_google_sat_wgs84.png">下载二维码</a></div>
+      <div class="qr-card"><img src="{html.escape(qr_base_cdn)}/812.png" alt="812" /><div class="qt">[812] 谷歌卫星混合</div><div class="qs">WGS84 无偏移 · 单层备用</div><a class="btn copy-mini" href="{html.escape(qr_base_cdn)}/812.png" download="812_google_hybrid_wgs84.png">下载二维码</a></div>
+      <div class="qr-card"><img src="{html.escape(qr_base_cdn)}/821.png" alt="821" /><div class="qt">[821] 高德透明路网</div><div class="qs">GCJ-02 对齐 · 叠加层</div><a class="btn copy-mini" href="{html.escape(qr_base_cdn)}/821.png" download="821_amap_road_gcj02.png">下载二维码</a></div>
+      <div class="qr-card"><img src="{html.escape(qr_base_cdn)}/820.png" alt="820" /><div class="qt">[820] 谷歌卫星+高德路网</div><div class="qs">GCJ-02 对齐 · 绑定 821</div><a class="btn copy-mini" href="{html.escape(qr_base_cdn)}/820.png" download="820_google_sat_gcj02.png">下载二维码</a></div>
+      <div class="qr-card"><img src="{html.escape(qr_base_cdn)}/822.png" alt="822" /><div class="qt">[822] 谷歌卫星混合</div><div class="qs">GCJ-02 对齐 · 单层备用</div><a class="btn copy-mini" href="{html.escape(qr_base_cdn)}/822.png" download="822_google_hybrid_gcj02.png">下载二维码</a></div>
+    </div>
+  </section>
+
   <section class="panel">
-    <h2>📡 订阅链接与分类图源包（支持 GitHub Raw / jsDelivr CDN）</h2>
+    <h2>📡 JSON 订阅源（支持 GitHub Raw / jsDelivr CDN）</h2>
     <div class="sub-grid">
       <div class="sub-box">
-        <div class="t">JSON 订阅源（jsDelivr 国内加速）</div>
+        <div class="t">JSON 订阅源（jsDelivr 国内加速，含全部 <code>ovobj?t=37</code> 二维码串）</div>
         <code>{html.escape(sub_cdn)}</code>
         <div class="btn-row"><button class="btn copy-mini" onclick="copyText('{html.escape(sub_cdn)}')">复制订阅链接</button></div>
       </div>
@@ -188,7 +219,7 @@ def build_portal_html(
   </section>
 
   <section class="panel">
-    <h2>✅ 已测活可用图源列表（共 <span id="visibleCount">{meta["live_count"]}</span> 个）</h2>
+    <h2>✅ 已测活可用图源列表（共 <span id="visibleCount">{meta["live_count"]}</span> 个，每条均可一键弹出奥维扫码二维码）</h2>
     <div class="controls">
       <input id="q" type="search" placeholder="搜索图源名称、域名、分类（如：高德 / 谷歌 / Esri / 卫星 / 等高线 / 香港 / 日本）..." />
       <select id="catFilter"><option value="">全部分类</option></select>
@@ -223,6 +254,17 @@ def build_portal_html(
     </div>
   </section>
 </div>
+<div class="modal-bg" id="qrModal" onclick="if(event.target===this)this.classList.remove('show')">
+  <div class="modal">
+    <h3 id="qrTitle" style="font-size:15px;"></h3>
+    <div id="qrSub" style="font-size:12px;color:#94a3b8;margin-top:4px;">奥维电脑端「扫描二维码」或手机端「扫一扫」直接导入</div>
+    <img id="qrImg" alt="OvitalMap QR" />
+    <div class="btn-row" style="justify-content:center;">
+      <button class="btn primary" id="qrCopyBtn">复制 ovobj 协议串</button>
+      <button class="btn" onclick="document.getElementById('qrModal').classList.remove('show')">关闭</button>
+    </div>
+  </div>
+</div>
 <div class="toast" id="toast">已复制到剪贴板</div>
 <script>
 const SOURCES = {sources_json};
@@ -240,6 +282,13 @@ function showToast(msg) {{
 
 function copyText(text) {{
   navigator.clipboard.writeText(text).then(() => showToast('已复制：' + text.slice(0, 48)));
+}}
+
+function showQr(name, ovobj) {{
+  document.getElementById('qrTitle').textContent = name;
+  document.getElementById('qrImg').src = 'https://api.qrserver.com/v1/create-qr-code/?size=280x280&margin=12&data=' + encodeURIComponent(ovobj);
+  document.getElementById('qrCopyBtn').onclick = () => copyText(ovobj);
+  document.getElementById('qrModal').classList.add('show');
 }}
 
 const packRow = document.getElementById('packButtons');
@@ -290,7 +339,10 @@ function render() {{
       <td><span class="badge ${{latCls}}">${{lat}}</span></td>
       <td class="mono">${{esc(s.ovital_url)}}${{s.serverpart ? `<br><span style="color:#38bdf8">主机编号: ${{esc(s.serverpart)}}</span>` : ''}}</td>
       <td>
-        <button class="btn copy-mini" onclick='copyText(${{JSON.stringify(s.ovital_url)}})'>复制 URL</button>
+        <div class="btn-row">
+          <button class="btn primary copy-mini" onclick='showQr(${{JSON.stringify(s.name)}}, ${{JSON.stringify(s.ovobj_qr)}})'>📱 扫码</button>
+          <button class="btn copy-mini" onclick='copyText(${{JSON.stringify(s.ovital_url)}})'>复制 URL</button>
+        </div>
       </td>
     </tr>`;
   }}).join('');
@@ -374,22 +426,27 @@ def build_readme(
         "",
         "---",
         "",
-        "## 🚀 导入使用教程",
+        "## 🚀 导入使用教程（100% 原生可用）",
         "",
-        "### 1. 奥维互动地图电脑端（PC 版）导入 `.ovmap`（最推荐）",
-        "1. 下载上方的 [`curated-top.ovmap`]({top_cdn})（推荐日常使用）或 [`all-live.ovmap`]({all_cdn})（全量包）。".format(
-            top_cdn=top_cdn, all_cdn=all_cdn
-        ),
-        "2. 打开奥维电脑端，直接将 `.ovmap` 文件**拖拽到软件主窗口**，或点击顶部菜单 **「自定义地图」→「自定义地图管理」→「导入」** 选择文件。",
-        "3. 在右上角「切换地图」→「自定义地图」分组中即可按分类切换使用。",
+        "### 1. 官方二维码扫码导入（PC 端 & 手机端通用，最推荐！）",
+        "- **为什么优先用二维码？** 奥维新版客户端对 `.ovmap` 二进制文件末尾校验了官方闭源的 16 字节签名（第三方未签名 `.ovmap` 会提示“无效的文件”）；而奥维官方 **`ovobj?t=37` 二维码协议**无需签名，**电脑端与手机端 100% 原生直接识别导入**，且自动携带投影、HTTPS、多服务器轮询及叠加层绑定！",
+        "- **PC 端操作**：打开奥维电脑端 → 顶部菜单 **「自定义地图」→「自定义地图管理」→ 左下角「扫描二维码」** → 选择本仓库 `dist/qr/google-road-overlay/*.png` 图片（或在 [在线门户](https://qingyan1012.github.io/ovital-map-sources/) 点击任意图源的 **「📱 扫码」** 按钮直接截屏/扫码导入）。",
+        "- **手机端操作**：打开奥维 App → 右上角 **「扫一扫」** 扫描屏幕或相册中的二维码图片即可秒速添加。",
         "",
-        "### 2. 奥维互动地图手机端（Android / iOS）导入",
-        "1. 在手机浏览器下载 `.ovmap` 文件（或通过微信/QQ 发送到手机）。",
-        "2. 点击文件选择 **「用其他应用打开」→「奥维互动地图」**，系统自动识别并导入全部自定义图源。",
-        "3. 如需单个添加，可在下方表格或在线门户 `docs/index.html` 中复制对应的 Host、主机编号与 URL 路径手动添加。",
+        "### 🛰️ 谷歌卫星 + 透明路网叠加专属二维码（直接扫码导入）",
         "",
-        "### 3. 自动化订阅（脚本 / 第三方客户端）",
-        "直接拉取 JSON 订阅源即可获取结构化最新存活图源列表：",
+        "> 建议先导入透明叠加层（`811` / `821`），再导入对应卫星底图（`810` / `820`），底图已自动绑定透明路网叠加 ID。",
+        "",
+        "| `[811]` 谷歌透明路网（WGS84 叠加） | `[810]` 谷歌卫星+谷歌路网（WGS84 无偏移） | `[812]` 谷歌混合（WGS84 单层备用） |",
+        "| :---: | :---: | :---: |",
+        "| ![811](dist/qr/google-road-overlay/811.png) | ![810](dist/qr/google-road-overlay/810.png) | ![812](dist/qr/google-road-overlay/812.png) |",
+        "",
+        "| `[821]` 高德透明路网（GCJ-02 叠加） | `[820]` 谷歌卫星+高德路网（GCJ-02 对齐） | `[822]` 谷歌混合（GCJ-02 单层备用） |",
+        "| :---: | :---: | :---: |",
+        "| ![821](dist/qr/google-road-overlay/821.png) | ![820](dist/qr/google-road-overlay/820.png) | ![822](dist/qr/google-road-overlay/822.png) |",
+        "",
+        "### 2. 自动化订阅（脚本 / 第三方客户端）",
+        "直接拉取 JSON 订阅源即可获取全部存活图源的结构化参数及 `ovobj_qr` 官方扫码协议串：",
         "```bash",
         f"curl -sL {sub_cdn} | jq '.meta'",
         "```",
