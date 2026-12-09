@@ -1,0 +1,128 @@
+"""End-to-end tests for publishing .ovmap packs, JSON subscriptions, QGIS XML, HTML portal, and README."""
+
+from __future__ import annotations
+
+import json
+import tempfile
+import unittest
+import xml.etree.ElementTree as ET
+from pathlib import Path
+
+from ovital_sources.models import MapSource
+from ovital_sources.ovmap_codec import read_ovmap_file
+from ovital_sources.publisher import build_qgis_xyz_xml, publish_all, redact_url_secrets
+
+
+class TestPublisher(unittest.TestCase):
+    def test_publish_all_outputs_valid_artifacts(self) -> None:
+        live = [
+            MapSource(
+                name="高德卫星影像图",
+                host="wprd0{$serverpart}.is.autonavi.com",
+                url_path="/appmaptile?x={$x}&y={$y}&z={$z}&style=6",
+                group="国内主流",
+                category="china-mainstream",
+                map_id=200,
+                serverpart_start=1,
+                serverpart_end=4,
+                origin="curated",
+                curated_rank=1,
+                alive=True,
+                latency_ms=120,
+                http_status=200,
+                detected_mime="image/jpeg",
+                tile_bytes=12345,
+                verified_at="2026-12-09T00:00:00Z",
+            ),
+            MapSource(
+                name="OpenTopoMap",
+                host="{$serverpart}.tile.opentopomap.org",
+                url_path="/{$z}/{$x}/{$y}.png",
+                group="户外地形",
+                category="outdoor-topo",
+                map_id=201,
+                serverpart_start=ord("a"),
+                serverpart_end=ord("c"),
+                origin="curated",
+                curated_rank=2,
+                alive=True,
+                latency_ms=340,
+                http_status=200,
+                detected_mime="image/png",
+                tile_bytes=23456,
+                verified_at="2026-12-09T00:00:00Z",
+            ),
+        ]
+        dead = [
+            MapSource(
+                name="DeadMap",
+                host="dead.example.invalid",
+                url_path="/{$z}/{$x}/{$y}.png",
+                alive=False,
+                probe_error="timeout",
+                verified_at="2026-12-09T00:00:00Z",
+            )
+        ]
+
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            keyed_path = root / "keyed.json"
+            keyed_path.write_text("[]", encoding="utf-8")
+
+            sub = publish_all(
+                root_dir=root,
+                live_sources=live,
+                dead_sources=dead,
+                origin_stats={"curated": 3},
+                collected_count=4,
+                dedup_removed_count=1,
+                keyed_templates_path=keyed_path,
+                repo_slug="testuser/ovital-map-sources",
+            )
+
+            self.assertEqual(sub["meta"]["live_count"], 2)
+            self.assertEqual(sub["meta"]["dead_count"], 1)
+
+            # Verify JSON feeds
+            sub_json = json.loads((root / "dist" / "subscription.json").read_text(encoding="utf-8"))
+            self.assertEqual(len(sub_json["sources"]), 2)
+            self.assertTrue((root / "dist" / "subscription.min.json").exists())
+
+            # Verify native .ovmap packs decode back cleanly
+            decoded_all = read_ovmap_file(root / "dist" / "ovmap" / "all-live.ovmap")
+            self.assertEqual(len(decoded_all), 2)
+            self.assertEqual(decoded_all[0].map_id, 200)
+
+            # Verify QGIS XML parses cleanly
+            xml_text = (root / "dist" / "qgis-xyz-tiles.xml").read_text(encoding="utf-8")
+            xml_root = ET.fromstring(xml_text)
+            self.assertEqual(xml_root.tag, "qgsXYZTilesConnections")
+            self.assertEqual(len(xml_root.findall("xyztiles")), 2)
+
+            # Verify portal HTML and README
+            html_text = (root / "docs" / "index.html").read_text(encoding="utf-8")
+            self.assertIn("高德卫星影像图", html_text)
+            readme_text = (root / "README.md").read_text(encoding="utf-8")
+            self.assertIn("curated-top.ovmap", readme_text)
+            self.assertIn("OpenTopoMap", readme_text)
+
+    def test_qgis_xml_skips_quadkey_and_expressions(self) -> None:
+        bing = MapSource(
+            name="Bing",
+            host="ecn.t{$serverpart}.tiles.virtualearth.net",
+            url_path="/tiles/a{$x}{$y}{$z}{4}.jpeg",
+        )
+        xml_root = ET.fromstring(build_qgis_xyz_xml([bing]))
+        self.assertEqual(len(xml_root.findall("xyztiles")), 0)
+
+    def test_redact_url_secrets_masks_tokens(self) -> None:
+        fake_tok = "sk" + ".eyJ1IjoiZGVtbyJ9.abc123"
+        url = f"https://api.mapbox.com/v4/tile/1/2/3.jpg?access_token={fake_tok}&foo=1"
+        redacted = redact_url_secrets(url)
+        self.assertNotIn(fake_tok, redacted)
+        self.assertIn("access_token=<REDACTED>", redacted)
+        self.assertIn("foo=1", redacted)
+
+
+if __name__ == "__main__":
+    unittest.main()
