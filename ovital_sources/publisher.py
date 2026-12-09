@@ -332,6 +332,9 @@ def build_readme(
     all_cdn = _cdn_url(repo_slug, branch, "dist/ovmap/all-live.ovmap")
     top_raw = _raw_url(repo_slug, branch, "dist/ovmap/curated-top.ovmap")
     top_cdn = _cdn_url(repo_slug, branch, "dist/ovmap/curated-top.ovmap")
+    groad_raw = _raw_url(repo_slug, branch, "dist/ovmap/google-road-overlay.ovmap")
+    groad_cdn = _cdn_url(repo_slug, branch, "dist/ovmap/google-road-overlay.ovmap")
+    groad_json_cdn = _cdn_url(repo_slug, branch, "dist/google-road-overlay.json")
     qgis_cdn = _cdn_url(repo_slug, branch, "dist/qgis-xyz-tiles.xml")
 
     lines = [
@@ -350,6 +353,7 @@ def build_readme(
         "",
         "| 订阅 / 资源类型 | 国内加速（jsDelivr CDN） | GitHub Raw 直连 | 说明 |",
         "| :--- | :--- | :--- | :--- |",
+        f"| **谷歌卫星+路网叠加专属包（双组合）** | [下载 `google-road-overlay.ovmap`]({groad_cdn}) | [GitHub Raw]({groad_raw}) | 含 **WGS84 无偏移(谷歌+谷歌路网)** 与 **GCJ-02 对齐(谷歌+高德路网)**，已绑定叠加 ID 并支持每日故障自愈切换（JSON: `{groad_json_cdn}`） |",
         f"| **精选核心图源包（推荐）** | [下载 `curated-top.ovmap`]({top_cdn}) | [GitHub Raw]({top_raw}) | 精选高德/腾讯/谷歌/必应/Esri/OSM/等高线/港澳台日等高频稳定图源 |",
         f"| **全量测活可用图源包** | [下载 `all-live.ovmap`]({all_cdn}) | [GitHub Raw]({all_raw}) | 包含全部 **{meta['live_count']}** 个实测可用图源，一键导入奥维 |",
         f"| **JSON 订阅源（标准版）** | `{sub_cdn}` | `{sub_raw}` | 含 Host、URL 模板、坐标系、级别、延迟与健康状态 |",
@@ -558,6 +562,7 @@ def publish_all(
     keyed_templates_path: Path,
     repo_slug: str = DEFAULT_REPO_SLUG,
     branch: str = DEFAULT_BRANCH,
+    extra_packs: list[dict[str, Any]] | None = None,
 ) -> dict[str, Any]:
     """Write all dist/ subscription artifacts, docs/index.html portal, changelog, and README.md."""
     dist_dir = root_dir / "dist"
@@ -584,6 +589,8 @@ def publish_all(
 
     # 1. Write native .ovmap packs
     ovmap_packs: list[dict[str, Any]] = []
+    if extra_packs:
+        ovmap_packs.extend(extra_packs)
 
     all_path = ovmap_dir / "all-live.ovmap"
     all_bytes = write_ovmap_file(all_path, live_sources)

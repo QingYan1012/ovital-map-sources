@@ -8,6 +8,7 @@ import sys
 from pathlib import Path
 
 from .collector import collect_all
+from .composites import build_and_write_composite_pack
 from .deduplicator import assign_map_ids, deduplicate_sources
 from .ovmap_codec import read_ovmap_file
 from .prober import probe_all
@@ -70,7 +71,38 @@ def cmd_build(args: argparse.Namespace) -> int:
 
     assign_map_ids(live)
 
-    print("[4/4] Publishing .ovmap packs, JSON subscription feeds, QGIS XML, portal & README...")
+    # Build self-healing Google+Road composite overlay pack (failover-verified)
+    extra_packs = []
+    google_spec = root / "data" / "google_overlay_spec.json"
+    if google_spec.exists():
+        print("[3.5/4] Resolving self-healing Google+Road overlay composite pack...", flush=True)
+        gfeed = build_and_write_composite_pack(
+            root_dir=root,
+            spec_path=google_spec,
+            repo_slug=args.repo,
+            branch=args.branch,
+            timeout=args.timeout,
+            skip_probe=args.skip_probe,
+        )
+        print(
+            f"        google-road-overlay.ovmap: {gfeed['live_count']}/{gfeed['total_slots']} live "
+            f"({gfeed['ovmap']['bytes']} bytes)",
+            flush=True,
+        )
+        extra_packs.append(
+            {
+                "id": gfeed["pack_id"],
+                "label": "谷歌卫星+路网叠加双组合（无偏移+高德对齐）",
+                "filename": gfeed["ovmap"]["filename"],
+                "rel_path": gfeed["ovmap"]["rel_path"],
+                "count": gfeed["live_count"],
+                "bytes": gfeed["ovmap"]["bytes"],
+                "raw_url": gfeed["ovmap"]["raw_url"],
+                "cdn_url": gfeed["ovmap"]["cdn_url"],
+            }
+        )
+
+    print("[4/4] Publishing .ovmap packs, JSON subscription feeds, QGIS XML, portal & README...", flush=True)
     sub = publish_all(
         root_dir=root,
         live_sources=live,
@@ -81,6 +113,7 @@ def cmd_build(args: argparse.Namespace) -> int:
         keyed_templates_path=keyed_path,
         repo_slug=args.repo,
         branch=args.branch,
+        extra_packs=extra_packs,
     )
     print(
         f"Done! Published {sub['meta']['live_count']} live sources across "
@@ -101,6 +134,29 @@ def cmd_decode(args: argparse.Namespace) -> int:
                 f"  [{s.map_id:3d}] {s.name} ({s.group}) | Z{s.min_zoom}-{s.max_zoom} | "
                 f"proj={s.projection} | sp={s.serverpart_spec or '-'} | {s.full_ovital_url}"
             )
+    return 0
+
+
+def cmd_build_google_overlay(args: argparse.Namespace) -> int:
+    root = Path(args.root).resolve()
+    spec_path = root / "data" / "google_overlay_spec.json"
+    feed = build_and_write_composite_pack(
+        root_dir=root,
+        spec_path=spec_path,
+        repo_slug=args.repo,
+        branch=args.branch,
+        timeout=args.timeout,
+        skip_probe=args.skip_probe,
+    )
+    print(
+        f"Built {feed['ovmap']['rel_path']} ({feed['live_count']}/{feed['total_slots']} live, "
+        f"{feed['ovmap']['bytes']} bytes)",
+        flush=True,
+    )
+    for slot in feed["slots_audit"]:
+        status = f"OK ({slot['active_mirror']}, {slot.get('latency_ms')}ms)" if slot["alive"] else "DEAD"
+        ov_str = f" overlay->{slot['overlay_id']}" if slot.get("overlay_id") else ""
+        print(f"  [{slot['map_id']}] {slot['name']}{ov_str} -> {status}", flush=True)
     return 0
 
 
@@ -147,6 +203,17 @@ def build_parser() -> argparse.ArgumentParser:
     p_disc.add_argument("--root", default=str(_default_root()), help="Project root directory")
     p_disc.add_argument("--max-repos", type=int, default=10, help="Max GitHub repos to crawl")
     p_disc.set_defaults(func=cmd_discover)
+
+    p_g = sub.add_parser(
+        "build-google-overlay",
+        help="Probe mirrors and build self-healing Google Satellite + Road Overlay .ovmap pack",
+    )
+    p_g.add_argument("--root", default=str(_default_root()), help="Project root directory")
+    p_g.add_argument("--repo", default=DEFAULT_REPO_SLUG, help="GitHub repo slug (owner/name)")
+    p_g.add_argument("--branch", default=DEFAULT_BRANCH, help="Git branch for raw/CDN links")
+    p_g.add_argument("--timeout", type=float, default=10.0, help="Per-request HTTP timeout in seconds")
+    p_g.add_argument("--skip-probe", action="store_true", help="Skip live HTTP tile probing")
+    p_g.set_defaults(func=cmd_build_google_overlay)
 
     p_dec = sub.add_parser("decode", help="Decode and inspect a native .ovmap binary file")
     p_dec.add_argument("file", help="Path to .ovmap file")

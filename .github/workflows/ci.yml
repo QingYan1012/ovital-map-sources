@@ -21,5 +21,6 @@ jobs:
         run: python -m unittest discover -s tests -v
       - name: Verify generated .ovmap packs decode cleanly
         run: |
+          python -m ovital_sources decode dist/ovmap/google-road-overlay.ovmap
           python -m ovital_sources decode dist/ovmap/curated-top.ovmap
           python -m ovital_sources decode dist/ovmap/all-live.ovmap | head -n 20
