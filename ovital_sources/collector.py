@@ -448,7 +448,7 @@ def load_previous_live_sources(subscription_path: Path) -> list[MapSource]:
                 tile_size=int(item.get("tile_size", 256)),
                 is_satellite=bool(item.get("is_satellite", False)),
                 is_overlay=bool(item.get("is_overlay", False)),
-                origin=str(item.get("origin", "previous-live")),
+                origin="previous-live" if str(item.get("origin", "")) == "curated" else str(item.get("origin", "previous-live")),
                 region=str(item.get("region", "global")),
                 requires_key=bool(item.get("requires_key", False)),
                 notes=str(item.get("notes", "")),

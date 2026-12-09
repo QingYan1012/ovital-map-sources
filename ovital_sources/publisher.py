@@ -87,6 +87,14 @@ def build_portal_html(
 
     cn_count = sum(1 for s in subscription["sources"] if s.get("network_route") == "china-direct")
     os_count = len(subscription["sources"]) - cn_count
+    lv = meta.get("live_versions") or {}
+    lv_badge = ""
+    if lv:
+        lv_badge = (
+            f" · 自动追踪版本: Google kh/v={html.escape(str(lv.get('google_kh_version', '-')))} / "
+            f"Bing g={html.escape(str(lv.get('bing_generation', '-')))} / "
+            f"Sentinel-2 {html.escape(str(lv.get('sentinel2_year', '-')))}"
+        )
 
     return f"""<!DOCTYPE html>
 <html lang="zh-CN">
@@ -106,7 +114,7 @@ def build_portal_html(
       background: radial-gradient(1200px 600px at 50% -120px, #172554 0%, var(--bg) 65%);
       color: var(--text); line-height: 1.6; min-height: 100vh;
     }}
-    .wrap {{ max-width: 1240px; margin: 0 auto; padding: 28px 18px 64px; }}
+    .wrap {{ max-width: 1360px; margin: 0 auto; padding: 28px 18px 64px; }}
     header {{ display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; margin-bottom: 24px; }}
     h1 {{ font-size: clamp(22px, 3.6vw, 32px); font-weight: 800; letter-spacing: -.4px; }}
     .subtitle {{ color: var(--dim); font-size: 14px; margin-top: 4px; }}
@@ -148,7 +156,7 @@ def build_portal_html(
     .controls input:focus, .controls select:focus {{ border-color: var(--accent); }}
     .table-wrap {{ overflow-x: auto; }}
     table {{ width: 100%; border-collapse: collapse; font-size: 13px; }}
-    th, td {{ padding: 10px 10px; border-bottom: 1px solid var(--border); text-align: left; vertical-align: middle; }}
+    th, td {{ padding: 9px 8px; border-bottom: 1px solid var(--border); text-align: left; vertical-align: middle; }}
     th {{ color: var(--dim); font-weight: 600; font-size: 12px; white-space: nowrap; }}
     tr:hover td {{ background: rgba(56,189,248,.05); }}
     .badge {{ display: inline-block; padding: 2px 7px; border-radius: 999px; font-size: 11px; font-weight: 600; white-space: nowrap; }}
@@ -157,8 +165,16 @@ def build_portal_html(
     .b-cat {{ background: rgba(56,189,248,.14); color: #7dd3fc; }}
     .b-cn {{ background: rgba(34,197,94,.18); color: #86efac; }}
     .b-os {{ background: rgba(167,139,250,.18); color: #c4b5fd; }}
-    .mono {{ font-family: var(--mono); font-size: 11.5px; color: #cbd5e1; max-width: 320px; word-break: break-all; }}
-    .copy-mini {{ padding: 3px 8px; font-size: 11.5px; }}
+    .mono {{ font-family: var(--mono); font-size: 11px; color: #cbd5e1; max-width: 260px; word-break: break-all; }}
+    .op-col {{ white-space: nowrap; width: 1%; }}
+    .op-col .btn-row {{ flex-wrap: nowrap; gap: 6px; }}
+    .quick-tabs {{ display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }}
+    .tab-btn {{
+      background: var(--surface-2); border: 1px solid var(--border); color: var(--dim);
+      border-radius: 999px; padding: 5px 12px; font-size: 12px; font-weight: 600; cursor: pointer; transition: .15s;
+    }}
+    .tab-btn:hover, .tab-btn.active {{ border-color: var(--accent); color: #fff; background: rgba(2,132,199,.32); }}
+    .copy-mini {{ padding: 4px 9px; font-size: 11.5px; white-space: nowrap; }}
     .modal-bg {{
       position: fixed; inset: 0; background: rgba(2,6,23,.78); display: none;
       align-items: center; justify-content: center; z-index: 90; padding: 16px;
@@ -182,7 +198,7 @@ def build_portal_html(
   <header>
     <div>
       <h1>🗺️ 奥维互动地图最新图源订阅中心</h1>
-      <div class="subtitle">🇨🇳 国内直连极速 + 🌍 国外原生双线路 · 每日自动历寻测活 · 官方 <code>ovobj?t=37</code> 扫码导入 · 更新：{html.escape(meta["generated_at"])}</div>
+      <div class="subtitle">🇨🇳 国内直连极速 + 🌍 国外原生双线路 · 每 12 小时自动历寻测活与版本追踪 · 官方 <code>ovobj?t=37</code> 扫码导入 · 更新：{html.escape(meta["generated_at"])}{lv_badge}</div>
     </div>
     <div class="btn-row">
       <a class="btn cn" href="#qr-china">🇨🇳 国内直连极速二维码</a>
@@ -264,6 +280,13 @@ def build_portal_html(
 
   <section class="panel">
     <h2>✅ 已测活可用图源列表（共 <span id="visibleCount">{meta["live_count"]}</span> 个，支持按国内/国外线路筛选）</h2>
+    <div class="quick-tabs" id="quickTabs">
+      <button type="button" class="tab-btn active" data-preset="all">📋 全部图源</button>
+      <button type="button" class="tab-btn" data-preset="roads">🛣️ 全部路网叠加</button>
+      <button type="button" class="tab-btn" data-preset="google">🛰️ 谷歌最新系列</button>
+      <button type="button" class="tab-btn" data-preset="bing">🔷 必应最新系列</button>
+      <button type="button" class="tab-btn" data-preset="china">🇨🇳 国内直连极速</button>
+    </div>
     <div class="controls">
       <input id="q" type="search" placeholder="搜索图源名称、域名、分类（如：高德 / 谷歌 / Esri / 卫星 / 等高线 / 香港 / 日本）..." />
       <select id="routeFilter">
@@ -394,17 +417,35 @@ function esc(s) {{
   return String(s).replace(/[&<>"']/g, c => ({{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}}[c]));
 }}
 
+let activePreset = 'all';
+document.querySelectorAll('#quickTabs .tab-btn').forEach(btn => {{
+  btn.addEventListener('click', () => {{
+    activePreset = btn.dataset.preset || 'all';
+    document.querySelectorAll('#quickTabs .tab-btn').forEach(b => b.classList.toggle('active', b === btn));
+    render();
+  }});
+}});
+
 function render() {{
   const q = document.getElementById('q').value.trim().toLowerCase();
   const route = document.getElementById('routeFilter').value;
   const cat = catSel.value;
   const proj = document.getElementById('projFilter').value;
   const rows = SOURCES.filter(s => {{
+    const hay = `${{s.name}} ${{s.group}} ${{s.host}} ${{s.url_path}} ${{s.notes}}`.toLowerCase();
+    if (activePreset === 'roads') {{
+      if (!(s.is_overlay || s.category === 'overlays-thematic' || /路网|道路|注记|标注|transport|railway|boundaries/.test(hay))) return false;
+    }} else if (activePreset === 'google') {{
+      if (!/google\\.com|google\\.cn|谷歌/.test(hay)) return false;
+    }} else if (activePreset === 'bing') {{
+      if (!/virtualearth\\.net|bing|必应/.test(hay)) return false;
+    }} else if (activePreset === 'china') {{
+      if ((s.network_route || 'overseas') !== 'china-direct') return false;
+    }}
     if (route && (s.network_route || 'overseas') !== route) return false;
     if (cat && s.category !== cat) return false;
     if (proj !== '' && String(s.projection_code) !== proj) return false;
     if (q) {{
-      const hay = `${{s.name}} ${{s.group}} ${{s.host}} ${{s.url_path}} ${{s.notes}}`.toLowerCase();
       if (!hay.includes(q)) return false;
     }}
     return true;
@@ -425,7 +466,7 @@ function render() {{
       <td>Z${{s.min_zoom}}-${{s.max_zoom}}</td>
       <td><span class="badge ${{latCls}}">${{lat}}</span></td>
       <td class="mono">${{esc(s.ovital_url)}}${{s.serverpart ? `<br><span style="color:#38bdf8">主机编号: ${{esc(s.serverpart)}}</span>` : ''}}</td>
-      <td>
+      <td class="op-col">
         <div class="btn-row">
           <button class="btn primary copy-mini" onclick='showQr(${{JSON.stringify(s.name)}}, ${{JSON.stringify(s.ovobj_qr)}})'>📱 扫码</button>
           <button class="btn copy-mini" onclick='copyText(${{JSON.stringify(s.ovital_url)}})'>复制 URL</button>
@@ -725,6 +766,7 @@ def publish_all(
     repo_slug: str = DEFAULT_REPO_SLUG,
     branch: str = DEFAULT_BRANCH,
     extra_packs: list[dict[str, Any]] | None = None,
+    live_versions: dict[str, Any] | None = None,
 ) -> dict[str, Any]:
     """Write all dist/ subscription artifacts, docs/index.html portal, changelog, and README.md."""
     dist_dir = root_dir / "dist"
@@ -830,6 +872,7 @@ def publish_all(
             "live_count": len(live_sources),
             "dead_count": len(dead_sources),
             "origin_stats": origin_stats,
+            "live_versions": live_versions or {},
         },
         "ovmap_packs": ovmap_packs,
         "sources": [s.to_subscription_dict() for s in live_sources],

@@ -14,21 +14,30 @@ from pathlib import Path
 from typing import Any, Callable
 
 from .discoverer import is_safe_public_host
+from .live_versions import LiveVersions, apply_live_versions_to_url
 from .models import FMT_JPG, FMT_PNG, PROJ_WEBMERCATOR_CHINA, PROJ_WEBMERCATOR_GLOBAL, MapSource, ProbeResult, parse_serverpart_range
 from .ovmap_codec import write_ovmap_file
 from .prober import probe_source
 from .qr_codec import encode_ovobj_qr, write_ovobj_qr_png
 
 
-def _build_candidate_source(slot: dict[str, Any], mirror: dict[str, Any]) -> MapSource:
+def _build_candidate_source(
+    slot: dict[str, Any],
+    mirror: dict[str, Any],
+    live_versions: LiveVersions | None = None,
+) -> MapSource:
     sp_s, sp_e = parse_serverpart_range(mirror.get("serverpart"))
     use_https = bool(mirror.get("use_https", True))
     port = int(mirror.get("port", 443 if use_https else 80))
     fmt_str = str(slot.get("format", "png")).lower()
+    host = str(mirror["host"])
+    url_path = str(mirror["url_path"])
+    if live_versions is not None:
+        url_path = apply_live_versions_to_url(host, url_path, live_versions)
     return MapSource(
         name=str(slot["name"]),
-        host=str(mirror["host"]),
-        url_path=str(mirror["url_path"]),
+        host=host,
+        url_path=url_path,
         group=str(slot.get("group", "谷歌路网叠加")),
         category=str(slot.get("category", "satellite-imagery")),
         map_id=int(slot["map_id"]),
@@ -58,6 +67,7 @@ def resolve_composite_pack(
     probe_fn: Callable[[MapSource, float], ProbeResult] | None = None,
     timeout: float = 10.0,
     skip_probe: bool = False,
+    live_versions: LiveVersions | None = None,
 ) -> tuple[dict[str, Any], list[MapSource], list[dict[str, Any]]]:
     """Resolve every slot in a composite spec by probing mirrors in failover priority order.
 
@@ -78,7 +88,7 @@ def resolve_composite_pack(
         attempts: list[dict[str, Any]] = []
 
         for idx, mirror in enumerate(mirrors):
-            cand = _build_candidate_source(slot, mirror)
+            cand = _build_candidate_source(slot, mirror, live_versions=live_versions)
             label = str(mirror.get("label", f"mirror-{idx}"))
             if skip_probe:
                 cand.alive = True
@@ -112,7 +122,7 @@ def resolve_composite_pack(
 
         if chosen is None:
             # Keep primary mirror marked dead so audit clearly exposes outage without crashing build
-            fallback_cand = _build_candidate_source(slot, mirrors[0])
+            fallback_cand = _build_candidate_source(slot, mirrors[0], live_versions=live_versions)
             fallback_cand.alive = False
             fallback_cand.probe_error = attempts[-1]["error"] if attempts else "all_mirrors_failed"
             fallback_cand.verified_at = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
@@ -155,6 +165,7 @@ def build_and_write_composite_pack(
     timeout: float = 10.0,
     skip_probe: bool = False,
     probe_fn: Callable[[MapSource, float], ProbeResult] | None = None,
+    live_versions: LiveVersions | None = None,
 ) -> dict[str, Any]:
     """Resolve failover mirrors and write native .ovmap + dedicated JSON subscription feed."""
     spec, resolved, audits = resolve_composite_pack(
@@ -162,6 +173,7 @@ def build_and_write_composite_pack(
         probe_fn=probe_fn,
         timeout=timeout,
         skip_probe=skip_probe,
+        live_versions=live_versions,
     )
     pack_id = str(spec.get("pack_id", "google-road-overlay"))
     filename = str(spec.get("filename", f"{pack_id}.ovmap"))

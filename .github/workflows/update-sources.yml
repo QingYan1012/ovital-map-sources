@@ -2,8 +2,9 @@ name: Auto-Discover & Verify Map Sources
 
 on:
   schedule:
-    # Run daily at 02:00 UTC (10:00 Beijing Time)
-    - cron: "0 2 * * *"
+    # Run every 12 hours at 02:00 & 14:00 UTC (10:00 & 22:00 Beijing Time)
+    # Keeps all road overlays, Google kh/v, Bing g=, Sentinel-2, and Esri Wayback continuously up to date
+    - cron: "0 2,14 * * *"
   workflow_dispatch:
     inputs:
       discover_max_repos:

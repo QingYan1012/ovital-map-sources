@@ -4,9 +4,12 @@
     "ovital 图源",
     "奥维 图源",
     "奥维 自定义地图",
+    "奥维 路网 叠加",
     "qgis xyz tiles xml",
     "xyz tile url china map",
-    "leaflet chinese tms providers"
+    "leaflet chinese tms providers",
+    "virtualearth tiles bing map",
+    "mt0.google.com vt lyrs"
   ],
   "web_feeds": [
     {
