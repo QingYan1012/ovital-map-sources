@@ -38,12 +38,17 @@ export default {
       return jsonResponse({ ok: true, service: "ovital-google-tile-proxy" });
     }
 
-    // Optional access key protection (configure `ACCESS_KEY` in Worker Settings -> Variables)
-    if (env && env.ACCESS_KEY) {
-      const provided = url.searchParams.get("k") || "";
-      if (provided !== env.ACCESS_KEY) {
-        return new Response("Forbidden: invalid access key", { status: 403 });
-      }
+    // Mandatory access key protection (fail-closed: never run as an open public relay)
+    // Configure `ACCESS_KEY` in Cloudflare Worker Settings -> Variables and Secrets (type: Secret).
+    if (!env || !env.ACCESS_KEY || !String(env.ACCESS_KEY).trim()) {
+      return jsonResponse(
+        { ok: false, error: "ACCESS_KEY secret is not configured on this Worker" },
+        503
+      );
+    }
+    const provided = url.searchParams.get("k") || "";
+    if (provided !== env.ACCESS_KEY) {
+      return new Response("Forbidden: invalid access key", { status: 403 });
     }
 
     // Strict tile path validation

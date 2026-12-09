@@ -14,10 +14,11 @@
 4. **绑定自定义域名（国内直连关键一步）**：
    - 进入该 Worker 的 **Settings → Domains & Routes → Add → Custom Domain**
    - 填入你在 Cloudflare 托管的域名子域（例如 `tiles.yourdomain.com`），等待 10 秒自动签发 HTTPS 证书。
-5. **（强烈推荐）设置访问密钥防止他人盗刷额度**：
+5. **（必做）设置个人专属访问密钥（默认强鉴权，未配置密钥拒绝服务）**：
+   - 本脚本采用 **Fail-Closed（默认关闭开放访问）** 设计：**仓库中不包含任何密钥**，每个部署者必须在自己的 Cloudflare Worker 控制台单独配置 `ACCESS_KEY` 才可使用，确保仅限部署者本人私有访问。
    - 在 **Settings → Variables and Secrets → Add** 中添加一个 Secret：
      - Variable name: `ACCESS_KEY`
-     - Value: 你自定义的随机字符串（如 `my888secret`）
+     - Value: 你自定义的随机字符串（如 `my888secret`，请勿提交到任何公开仓库）
    - 保存后点击 Deploy。
 
 （如果你本机装有 Node.js，也可以直接在本目录执行 `npx wrangler deploy` 一键部署。）
@@ -38,13 +39,9 @@
 ### 方式 A：在线网页直接生成（无需命令行）
 打开在线门户 https://qingyan1012.github.io/ovital-map-sources/ → 找到 **「⚡ 自建 Cloudflare Workers 国内直连谷歌专属二维码生成器」** → 填入你的域名（如 `tiles.yourdomain.com`）和可选密钥 → 立即生成全部 6 张奥维扫码二维码，用 PC/手机奥维「扫描二维码」即可秒速导入！
 
-### 方式 B：本地命令行一键生成 6 张 PNG 二维码
+### 方式 B：本地命令行一键生成 6 张 PNG 二维码（输出目录已加入 `.gitignore`，绝不会被推送到公开仓库）
 ```bash
-# 不带密钥
-python -m ovital_sources build-proxy-qr --host tiles.yourdomain.com --verify
-
-# 带访问密钥 ACCESS_KEY
-python -m ovital_sources build-proxy-qr --host tiles.yourdomain.com --key my888secret --verify
+python -m ovital_sources build-proxy-qr --host tiles.yourdomain.com --key 你的个人密钥 --verify
 ```
 
 生成的 6 张二维码（位于 `dist/qr/custom-proxy/`）：
