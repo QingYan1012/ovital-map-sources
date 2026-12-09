@@ -1,9 +1,16 @@
 {
+  "japan-road-jp/KonjyakuMap_TileMap_for_QGIS": {
+    "branch": "main",
+    "full_name": "japan-road-jp/KonjyakuMap_TileMap_for_QGIS",
+    "last_crawled_at": "2026-12-09T11:48:17Z",
+    "stars": 2,
+    "yield_count": 51
+  },
   "kobiwa/QGIS_XYZTiles": {
     "branch": "main",
     "full_name": "kobiwa/QGIS_XYZTiles",
-    "last_crawled_at": "2026-12-09T10:25:11Z",
+    "last_crawled_at": "2026-12-09T11:48:17Z",
     "stars": 0,
-    "yield_count": 18
+    "yield_count": 58
   }
 }

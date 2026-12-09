@@ -43,6 +43,7 @@ _URL_CANDIDATE_RE = re.compile(
     re.IGNORECASE,
 )
 _BRACKET_RANGE_RE = re.compile(r"\{([0-9a-zA-Z])-([0-9a-zA-Z])\}")
+_SWITCH_RE = re.compile(r"\{switch:([^}]+)\}", re.IGNORECASE)
 _PRIVATE_SECRET_RE = re.compile(r"\b(?:sk|pk)\.eyJ[A-Za-z0-9._-]+\b", re.IGNORECASE)
 _PLACEHOLDER_TOKEN_RE = re.compile(
     r"(?:YOUR_[A-Z0-9_]+|INSERT[_A-Z0-9]*|<[^>\s]+>|xxx+|你的密钥|替换为你|your[-_]?key)",
@@ -102,16 +103,28 @@ def _infer_metadata_from_url(
     if not raw or _PRIVATE_SECRET_RE.search(raw) or _PLACEHOLDER_TOKEN_RE.search(raw):
         return None
 
-    # Normalize range shorthand like {0-3}, {1-4}, {a-c} into {s} + subdomain spec
+    # Normalize OSM Editor Layer Index {switch:a,b,c} or {switch:0,1,2,3} syntax
     subdomains: str | None = None
+    m_sw = _SWITCH_RE.search(raw)
+    if m_sw:
+        tokens = [t.strip() for t in m_sw.group(1).split(",") if t.strip()]
+        if tokens and all(len(t) == 1 and t.isalnum() for t in tokens):
+            subdomains = f"{tokens[0]}-{tokens[-1]}"
+            raw = _SWITCH_RE.sub("{s}", raw, count=1)
+        elif tokens:
+            raw = _SWITCH_RE.sub(tokens[0], raw, count=1)
+
+    # Normalize range shorthand like {0-3}, {1-4}, {a-c} into {s} + subdomain spec
     m_rng = _BRACKET_RANGE_RE.search(raw)
     if m_rng:
         subdomains = f"{m_rng.group(1)}-{m_rng.group(2)}"
         raw = _BRACKET_RANGE_RE.sub("{s}", raw, count=1)
 
-    # Normalize common uppercase XYZ placeholders {X}/{Y}/{Z}
+    # Normalize common uppercase XYZ placeholders {X}/{Y}/{Z} and ELI {zoom}
     raw = (
-        raw.replace("{X}", "{x}")
+        raw.replace("{zoom}", "{z}")
+        .replace("{ZOOM}", "{z}")
+        .replace("{X}", "{x}")
         .replace("{Y}", "{y}")
         .replace("{Z}", "{z}")
         .replace("{S}", "{s}")
@@ -326,6 +339,127 @@ def discover_osm_wiki_providers(url: str, timeout: float = 15.0) -> list[MapSour
     return extract_sources_from_text(text, origin="discover:osm-wiki")
 
 
+_ELI_ALLOWED_COUNTRIES = frozenset({"", "CN", "HK", "TW", "MO", "JP", "SG", "KR", "CH", "AT", "FR", "DE", "GB", "NO", "ES", "US"})
+
+
+def discover_editor_layer_index(
+    url: str,
+    max_sources: int = 80,
+    timeout: float = 20.0,
+) -> list[MapSource]:
+    """Extract global & key regional keyless TMS layers from osmlab/editor-layer-index GeoJSON."""
+    try:
+        data = json.loads(_http_get(url, timeout=timeout, retries=1).decode("utf-8"))
+    except Exception as exc:
+        print(f"[warn] OSM Editor Layer Index discovery failed: {exc}", file=sys.stderr, flush=True)
+        return []
+
+    features = data.get("features", []) if isinstance(data, dict) else []
+    sources: list[MapSource] = []
+    for feat in features:
+        props = feat.get("properties") if isinstance(feat, dict) else None
+        if not isinstance(props, dict) or props.get("type") != "tms":
+            continue
+        cc = str(props.get("country_code") or "").upper()
+        if cc not in _ELI_ALLOWED_COUNTRIES:
+            continue
+        raw_url = str(props.get("url") or "").strip()
+        if not raw_url or "{apikey}" in raw_url.lower():
+            continue
+        name = str(props.get("name") or "").strip()
+        if cc:
+            name = f"[{cc}] {name}" if not name.startswith("[") else name
+        src = _infer_metadata_from_url(raw_url, hint_name=name, origin="discover:osmlab/editor-layer-index")
+        if not src:
+            continue
+        cat = str(props.get("category") or "").lower()
+        if cat in ("photo", "historicphoto"):
+            src.is_satellite = True
+        if props.get("overlay"):
+            src.is_overlay = True
+        if isinstance(props.get("min_zoom"), int):
+            src.min_zoom = max(0, min(props["min_zoom"], 22))
+        if isinstance(props.get("max_zoom"), int):
+            src.max_zoom = max(src.min_zoom, min(props["max_zoom"], 22))
+        src.group = f"OSM-ELI·{cc or 'Global'}"
+        src.notes = str(props.get("description") or "")[:90]
+        sources.append(src)
+        if len(sources) >= max_sources:
+            break
+    return sources
+
+
+def discover_nextgis_qms(
+    base_url: str,
+    queries: list[str] | None = None,
+    max_services: int = 36,
+    timeout: float = 12.0,
+) -> list[MapSource]:
+    """Discover verified working EPSG:3857 TMS services from NextGIS QuickMapServices API."""
+    search_terms = queries or ["satellite", "road", "topo", "google", "bing", "esri", "osm", "china"]
+    candidate_ids: list[tuple[int, str]] = []
+    seen_ids: set[int] = set()
+
+    for term in search_terms:
+        if len(candidate_ids) >= max_services:
+            break
+        q_url = (
+            f"{base_url.rstrip('/')}/?type=tms&epsg=3857&cumulative_status=works"
+            f"&search={urllib.parse.quote(term)}&limit=8"
+        )
+        try:
+            payload = json.loads(_http_get(q_url, timeout=timeout, retries=0).decode("utf-8"))
+        except Exception:
+            continue
+        for item in payload.get("results", []):
+            gid = item.get("id")
+            gname = str(item.get("name") or "").strip()
+            if isinstance(gid, int) and gid not in seen_ids and gname:
+                seen_ids.add(gid)
+                candidate_ids.append((gid, gname))
+                if len(candidate_ids) >= max_services:
+                    break
+
+    if not candidate_ids:
+        return []
+
+    def _fetch_detail(gid: int, fallback_name: str) -> MapSource | None:
+        try:
+            det = json.loads(
+                _http_get(f"{base_url.rstrip('/')}/{gid}/", timeout=timeout, retries=0).decode("utf-8")
+            )
+        except Exception:
+            return None
+        raw_url = str(det.get("url") or "").strip()
+        if not raw_url:
+            return None
+        # Handle TMS inverted Y when y_origin_top is explicitly False
+        if det.get("y_origin_top") is False and "{y}" in raw_url and "{-y}" not in raw_url:
+            raw_url = raw_url.replace("{y}", "{-y}")
+        name = str(det.get("name") or fallback_name).strip()
+        src = _infer_metadata_from_url(raw_url, hint_name=name, origin="discover:nextgis-qms")
+        if not src:
+            return None
+        if isinstance(det.get("z_min"), int):
+            src.min_zoom = max(0, min(det["z_min"], 22))
+        if isinstance(det.get("z_max"), int):
+            src.max_zoom = max(src.min_zoom, min(det["z_max"], 22))
+        src.group = "NextGIS-QMS"
+        return src
+
+    sources: list[MapSource] = []
+    with ThreadPoolExecutor(max_workers=6) as pool:
+        futs = [pool.submit(_fetch_detail, gid, gname) for gid, gname in candidate_ids]
+        for fut in as_completed(futs):
+            try:
+                src = fut.result()
+                if src:
+                    sources.append(src)
+            except Exception:
+                continue
+    return sources
+
+
 def search_github_candidate_repos(
     queries: list[str],
     blocked_repos: set[str],
@@ -496,6 +630,19 @@ def discover_web_sources(
             return fname, discover_esri_wayback_latest(furl, timeout=timeout)
         if ftype == "osm_wiki":
             return fname, discover_osm_wiki_providers(furl, timeout=timeout)
+        if ftype == "editor_layer_index":
+            return fname, discover_editor_layer_index(
+                furl,
+                max_sources=int(feed.get("max_sources", 80)),
+                timeout=max(timeout, 20.0),
+            )
+        if ftype == "nextgis_qms":
+            return fname, discover_nextgis_qms(
+                furl,
+                queries=feed.get("queries"),
+                max_services=int(feed.get("max_services", 36)),
+                timeout=timeout,
+            )
         if ftype == "qgis_xml":
             try:
                 txt = _http_get(furl, timeout=timeout, retries=1).decode("utf-8", errors="replace")
@@ -511,7 +658,7 @@ def discover_web_sources(
         return fname, []
 
     if web_feeds:
-        with ThreadPoolExecutor(max_workers=min(4, len(web_feeds))) as pool:
+        with ThreadPoolExecutor(max_workers=min(6, len(web_feeds))) as pool:
             futs = [pool.submit(_run_feed, f) for f in web_feeds]
             for fut in as_completed(futs):
                 fname, batch = fut.result()

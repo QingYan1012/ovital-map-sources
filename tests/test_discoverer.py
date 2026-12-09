@@ -129,6 +129,71 @@ class TestDiscoverer(unittest.TestCase):
             self.assertEqual(diff["removed_count"], 1)
             self.assertEqual(diff["summary"], "+1 / -1 (total 1)")
 
+    def test_discover_editor_layer_index_parses_switch_and_zoom(self) -> None:
+        from ovital_sources.discoverer import discover_editor_layer_index
+
+        fake_eli = {
+            "features": [
+                {
+                    "properties": {
+                        "name": "CyclOSM Global",
+                        "type": "tms",
+                        "category": "osmbasedmap",
+                        "url": "https://{switch:a,b,c}.tile-cyclosm.openstreetmap.fr/cyclosm/{zoom}/{x}/{y}.png",
+                        "min_zoom": 1,
+                        "max_zoom": 20,
+                    }
+                },
+                {
+                    "properties": {
+                        "name": "Japan Airphoto",
+                        "type": "tms",
+                        "category": "photo",
+                        "country_code": "JP",
+                        "url": "https://cyberjapandata.gsi.go.jp/xyz/airphoto/{zoom}/{x}/{y}.png",
+                    }
+                },
+                {
+                    "properties": {
+                        "name": "Skipped WMS",
+                        "type": "wms",
+                        "url": "https://example.org/wms",
+                    }
+                },
+            ]
+        }
+        with patch("ovital_sources.discoverer._http_get", return_value=json.dumps(fake_eli).encode("utf-8")):
+            sources = discover_editor_layer_index("https://example.invalid/eli.geojson")
+        self.assertEqual(len(sources), 2)
+        self.assertEqual(sources[0].serverpart_spec, "a-c")
+        self.assertEqual(sources[0].max_zoom, 20)
+        self.assertTrue(sources[1].is_satellite)
+        self.assertTrue(sources[1].name.startswith("[JP]"))
+
+    def test_discover_nextgis_qms_handles_tms_y_origin_and_portal_guide(self) -> None:
+        from ovital_sources.discoverer import discover_nextgis_qms
+
+        def fake_get(url: str, **_kw) -> bytes:
+            if "/2480/" in url:
+                return json.dumps(
+                    {
+                        "id": 2480,
+                        "name": "2GIS",
+                        "url": "https://tile1.maps.2gis.com/tiles?x={x}&y={y}&z={z}",
+                        "z_min": 0,
+                        "z_max": 19,
+                        "y_origin_top": False,
+                    }
+                ).encode("utf-8")
+            return json.dumps({"results": [{"id": 2480, "name": "2GIS"}]}).encode("utf-8")
+
+        with patch("ovital_sources.discoverer._http_get", side_effect=fake_get):
+            sources = discover_nextgis_qms("https://qms.nextgis.com/api/v1/geoservices", queries=["2gis"], max_services=5)
+        self.assertEqual(len(sources), 1)
+        self.assertEqual(sources[0].name, "2GIS")
+        self.assertIn("{$y!}", sources[0].url_path)
+        self.assertEqual(sources[0].max_zoom, 19)
+
 
 if __name__ == "__main__":
     unittest.main()
