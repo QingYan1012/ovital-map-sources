@@ -229,6 +229,35 @@ class TestOverlayBinder(unittest.TestCase):
             self.assertIn("openSourceQr", portal)
             self.assertEqual(sub["sources"][0]["overlay_name"], road.name)
 
+    def test_ecological_and_airspace_overlays_recognized_without_displacing_default_road(self) -> None:
+        from ovital_sources.prober import choose_probe_targets
+
+        wdpa = MapSource(
+            name="WDPA 全球自然保护区与国家公园红线（透明叠加）",
+            host="data-gis.unep-wcmc.org",
+            url_path="/server/rest/services/ProtectedSites/The_World_Database_of_Protected_Areas/MapServer/tile/{$z}/{$y}/{$x}",
+            category="overlays-thematic",
+            map_id=310,
+            projection=PROJ_WEBMERCATOR_GLOBAL,
+            is_overlay=True,
+            max_zoom=14,
+        )
+        ofm = MapSource(
+            name="OpenFlightMaps 航空空域与禁飞/管制区（透明叠加）",
+            host="nwy-tiles-api.prod.newaydata.com",
+            url_path="/tiles/{$z}/{$x}/{$y}.png?path=latest/aero/latest",
+            category="overlays-thematic",
+            map_id=311,
+            projection=PROJ_WEBMERCATOR_GLOBAL,
+            is_overlay=True,
+            min_zoom=4,
+            max_zoom=14,
+        )
+        self.assertTrue(is_transparent_road_overlay(wdpa))
+        self.assertTrue(is_transparent_road_overlay(ofm))
+        self.assertEqual(choose_probe_targets(wdpa)[0][2], 6)
+        self.assertEqual(choose_probe_targets(ofm)[0][2], 8)
+
 
 if __name__ == "__main__":
     unittest.main()
