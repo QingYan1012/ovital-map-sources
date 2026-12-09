@@ -1,0 +1,209 @@
+{
+  "generated_at": "2026-12-09T04:12:52Z",
+  "previous_live_count": 122,
+  "current_live_count": 155,
+  "added_count": 33,
+  "removed_count": 0,
+  "summary": "+33 / -0 (total 155)",
+  "added": [
+    {
+      "name": "腾讯卫星地图",
+      "category": "china-mainstream",
+      "origin": "github:soneverdance/ovital/腾讯地图5种.ovmap",
+      "ovital_url": "http://p{$serverpart}.map.gtimg.com/sateTiles/{$z}/{$x/16}/{$y/16}/{$x}_{$y}.jpg"
+    },
+    {
+      "name": "Esri Wayback 最新卫星影像 (2026-11-18)",
+      "category": "satellite-imagery",
+      "origin": "discover:esri-wayback",
+      "ovital_url": "https://wayback.maptiles.arcgis.com/arcgis/rest/services/World_Imagery/WMTS/1.0.0/default028mm/MapServer/tile/3692/{$z}/{$y}/{$x}"
+    },
+    {
+      "name": "Esri Wayback 最新卫星影像 (2026-10-29)",
+      "category": "satellite-imagery",
+      "origin": "discover:esri-wayback",
+      "ovital_url": "https://wayback.maptiles.arcgis.com/arcgis/rest/services/World_Imagery/WMTS/1.0.0/default028mm/MapServer/tile/43291/{$z}/{$y}/{$x}"
+    },
+    {
+      "name": "Esri Wayback 最新卫星影像 (2026-09-24)",
+      "category": "satellite-imagery",
+      "origin": "discover:esri-wayback",
+      "ovital_url": "https://wayback.maptiles.arcgis.com/arcgis/rest/services/World_Imagery/WMTS/1.0.0/default028mm/MapServer/tile/63116/{$z}/{$y}/{$x}"
+    },
+    {
+      "name": "api.thunderforest.com / cycle",
+      "category": "outdoor-topo",
+      "origin": "discover:osm-wiki",
+      "ovital_url": "https://api.thunderforest.com/cycle/{$z}/{$x}/{$y}.png"
+    },
+    {
+      "name": "api.thunderforest.com / outdoors",
+      "category": "outdoor-topo",
+      "origin": "discover:osm-wiki",
+      "ovital_url": "https://api.thunderforest.com/outdoors/{$z}/{$x}/{$y}.png"
+    },
+    {
+      "name": "api.thunderforest.com / landscape",
+      "category": "vector-street",
+      "origin": "discover:osm-wiki",
+      "ovital_url": "https://api.thunderforest.com/landscape/{$z}/{$x}/{$y}.png"
+    },
+    {
+      "name": "api.thunderforest.com / transport",
+      "category": "vector-street",
+      "origin": "discover:osm-wiki",
+      "ovital_url": "https://api.thunderforest.com/transport/{$z}/{$x}/{$y}.png"
+    },
+    {
+      "name": "ecn.t3.tiles.virtualearth.net / tiles",
+      "category": "vector-street",
+      "origin": "discover:qgis-china-xyz-gist",
+      "ovital_url": "http://ecn.t3.tiles.virtualearth.net/tiles/a{$x}{$y}{$z}{4}.jpeg?g=1"
+    },
+    {
+      "name": "map.atownsend.org.uk / hot",
+      "category": "vector-street",
+      "origin": "discover:osm-wiki",
+      "ovital_url": "https://map.atownsend.org.uk/hot/{$z}/{$x}/{$y}.png"
+    },
+    {
+      "name": "tile.memomaps.de / tilegen",
+      "category": "vector-street",
+      "origin": "discover:osm-wiki",
+      "ovital_url": "https://tile.memomaps.de/tilegen/{$z}/{$x}/{$y}.png"
+    },
+    {
+      "name": "tile.openstreetmap.be / osmbe",
+      "category": "vector-street",
+      "origin": "discover:osm-wiki",
+      "ovital_url": "https://tile.openstreetmap.be/osmbe/{$z}/{$x}/{$y}.png"
+    },
+    {
+      "name": "tile.openstreetmap.de / tiles",
+      "category": "vector-street",
+      "origin": "discover:osm-wiki",
+      "ovital_url": "https://tile.openstreetmap.de/{$z}/{$x}/{$y}.png"
+    },
+    {
+      "name": "tile.openstreetmap.fr / osmfr",
+      "category": "vector-street",
+      "origin": "discover:osm-wiki",
+      "ovital_url": "https://{$serverpart}.tile.openstreetmap.fr/osmfr/{$z}/{$x}/{$y}.png"
+    },
+    {
+      "name": "tile.osm.ch / osm-swiss-style",
+      "category": "vector-street",
+      "origin": "discover:osm-wiki",
+      "ovital_url": "https://tile.osm.ch/osm-swiss-style/{$z}/{$x}/{$y}.png"
+    },
+    {
+      "name": "tile.osm.ch / switzerland",
+      "category": "vector-street",
+      "origin": "discover:osm-wiki",
+      "ovital_url": "https://tile.osm.ch/switzerland/{$z}/{$x}/{$y}.png"
+    },
+    {
+      "name": "東京図測量原図(農林機構)",
+      "category": "vector-street",
+      "origin": "discover:github:kobiwa/QGIS_XYZTiles/古地図.xml",
+      "ovital_url": "https://boiledorange73.sakura.ne.jp/ws/tile/Tokyo5000-900913/{$z}/{$x}/{$y}.jpg"
+    },
+    {
+      "name": "迅速測図(農林機構)",
+      "category": "vector-street",
+      "origin": "discover:github:kobiwa/QGIS_XYZTiles/古地図.xml",
+      "ovital_url": "https://boiledorange73.sakura.ne.jp/ws/tile/Kanto_Rapid-900913/{$z}/{$x}/{$y}.jpg"
+    },
+    {
+      "name": "tile.waymarkedtrails.org / riding",
+      "category": "overlays-thematic",
+      "origin": "discover:osm-wiki",
+      "ovital_url": "https://tile.waymarkedtrails.org/riding/{$z}/{$x}/{$y}.png"
+    },
+    {
+      "name": "地理院タイル(English)",
+      "category": "asia-pacific-official",
+      "origin": "discover:github:kobiwa/QGIS_XYZTiles/地理院タイル.xml",
+      "ovital_url": "https://cyberjapandata.gsi.go.jp/xyz/english/{$z}/{$x}/{$y}.png"
+    },
+    {
+      "name": "地理院タイル(土地利用図)",
+      "category": "asia-pacific-official",
+      "origin": "discover:github:kobiwa/QGIS_XYZTiles/地理院タイル.xml",
+      "ovital_url": "https://cyberjapandata.gsi.go.jp/xyz/lum200k/{$z}/{$x}/{$y}.png"
+    },
+    {
+      "name": "地理院タイル(淡色地図)",
+      "category": "asia-pacific-official",
+      "origin": "discover:github:kobiwa/QGIS_XYZTiles/地理院タイル.xml",
+      "ovital_url": "https://cyberjapandata.gsi.go.jp/xyz/pale/{$z}/{$x}/{$y}.png"
+    },
+    {
+      "name": "地理院タイル(白地図)",
+      "category": "asia-pacific-official",
+      "origin": "discover:github:kobiwa/QGIS_XYZTiles/地理院タイル.xml",
+      "ovital_url": "https://cyberjapandata.gsi.go.jp/xyz/blank/{$z}/{$x}/{$y}.png"
+    },
+    {
+      "name": "地理院タイル(空中写真:1936年～1942年|東京23区)",
+      "category": "asia-pacific-official",
+      "origin": "discover:github:kobiwa/QGIS_XYZTiles/地理院タイル.xml",
+      "ovital_url": "https://cyberjapandata.gsi.go.jp/xyz/ort_riku10/{$z}/{$x}/{$y}.png"
+    },
+    {
+      "name": "地理院タイル(空中写真:1945～1950年)",
+      "category": "asia-pacific-official",
+      "origin": "discover:github:kobiwa/QGIS_XYZTiles/地理院タイル.xml",
+      "ovital_url": "https://cyberjapandata.gsi.go.jp/xyz/ort_USA10/{$z}/{$x}/{$y}.png"
+    },
+    {
+      "name": "地理院タイル(空中写真:1961～1964年)",
+      "category": "asia-pacific-official",
+      "origin": "discover:github:kobiwa/QGIS_XYZTiles/地理院タイル.xml",
+      "ovital_url": "https://cyberjapandata.gsi.go.jp/xyz/ort_old10/{$z}/{$x}/{$y}.png"
+    },
+    {
+      "name": "地理院タイル(空中写真:1974～1978年)",
+      "category": "asia-pacific-official",
+      "origin": "discover:github:kobiwa/QGIS_XYZTiles/地理院タイル.xml",
+      "ovital_url": "https://cyberjapandata.gsi.go.jp/xyz/gazo1/{$z}/{$x}/{$y}.jpg"
+    },
+    {
+      "name": "地理院タイル(空中写真:1979～1983年)",
+      "category": "asia-pacific-official",
+      "origin": "discover:github:kobiwa/QGIS_XYZTiles/地理院タイル.xml",
+      "ovital_url": "https://cyberjapandata.gsi.go.jp/xyz/gazo2/{$z}/{$x}/{$y}.jpg"
+    },
+    {
+      "name": "地理院タイル(空中写真:1984～1986年)",
+      "category": "asia-pacific-official",
+      "origin": "discover:github:kobiwa/QGIS_XYZTiles/地理院タイル.xml",
+      "ovital_url": "https://cyberjapandata.gsi.go.jp/xyz/gazo3/{$z}/{$x}/{$y}.jpg"
+    },
+    {
+      "name": "地理院タイル(空中写真:1988～1990年)",
+      "category": "asia-pacific-official",
+      "origin": "discover:github:kobiwa/QGIS_XYZTiles/地理院タイル.xml",
+      "ovital_url": "https://cyberjapandata.gsi.go.jp/xyz/gazo4/{$z}/{$x}/{$y}.jpg"
+    },
+    {
+      "name": "地理院タイル(空中写真:電子国土基本図)",
+      "category": "asia-pacific-official",
+      "origin": "discover:github:kobiwa/QGIS_XYZTiles/地理院タイル.xml",
+      "ovital_url": "https://cyberjapandata.gsi.go.jp/xyz/ort/{$z}/{$x}/{$y}.jpg"
+    },
+    {
+      "name": "地理院タイル(色別標高図)",
+      "category": "asia-pacific-official",
+      "origin": "discover:github:kobiwa/QGIS_XYZTiles/地理院タイル.xml",
+      "ovital_url": "https://cyberjapandata.gsi.go.jp/xyz/relief/{$z}/{$x}/{$y}.png"
+    },
+    {
+      "name": "地理院タイル(都市圏活断層図)",
+      "category": "asia-pacific-official",
+      "origin": "discover:github:kobiwa/QGIS_XYZTiles/地理院タイル.xml",
+      "ovital_url": "https://cyberjapandata.gsi.go.jp/xyz/afm/{$z}/{$x}/{$y}.png"
+    }
+  ],
+  "removed": []
+}

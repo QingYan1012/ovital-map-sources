@@ -3,18 +3,23 @@
   "meta": {
     "title": "奥维互动地图最新图源订阅源 (OvitalMap Live Sources)",
     "repo": "QingYan1012/ovital-map-sources",
-    "generated_at": "2026-12-09T03:44:49Z",
+    "generated_at": "2026-12-09T04:12:52Z",
     "generated_date": "2026-12-09",
-    "collected_count": 359,
-    "dedup_removed_count": 52,
-    "unique_count": 307,
-    "live_count": 122,
-    "dead_count": 185,
+    "collected_count": 555,
+    "dedup_removed_count": 182,
+    "unique_count": 373,
+    "live_count": 155,
+    "dead_count": 218,
     "origin_stats": {
       "curated_2026": 49,
+      "previous_live_pool": 122,
       "github:htoooth/Leaflet.ChineseTmsProviders": 12,
       "github:geopandas/xyzservices": 29,
-      "github:soneverdance/ovital": 269
+      "github:soneverdance/ovital": 269,
+      "discover:qgis-china-xyz-gist": 1,
+      "discover:esri-wayback-latest": 3,
+      "discover:osm-wiki-raster-tiles": 52,
+      "discover:github-search": 18
     }
   },
   "ovmap_packs": [
@@ -23,8 +28,8 @@
       "label": "全量测活可用合集",
       "filename": "all-live.ovmap",
       "rel_path": "dist/ovmap/all-live.ovmap",
-      "count": 122,
-      "bytes": 9767,
+      "count": 155,
+      "bytes": 11515,
       "raw_url": "https://raw.githubusercontent.com/QingYan1012/ovital-map-sources/main/dist/ovmap/all-live.ovmap",
       "cdn_url": "https://cdn.jsdelivr.net/gh/QingYan1012/ovital-map-sources@main/dist/ovmap/all-live.ovmap"
     },
@@ -33,8 +38,8 @@
       "label": "精选核心高频图源",
       "filename": "curated-top.ovmap",
       "rel_path": "dist/ovmap/curated-top.ovmap",
-      "count": 48,
-      "bytes": 3854,
+      "count": 51,
+      "bytes": 4020,
       "raw_url": "https://raw.githubusercontent.com/QingYan1012/ovital-map-sources/main/dist/ovmap/curated-top.ovmap",
       "cdn_url": "https://cdn.jsdelivr.net/gh/QingYan1012/ovital-map-sources@main/dist/ovmap/curated-top.ovmap"
     },
@@ -43,8 +48,8 @@
       "label": "国内主流（高德 / 腾讯 / 百度）",
       "filename": "01-china-mainstream.ovmap",
       "rel_path": "dist/ovmap/by-category/01-china-mainstream.ovmap",
-      "count": 9,
-      "bytes": 832,
+      "count": 10,
+      "bytes": 884,
       "raw_url": "https://raw.githubusercontent.com/QingYan1012/ovital-map-sources/main/dist/ovmap/by-category/01-china-mainstream.ovmap",
       "cdn_url": "https://cdn.jsdelivr.net/gh/QingYan1012/ovital-map-sources@main/dist/ovmap/by-category/01-china-mainstream.ovmap"
     },
@@ -53,8 +58,8 @@
       "label": "高清卫星与遥感影像",
       "filename": "02-satellite-imagery.ovmap",
       "rel_path": "dist/ovmap/by-category/02-satellite-imagery.ovmap",
-      "count": 27,
-      "bytes": 2290,
+      "count": 30,
+      "bytes": 2428,
       "raw_url": "https://raw.githubusercontent.com/QingYan1012/ovital-map-sources/main/dist/ovmap/by-category/02-satellite-imagery.ovmap",
       "cdn_url": "https://cdn.jsdelivr.net/gh/QingYan1012/ovital-map-sources@main/dist/ovmap/by-category/02-satellite-imagery.ovmap"
     },
@@ -63,8 +68,8 @@
       "label": "户外地形 / 等高线 / 徒步骑行",
       "filename": "03-outdoor-topo.ovmap",
       "rel_path": "dist/ovmap/by-category/03-outdoor-topo.ovmap",
-      "count": 16,
-      "bytes": 1641,
+      "count": 18,
+      "bytes": 1760,
       "raw_url": "https://raw.githubusercontent.com/QingYan1012/ovital-map-sources/main/dist/ovmap/by-category/03-outdoor-topo.ovmap",
       "cdn_url": "https://cdn.jsdelivr.net/gh/QingYan1012/ovital-map-sources@main/dist/ovmap/by-category/03-outdoor-topo.ovmap"
     },
@@ -73,8 +78,8 @@
       "label": "全球矢量底图 / 暗黑极简",
       "filename": "04-vector-street.ovmap",
       "rel_path": "dist/ovmap/by-category/04-vector-street.ovmap",
-      "count": 16,
-      "bytes": 1611,
+      "count": 28,
+      "bytes": 2379,
       "raw_url": "https://raw.githubusercontent.com/QingYan1012/ovital-map-sources/main/dist/ovmap/by-category/04-vector-street.ovmap",
       "cdn_url": "https://cdn.jsdelivr.net/gh/QingYan1012/ovital-map-sources@main/dist/ovmap/by-category/04-vector-street.ovmap"
     },
@@ -83,8 +88,8 @@
       "label": "透明叠加图层（路网 / 铁路 / 海图 / 境界）",
       "filename": "05-overlays-thematic.ovmap",
       "rel_path": "dist/ovmap/by-category/05-overlays-thematic.ovmap",
-      "count": 26,
-      "bytes": 2007,
+      "count": 27,
+      "bytes": 2068,
       "raw_url": "https://raw.githubusercontent.com/QingYan1012/ovital-map-sources/main/dist/ovmap/by-category/05-overlays-thematic.ovmap",
       "cdn_url": "https://cdn.jsdelivr.net/gh/QingYan1012/ovital-map-sources@main/dist/ovmap/by-category/05-overlays-thematic.ovmap"
     },
@@ -93,8 +98,8 @@
       "label": "港澳台与亚太 / 欧美官方测绘",
       "filename": "06-asia-pacific-official.ovmap",
       "rel_path": "dist/ovmap/by-category/06-asia-pacific-official.ovmap",
-      "count": 13,
-      "bytes": 1235,
+      "count": 27,
+      "bytes": 1967,
       "raw_url": "https://raw.githubusercontent.com/QingYan1012/ovital-map-sources/main/dist/ovmap/by-category/06-asia-pacific-official.ovmap",
       "cdn_url": "https://cdn.jsdelivr.net/gh/QingYan1012/ovital-map-sources@main/dist/ovmap/by-category/06-asia-pacific-official.ovmap"
     },
@@ -104,7 +109,7 @@
       "filename": "07-tianditu-provincial.ovmap",
       "rel_path": "dist/ovmap/by-category/07-tianditu-provincial.ovmap",
       "count": 15,
-      "bytes": 1436,
+      "bytes": 1362,
       "raw_url": "https://raw.githubusercontent.com/QingYan1012/ovital-map-sources/main/dist/ovmap/by-category/07-tianditu-provincial.ovmap",
       "cdn_url": "https://cdn.jsdelivr.net/gh/QingYan1012/ovital-map-sources@main/dist/ovmap/by-category/07-tianditu-provincial.ovmap"
     }
@@ -136,11 +141,11 @@
       "notes": "国内高清卫星影像，GCJ-02 坐标系",
       "health": {
         "alive": true,
-        "latency_ms": 2703,
+        "latency_ms": 3873,
         "http_status": 200,
         "mime": "image/jpeg",
         "tile_bytes": 33753,
-        "verified_at": "2026-12-09T03:43:13Z"
+        "verified_at": "2026-12-09T04:11:05Z"
       }
     },
     {
@@ -169,11 +174,11 @@
       "notes": "国内最新路网与POI，GCJ-02 坐标系",
       "health": {
         "alive": true,
-        "latency_ms": 1071,
+        "latency_ms": 6275,
         "http_status": 200,
         "mime": "image/png",
         "tile_bytes": 19801,
-        "verified_at": "2026-12-09T03:43:13Z"
+        "verified_at": "2026-12-09T04:11:05Z"
       }
     },
     {
@@ -202,11 +207,11 @@
       "notes": "高德标准矢量底图",
       "health": {
         "alive": true,
-        "latency_ms": 1356,
+        "latency_ms": 10361,
         "http_status": 200,
         "mime": "image/png",
         "tile_bytes": 20103,
-        "verified_at": "2026-12-09T03:43:13Z"
+        "verified_at": "2026-12-09T04:11:05Z"
       }
     },
     {
@@ -235,11 +240,11 @@
       "notes": "腾讯高清卫星影像（GCJ-02 坐标系）",
       "health": {
         "alive": true,
-        "latency_ms": 1466,
+        "latency_ms": 5621,
         "http_status": 200,
         "mime": "image/jpeg",
-        "tile_bytes": 10565,
-        "verified_at": "2026-12-09T03:43:13Z"
+        "tile_bytes": 13394,
+        "verified_at": "2026-12-09T04:11:05Z"
       }
     },
     {
@@ -268,11 +273,11 @@
       "notes": "腾讯标准矢量地图",
       "health": {
         "alive": true,
-        "latency_ms": 9459,
+        "latency_ms": 1833,
         "http_status": 200,
         "mime": "image/jpeg",
-        "tile_bytes": 13643,
-        "verified_at": "2026-12-09T03:43:13Z"
+        "tile_bytes": 21047,
+        "verified_at": "2026-12-09T04:11:05Z"
       }
     },
     {
@@ -301,11 +306,11 @@
       "notes": "腾讯深色主题矢量地图",
       "health": {
         "alive": true,
-        "latency_ms": 9576,
+        "latency_ms": 1817,
         "http_status": 200,
         "mime": "image/jpeg",
-        "tile_bytes": 7451,
-        "verified_at": "2026-12-09T03:43:14Z"
+        "tile_bytes": 13036,
+        "verified_at": "2026-12-09T04:11:05Z"
       }
     },
     {
@@ -334,11 +339,44 @@
       "notes": "",
       "health": {
         "alive": true,
-        "latency_ms": 794,
+        "latency_ms": 5803,
         "http_status": 200,
         "mime": "image/png",
         "tile_bytes": 22833,
-        "verified_at": "2026-12-09T03:43:14Z"
+        "verified_at": "2026-12-09T04:11:05Z"
+      }
+    },
+    {
+      "map_id": 207,
+      "name": "腾讯卫星地图",
+      "group": "腾讯系列",
+      "category": "china-mainstream",
+      "region": "global",
+      "scheme": "http",
+      "host": "p{$serverpart}.map.gtimg.com",
+      "port": 80,
+      "url_path": "/sateTiles/{$z}/{$x/16}/{$y/16}/{$x}_{$y}.jpg",
+      "ovital_url": "http://p{$serverpart}.map.gtimg.com/sateTiles/{$z}/{$x/16}/{$y/16}/{$x}_{$y}.jpg",
+      "xyz_url": "http://p0.map.gtimg.com/sateTiles/{z}/{$x/16}/{$y/16}/{x}_{y}.jpg",
+      "serverpart": "0-3",
+      "projection": "GCJ-02 (火星墨卡托)",
+      "projection_code": 1,
+      "format": "jpg",
+      "tile_size": 256,
+      "min_zoom": 1,
+      "max_zoom": 18,
+      "is_satellite": true,
+      "is_overlay": false,
+      "requires_key": false,
+      "origin": "github:soneverdance/ovital/腾讯地图5种.ovmap",
+      "notes": "",
+      "health": {
+        "alive": true,
+        "latency_ms": 5257,
+        "http_status": 200,
+        "mime": "image/jpeg",
+        "tile_bytes": 671,
+        "verified_at": "2026-12-09T04:11:05Z"
       }
     },
     {
@@ -367,11 +405,11 @@
       "notes": "",
       "health": {
         "alive": true,
-        "latency_ms": 387,
+        "latency_ms": 483,
         "http_status": 200,
         "mime": "image/jpeg",
         "tile_bytes": 1714,
-        "verified_at": "2026-12-09T03:43:14Z"
+        "verified_at": "2026-12-09T04:11:05Z"
       }
     },
     {
@@ -400,15 +438,15 @@
       "notes": "",
       "health": {
         "alive": true,
-        "latency_ms": 2428,
+        "latency_ms": 3471,
         "http_status": 200,
         "mime": "image/png",
         "tile_bytes": 24212,
-        "verified_at": "2026-12-09T03:43:14Z"
+        "verified_at": "2026-12-09T04:11:05Z"
       }
     },
     {
-      "map_id": 207,
+      "map_id": 208,
       "name": "Google 卫星影像（无偏移 WGS84）",
       "group": "高清卫星",
       "category": "satellite-imagery",
@@ -433,15 +471,15 @@
       "notes": "全球高清谷歌卫星影像（纯影像，WGS84 无偏移）",
       "health": {
         "alive": true,
-        "latency_ms": 1300,
+        "latency_ms": 1292,
         "http_status": 200,
         "mime": "image/jpeg",
         "tile_bytes": 20434,
-        "verified_at": "2026-12-09T03:43:14Z"
+        "verified_at": "2026-12-09T04:11:05Z"
       }
     },
     {
-      "map_id": 208,
+      "map_id": 210,
       "name": "Google 卫星混合图（中文标注）",
       "group": "高清卫星",
       "category": "satellite-imagery",
@@ -466,15 +504,15 @@
       "notes": "谷歌卫星影像 + 中文路网标注",
       "health": {
         "alive": true,
-        "latency_ms": 1422,
+        "latency_ms": 1372,
         "http_status": 200,
         "mime": "image/jpeg",
         "tile_bytes": 28781,
-        "verified_at": "2026-12-09T03:43:14Z"
+        "verified_at": "2026-12-09T04:11:05Z"
       }
     },
     {
-      "map_id": 210,
+      "map_id": 211,
       "name": "Google 卫星影像（火星坐标 GCJ-02）",
       "group": "高清卫星",
       "category": "satellite-imagery",
@@ -499,15 +537,15 @@
       "notes": "带 gl=cn 参数，与国内 GCJ-02 路网精准对齐",
       "health": {
         "alive": true,
-        "latency_ms": 1454,
+        "latency_ms": 1176,
         "http_status": 200,
         "mime": "image/jpeg",
         "tile_bytes": 20434,
-        "verified_at": "2026-12-09T03:43:14Z"
+        "verified_at": "2026-12-09T04:11:05Z"
       }
     },
     {
-      "map_id": 211,
+      "map_id": 212,
       "name": "Esri ArcGIS 全球高清卫星影像",
       "group": "高清卫星",
       "category": "satellite-imagery",
@@ -532,15 +570,15 @@
       "notes": "Esri 官方全球无缝高清卫星影像，国内直连稳定",
       "health": {
         "alive": true,
-        "latency_ms": 1275,
+        "latency_ms": 1240,
         "http_status": 200,
         "mime": "image/jpeg",
         "tile_bytes": 25173,
-        "verified_at": "2026-12-09T03:43:14Z"
+        "verified_at": "2026-12-09T04:11:05Z"
       }
     },
     {
-      "map_id": 212,
+      "map_id": 213,
       "name": "Esri ArcGIS Clarity 超清卫星影像",
       "group": "高清卫星",
       "category": "satellite-imagery",
@@ -565,15 +603,15 @@
       "notes": "Esri 优先清晰度历史高质量存档影像",
       "health": {
         "alive": true,
-        "latency_ms": 1267,
+        "latency_ms": 1433,
         "http_status": 200,
         "mime": "image/jpeg",
         "tile_bytes": 27473,
-        "verified_at": "2026-12-09T03:43:14Z"
+        "verified_at": "2026-12-09T04:11:05Z"
       }
     },
     {
-      "map_id": 213,
+      "map_id": 214,
       "name": "Bing 必应高清卫星影像",
       "group": "高清卫星",
       "category": "satellite-imagery",
@@ -598,15 +636,15 @@
       "notes": "微软必应全球卫星影像（QuadKey 四叉树协议）",
       "health": {
         "alive": true,
-        "latency_ms": 1581,
+        "latency_ms": 1563,
         "http_status": 200,
         "mime": "image/jpeg",
         "tile_bytes": 33106,
-        "verified_at": "2026-12-09T03:43:14Z"
+        "verified_at": "2026-12-09T04:11:05Z"
       }
     },
     {
-      "map_id": 214,
+      "map_id": 215,
       "name": "Bing 必应卫星混合图（中文标注）",
       "group": "高清卫星",
       "category": "satellite-imagery",
@@ -631,15 +669,15 @@
       "notes": "微软必应卫星影像 + 中文标注",
       "health": {
         "alive": true,
-        "latency_ms": 1479,
+        "latency_ms": 1554,
         "http_status": 200,
         "mime": "image/jpeg",
         "tile_bytes": 26195,
-        "verified_at": "2026-12-09T03:43:14Z"
+        "verified_at": "2026-12-09T04:11:05Z"
       }
     },
     {
-      "map_id": 215,
+      "map_id": 216,
       "name": "EOX Sentinel-2 无云卫星影像 (2024)",
       "group": "高清卫星",
       "category": "satellite-imagery",
@@ -664,15 +702,15 @@
       "notes": "欧空局哨兵二号全球年度无云遥感影像",
       "health": {
         "alive": true,
-        "latency_ms": 1823,
+        "latency_ms": 2073,
         "http_status": 200,
         "mime": "image/jpeg",
         "tile_bytes": 26709,
-        "verified_at": "2026-12-09T03:43:14Z"
+        "verified_at": "2026-12-09T04:11:05Z"
       }
     },
     {
-      "map_id": 216,
+      "map_id": 217,
       "name": "USGS 美国国家高清卫星影像",
       "group": "高清卫星",
       "category": "satellite-imagery",
@@ -697,11 +735,110 @@
       "notes": "美国地质调查局免费高清航拍影像",
       "health": {
         "alive": true,
-        "latency_ms": 1411,
+        "latency_ms": 1389,
         "http_status": 200,
         "mime": "image/jpeg",
         "tile_bytes": 25025,
-        "verified_at": "2026-12-09T03:43:14Z"
+        "verified_at": "2026-12-09T04:11:06Z"
+      }
+    },
+    {
+      "map_id": 218,
+      "name": "Esri Wayback 最新卫星影像 (2026-11-18)",
+      "group": "高清卫星",
+      "category": "satellite-imagery",
+      "region": "global",
+      "scheme": "https",
+      "host": "wayback.maptiles.arcgis.com",
+      "port": 443,
+      "url_path": "/arcgis/rest/services/World_Imagery/WMTS/1.0.0/default028mm/MapServer/tile/3692/{$z}/{$y}/{$x}",
+      "ovital_url": "https://wayback.maptiles.arcgis.com/arcgis/rest/services/World_Imagery/WMTS/1.0.0/default028mm/MapServer/tile/3692/{$z}/{$y}/{$x}",
+      "xyz_url": "https://wayback.maptiles.arcgis.com/arcgis/rest/services/World_Imagery/WMTS/1.0.0/default028mm/MapServer/tile/3692/{z}/{y}/{x}",
+      "serverpart": "",
+      "projection": "WGS84 (WebMercator)",
+      "projection_code": 0,
+      "format": "png",
+      "tile_size": 256,
+      "min_zoom": 1,
+      "max_zoom": 19,
+      "is_satellite": true,
+      "is_overlay": false,
+      "requires_key": false,
+      "origin": "discover:esri-wayback",
+      "notes": "Esri 官方自动发现最新 Wayback 存档影像（发布日期 2026-11-18）",
+      "health": {
+        "alive": true,
+        "latency_ms": 2530,
+        "http_status": 200,
+        "mime": "image/jpeg",
+        "tile_bytes": 25173,
+        "verified_at": "2026-12-09T04:11:06Z"
+      }
+    },
+    {
+      "map_id": 219,
+      "name": "Esri Wayback 最新卫星影像 (2026-10-29)",
+      "group": "高清卫星",
+      "category": "satellite-imagery",
+      "region": "global",
+      "scheme": "https",
+      "host": "wayback.maptiles.arcgis.com",
+      "port": 443,
+      "url_path": "/arcgis/rest/services/World_Imagery/WMTS/1.0.0/default028mm/MapServer/tile/43291/{$z}/{$y}/{$x}",
+      "ovital_url": "https://wayback.maptiles.arcgis.com/arcgis/rest/services/World_Imagery/WMTS/1.0.0/default028mm/MapServer/tile/43291/{$z}/{$y}/{$x}",
+      "xyz_url": "https://wayback.maptiles.arcgis.com/arcgis/rest/services/World_Imagery/WMTS/1.0.0/default028mm/MapServer/tile/43291/{z}/{y}/{x}",
+      "serverpart": "",
+      "projection": "WGS84 (WebMercator)",
+      "projection_code": 0,
+      "format": "png",
+      "tile_size": 256,
+      "min_zoom": 1,
+      "max_zoom": 19,
+      "is_satellite": true,
+      "is_overlay": false,
+      "requires_key": false,
+      "origin": "discover:esri-wayback",
+      "notes": "Esri 官方自动发现最新 Wayback 存档影像（发布日期 2026-10-29）",
+      "health": {
+        "alive": true,
+        "latency_ms": 2469,
+        "http_status": 200,
+        "mime": "image/jpeg",
+        "tile_bytes": 25173,
+        "verified_at": "2026-12-09T04:11:06Z"
+      }
+    },
+    {
+      "map_id": 220,
+      "name": "Esri Wayback 最新卫星影像 (2026-09-24)",
+      "group": "高清卫星",
+      "category": "satellite-imagery",
+      "region": "global",
+      "scheme": "https",
+      "host": "wayback.maptiles.arcgis.com",
+      "port": 443,
+      "url_path": "/arcgis/rest/services/World_Imagery/WMTS/1.0.0/default028mm/MapServer/tile/63116/{$z}/{$y}/{$x}",
+      "ovital_url": "https://wayback.maptiles.arcgis.com/arcgis/rest/services/World_Imagery/WMTS/1.0.0/default028mm/MapServer/tile/63116/{$z}/{$y}/{$x}",
+      "xyz_url": "https://wayback.maptiles.arcgis.com/arcgis/rest/services/World_Imagery/WMTS/1.0.0/default028mm/MapServer/tile/63116/{z}/{y}/{x}",
+      "serverpart": "",
+      "projection": "WGS84 (WebMercator)",
+      "projection_code": 0,
+      "format": "png",
+      "tile_size": 256,
+      "min_zoom": 1,
+      "max_zoom": 19,
+      "is_satellite": true,
+      "is_overlay": false,
+      "requires_key": false,
+      "origin": "discover:esri-wayback",
+      "notes": "Esri 官方自动发现最新 Wayback 存档影像（发布日期 2026-09-24）",
+      "health": {
+        "alive": true,
+        "latency_ms": 2323,
+        "http_status": 200,
+        "mime": "image/jpeg",
+        "tile_bytes": 25173,
+        "verified_at": "2026-12-09T04:11:06Z"
       }
     },
     {
@@ -730,11 +867,11 @@
       "notes": "",
       "health": {
         "alive": true,
-        "latency_ms": 3021,
+        "latency_ms": 2440,
         "http_status": 200,
         "mime": "image/jpeg",
         "tile_bytes": 27473,
-        "verified_at": "2026-12-09T03:43:14Z"
+        "verified_at": "2026-12-09T04:11:06Z"
       }
     },
     {
@@ -763,15 +900,15 @@
       "notes": "",
       "health": {
         "alive": true,
-        "latency_ms": 1249,
+        "latency_ms": 1058,
         "http_status": 200,
         "mime": "image/jpeg",
         "tile_bytes": 19254,
-        "verified_at": "2026-12-09T03:43:14Z"
+        "verified_at": "2026-12-09T04:11:06Z"
       }
     },
     {
-      "map_id": 217,
+      "map_id": 221,
       "name": "Bing卫星中文地名混合图（路网偏）",
       "group": "Bing系列",
       "category": "satellite-imagery",
@@ -796,11 +933,11 @@
       "notes": "",
       "health": {
         "alive": true,
-        "latency_ms": 1391,
+        "latency_ms": 1142,
         "http_status": 200,
         "mime": "image/jpeg",
         "tile_bytes": 25232,
-        "verified_at": "2026-12-09T03:43:14Z"
+        "verified_at": "2026-12-09T04:11:06Z"
       }
     },
     {
@@ -829,11 +966,11 @@
       "notes": "",
       "health": {
         "alive": true,
-        "latency_ms": 1626,
+        "latency_ms": 1187,
         "http_status": 200,
         "mime": "image/jpeg",
         "tile_bytes": 33106,
-        "verified_at": "2026-12-09T03:43:14Z"
+        "verified_at": "2026-12-09T04:11:06Z"
       }
     },
     {
@@ -862,15 +999,15 @@
       "notes": "",
       "health": {
         "alive": true,
-        "latency_ms": 1374,
+        "latency_ms": 1139,
         "http_status": 200,
         "mime": "image/jpeg",
         "tile_bytes": 25290,
-        "verified_at": "2026-12-09T03:43:14Z"
+        "verified_at": "2026-12-09T04:11:06Z"
       }
     },
     {
-      "map_id": 218,
+      "map_id": 222,
       "name": "BING卫星路网英文地名混合图（路网偏）",
       "group": "Bing系列",
       "category": "satellite-imagery",
@@ -895,15 +1032,15 @@
       "notes": "",
       "health": {
         "alive": true,
-        "latency_ms": 1513,
+        "latency_ms": 1132,
         "http_status": 200,
         "mime": "image/jpeg",
         "tile_bytes": 26715,
-        "verified_at": "2026-12-09T03:43:14Z"
+        "verified_at": "2026-12-09T04:11:06Z"
       }
     },
     {
-      "map_id": 219,
+      "map_id": 223,
       "name": "Esri.AntarcticImagery",
       "group": "Esri",
       "category": "satellite-imagery",
@@ -928,15 +1065,15 @@
       "notes": "",
       "health": {
         "alive": true,
-        "latency_ms": 2334,
+        "latency_ms": 1771,
         "http_status": 200,
         "mime": "image/jpeg",
         "tile_bytes": 2521,
-        "verified_at": "2026-12-09T03:43:14Z"
+        "verified_at": "2026-12-09T04:11:07Z"
       }
     },
     {
-      "map_id": 220,
+      "map_id": 225,
       "name": "Esri.ArcticImagery",
       "group": "Esri",
       "category": "satellite-imagery",
@@ -961,15 +1098,15 @@
       "notes": "",
       "health": {
         "alive": true,
-        "latency_ms": 2703,
+        "latency_ms": 1791,
         "http_status": 200,
         "mime": "image/jpeg",
         "tile_bytes": 2419,
-        "verified_at": "2026-12-09T03:43:14Z"
+        "verified_at": "2026-12-09T04:11:07Z"
       }
     },
     {
-      "map_id": 221,
+      "map_id": 226,
       "name": "Google_TMS_11",
       "group": "Google",
       "category": "satellite-imagery",
@@ -994,15 +1131,15 @@
       "notes": "",
       "health": {
         "alive": true,
-        "latency_ms": 2860,
+        "latency_ms": 2322,
         "http_status": 200,
         "mime": "image/jpeg",
         "tile_bytes": 20434,
-        "verified_at": "2026-12-09T03:43:14Z"
+        "verified_at": "2026-12-09T04:11:07Z"
       }
     },
     {
-      "map_id": 222,
+      "map_id": 227,
       "name": "Google_TMS_12",
       "group": "Google",
       "category": "satellite-imagery",
@@ -1027,15 +1164,15 @@
       "notes": "",
       "health": {
         "alive": true,
-        "latency_ms": 2978,
+        "latency_ms": 2366,
         "http_status": 200,
         "mime": "image/jpeg",
         "tile_bytes": 29906,
-        "verified_at": "2026-12-09T03:43:14Z"
+        "verified_at": "2026-12-09T04:11:07Z"
       }
     },
     {
-      "map_id": 223,
+      "map_id": 228,
       "name": "NASAGIBS.BlueMarble",
       "group": "NASAGIBS",
       "category": "satellite-imagery",
@@ -1060,15 +1197,15 @@
       "notes": "",
       "health": {
         "alive": true,
-        "latency_ms": 1492,
+        "latency_ms": 1158,
         "http_status": 200,
         "mime": "image/jpeg",
         "tile_bytes": 12257,
-        "verified_at": "2026-12-09T03:43:15Z"
+        "verified_at": "2026-12-09T04:11:08Z"
       }
     },
     {
-      "map_id": 225,
+      "map_id": 229,
       "name": "NASAGIBS.MEaSUREsIceVelocity3031",
       "group": "NASAGIBS",
       "category": "satellite-imagery",
@@ -1093,15 +1230,15 @@
       "notes": "",
       "health": {
         "alive": true,
-        "latency_ms": 1085,
+        "latency_ms": 1174,
         "http_status": 200,
         "mime": "image/png",
         "tile_bytes": 1382,
-        "verified_at": "2026-12-09T03:43:15Z"
+        "verified_at": "2026-12-09T04:11:08Z"
       }
     },
     {
-      "map_id": 226,
+      "map_id": 230,
       "name": "NASAGIBS.MEaSUREsIceVelocity3413",
       "group": "NASAGIBS",
       "category": "satellite-imagery",
@@ -1126,15 +1263,15 @@
       "notes": "",
       "health": {
         "alive": true,
-        "latency_ms": 1183,
+        "latency_ms": 1169,
         "http_status": 200,
         "mime": "image/png",
         "tile_bytes": 1966,
-        "verified_at": "2026-12-09T03:43:15Z"
+        "verified_at": "2026-12-09T04:11:08Z"
       }
     },
     {
-      "map_id": 227,
+      "map_id": 231,
       "name": "NASAGIBS.ModisAquaBands721CR",
       "group": "NASAGIBS",
       "category": "satellite-imagery",
@@ -1159,15 +1296,15 @@
       "notes": "",
       "health": {
         "alive": true,
-        "latency_ms": 1130,
+        "latency_ms": 1094,
         "http_status": 200,
         "mime": "image/jpeg",
         "tile_bytes": 1665,
-        "verified_at": "2026-12-09T03:43:15Z"
+        "verified_at": "2026-12-09T04:11:08Z"
       }
     },
     {
-      "map_id": 228,
+      "map_id": 232,
       "name": "NASAGIBS.ModisAquaTrueColorCR",
       "group": "NASAGIBS",
       "category": "satellite-imagery",
@@ -1192,15 +1329,15 @@
       "notes": "",
       "health": {
         "alive": true,
-        "latency_ms": 1667,
+        "latency_ms": 1092,
         "http_status": 200,
         "mime": "image/jpeg",
         "tile_bytes": 1665,
-        "verified_at": "2026-12-09T03:43:15Z"
+        "verified_at": "2026-12-09T04:11:08Z"
       }
     },
     {
-      "map_id": 229,
+      "map_id": 233,
       "name": "NASAGIBS.ModisTerraBands721CR",
       "group": "NASAGIBS",
       "category": "satellite-imagery",
@@ -1225,15 +1362,15 @@
       "notes": "",
       "health": {
         "alive": true,
-        "latency_ms": 1634,
+        "latency_ms": 1083,
         "http_status": 200,
         "mime": "image/jpeg",
         "tile_bytes": 1665,
-        "verified_at": "2026-12-09T03:43:15Z"
+        "verified_at": "2026-12-09T04:11:08Z"
       }
     },
     {
-      "map_id": 230,
+      "map_id": 234,
       "name": "NASAGIBS.ViirsTrueColorCR",
       "group": "NASAGIBS",
       "category": "satellite-imagery",
@@ -1258,11 +1395,11 @@
       "notes": "",
       "health": {
         "alive": true,
-        "latency_ms": 1328,
+        "latency_ms": 1402,
         "http_status": 200,
         "mime": "image/jpeg",
         "tile_bytes": 9966,
-        "verified_at": "2026-12-09T03:43:16Z"
+        "verified_at": "2026-12-09T04:11:08Z"
       }
     },
     {
@@ -1291,15 +1428,15 @@
       "notes": "",
       "health": {
         "alive": true,
-        "latency_ms": 3418,
+        "latency_ms": 5698,
         "http_status": 200,
         "mime": "image/jpeg",
         "tile_bytes": 19945,
-        "verified_at": "2026-12-09T03:43:16Z"
+        "verified_at": "2026-12-09T04:11:09Z"
       }
     },
     {
-      "map_id": 231,
+      "map_id": 235,
       "name": "腾讯地形晕渲地图",
       "group": "户外地形",
       "category": "outdoor-topo",
@@ -1324,15 +1461,15 @@
       "notes": "腾讯地形渲染底图",
       "health": {
         "alive": true,
-        "latency_ms": 255,
+        "latency_ms": 303,
         "http_status": 200,
         "mime": "image/jpeg",
         "tile_bytes": 4569,
-        "verified_at": "2026-12-09T03:43:16Z"
+        "verified_at": "2026-12-09T04:11:09Z"
       }
     },
     {
-      "map_id": 232,
+      "map_id": 236,
       "name": "Google 地形等高线图（中文）",
       "group": "户外地形",
       "category": "outdoor-topo",
@@ -1357,15 +1494,15 @@
       "notes": "谷歌地形图含山体阴影与等高线",
       "health": {
         "alive": true,
-        "latency_ms": 1714,
+        "latency_ms": 1167,
         "http_status": 200,
         "mime": "image/jpeg",
         "tile_bytes": 24045,
-        "verified_at": "2026-12-09T03:43:16Z"
+        "verified_at": "2026-12-09T04:11:09Z"
       }
     },
     {
-      "map_id": 233,
+      "map_id": 238,
       "name": "OpenTopoMap 户外等高线地形图",
       "group": "户外地形",
       "category": "outdoor-topo",
@@ -1390,15 +1527,15 @@
       "notes": "经典户外徒步等高线与地貌地形图",
       "health": {
         "alive": true,
-        "latency_ms": 2077,
+        "latency_ms": 1834,
         "http_status": 200,
         "mime": "image/png",
         "tile_bytes": 45521,
-        "verified_at": "2026-12-09T03:43:16Z"
+        "verified_at": "2026-12-09T04:11:09Z"
       }
     },
     {
-      "map_id": 234,
+      "map_id": 239,
       "name": "CyclOSM 户外骑行与等高线图",
       "group": "户外地形",
       "category": "outdoor-topo",
@@ -1423,15 +1560,15 @@
       "notes": "面向骑行/徒步的高清开源地图，含坡度与小径",
       "health": {
         "alive": true,
-        "latency_ms": 2048,
+        "latency_ms": 1774,
         "http_status": 200,
         "mime": "image/png",
         "tile_bytes": 49315,
-        "verified_at": "2026-12-09T03:43:16Z"
+        "verified_at": "2026-12-09T04:11:09Z"
       }
     },
     {
-      "map_id": 235,
+      "map_id": 240,
       "name": "Esri World Topo 全球地形图",
       "group": "户外地形",
       "category": "outdoor-topo",
@@ -1456,15 +1593,15 @@
       "notes": "Esri 全球综合地形与地名图",
       "health": {
         "alive": true,
-        "latency_ms": 1611,
+        "latency_ms": 1165,
         "http_status": 200,
         "mime": "image/jpeg",
         "tile_bytes": 19355,
-        "verified_at": "2026-12-09T03:43:16Z"
+        "verified_at": "2026-12-09T04:11:09Z"
       }
     },
     {
-      "map_id": 236,
+      "map_id": 241,
       "name": "Esri NatGeo 国家地理经典地图",
       "group": "户外地形",
       "category": "outdoor-topo",
@@ -1489,15 +1626,15 @@
       "notes": "美国国家地理学会风格制图",
       "health": {
         "alive": true,
-        "latency_ms": 1156,
+        "latency_ms": 1163,
         "http_status": 200,
         "mime": "image/jpeg",
         "tile_bytes": 26018,
-        "verified_at": "2026-12-09T03:43:17Z"
+        "verified_at": "2026-12-09T04:11:09Z"
       }
     },
     {
-      "map_id": 238,
+      "map_id": 242,
       "name": "Esri 全球山体阴影（Hillshade）",
       "group": "户外地形",
       "category": "outdoor-topo",
@@ -1522,15 +1659,15 @@
       "notes": "高精度全球地形阴影渲染",
       "health": {
         "alive": true,
-        "latency_ms": 1024,
+        "latency_ms": 1031,
         "http_status": 200,
         "mime": "image/jpeg",
         "tile_bytes": 3752,
-        "verified_at": "2026-12-09T03:43:17Z"
+        "verified_at": "2026-12-09T04:11:10Z"
       }
     },
     {
-      "map_id": 239,
+      "map_id": 243,
       "name": "USGS 美国国家地形等高线图",
       "group": "户外地形",
       "category": "outdoor-topo",
@@ -1555,11 +1692,77 @@
       "notes": "美国地质调查局官方地形等高线图",
       "health": {
         "alive": true,
-        "latency_ms": 1679,
+        "latency_ms": 1306,
         "http_status": 200,
         "mime": "image/jpeg",
         "tile_bytes": 43463,
-        "verified_at": "2026-12-09T03:43:17Z"
+        "verified_at": "2026-12-09T04:11:10Z"
+      }
+    },
+    {
+      "map_id": 244,
+      "name": "api.thunderforest.com / cycle",
+      "group": "自动发现·API",
+      "category": "outdoor-topo",
+      "region": "global",
+      "scheme": "https",
+      "host": "api.thunderforest.com",
+      "port": 443,
+      "url_path": "/cycle/{$z}/{$x}/{$y}.png",
+      "ovital_url": "https://api.thunderforest.com/cycle/{$z}/{$x}/{$y}.png",
+      "xyz_url": "https://api.thunderforest.com/cycle/{z}/{x}/{y}.png",
+      "serverpart": "",
+      "projection": "WGS84 (WebMercator)",
+      "projection_code": 0,
+      "format": "png",
+      "tile_size": 256,
+      "min_zoom": 1,
+      "max_zoom": 18,
+      "is_satellite": false,
+      "is_overlay": false,
+      "requires_key": false,
+      "origin": "discover:osm-wiki",
+      "notes": "",
+      "health": {
+        "alive": true,
+        "latency_ms": 1993,
+        "http_status": 200,
+        "mime": "image/png",
+        "tile_bytes": 38864,
+        "verified_at": "2026-12-09T04:11:10Z"
+      }
+    },
+    {
+      "map_id": 245,
+      "name": "api.thunderforest.com / outdoors",
+      "group": "自动发现·API",
+      "category": "outdoor-topo",
+      "region": "global",
+      "scheme": "https",
+      "host": "api.thunderforest.com",
+      "port": 443,
+      "url_path": "/outdoors/{$z}/{$x}/{$y}.png",
+      "ovital_url": "https://api.thunderforest.com/outdoors/{$z}/{$x}/{$y}.png",
+      "xyz_url": "https://api.thunderforest.com/outdoors/{z}/{x}/{y}.png",
+      "serverpart": "",
+      "projection": "WGS84 (WebMercator)",
+      "projection_code": 0,
+      "format": "png",
+      "tile_size": 256,
+      "min_zoom": 1,
+      "max_zoom": 18,
+      "is_satellite": false,
+      "is_overlay": false,
+      "requires_key": false,
+      "origin": "discover:osm-wiki",
+      "notes": "",
+      "health": {
+        "alive": true,
+        "latency_ms": 1929,
+        "http_status": 200,
+        "mime": "image/png",
+        "tile_bytes": 39527,
+        "verified_at": "2026-12-09T04:11:10Z"
       }
     },
     {
@@ -1588,11 +1791,11 @@
       "notes": "",
       "health": {
         "alive": true,
-        "latency_ms": 2208,
+        "latency_ms": 1881,
         "http_status": 200,
         "mime": "image/jpeg",
         "tile_bytes": 17438,
-        "verified_at": "2026-12-09T03:43:17Z"
+        "verified_at": "2026-12-09T04:11:11Z"
       }
     },
     {
@@ -1621,11 +1824,11 @@
       "notes": "",
       "health": {
         "alive": true,
-        "latency_ms": 2140,
+        "latency_ms": 1817,
         "http_status": 200,
         "mime": "image/jpeg",
         "tile_bytes": 5259,
-        "verified_at": "2026-12-09T03:43:17Z"
+        "verified_at": "2026-12-09T04:11:11Z"
       }
     },
     {
@@ -1654,15 +1857,15 @@
       "notes": "",
       "health": {
         "alive": true,
-        "latency_ms": 2438,
+        "latency_ms": 1811,
         "http_status": 200,
         "mime": "image/jpeg",
         "tile_bytes": 2521,
-        "verified_at": "2026-12-09T03:43:18Z"
+        "verified_at": "2026-12-09T04:11:11Z"
       }
     },
     {
-      "map_id": 240,
+      "map_id": 246,
       "name": "Bing地形图",
       "group": "Bing系列",
       "category": "outdoor-topo",
@@ -1687,15 +1890,15 @@
       "notes": "",
       "health": {
         "alive": true,
-        "latency_ms": 1098,
+        "latency_ms": 1127,
         "http_status": 200,
         "mime": "image/webp",
         "tile_bytes": 19710,
-        "verified_at": "2026-12-09T03:43:18Z"
+        "verified_at": "2026-12-09T04:11:11Z"
       }
     },
     {
-      "map_id": 241,
+      "map_id": 247,
       "name": "NASAGIBS.ASTER_GDEM_Greyscale_Shaded_Relief",
       "group": "NASAGIBS",
       "category": "outdoor-topo",
@@ -1720,15 +1923,15 @@
       "notes": "",
       "health": {
         "alive": true,
-        "latency_ms": 1634,
+        "latency_ms": 1617,
         "http_status": 200,
         "mime": "image/jpeg",
         "tile_bytes": 15739,
-        "verified_at": "2026-12-09T03:43:18Z"
+        "verified_at": "2026-12-09T04:11:11Z"
       }
     },
     {
-      "map_id": 242,
+      "map_id": 248,
       "name": "UN.ClearMap",
       "group": "UN",
       "category": "outdoor-topo",
@@ -1753,11 +1956,11 @@
       "notes": "",
       "health": {
         "alive": true,
-        "latency_ms": 2406,
+        "latency_ms": 2526,
         "http_status": 200,
         "mime": "image/png",
         "tile_bytes": 192,
-        "verified_at": "2026-12-09T03:43:18Z"
+        "verified_at": "2026-12-09T04:11:11Z"
       }
     },
     {
@@ -1786,15 +1989,15 @@
       "notes": "",
       "health": {
         "alive": true,
-        "latency_ms": 514,
+        "latency_ms": 574,
         "http_status": 200,
         "mime": "image/png",
         "tile_bytes": 84839,
-        "verified_at": "2026-12-09T03:43:18Z"
+        "verified_at": "2026-12-09T04:11:11Z"
       }
     },
     {
-      "map_id": 243,
+      "map_id": 249,
       "name": "腾讯地形图",
       "group": "腾讯系列",
       "category": "outdoor-topo",
@@ -1819,15 +2022,15 @@
       "notes": "",
       "health": {
         "alive": true,
-        "latency_ms": 125,
+        "latency_ms": 160,
         "http_status": 200,
         "mime": "image/jpeg",
         "tile_bytes": 1653,
-        "verified_at": "2026-12-09T03:43:19Z"
+        "verified_at": "2026-12-09T04:11:11Z"
       }
     },
     {
-      "map_id": 244,
+      "map_id": 250,
       "name": "Google 电子路网地图（中文）",
       "group": "全球矢量",
       "category": "vector-street",
@@ -1852,15 +2055,15 @@
       "notes": "谷歌标准矢量街道图",
       "health": {
         "alive": true,
-        "latency_ms": 1287,
+        "latency_ms": 1285,
         "http_status": 200,
         "mime": "image/png",
         "tile_bytes": 27265,
-        "verified_at": "2026-12-09T03:43:19Z"
+        "verified_at": "2026-12-09T04:11:12Z"
       }
     },
     {
-      "map_id": 245,
+      "map_id": 251,
       "name": "Bing 必应矢量街道图（中文）",
       "group": "全球矢量",
       "category": "vector-street",
@@ -1885,15 +2088,15 @@
       "notes": "微软必应标准街道图",
       "health": {
         "alive": true,
-        "latency_ms": 1363,
+        "latency_ms": 1398,
         "http_status": 200,
         "mime": "image/png",
         "tile_bytes": 26913,
-        "verified_at": "2026-12-09T03:43:19Z"
+        "verified_at": "2026-12-09T04:11:12Z"
       }
     },
     {
-      "map_id": 246,
+      "map_id": 252,
       "name": "OpenStreetMap 标准矢量图",
       "group": "全球矢量",
       "category": "vector-street",
@@ -1918,15 +2121,15 @@
       "notes": "全球开源众包标准矢量地图",
       "health": {
         "alive": true,
-        "latency_ms": 1099,
+        "latency_ms": 1140,
         "http_status": 200,
         "mime": "image/png",
         "tile_bytes": 6725,
-        "verified_at": "2026-12-09T03:43:19Z"
+        "verified_at": "2026-12-09T04:11:12Z"
       }
     },
     {
-      "map_id": 247,
+      "map_id": 253,
       "name": "OSM Humanitarian 人道主义高清图",
       "group": "全球矢量",
       "category": "vector-street",
@@ -1951,15 +2154,15 @@
       "notes": "高对比度建筑物与道路样式，适合野外应急",
       "health": {
         "alive": true,
-        "latency_ms": 1745,
+        "latency_ms": 1743,
         "http_status": 200,
         "mime": "image/png",
         "tile_bytes": 43630,
-        "verified_at": "2026-12-09T03:43:19Z"
+        "verified_at": "2026-12-09T04:11:12Z"
       }
     },
     {
-      "map_id": 248,
+      "map_id": 254,
       "name": "CartoDB Voyager 现代彩色底图",
       "group": "全球矢量",
       "category": "vector-street",
@@ -1984,15 +2187,15 @@
       "notes": "美观清爽的全球彩色底图，CDN 极速",
       "health": {
         "alive": true,
-        "latency_ms": 1107,
+        "latency_ms": 1022,
         "http_status": 200,
         "mime": "image/png",
         "tile_bytes": 2049,
-        "verified_at": "2026-12-09T03:43:19Z"
+        "verified_at": "2026-12-09T04:11:12Z"
       }
     },
     {
-      "map_id": 249,
+      "map_id": 255,
       "name": "CartoDB Positron 极简浅灰底图",
       "group": "全球矢量",
       "category": "vector-street",
@@ -2017,15 +2220,15 @@
       "notes": "适合作为轨迹与数据可视化底图",
       "health": {
         "alive": true,
-        "latency_ms": 1061,
+        "latency_ms": 1058,
         "http_status": 200,
         "mime": "image/png",
         "tile_bytes": 2049,
-        "verified_at": "2026-12-09T03:43:19Z"
+        "verified_at": "2026-12-09T04:11:12Z"
       }
     },
     {
-      "map_id": 250,
+      "map_id": 256,
       "name": "CartoDB Dark Matter 极简暗黑底图",
       "group": "全球矢量",
       "category": "vector-street",
@@ -2050,11 +2253,77 @@
       "notes": "夜间护眼及专题数据展示暗黑底图",
       "health": {
         "alive": true,
-        "latency_ms": 1602,
+        "latency_ms": 1033,
         "http_status": 200,
         "mime": "image/png",
         "tile_bytes": 2513,
-        "verified_at": "2026-12-09T03:43:19Z"
+        "verified_at": "2026-12-09T04:11:12Z"
+      }
+    },
+    {
+      "map_id": 257,
+      "name": "api.thunderforest.com / landscape",
+      "group": "自动发现·API",
+      "category": "vector-street",
+      "region": "global",
+      "scheme": "https",
+      "host": "api.thunderforest.com",
+      "port": 443,
+      "url_path": "/landscape/{$z}/{$x}/{$y}.png",
+      "ovital_url": "https://api.thunderforest.com/landscape/{$z}/{$x}/{$y}.png",
+      "xyz_url": "https://api.thunderforest.com/landscape/{z}/{x}/{y}.png",
+      "serverpart": "",
+      "projection": "WGS84 (WebMercator)",
+      "projection_code": 0,
+      "format": "png",
+      "tile_size": 256,
+      "min_zoom": 1,
+      "max_zoom": 18,
+      "is_satellite": false,
+      "is_overlay": false,
+      "requires_key": false,
+      "origin": "discover:osm-wiki",
+      "notes": "",
+      "health": {
+        "alive": true,
+        "latency_ms": 2046,
+        "http_status": 200,
+        "mime": "image/png",
+        "tile_bytes": 41906,
+        "verified_at": "2026-12-09T04:11:13Z"
+      }
+    },
+    {
+      "map_id": 258,
+      "name": "api.thunderforest.com / transport",
+      "group": "自动发现·API",
+      "category": "vector-street",
+      "region": "global",
+      "scheme": "https",
+      "host": "api.thunderforest.com",
+      "port": 443,
+      "url_path": "/transport/{$z}/{$x}/{$y}.png",
+      "ovital_url": "https://api.thunderforest.com/transport/{$z}/{$x}/{$y}.png",
+      "xyz_url": "https://api.thunderforest.com/transport/{z}/{x}/{y}.png",
+      "serverpart": "",
+      "projection": "WGS84 (WebMercator)",
+      "projection_code": 0,
+      "format": "png",
+      "tile_size": 256,
+      "min_zoom": 1,
+      "max_zoom": 18,
+      "is_satellite": false,
+      "is_overlay": false,
+      "requires_key": false,
+      "origin": "discover:osm-wiki",
+      "notes": "",
+      "health": {
+        "alive": true,
+        "latency_ms": 1892,
+        "http_status": 200,
+        "mime": "image/png",
+        "tile_bytes": 36835,
+        "verified_at": "2026-12-09T04:11:13Z"
       }
     },
     {
@@ -2083,11 +2352,11 @@
       "notes": "",
       "health": {
         "alive": true,
-        "latency_ms": 2430,
+        "latency_ms": 2065,
         "http_status": 200,
         "mime": "image/jpeg",
         "tile_bytes": 5509,
-        "verified_at": "2026-12-09T03:43:19Z"
+        "verified_at": "2026-12-09T04:11:13Z"
       }
     },
     {
@@ -2116,11 +2385,11 @@
       "notes": "",
       "health": {
         "alive": true,
-        "latency_ms": 1830,
+        "latency_ms": 1877,
         "http_status": 200,
         "mime": "image/jpeg",
         "tile_bytes": 5609,
-        "verified_at": "2026-12-09T03:43:19Z"
+        "verified_at": "2026-12-09T04:11:13Z"
       }
     },
     {
@@ -2149,11 +2418,11 @@
       "notes": "",
       "health": {
         "alive": true,
-        "latency_ms": 1877,
+        "latency_ms": 1863,
         "http_status": 200,
         "mime": "image/jpeg",
         "tile_bytes": 12947,
-        "verified_at": "2026-12-09T03:43:19Z"
+        "verified_at": "2026-12-09T04:11:14Z"
       }
     },
     {
@@ -2182,15 +2451,15 @@
       "notes": "",
       "health": {
         "alive": true,
-        "latency_ms": 1193,
+        "latency_ms": 1339,
         "http_status": 200,
         "mime": "image/jpeg",
         "tile_bytes": 26467,
-        "verified_at": "2026-12-09T03:43:20Z"
+        "verified_at": "2026-12-09T04:11:14Z"
       }
     },
     {
-      "map_id": 251,
+      "map_id": 259,
       "name": "Bing夜景图",
       "group": "Bing系列",
       "category": "vector-street",
@@ -2215,15 +2484,48 @@
       "notes": "",
       "health": {
         "alive": true,
-        "latency_ms": 1726,
+        "latency_ms": 1177,
         "http_status": 200,
         "mime": "image/png",
         "tile_bytes": 29225,
-        "verified_at": "2026-12-09T03:43:20Z"
+        "verified_at": "2026-12-09T04:11:14Z"
       }
     },
     {
-      "map_id": 252,
+      "map_id": 260,
+      "name": "ecn.t3.tiles.virtualearth.net / tiles",
+      "group": "自动发现·ECN",
+      "category": "vector-street",
+      "region": "global",
+      "scheme": "http",
+      "host": "ecn.t3.tiles.virtualearth.net",
+      "port": 80,
+      "url_path": "/tiles/a{$x}{$y}{$z}{4}.jpeg?g=1",
+      "ovital_url": "http://ecn.t3.tiles.virtualearth.net/tiles/a{$x}{$y}{$z}{4}.jpeg?g=1",
+      "xyz_url": "http://ecn.t3.tiles.virtualearth.net/tiles/a{x}{y}{z}{4}.jpeg?g=1",
+      "serverpart": "",
+      "projection": "WGS84 (WebMercator)",
+      "projection_code": 0,
+      "format": "jpg",
+      "tile_size": 256,
+      "min_zoom": 1,
+      "max_zoom": 18,
+      "is_satellite": false,
+      "is_overlay": false,
+      "requires_key": false,
+      "origin": "discover:qgis-china-xyz-gist",
+      "notes": "",
+      "health": {
+        "alive": true,
+        "latency_ms": 1223,
+        "http_status": 200,
+        "mime": "image/jpeg",
+        "tile_bytes": 33106,
+        "verified_at": "2026-12-09T04:11:14Z"
+      }
+    },
+    {
+      "map_id": 261,
       "name": "Esri.ArcticOceanBase",
       "group": "Esri",
       "category": "vector-street",
@@ -2248,15 +2550,15 @@
       "notes": "",
       "health": {
         "alive": true,
-        "latency_ms": 2419,
+        "latency_ms": 3020,
         "http_status": 200,
         "mime": "image/jpeg",
         "tile_bytes": 14226,
-        "verified_at": "2026-12-09T03:43:20Z"
+        "verified_at": "2026-12-09T04:11:15Z"
       }
     },
     {
-      "map_id": 253,
+      "map_id": 262,
       "name": "Google_TMS_10",
       "group": "Google",
       "category": "vector-street",
@@ -2281,15 +2583,48 @@
       "notes": "",
       "health": {
         "alive": true,
-        "latency_ms": 2894,
+        "latency_ms": 2381,
         "http_status": 200,
         "mime": "image/png",
         "tile_bytes": 29991,
-        "verified_at": "2026-12-09T03:43:20Z"
+        "verified_at": "2026-12-09T04:11:15Z"
       }
     },
     {
-      "map_id": 254,
+      "map_id": 263,
+      "name": "map.atownsend.org.uk / hot",
+      "group": "自动发现·MAP",
+      "category": "vector-street",
+      "region": "global",
+      "scheme": "https",
+      "host": "map.atownsend.org.uk",
+      "port": 443,
+      "url_path": "/hot/{$z}/{$x}/{$y}.png",
+      "ovital_url": "https://map.atownsend.org.uk/hot/{$z}/{$x}/{$y}.png",
+      "xyz_url": "https://map.atownsend.org.uk/hot/{z}/{x}/{y}.png",
+      "serverpart": "",
+      "projection": "WGS84 (WebMercator)",
+      "projection_code": 0,
+      "format": "png",
+      "tile_size": 256,
+      "min_zoom": 1,
+      "max_zoom": 18,
+      "is_satellite": false,
+      "is_overlay": false,
+      "requires_key": false,
+      "origin": "discover:osm-wiki",
+      "notes": "",
+      "health": {
+        "alive": true,
+        "latency_ms": 1438,
+        "http_status": 200,
+        "mime": "image/png",
+        "tile_bytes": 518,
+        "verified_at": "2026-12-09T04:11:15Z"
+      }
+    },
+    {
+      "map_id": 264,
       "name": "OpenStreetMap公共交通地图",
       "group": "OSM系列",
       "category": "vector-street",
@@ -2314,15 +2649,213 @@
       "notes": "",
       "health": {
         "alive": true,
-        "latency_ms": 3378,
+        "latency_ms": 2897,
         "http_status": 200,
         "mime": "image/png",
         "tile_bytes": 43098,
-        "verified_at": "2026-12-09T03:43:20Z"
+        "verified_at": "2026-12-09T04:11:15Z"
       }
     },
     {
-      "map_id": 255,
+      "map_id": 265,
+      "name": "tile.memomaps.de / tilegen",
+      "group": "自动发现·TILE",
+      "category": "vector-street",
+      "region": "global",
+      "scheme": "https",
+      "host": "tile.memomaps.de",
+      "port": 443,
+      "url_path": "/tilegen/{$z}/{$x}/{$y}.png",
+      "ovital_url": "https://tile.memomaps.de/tilegen/{$z}/{$x}/{$y}.png",
+      "xyz_url": "https://tile.memomaps.de/tilegen/{z}/{x}/{y}.png",
+      "serverpart": "",
+      "projection": "WGS84 (WebMercator)",
+      "projection_code": 0,
+      "format": "png",
+      "tile_size": 256,
+      "min_zoom": 1,
+      "max_zoom": 18,
+      "is_satellite": false,
+      "is_overlay": false,
+      "requires_key": false,
+      "origin": "discover:osm-wiki",
+      "notes": "",
+      "health": {
+        "alive": true,
+        "latency_ms": 2035,
+        "http_status": 200,
+        "mime": "image/png",
+        "tile_bytes": 43098,
+        "verified_at": "2026-12-09T04:11:15Z"
+      }
+    },
+    {
+      "map_id": 266,
+      "name": "tile.openstreetmap.be / osmbe",
+      "group": "自动发现·TILE",
+      "category": "vector-street",
+      "region": "global",
+      "scheme": "https",
+      "host": "tile.openstreetmap.be",
+      "port": 443,
+      "url_path": "/osmbe/{$z}/{$x}/{$y}.png",
+      "ovital_url": "https://tile.openstreetmap.be/osmbe/{$z}/{$x}/{$y}.png",
+      "xyz_url": "https://tile.openstreetmap.be/osmbe/{z}/{x}/{y}.png",
+      "serverpart": "",
+      "projection": "WGS84 (WebMercator)",
+      "projection_code": 0,
+      "format": "png",
+      "tile_size": 256,
+      "min_zoom": 1,
+      "max_zoom": 18,
+      "is_satellite": false,
+      "is_overlay": false,
+      "requires_key": false,
+      "origin": "discover:osm-wiki",
+      "notes": "",
+      "health": {
+        "alive": true,
+        "latency_ms": 1764,
+        "http_status": 200,
+        "mime": "image/png",
+        "tile_bytes": 566,
+        "verified_at": "2026-12-09T04:11:15Z"
+      }
+    },
+    {
+      "map_id": 267,
+      "name": "tile.openstreetmap.de / tiles",
+      "group": "自动发现·TILE",
+      "category": "vector-street",
+      "region": "global",
+      "scheme": "https",
+      "host": "tile.openstreetmap.de",
+      "port": 443,
+      "url_path": "/{$z}/{$x}/{$y}.png",
+      "ovital_url": "https://tile.openstreetmap.de/{$z}/{$x}/{$y}.png",
+      "xyz_url": "https://tile.openstreetmap.de/{z}/{x}/{y}.png",
+      "serverpart": "",
+      "projection": "WGS84 (WebMercator)",
+      "projection_code": 0,
+      "format": "png",
+      "tile_size": 256,
+      "min_zoom": 1,
+      "max_zoom": 18,
+      "is_satellite": false,
+      "is_overlay": false,
+      "requires_key": false,
+      "origin": "discover:osm-wiki",
+      "notes": "",
+      "health": {
+        "alive": true,
+        "latency_ms": 2081,
+        "http_status": 200,
+        "mime": "image/png",
+        "tile_bytes": 42755,
+        "verified_at": "2026-12-09T04:11:16Z"
+      }
+    },
+    {
+      "map_id": 268,
+      "name": "tile.openstreetmap.fr / osmfr",
+      "group": "自动发现·TILE",
+      "category": "vector-street",
+      "region": "global",
+      "scheme": "https",
+      "host": "{$serverpart}.tile.openstreetmap.fr",
+      "port": 443,
+      "url_path": "/osmfr/{$z}/{$x}/{$y}.png",
+      "ovital_url": "https://{$serverpart}.tile.openstreetmap.fr/osmfr/{$z}/{$x}/{$y}.png",
+      "xyz_url": "https://a.tile.openstreetmap.fr/osmfr/{z}/{x}/{y}.png",
+      "serverpart": "a-c",
+      "projection": "WGS84 (WebMercator)",
+      "projection_code": 0,
+      "format": "png",
+      "tile_size": 256,
+      "min_zoom": 1,
+      "max_zoom": 18,
+      "is_satellite": false,
+      "is_overlay": false,
+      "requires_key": false,
+      "origin": "discover:osm-wiki",
+      "notes": "",
+      "health": {
+        "alive": true,
+        "latency_ms": 2125,
+        "http_status": 200,
+        "mime": "image/png",
+        "tile_bytes": 40617,
+        "verified_at": "2026-12-09T04:11:16Z"
+      }
+    },
+    {
+      "map_id": 269,
+      "name": "tile.osm.ch / osm-swiss-style",
+      "group": "自动发现·TILE",
+      "category": "vector-street",
+      "region": "global",
+      "scheme": "https",
+      "host": "tile.osm.ch",
+      "port": 443,
+      "url_path": "/osm-swiss-style/{$z}/{$x}/{$y}.png",
+      "ovital_url": "https://tile.osm.ch/osm-swiss-style/{$z}/{$x}/{$y}.png",
+      "xyz_url": "https://tile.osm.ch/osm-swiss-style/{z}/{x}/{y}.png",
+      "serverpart": "",
+      "projection": "WGS84 (WebMercator)",
+      "projection_code": 0,
+      "format": "png",
+      "tile_size": 256,
+      "min_zoom": 1,
+      "max_zoom": 18,
+      "is_satellite": false,
+      "is_overlay": false,
+      "requires_key": false,
+      "origin": "discover:osm-wiki",
+      "notes": "",
+      "health": {
+        "alive": true,
+        "latency_ms": 1853,
+        "http_status": 200,
+        "mime": "image/png",
+        "tile_bytes": 40209,
+        "verified_at": "2026-12-09T04:11:16Z"
+      }
+    },
+    {
+      "map_id": 271,
+      "name": "tile.osm.ch / switzerland",
+      "group": "自动发现·TILE",
+      "category": "vector-street",
+      "region": "global",
+      "scheme": "https",
+      "host": "tile.osm.ch",
+      "port": 443,
+      "url_path": "/switzerland/{$z}/{$x}/{$y}.png",
+      "ovital_url": "https://tile.osm.ch/switzerland/{$z}/{$x}/{$y}.png",
+      "xyz_url": "https://tile.osm.ch/switzerland/{z}/{x}/{y}.png",
+      "serverpart": "",
+      "projection": "WGS84 (WebMercator)",
+      "projection_code": 0,
+      "format": "png",
+      "tile_size": 256,
+      "min_zoom": 1,
+      "max_zoom": 18,
+      "is_satellite": false,
+      "is_overlay": false,
+      "requires_key": false,
+      "origin": "discover:osm-wiki",
+      "notes": "",
+      "health": {
+        "alive": true,
+        "latency_ms": 1871,
+        "http_status": 200,
+        "mime": "image/png",
+        "tile_bytes": 46597,
+        "verified_at": "2026-12-09T04:11:16Z"
+      }
+    },
+    {
+      "map_id": 272,
       "name": "智图GeoQ_TMS_17",
       "group": "智图GeoQ",
       "category": "vector-street",
@@ -2347,15 +2880,81 @@
       "notes": "",
       "health": {
         "alive": true,
-        "latency_ms": 517,
+        "latency_ms": 501,
         "http_status": 200,
         "mime": "image/png",
         "tile_bytes": 6270,
-        "verified_at": "2026-12-09T03:43:21Z"
+        "verified_at": "2026-12-09T04:11:17Z"
       }
     },
     {
-      "map_id": 256,
+      "map_id": 274,
+      "name": "東京図測量原図(農林機構)",
+      "group": "自动发现·BOILEDORANGE73",
+      "category": "vector-street",
+      "region": "global",
+      "scheme": "https",
+      "host": "boiledorange73.sakura.ne.jp",
+      "port": 443,
+      "url_path": "/ws/tile/Tokyo5000-900913/{$z}/{$x}/{$y}.jpg",
+      "ovital_url": "https://boiledorange73.sakura.ne.jp/ws/tile/Tokyo5000-900913/{$z}/{$x}/{$y}.jpg",
+      "xyz_url": "https://boiledorange73.sakura.ne.jp/ws/tile/Tokyo5000-900913/{z}/{x}/{y}.jpg",
+      "serverpart": "",
+      "projection": "WGS84 (WebMercator)",
+      "projection_code": 0,
+      "format": "jpg",
+      "tile_size": 256,
+      "min_zoom": 0,
+      "max_zoom": 17,
+      "is_satellite": false,
+      "is_overlay": false,
+      "requires_key": false,
+      "origin": "discover:github:kobiwa/QGIS_XYZTiles/古地図.xml",
+      "notes": "",
+      "health": {
+        "alive": true,
+        "latency_ms": 2272,
+        "http_status": 200,
+        "mime": "image/jpeg",
+        "tile_bytes": 1225,
+        "verified_at": "2026-12-09T04:11:17Z"
+      }
+    },
+    {
+      "map_id": 275,
+      "name": "迅速測図(農林機構)",
+      "group": "自动发现·BOILEDORANGE73",
+      "category": "vector-street",
+      "region": "global",
+      "scheme": "https",
+      "host": "boiledorange73.sakura.ne.jp",
+      "port": 443,
+      "url_path": "/ws/tile/Kanto_Rapid-900913/{$z}/{$x}/{$y}.jpg",
+      "ovital_url": "https://boiledorange73.sakura.ne.jp/ws/tile/Kanto_Rapid-900913/{$z}/{$x}/{$y}.jpg",
+      "xyz_url": "https://boiledorange73.sakura.ne.jp/ws/tile/Kanto_Rapid-900913/{z}/{x}/{y}.jpg",
+      "serverpart": "",
+      "projection": "WGS84 (WebMercator)",
+      "projection_code": 0,
+      "format": "jpg",
+      "tile_size": 256,
+      "min_zoom": 0,
+      "max_zoom": 17,
+      "is_satellite": false,
+      "is_overlay": false,
+      "requires_key": false,
+      "origin": "discover:github:kobiwa/QGIS_XYZTiles/古地図.xml",
+      "notes": "",
+      "health": {
+        "alive": true,
+        "latency_ms": 2253,
+        "http_status": 200,
+        "mime": "image/jpeg",
+        "tile_bytes": 1225,
+        "verified_at": "2026-12-09T04:11:17Z"
+      }
+    },
+    {
+      "map_id": 276,
       "name": "高德路网标注（透明叠加）",
       "group": "透明叠加",
       "category": "overlays-thematic",
@@ -2380,15 +2979,15 @@
       "notes": "透明路网与中文地名注记，可叠加卫星底图",
       "health": {
         "alive": true,
-        "latency_ms": 9695,
+        "latency_ms": 1953,
         "http_status": 200,
         "mime": "image/png",
-        "tile_bytes": 79551,
-        "verified_at": "2026-12-09T03:43:21Z"
+        "tile_bytes": 82511,
+        "verified_at": "2026-12-09T04:11:17Z"
       }
     },
     {
-      "map_id": 257,
+      "map_id": 277,
       "name": "高德纯路网无文字",
       "group": "透明叠加",
       "category": "overlays-thematic",
@@ -2413,15 +3012,15 @@
       "notes": "纯道路网叠加层（无地名文字）",
       "health": {
         "alive": true,
-        "latency_ms": 1763,
+        "latency_ms": 1904,
         "http_status": 200,
         "mime": "image/png",
         "tile_bytes": 166977,
-        "verified_at": "2026-12-09T03:43:22Z"
+        "verified_at": "2026-12-09T04:11:17Z"
       }
     },
     {
-      "map_id": 258,
+      "map_id": 278,
       "name": "Google 纯路网地名注记（透明叠加）",
       "group": "透明叠加",
       "category": "overlays-thematic",
@@ -2446,15 +3045,15 @@
       "notes": "透明中文路网与地名标注，适合叠加无偏移卫星图",
       "health": {
         "alive": true,
-        "latency_ms": 1166,
+        "latency_ms": 1208,
         "http_status": 200,
         "mime": "image/png",
         "tile_bytes": 20194,
-        "verified_at": "2026-12-09T03:43:22Z"
+        "verified_at": "2026-12-09T04:11:17Z"
       }
     },
     {
-      "map_id": 259,
+      "map_id": 279,
       "name": "Esri 全球地名与境界标注（透明叠加）",
       "group": "透明叠加",
       "category": "overlays-thematic",
@@ -2479,15 +3078,15 @@
       "notes": "透明地名与行政边界叠加层",
       "health": {
         "alive": true,
-        "latency_ms": 1025,
+        "latency_ms": 1018,
         "http_status": 200,
         "mime": "image/png",
         "tile_bytes": 1849,
-        "verified_at": "2026-12-09T03:43:22Z"
+        "verified_at": "2026-12-09T04:11:17Z"
       }
     },
     {
-      "map_id": 260,
+      "map_id": 280,
       "name": "OpenSeaMap 全球航海海图（透明叠加）",
       "group": "透明叠加",
       "category": "overlays-thematic",
@@ -2512,15 +3111,15 @@
       "notes": "航标、灯塔、航道与港口航海专题透明层",
       "health": {
         "alive": true,
-        "latency_ms": 1913,
+        "latency_ms": 2089,
         "http_status": 200,
         "mime": "image/png",
         "tile_bytes": 334,
-        "verified_at": "2026-12-09T03:43:22Z"
+        "verified_at": "2026-12-09T04:11:17Z"
       }
     },
     {
-      "map_id": 261,
+      "map_id": 281,
       "name": "Waymarked Trails 徒步路线（透明叠加）",
       "group": "透明叠加",
       "category": "overlays-thematic",
@@ -2545,15 +3144,15 @@
       "notes": "全球官方标记徒步步道叠加层",
       "health": {
         "alive": true,
-        "latency_ms": 1848,
+        "latency_ms": 1876,
         "http_status": 200,
         "mime": "image/png",
         "tile_bytes": 116,
-        "verified_at": "2026-12-09T03:43:22Z"
+        "verified_at": "2026-12-09T04:11:17Z"
       }
     },
     {
-      "map_id": 262,
+      "map_id": 282,
       "name": "Waymarked Trails 骑行路线（透明叠加）",
       "group": "透明叠加",
       "category": "overlays-thematic",
@@ -2578,11 +3177,11 @@
       "notes": "全球标记骑行绿道与公路路线叠加层",
       "health": {
         "alive": true,
-        "latency_ms": 1950,
+        "latency_ms": 1897,
         "http_status": 200,
         "mime": "image/png",
         "tile_bytes": 116,
-        "verified_at": "2026-12-09T03:43:23Z"
+        "verified_at": "2026-12-09T04:11:17Z"
       }
     },
     {
@@ -2611,11 +3210,11 @@
       "notes": "",
       "health": {
         "alive": true,
-        "latency_ms": 2034,
+        "latency_ms": 1931,
         "http_status": 200,
         "mime": "image/jpeg",
         "tile_bytes": 24534,
-        "verified_at": "2026-12-09T03:43:23Z"
+        "verified_at": "2026-12-09T04:11:17Z"
       }
     },
     {
@@ -2644,11 +3243,11 @@
       "notes": "",
       "health": {
         "alive": true,
-        "latency_ms": 1898,
+        "latency_ms": 1787,
         "http_status": 200,
         "mime": "image/png",
         "tile_bytes": 2152,
-        "verified_at": "2026-12-09T03:43:23Z"
+        "verified_at": "2026-12-09T04:11:18Z"
       }
     },
     {
@@ -2677,11 +3276,11 @@
       "notes": "",
       "health": {
         "alive": true,
-        "latency_ms": 1816,
+        "latency_ms": 2419,
         "http_status": 200,
         "mime": "image/png",
         "tile_bytes": 2308,
-        "verified_at": "2026-12-09T03:43:23Z"
+        "verified_at": "2026-12-09T04:11:18Z"
       }
     },
     {
@@ -2710,11 +3309,11 @@
       "notes": "",
       "health": {
         "alive": true,
-        "latency_ms": 2689,
+        "latency_ms": 1762,
         "http_status": 200,
         "mime": "image/png",
         "tile_bytes": 2269,
-        "verified_at": "2026-12-09T03:43:23Z"
+        "verified_at": "2026-12-09T04:11:18Z"
       }
     },
     {
@@ -2743,11 +3342,11 @@
       "notes": "",
       "health": {
         "alive": true,
-        "latency_ms": 1904,
+        "latency_ms": 1794,
         "http_status": 200,
         "mime": "image/png",
         "tile_bytes": 2049,
-        "verified_at": "2026-12-09T03:43:23Z"
+        "verified_at": "2026-12-09T04:11:18Z"
       }
     },
     {
@@ -2780,7 +3379,7 @@
         "http_status": 200,
         "mime": "image/png",
         "tile_bytes": 875,
-        "verified_at": "2026-12-09T03:43:23Z"
+        "verified_at": "2026-12-09T04:11:18Z"
       }
     },
     {
@@ -2809,15 +3408,15 @@
       "notes": "",
       "health": {
         "alive": true,
-        "latency_ms": 1983,
+        "latency_ms": 2022,
         "http_status": 200,
         "mime": "image/png",
         "tile_bytes": 26968,
-        "verified_at": "2026-12-09T03:43:23Z"
+        "verified_at": "2026-12-09T04:11:18Z"
       }
     },
     {
-      "map_id": 263,
+      "map_id": 283,
       "name": "Esri.ArcticOceanReference",
       "group": "Esri",
       "category": "overlays-thematic",
@@ -2842,15 +3441,15 @@
       "notes": "",
       "health": {
         "alive": true,
-        "latency_ms": 1890,
+        "latency_ms": 2396,
         "http_status": 200,
         "mime": "image/png",
         "tile_bytes": 875,
-        "verified_at": "2026-12-09T03:43:23Z"
+        "verified_at": "2026-12-09T04:11:18Z"
       }
     },
     {
-      "map_id": 264,
+      "map_id": 284,
       "name": "Strava.All",
       "group": "Strava",
       "category": "overlays-thematic",
@@ -2875,15 +3474,15 @@
       "notes": "",
       "health": {
         "alive": true,
-        "latency_ms": 1713,
+        "latency_ms": 1940,
         "http_status": 200,
         "mime": "image/png",
         "tile_bytes": 107574,
-        "verified_at": "2026-12-09T03:43:24Z"
+        "verified_at": "2026-12-09T04:11:19Z"
       }
     },
     {
-      "map_id": 265,
+      "map_id": 285,
       "name": "Strava.Ride",
       "group": "Strava",
       "category": "overlays-thematic",
@@ -2908,15 +3507,15 @@
       "notes": "",
       "health": {
         "alive": true,
-        "latency_ms": 1626,
+        "latency_ms": 1742,
         "http_status": 200,
         "mime": "image/png",
         "tile_bytes": 97412,
-        "verified_at": "2026-12-09T03:43:24Z"
+        "verified_at": "2026-12-09T04:11:19Z"
       }
     },
     {
-      "map_id": 266,
+      "map_id": 286,
       "name": "Strava.Run",
       "group": "Strava",
       "category": "overlays-thematic",
@@ -2941,15 +3540,15 @@
       "notes": "",
       "health": {
         "alive": true,
-        "latency_ms": 1436,
+        "latency_ms": 1675,
         "http_status": 200,
         "mime": "image/png",
         "tile_bytes": 46197,
-        "verified_at": "2026-12-09T03:43:24Z"
+        "verified_at": "2026-12-09T04:11:19Z"
       }
     },
     {
-      "map_id": 267,
+      "map_id": 287,
       "name": "Strava.Water",
       "group": "Strava",
       "category": "overlays-thematic",
@@ -2974,15 +3573,15 @@
       "notes": "",
       "health": {
         "alive": true,
-        "latency_ms": 1148,
+        "latency_ms": 1051,
         "http_status": 200,
         "mime": "image/png",
         "tile_bytes": 1672,
-        "verified_at": "2026-12-09T03:43:24Z"
+        "verified_at": "2026-12-09T04:11:19Z"
       }
     },
     {
-      "map_id": 268,
+      "map_id": 288,
       "name": "Strava.Winter",
       "group": "Strava",
       "category": "overlays-thematic",
@@ -3007,15 +3606,48 @@
       "notes": "",
       "health": {
         "alive": true,
-        "latency_ms": 1267,
+        "latency_ms": 1045,
         "http_status": 200,
         "mime": "image/png",
         "tile_bytes": 1764,
-        "verified_at": "2026-12-09T03:43:25Z"
+        "verified_at": "2026-12-09T04:11:19Z"
       }
     },
     {
-      "map_id": 269,
+      "map_id": 289,
+      "name": "tile.waymarkedtrails.org / riding",
+      "group": "自动发现·TILE",
+      "category": "overlays-thematic",
+      "region": "global",
+      "scheme": "https",
+      "host": "tile.waymarkedtrails.org",
+      "port": 443,
+      "url_path": "/riding/{$z}/{$x}/{$y}.png",
+      "ovital_url": "https://tile.waymarkedtrails.org/riding/{$z}/{$x}/{$y}.png",
+      "xyz_url": "https://tile.waymarkedtrails.org/riding/{z}/{x}/{y}.png",
+      "serverpart": "",
+      "projection": "WGS84 (WebMercator)",
+      "projection_code": 0,
+      "format": "png",
+      "tile_size": 256,
+      "min_zoom": 1,
+      "max_zoom": 18,
+      "is_satellite": false,
+      "is_overlay": true,
+      "requires_key": false,
+      "origin": "discover:osm-wiki",
+      "notes": "",
+      "health": {
+        "alive": true,
+        "latency_ms": 2003,
+        "http_status": 200,
+        "mime": "image/png",
+        "tile_bytes": 163,
+        "verified_at": "2026-12-09T04:11:19Z"
+      }
+    },
+    {
+      "map_id": 290,
       "name": "智图世界水系无注记专题图",
       "group": "智图系列",
       "category": "overlays-thematic",
@@ -3040,15 +3672,15 @@
       "notes": "",
       "health": {
         "alive": true,
-        "latency_ms": 1612,
+        "latency_ms": 5446,
         "http_status": 200,
         "mime": "image/png",
         "tile_bytes": 5639,
-        "verified_at": "2026-12-09T03:43:25Z"
+        "verified_at": "2026-12-09T04:11:21Z"
       }
     },
     {
-      "map_id": 271,
+      "map_id": 291,
       "name": "智图世界水系标注专题图",
       "group": "智图系列",
       "category": "overlays-thematic",
@@ -3073,15 +3705,15 @@
       "notes": "",
       "health": {
         "alive": true,
-        "latency_ms": 1404,
+        "latency_ms": 5053,
         "http_status": 200,
         "mime": "image/png",
         "tile_bytes": 2697,
-        "verified_at": "2026-12-09T03:43:25Z"
+        "verified_at": "2026-12-09T04:11:21Z"
       }
     },
     {
-      "map_id": 272,
+      "map_id": 292,
       "name": "智图植被专题图",
       "group": "智图系列",
       "category": "overlays-thematic",
@@ -3106,15 +3738,15 @@
       "notes": "",
       "health": {
         "alive": true,
-        "latency_ms": 229,
+        "latency_ms": 246,
         "http_status": 200,
         "mime": "image/png",
         "tile_bytes": 2713,
-        "verified_at": "2026-12-09T03:43:25Z"
+        "verified_at": "2026-12-09T04:11:21Z"
       }
     },
     {
-      "map_id": 274,
+      "map_id": 293,
       "name": "智图海洋专题图",
       "group": "智图系列",
       "category": "overlays-thematic",
@@ -3139,15 +3771,15 @@
       "notes": "",
       "health": {
         "alive": true,
-        "latency_ms": 488,
+        "latency_ms": 245,
         "http_status": 200,
         "mime": "image/png",
         "tile_bytes": 177,
-        "verified_at": "2026-12-09T03:43:25Z"
+        "verified_at": "2026-12-09T04:11:22Z"
       }
     },
     {
-      "map_id": 280,
+      "map_id": 294,
       "name": "智图行政区域",
       "group": "智图系列",
       "category": "overlays-thematic",
@@ -3172,15 +3804,15 @@
       "notes": "",
       "health": {
         "alive": true,
-        "latency_ms": 241,
+        "latency_ms": 252,
         "http_status": 200,
         "mime": "image/png",
         "tile_bytes": 10122,
-        "verified_at": "2026-12-09T03:43:26Z"
+        "verified_at": "2026-12-09T04:11:23Z"
       }
     },
     {
-      "map_id": 275,
+      "map_id": 295,
       "name": "腾讯路网小字体",
       "group": "腾讯系列",
       "category": "overlays-thematic",
@@ -3205,15 +3837,15 @@
       "notes": "",
       "health": {
         "alive": true,
-        "latency_ms": 499,
+        "latency_ms": 3565,
         "http_status": 200,
         "mime": "image/png",
         "tile_bytes": 169,
-        "verified_at": "2026-12-09T03:43:26Z"
+        "verified_at": "2026-12-09T04:11:24Z"
       }
     },
     {
-      "map_id": 276,
+      "map_id": 296,
       "name": "台湾通用电子地图（NLSC 官方）",
       "group": "港澳台与亚太",
       "category": "asia-pacific-official",
@@ -3238,15 +3870,15 @@
       "notes": "台湾国土测绘中心官方高精度电子地图",
       "health": {
         "alive": true,
-        "latency_ms": 10515,
+        "latency_ms": 1778,
         "http_status": 200,
         "mime": "image/jpeg",
         "tile_bytes": 40068,
-        "verified_at": "2026-12-09T03:43:26Z"
+        "verified_at": "2026-12-09T04:11:24Z"
       }
     },
     {
-      "map_id": 277,
+      "map_id": 297,
       "name": "台湾正射影像卫星图（NLSC 官方）",
       "group": "港澳台与亚太",
       "category": "asia-pacific-official",
@@ -3271,15 +3903,15 @@
       "notes": "台湾正射航拍影像",
       "health": {
         "alive": true,
-        "latency_ms": 2406,
+        "latency_ms": 1678,
         "http_status": 200,
         "mime": "image/jpeg",
         "tile_bytes": 27937,
-        "verified_at": "2026-12-09T03:43:26Z"
+        "verified_at": "2026-12-09T04:11:24Z"
       }
     },
     {
-      "map_id": 278,
+      "map_id": 298,
       "name": "香港地政总署矢量底图（LandsD）",
       "group": "港澳台与亚太",
       "category": "asia-pacific-official",
@@ -3304,15 +3936,15 @@
       "notes": "香港特别行政区地政总署官方底图",
       "health": {
         "alive": true,
-        "latency_ms": 2231,
+        "latency_ms": 1680,
         "http_status": 200,
         "mime": "image/png",
         "tile_bytes": 46563,
-        "verified_at": "2026-12-09T03:43:27Z"
+        "verified_at": "2026-12-09T04:11:24Z"
       }
     },
     {
-      "map_id": 279,
+      "map_id": 299,
       "name": "香港地政总署航拍影像（LandsD）",
       "group": "港澳台与亚太",
       "category": "asia-pacific-official",
@@ -3337,15 +3969,15 @@
       "notes": "香港地政总署超清航拍影像",
       "health": {
         "alive": true,
-        "latency_ms": 2788,
+        "latency_ms": 1992,
         "http_status": 200,
         "mime": "image/png",
         "tile_bytes": 180577,
-        "verified_at": "2026-12-09T03:43:27Z"
+        "verified_at": "2026-12-09T04:11:25Z"
       }
     },
     {
-      "map_id": 281,
+      "map_id": 300,
       "name": "香港地政总署中文标注（透明叠加）",
       "group": "港澳台与亚太",
       "category": "asia-pacific-official",
@@ -3370,15 +4002,15 @@
       "notes": "香港地政总署繁体中文地名叠加层",
       "health": {
         "alive": true,
-        "latency_ms": 1173,
+        "latency_ms": 1176,
         "http_status": 200,
         "mime": "image/png",
         "tile_bytes": 3352,
-        "verified_at": "2026-12-09T03:43:27Z"
+        "verified_at": "2026-12-09T04:11:26Z"
       }
     },
     {
-      "map_id": 282,
+      "map_id": 301,
       "name": "日本国土地理院标准地图（GSI）",
       "group": "港澳台与亚太",
       "category": "asia-pacific-official",
@@ -3403,15 +4035,15 @@
       "notes": "日本官方地形与标准地图（含精细等高线）",
       "health": {
         "alive": true,
-        "latency_ms": 2444,
+        "latency_ms": 1574,
         "http_status": 200,
         "mime": "image/png",
         "tile_bytes": 99978,
-        "verified_at": "2026-12-09T03:43:27Z"
+        "verified_at": "2026-12-09T04:11:26Z"
       }
     },
     {
-      "map_id": 283,
+      "map_id": 302,
       "name": "日本国土地理院航拍影像（GSI SeamlessPhoto）",
       "group": "港澳台与亚太",
       "category": "asia-pacific-official",
@@ -3436,15 +4068,15 @@
       "notes": "日本全国最新无缝航拍正射影像",
       "health": {
         "alive": true,
-        "latency_ms": 2363,
+        "latency_ms": 1559,
         "http_status": 200,
         "mime": "image/jpeg",
         "tile_bytes": 95219,
-        "verified_at": "2026-12-09T03:43:27Z"
+        "verified_at": "2026-12-09T04:11:26Z"
       }
     },
     {
-      "map_id": 284,
+      "map_id": 303,
       "name": "日本国土地理院阴影起伏图（GSI Hillshade）",
       "group": "港澳台与亚太",
       "category": "asia-pacific-official",
@@ -3469,15 +4101,15 @@
       "notes": "日本高精度地形起伏阴影图",
       "health": {
         "alive": true,
-        "latency_ms": 1498,
+        "latency_ms": 1552,
         "http_status": 200,
         "mime": "image/png",
         "tile_bytes": 80088,
-        "verified_at": "2026-12-09T03:43:27Z"
+        "verified_at": "2026-12-09T04:11:26Z"
       }
     },
     {
-      "map_id": 285,
+      "map_id": 304,
       "name": "新加坡 OneMap 官方标准地图",
       "group": "港澳台与亚太",
       "category": "asia-pacific-official",
@@ -3502,15 +4134,15 @@
       "notes": "新加坡土地管理局官方高清底图",
       "health": {
         "alive": true,
-        "latency_ms": 2218,
+        "latency_ms": 1691,
         "http_status": 200,
         "mime": "image/png",
         "tile_bytes": 17330,
-        "verified_at": "2026-12-09T03:43:29Z"
+        "verified_at": "2026-12-09T04:11:27Z"
       }
     },
     {
-      "map_id": 286,
+      "map_id": 305,
       "name": "瑞士 SwissTopo 官方地形图",
       "group": "港澳台与亚太",
       "category": "asia-pacific-official",
@@ -3535,15 +4167,15 @@
       "notes": "世界公认制图标杆：瑞士联邦测绘局官方彩色地形图",
       "health": {
         "alive": true,
-        "latency_ms": 1709,
+        "latency_ms": 1316,
         "http_status": 200,
         "mime": "image/jpeg",
         "tile_bytes": 35378,
-        "verified_at": "2026-12-09T03:43:29Z"
+        "verified_at": "2026-12-09T04:11:27Z"
       }
     },
     {
-      "map_id": 287,
+      "map_id": 306,
       "name": "瑞士 SwissTopo 官方航拍影像",
       "group": "港澳台与亚太",
       "category": "asia-pacific-official",
@@ -3568,15 +4200,15 @@
       "notes": "瑞士全国 10cm 级超清航拍影像",
       "health": {
         "alive": true,
-        "latency_ms": 1245,
+        "latency_ms": 1246,
         "http_status": 200,
         "mime": "image/jpeg",
         "tile_bytes": 26596,
-        "verified_at": "2026-12-09T03:43:29Z"
+        "verified_at": "2026-12-09T04:11:27Z"
       }
     },
     {
-      "map_id": 288,
+      "map_id": 307,
       "name": "SwissFederalGeoportal.JourneyThroughTime",
       "group": "SwissFederalGeoportal",
       "category": "asia-pacific-official",
@@ -3601,15 +4233,15 @@
       "notes": "",
       "health": {
         "alive": true,
-        "latency_ms": 1525,
+        "latency_ms": 1608,
         "http_status": 200,
         "mime": "image/png",
         "tile_bytes": 89005,
-        "verified_at": "2026-12-09T03:43:29Z"
+        "verified_at": "2026-12-09T04:11:27Z"
       }
     },
     {
-      "map_id": 289,
+      "map_id": 308,
       "name": "SwissFederalGeoportal.NationalMapGrey",
       "group": "SwissFederalGeoportal",
       "category": "asia-pacific-official",
@@ -3634,11 +4266,473 @@
       "notes": "",
       "health": {
         "alive": true,
-        "latency_ms": 1282,
+        "latency_ms": 1319,
         "http_status": 200,
         "mime": "image/jpeg",
         "tile_bytes": 29878,
-        "verified_at": "2026-12-09T03:43:29Z"
+        "verified_at": "2026-12-09T04:11:27Z"
+      }
+    },
+    {
+      "map_id": 309,
+      "name": "地理院タイル(English)",
+      "group": "自动发现·CYBERJAPANDATA",
+      "category": "asia-pacific-official",
+      "region": "global",
+      "scheme": "https",
+      "host": "cyberjapandata.gsi.go.jp",
+      "port": 443,
+      "url_path": "/xyz/english/{$z}/{$x}/{$y}.png",
+      "ovital_url": "https://cyberjapandata.gsi.go.jp/xyz/english/{$z}/{$x}/{$y}.png",
+      "xyz_url": "https://cyberjapandata.gsi.go.jp/xyz/english/{z}/{x}/{y}.png",
+      "serverpart": "",
+      "projection": "WGS84 (WebMercator)",
+      "projection_code": 0,
+      "format": "png",
+      "tile_size": 256,
+      "min_zoom": 5,
+      "max_zoom": 11,
+      "is_satellite": false,
+      "is_overlay": false,
+      "requires_key": false,
+      "origin": "discover:github:kobiwa/QGIS_XYZTiles/地理院タイル.xml",
+      "notes": "",
+      "health": {
+        "alive": true,
+        "latency_ms": 1626,
+        "http_status": 200,
+        "mime": "image/png",
+        "tile_bytes": 104804,
+        "verified_at": "2026-12-09T04:11:27Z"
+      }
+    },
+    {
+      "map_id": 310,
+      "name": "地理院タイル(土地利用図)",
+      "group": "自动发现·CYBERJAPANDATA",
+      "category": "asia-pacific-official",
+      "region": "global",
+      "scheme": "https",
+      "host": "cyberjapandata.gsi.go.jp",
+      "port": 443,
+      "url_path": "/xyz/lum200k/{$z}/{$x}/{$y}.png",
+      "ovital_url": "https://cyberjapandata.gsi.go.jp/xyz/lum200k/{$z}/{$x}/{$y}.png",
+      "xyz_url": "https://cyberjapandata.gsi.go.jp/xyz/lum200k/{z}/{x}/{y}.png",
+      "serverpart": "",
+      "projection": "WGS84 (WebMercator)",
+      "projection_code": 0,
+      "format": "png",
+      "tile_size": 256,
+      "min_zoom": 11,
+      "max_zoom": 14,
+      "is_satellite": false,
+      "is_overlay": false,
+      "requires_key": false,
+      "origin": "discover:github:kobiwa/QGIS_XYZTiles/地理院タイル.xml",
+      "notes": "",
+      "health": {
+        "alive": true,
+        "latency_ms": 2069,
+        "http_status": 200,
+        "mime": "image/png",
+        "tile_bytes": 184187,
+        "verified_at": "2026-12-09T04:11:27Z"
+      }
+    },
+    {
+      "map_id": 311,
+      "name": "地理院タイル(淡色地図)",
+      "group": "自动发现·CYBERJAPANDATA",
+      "category": "asia-pacific-official",
+      "region": "global",
+      "scheme": "https",
+      "host": "cyberjapandata.gsi.go.jp",
+      "port": 443,
+      "url_path": "/xyz/pale/{$z}/{$x}/{$y}.png",
+      "ovital_url": "https://cyberjapandata.gsi.go.jp/xyz/pale/{$z}/{$x}/{$y}.png",
+      "xyz_url": "https://cyberjapandata.gsi.go.jp/xyz/pale/{z}/{x}/{y}.png",
+      "serverpart": "",
+      "projection": "WGS84 (WebMercator)",
+      "projection_code": 0,
+      "format": "png",
+      "tile_size": 256,
+      "min_zoom": 2,
+      "max_zoom": 18,
+      "is_satellite": false,
+      "is_overlay": false,
+      "requires_key": false,
+      "origin": "discover:github:kobiwa/QGIS_XYZTiles/地理院タイル.xml",
+      "notes": "",
+      "health": {
+        "alive": true,
+        "latency_ms": 1579,
+        "http_status": 200,
+        "mime": "image/png",
+        "tile_bytes": 87248,
+        "verified_at": "2026-12-09T04:11:27Z"
+      }
+    },
+    {
+      "map_id": 312,
+      "name": "地理院タイル(白地図)",
+      "group": "自动发现·CYBERJAPANDATA",
+      "category": "asia-pacific-official",
+      "region": "global",
+      "scheme": "https",
+      "host": "cyberjapandata.gsi.go.jp",
+      "port": 443,
+      "url_path": "/xyz/blank/{$z}/{$x}/{$y}.png",
+      "ovital_url": "https://cyberjapandata.gsi.go.jp/xyz/blank/{$z}/{$x}/{$y}.png",
+      "xyz_url": "https://cyberjapandata.gsi.go.jp/xyz/blank/{z}/{x}/{y}.png",
+      "serverpart": "",
+      "projection": "WGS84 (WebMercator)",
+      "projection_code": 0,
+      "format": "png",
+      "tile_size": 256,
+      "min_zoom": 5,
+      "max_zoom": 14,
+      "is_satellite": false,
+      "is_overlay": false,
+      "requires_key": false,
+      "origin": "discover:github:kobiwa/QGIS_XYZTiles/地理院タイル.xml",
+      "notes": "",
+      "health": {
+        "alive": true,
+        "latency_ms": 1317,
+        "http_status": 200,
+        "mime": "image/png",
+        "tile_bytes": 25369,
+        "verified_at": "2026-12-09T04:11:27Z"
+      }
+    },
+    {
+      "map_id": 313,
+      "name": "地理院タイル(空中写真:1936年～1942年|東京23区)",
+      "group": "自动发现·CYBERJAPANDATA",
+      "category": "asia-pacific-official",
+      "region": "global",
+      "scheme": "https",
+      "host": "cyberjapandata.gsi.go.jp",
+      "port": 443,
+      "url_path": "/xyz/ort_riku10/{$z}/{$x}/{$y}.png",
+      "ovital_url": "https://cyberjapandata.gsi.go.jp/xyz/ort_riku10/{$z}/{$x}/{$y}.png",
+      "xyz_url": "https://cyberjapandata.gsi.go.jp/xyz/ort_riku10/{z}/{x}/{y}.png",
+      "serverpart": "",
+      "projection": "WGS84 (WebMercator)",
+      "projection_code": 0,
+      "format": "png",
+      "tile_size": 256,
+      "min_zoom": 13,
+      "max_zoom": 18,
+      "is_satellite": false,
+      "is_overlay": false,
+      "requires_key": false,
+      "origin": "discover:github:kobiwa/QGIS_XYZTiles/地理院タイル.xml",
+      "notes": "",
+      "health": {
+        "alive": true,
+        "latency_ms": 1718,
+        "http_status": 200,
+        "mime": "image/png",
+        "tile_bytes": 92424,
+        "verified_at": "2026-12-09T04:11:27Z"
+      }
+    },
+    {
+      "map_id": 314,
+      "name": "地理院タイル(空中写真:1945～1950年)",
+      "group": "自动发现·CYBERJAPANDATA",
+      "category": "asia-pacific-official",
+      "region": "global",
+      "scheme": "https",
+      "host": "cyberjapandata.gsi.go.jp",
+      "port": 443,
+      "url_path": "/xyz/ort_USA10/{$z}/{$x}/{$y}.png",
+      "ovital_url": "https://cyberjapandata.gsi.go.jp/xyz/ort_USA10/{$z}/{$x}/{$y}.png",
+      "xyz_url": "https://cyberjapandata.gsi.go.jp/xyz/ort_USA10/{z}/{x}/{y}.png",
+      "serverpart": "",
+      "projection": "WGS84 (WebMercator)",
+      "projection_code": 0,
+      "format": "png",
+      "tile_size": 256,
+      "min_zoom": 15,
+      "max_zoom": 17,
+      "is_satellite": false,
+      "is_overlay": false,
+      "requires_key": false,
+      "origin": "discover:github:kobiwa/QGIS_XYZTiles/地理院タイル.xml",
+      "notes": "",
+      "health": {
+        "alive": true,
+        "latency_ms": 1957,
+        "http_status": 200,
+        "mime": "image/png",
+        "tile_bytes": 91846,
+        "verified_at": "2026-12-09T04:11:28Z"
+      }
+    },
+    {
+      "map_id": 315,
+      "name": "地理院タイル(空中写真:1961～1964年)",
+      "group": "自动发现·CYBERJAPANDATA",
+      "category": "asia-pacific-official",
+      "region": "global",
+      "scheme": "https",
+      "host": "cyberjapandata.gsi.go.jp",
+      "port": 443,
+      "url_path": "/xyz/ort_old10/{$z}/{$x}/{$y}.png",
+      "ovital_url": "https://cyberjapandata.gsi.go.jp/xyz/ort_old10/{$z}/{$x}/{$y}.png",
+      "xyz_url": "https://cyberjapandata.gsi.go.jp/xyz/ort_old10/{z}/{x}/{y}.png",
+      "serverpart": "",
+      "projection": "WGS84 (WebMercator)",
+      "projection_code": 0,
+      "format": "png",
+      "tile_size": 256,
+      "min_zoom": 15,
+      "max_zoom": 17,
+      "is_satellite": false,
+      "is_overlay": false,
+      "requires_key": false,
+      "origin": "discover:github:kobiwa/QGIS_XYZTiles/地理院タイル.xml",
+      "notes": "",
+      "health": {
+        "alive": true,
+        "latency_ms": 1699,
+        "http_status": 200,
+        "mime": "image/png",
+        "tile_bytes": 91373,
+        "verified_at": "2026-12-09T04:11:28Z"
+      }
+    },
+    {
+      "map_id": 316,
+      "name": "地理院タイル(空中写真:1974～1978年)",
+      "group": "自动发现·CYBERJAPANDATA",
+      "category": "asia-pacific-official",
+      "region": "global",
+      "scheme": "https",
+      "host": "cyberjapandata.gsi.go.jp",
+      "port": 443,
+      "url_path": "/xyz/gazo1/{$z}/{$x}/{$y}.jpg",
+      "ovital_url": "https://cyberjapandata.gsi.go.jp/xyz/gazo1/{$z}/{$x}/{$y}.jpg",
+      "xyz_url": "https://cyberjapandata.gsi.go.jp/xyz/gazo1/{z}/{x}/{y}.jpg",
+      "serverpart": "",
+      "projection": "WGS84 (WebMercator)",
+      "projection_code": 0,
+      "format": "jpg",
+      "tile_size": 256,
+      "min_zoom": 10,
+      "max_zoom": 17,
+      "is_satellite": false,
+      "is_overlay": false,
+      "requires_key": false,
+      "origin": "discover:github:kobiwa/QGIS_XYZTiles/地理院タイル.xml",
+      "notes": "",
+      "health": {
+        "alive": true,
+        "latency_ms": 1650,
+        "http_status": 200,
+        "mime": "image/jpeg",
+        "tile_bytes": 28284,
+        "verified_at": "2026-12-09T04:11:28Z"
+      }
+    },
+    {
+      "map_id": 317,
+      "name": "地理院タイル(空中写真:1979～1983年)",
+      "group": "自动发现·CYBERJAPANDATA",
+      "category": "asia-pacific-official",
+      "region": "global",
+      "scheme": "https",
+      "host": "cyberjapandata.gsi.go.jp",
+      "port": 443,
+      "url_path": "/xyz/gazo2/{$z}/{$x}/{$y}.jpg",
+      "ovital_url": "https://cyberjapandata.gsi.go.jp/xyz/gazo2/{$z}/{$x}/{$y}.jpg",
+      "xyz_url": "https://cyberjapandata.gsi.go.jp/xyz/gazo2/{z}/{x}/{y}.jpg",
+      "serverpart": "",
+      "projection": "WGS84 (WebMercator)",
+      "projection_code": 0,
+      "format": "jpg",
+      "tile_size": 256,
+      "min_zoom": 15,
+      "max_zoom": 17,
+      "is_satellite": false,
+      "is_overlay": false,
+      "requires_key": false,
+      "origin": "discover:github:kobiwa/QGIS_XYZTiles/地理院タイル.xml",
+      "notes": "",
+      "health": {
+        "alive": true,
+        "latency_ms": 1350,
+        "http_status": 200,
+        "mime": "image/jpeg",
+        "tile_bytes": 28128,
+        "verified_at": "2026-12-09T04:11:28Z"
+      }
+    },
+    {
+      "map_id": 318,
+      "name": "地理院タイル(空中写真:1984～1986年)",
+      "group": "自动发现·CYBERJAPANDATA",
+      "category": "asia-pacific-official",
+      "region": "global",
+      "scheme": "https",
+      "host": "cyberjapandata.gsi.go.jp",
+      "port": 443,
+      "url_path": "/xyz/gazo3/{$z}/{$x}/{$y}.jpg",
+      "ovital_url": "https://cyberjapandata.gsi.go.jp/xyz/gazo3/{$z}/{$x}/{$y}.jpg",
+      "xyz_url": "https://cyberjapandata.gsi.go.jp/xyz/gazo3/{z}/{x}/{y}.jpg",
+      "serverpart": "",
+      "projection": "WGS84 (WebMercator)",
+      "projection_code": 0,
+      "format": "jpg",
+      "tile_size": 256,
+      "min_zoom": 15,
+      "max_zoom": 17,
+      "is_satellite": false,
+      "is_overlay": false,
+      "requires_key": false,
+      "origin": "discover:github:kobiwa/QGIS_XYZTiles/地理院タイル.xml",
+      "notes": "",
+      "health": {
+        "alive": true,
+        "latency_ms": 1326,
+        "http_status": 200,
+        "mime": "image/jpeg",
+        "tile_bytes": 28816,
+        "verified_at": "2026-12-09T04:11:28Z"
+      }
+    },
+    {
+      "map_id": 319,
+      "name": "地理院タイル(空中写真:1988～1990年)",
+      "group": "自动发现·CYBERJAPANDATA",
+      "category": "asia-pacific-official",
+      "region": "global",
+      "scheme": "https",
+      "host": "cyberjapandata.gsi.go.jp",
+      "port": 443,
+      "url_path": "/xyz/gazo4/{$z}/{$x}/{$y}.jpg",
+      "ovital_url": "https://cyberjapandata.gsi.go.jp/xyz/gazo4/{$z}/{$x}/{$y}.jpg",
+      "xyz_url": "https://cyberjapandata.gsi.go.jp/xyz/gazo4/{z}/{x}/{y}.jpg",
+      "serverpart": "",
+      "projection": "WGS84 (WebMercator)",
+      "projection_code": 0,
+      "format": "jpg",
+      "tile_size": 256,
+      "min_zoom": 15,
+      "max_zoom": 17,
+      "is_satellite": false,
+      "is_overlay": false,
+      "requires_key": false,
+      "origin": "discover:github:kobiwa/QGIS_XYZTiles/地理院タイル.xml",
+      "notes": "",
+      "health": {
+        "alive": true,
+        "latency_ms": 1380,
+        "http_status": 200,
+        "mime": "image/jpeg",
+        "tile_bytes": 28682,
+        "verified_at": "2026-12-09T04:11:28Z"
+      }
+    },
+    {
+      "map_id": 320,
+      "name": "地理院タイル(空中写真:電子国土基本図)",
+      "group": "自动发现·CYBERJAPANDATA",
+      "category": "asia-pacific-official",
+      "region": "global",
+      "scheme": "https",
+      "host": "cyberjapandata.gsi.go.jp",
+      "port": 443,
+      "url_path": "/xyz/ort/{$z}/{$x}/{$y}.jpg",
+      "ovital_url": "https://cyberjapandata.gsi.go.jp/xyz/ort/{$z}/{$x}/{$y}.jpg",
+      "xyz_url": "https://cyberjapandata.gsi.go.jp/xyz/ort/{z}/{x}/{y}.jpg",
+      "serverpart": "",
+      "projection": "WGS84 (WebMercator)",
+      "projection_code": 0,
+      "format": "jpg",
+      "tile_size": 256,
+      "min_zoom": 2,
+      "max_zoom": 18,
+      "is_satellite": false,
+      "is_overlay": false,
+      "requires_key": false,
+      "origin": "discover:github:kobiwa/QGIS_XYZTiles/地理院タイル.xml",
+      "notes": "",
+      "health": {
+        "alive": true,
+        "latency_ms": 1721,
+        "http_status": 200,
+        "mime": "image/jpeg",
+        "tile_bytes": 41121,
+        "verified_at": "2026-12-09T04:11:28Z"
+      }
+    },
+    {
+      "map_id": 321,
+      "name": "地理院タイル(色別標高図)",
+      "group": "自动发现·CYBERJAPANDATA",
+      "category": "asia-pacific-official",
+      "region": "global",
+      "scheme": "https",
+      "host": "cyberjapandata.gsi.go.jp",
+      "port": 443,
+      "url_path": "/xyz/relief/{$z}/{$x}/{$y}.png",
+      "ovital_url": "https://cyberjapandata.gsi.go.jp/xyz/relief/{$z}/{$x}/{$y}.png",
+      "xyz_url": "https://cyberjapandata.gsi.go.jp/xyz/relief/{z}/{x}/{y}.png",
+      "serverpart": "",
+      "projection": "WGS84 (WebMercator)",
+      "projection_code": 0,
+      "format": "png",
+      "tile_size": 256,
+      "min_zoom": 5,
+      "max_zoom": 15,
+      "is_satellite": false,
+      "is_overlay": false,
+      "requires_key": false,
+      "origin": "discover:github:kobiwa/QGIS_XYZTiles/地理院タイル.xml",
+      "notes": "",
+      "health": {
+        "alive": true,
+        "latency_ms": 1984,
+        "http_status": 200,
+        "mime": "image/png",
+        "tile_bytes": 76751,
+        "verified_at": "2026-12-09T04:11:28Z"
+      }
+    },
+    {
+      "map_id": 322,
+      "name": "地理院タイル(都市圏活断層図)",
+      "group": "自动发现·CYBERJAPANDATA",
+      "category": "asia-pacific-official",
+      "region": "global",
+      "scheme": "https",
+      "host": "cyberjapandata.gsi.go.jp",
+      "port": 443,
+      "url_path": "/xyz/afm/{$z}/{$x}/{$y}.png",
+      "ovital_url": "https://cyberjapandata.gsi.go.jp/xyz/afm/{$z}/{$x}/{$y}.png",
+      "xyz_url": "https://cyberjapandata.gsi.go.jp/xyz/afm/{z}/{x}/{y}.png",
+      "serverpart": "",
+      "projection": "WGS84 (WebMercator)",
+      "projection_code": 0,
+      "format": "png",
+      "tile_size": 256,
+      "min_zoom": 11,
+      "max_zoom": 16,
+      "is_satellite": false,
+      "is_overlay": false,
+      "requires_key": false,
+      "origin": "discover:github:kobiwa/QGIS_XYZTiles/地理院タイル.xml",
+      "notes": "",
+      "health": {
+        "alive": true,
+        "latency_ms": 1828,
+        "http_status": 200,
+        "mime": "image/png",
+        "tile_bytes": 122775,
+        "verified_at": "2026-12-09T04:11:28Z"
       }
     },
     {
@@ -3667,11 +4761,11 @@
       "notes": "",
       "health": {
         "alive": true,
-        "latency_ms": 1646,
+        "latency_ms": 3720,
         "http_status": 200,
         "mime": "image/png",
         "tile_bytes": 190,
-        "verified_at": "2026-12-09T03:43:50Z"
+        "verified_at": "2026-12-09T04:11:50Z"
       }
     },
     {
@@ -3700,11 +4794,11 @@
       "notes": "",
       "health": {
         "alive": true,
-        "latency_ms": 369,
+        "latency_ms": 2057,
         "http_status": 200,
         "mime": "image/jpeg",
         "tile_bytes": 5079,
-        "verified_at": "2026-12-09T03:43:52Z"
+        "verified_at": "2026-12-09T04:11:52Z"
       }
     },
     {
@@ -3733,11 +4827,11 @@
       "notes": "",
       "health": {
         "alive": true,
-        "latency_ms": 284,
+        "latency_ms": 191,
         "http_status": 200,
         "mime": "image/png",
         "tile_bytes": 213,
-        "verified_at": "2026-12-09T03:43:52Z"
+        "verified_at": "2026-12-09T04:11:52Z"
       }
     },
     {
@@ -3766,11 +4860,11 @@
       "notes": "",
       "health": {
         "alive": true,
-        "latency_ms": 508,
+        "latency_ms": 385,
         "http_status": 200,
         "mime": "image/jpeg",
         "tile_bytes": 21833,
-        "verified_at": "2026-12-09T03:43:52Z"
+        "verified_at": "2026-12-09T04:11:54Z"
       }
     },
     {
@@ -3799,11 +4893,11 @@
       "notes": "",
       "health": {
         "alive": true,
-        "latency_ms": 262,
+        "latency_ms": 320,
         "http_status": 200,
         "mime": "image/png",
         "tile_bytes": 15129,
-        "verified_at": "2026-12-09T03:43:52Z"
+        "verified_at": "2026-12-09T04:11:54Z"
       }
     },
     {
@@ -3832,11 +4926,11 @@
       "notes": "",
       "health": {
         "alive": true,
-        "latency_ms": 293,
+        "latency_ms": 292,
         "http_status": 200,
         "mime": "image/png",
         "tile_bytes": 16667,
-        "verified_at": "2026-12-09T03:43:53Z"
+        "verified_at": "2026-12-09T04:11:54Z"
       }
     },
     {
@@ -3865,11 +4959,11 @@
       "notes": "",
       "health": {
         "alive": true,
-        "latency_ms": 575,
+        "latency_ms": 5892,
         "http_status": 200,
         "mime": "image/png",
         "tile_bytes": 157589,
-        "verified_at": "2026-12-09T03:43:53Z"
+        "verified_at": "2026-12-09T04:11:54Z"
       }
     },
     {
@@ -3898,11 +4992,11 @@
       "notes": "",
       "health": {
         "alive": true,
-        "latency_ms": 558,
+        "latency_ms": 5749,
         "http_status": 200,
         "mime": "image/png",
         "tile_bytes": 137848,
-        "verified_at": "2026-12-09T03:43:53Z"
+        "verified_at": "2026-12-09T04:11:54Z"
       }
     },
     {
@@ -3931,11 +5025,11 @@
       "notes": "",
       "health": {
         "alive": true,
-        "latency_ms": 678,
+        "latency_ms": 702,
         "http_status": 200,
         "mime": "image/png",
         "tile_bytes": 140197,
-        "verified_at": "2026-12-09T03:43:53Z"
+        "verified_at": "2026-12-09T04:11:55Z"
       }
     },
     {
@@ -3964,11 +5058,11 @@
       "notes": "",
       "health": {
         "alive": true,
-        "latency_ms": 360,
+        "latency_ms": 362,
         "http_status": 200,
         "mime": "image/png",
         "tile_bytes": 29108,
-        "verified_at": "2026-12-09T03:43:53Z"
+        "verified_at": "2026-12-09T04:11:55Z"
       }
     },
     {
@@ -3997,11 +5091,11 @@
       "notes": "",
       "health": {
         "alive": true,
-        "latency_ms": 505,
+        "latency_ms": 2458,
         "http_status": 200,
         "mime": "image/png",
         "tile_bytes": 18053,
-        "verified_at": "2026-12-09T03:43:55Z"
+        "verified_at": "2026-12-09T04:12:00Z"
       }
     },
     {
@@ -4030,11 +5124,11 @@
       "notes": "",
       "health": {
         "alive": true,
-        "latency_ms": 261,
+        "latency_ms": 2152,
         "http_status": 200,
         "mime": "image/png",
         "tile_bytes": 23299,
-        "verified_at": "2026-12-09T03:43:56Z"
+        "verified_at": "2026-12-09T04:12:01Z"
       }
     },
     {
@@ -4063,11 +5157,11 @@
       "notes": "",
       "health": {
         "alive": true,
-        "latency_ms": 501,
+        "latency_ms": 580,
         "http_status": 200,
         "mime": "image/png",
         "tile_bytes": 40394,
-        "verified_at": "2026-12-09T03:44:05Z"
+        "verified_at": "2026-12-09T04:12:10Z"
       }
     },
     {
@@ -4096,11 +5190,11 @@
       "notes": "",
       "health": {
         "alive": true,
-        "latency_ms": 546,
+        "latency_ms": 536,
         "http_status": 200,
         "mime": "image/png",
         "tile_bytes": 39985,
-        "verified_at": "2026-12-09T03:44:05Z"
+        "verified_at": "2026-12-09T04:12:10Z"
       }
     },
     {
@@ -4129,11 +5223,11 @@
       "notes": "",
       "health": {
         "alive": true,
-        "latency_ms": 528,
+        "latency_ms": 492,
         "http_status": 200,
         "mime": "image/png",
         "tile_bytes": 38315,
-        "verified_at": "2026-12-09T03:44:08Z"
+        "verified_at": "2026-12-09T04:12:14Z"
       }
     }
   ]
