@@ -138,6 +138,19 @@
     </div>
   </section>
 
+  <section class="panel" id="cf-worker">
+    <h2>⚡ 自建 Cloudflare Workers 国内免代理直连谷歌专属二维码生成器（3 分钟免费部署）</h2>
+    <p style="font-size:13px;color:#94a3b8;margin-bottom:10px;">
+      部署本仓库 <a href="https://github.com/QingYan1012/ovital-map-sources/tree/main/workers/google-tile-proxy" target="_blank" rel="noopener" style="color:#38bdf8;"><code>workers/google-tile-proxy</code></a> 到 Cloudflare（免费版每日 10 万次请求 + 7 天边缘缓存）并绑定自己的域名后，在下方输入域名即可立即生成 6 张专属奥维扫码二维码（手机/电脑均免代理国内直连谷歌！）。
+    </p>
+    <div class="controls" style="margin-bottom:10px;">
+      <input id="cfHost" type="text" placeholder="你的 Worker 自定义域名，如 tiles.yourdomain.com" />
+      <input id="cfKey" type="text" placeholder="可选 ACCESS_KEY 密钥（未设留空）" style="max-width:260px;" />
+      <button class="btn primary" type="button" onclick="genWorkerQrs()">⚡ 一键生成 6 张专属二维码</button>
+    </div>
+    <div class="qr-grid" id="cfQrGrid"></div>
+  </section>
+
   <section class="panel">
     <h2>📡 分线路 JSON 订阅源（国内直连 / 国外源 / 全量）</h2>
     <div class="sub-grid">
@@ -235,6 +248,49 @@ function showQr(name, ovobj) {
   img.src = 'https://api.qrserver.com/v1/create-qr-code/?size=280x280&margin=12&data=' + encodeURIComponent(ovobj);
   document.getElementById('qrCopyBtn').onclick = () => copyText(ovobj);
   document.getElementById('qrModal').classList.add('show');
+}
+
+function ovB64(str) {
+  const bytes = new TextEncoder().encode(str);
+  let bin = '';
+  bytes.forEach(b => bin += String.fromCharCode(b));
+  return btoa(bin).replace(/=+$/, '').replace(/\+/g, '_').replace(/\//g, '-');
+}
+
+function makeOvobj(o) {
+  const p = ['t=37', 'id=' + o.id, 'na=' + ovB64(o.name), 'po=' + (o.https ? 1 : 0)];
+  if (o.pn) p.push('pn=' + o.pn);
+  if (o.ml && o.ml !== 18) p.push('ml=' + o.ml);
+  if (!o.overlay) p.push('mt=1');
+  if (o.jpg) p.push('mf=3');
+  if (o.https) p.push('pt=443');
+  if (o.hs) p.push('hs=' + o.hs);
+  if (o.he) p.push('he=' + o.he);
+  if (o.ov) p.push('oy=1', 'df=' + o.ov + ',16777215,' + o.ov + ',16777215');
+  p.push('hn=' + ovB64(o.host), 'ul=' + ovB64(o.path));
+  return 'ovobj?' + p.join('&');
+}
+
+function genWorkerQrs() {
+  const rawHost = document.getElementById('cfHost').value.trim().replace(/^https?:\/\//i, '').replace(/\/+$/, '');
+  const key = document.getElementById('cfKey').value.trim();
+  if (!rawHost || rawHost.indexOf('.') < 0) { showToast('请输入有效的自定义域名（如 tiles.yourdomain.com）'); return; }
+  const ks = key ? '&k=' + encodeURIComponent(key) : '';
+  const specs = [
+    { id: 831, name: '【自建直连】谷歌透明路网(WGS84)', sub: '先扫 · WGS84 叠加层', host: rawHost, path: '/vt?lyrs=h&hl=zh-CN&x={$x}&y={$y}&z={$z}' + ks, https: true, pn: 0, ml: 20, overlay: true, jpg: false },
+    { id: 830, name: '【自建直连】谷歌卫星+路网(WGS84)', sub: '再扫 · 无偏移 绑定831', host: rawHost, path: '/vt?lyrs=s&hl=zh-CN&x={$x}&y={$y}&z={$z}' + ks, https: true, pn: 0, ml: 21, overlay: false, jpg: true, ov: 831 },
+    { id: 832, name: '【自建直连】谷歌卫星混合(WGS84)', sub: 'WGS84 单层省额度', host: rawHost, path: '/vt?lyrs=y&hl=zh-CN&x={$x}&y={$y}&z={$z}' + ks, https: true, pn: 0, ml: 21, overlay: false, jpg: true },
+    { id: 841, name: '【国内直连】高德透明路网(配合840)', sub: '先扫 · 直连高德省额度', host: 'webst0{$serverpart}.is.autonavi.com', path: '/appmaptile?style=8&x={$x}&y={$y}&z={$z}', https: false, pn: 1, ml: 18, overlay: true, jpg: false, hs: 1, he: 4 },
+    { id: 840, name: '【自建直连】谷歌卫星+高德路网(GCJ02)', sub: '再扫 · 国内对齐 绑定841', host: rawHost, path: '/vt?lyrs=s&hl=zh-CN&gl=cn&x={$x}&y={$y}&z={$z}' + ks, https: true, pn: 1, ml: 21, overlay: false, jpg: true, ov: 841 },
+    { id: 842, name: '【自建直连】谷歌卫星混合(GCJ02)', sub: 'GCJ-02 单层省额度', host: rawHost, path: '/vt?lyrs=y&hl=zh-CN&gl=cn&x={$x}&y={$y}&z={$z}' + ks, https: true, pn: 1, ml: 21, overlay: false, jpg: true },
+  ];
+  const grid = document.getElementById('cfQrGrid');
+  grid.innerHTML = specs.map(s => {
+    const ovobj = makeOvobj(s);
+    const imgUrl = 'https://api.qrserver.com/v1/create-qr-code/?size=240x240&margin=10&data=' + encodeURIComponent(ovobj);
+    return `<div class="qr-card"><img src="${imgUrl}" alt="${s.id}" /><div class="qt">[${s.id}] ${esc(s.name)}</div><div class="qs">${esc(s.sub)}</div><button class="btn copy-mini" onclick='copyText(${JSON.stringify(ovobj)})'>复制协议串</button></div>`;
+  }).join('');
+  showToast('已生成 6 张专属国内直连谷歌二维码！');
 }
 
 const catSel = document.getElementById('catFilter');

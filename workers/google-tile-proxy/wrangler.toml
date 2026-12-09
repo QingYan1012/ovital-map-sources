@@ -1,0 +1,6 @@
+name = "ovital-google-tile-proxy"
+main = "worker.js"
+compatibility_date = "2025-12-01"
+
+# 可选：在 Cloudflare Dashboard -> Settings -> Variables 中添加 Secret `ACCESS_KEY`
+# 开启后请求必须携带 ?k=你的密钥，避免他人消耗你的免费额度（每日 10 万次免费请求）。

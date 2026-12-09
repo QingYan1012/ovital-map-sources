@@ -13,7 +13,8 @@ from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any, Callable
 
-from .models import FMT_JPG, FMT_PNG, MapSource, ProbeResult, parse_serverpart_range
+from .discoverer import is_safe_public_host
+from .models import FMT_JPG, FMT_PNG, PROJ_WEBMERCATOR_CHINA, PROJ_WEBMERCATOR_GLOBAL, MapSource, ProbeResult, parse_serverpart_range
 from .ovmap_codec import write_ovmap_file
 from .prober import probe_source
 from .qr_codec import encode_ovobj_qr, write_ovobj_qr_png
@@ -227,3 +228,216 @@ def build_and_write_composite_pack(
     feed_path.parent.mkdir(parents=True, exist_ok=True)
     feed_path.write_text(json.dumps(feed, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     return feed
+
+
+def build_proxy_google_sources(
+    proxy_host: str,
+    access_key: str = "",
+    use_https: bool = True,
+    port: int | None = None,
+) -> list[MapSource]:
+    """Generate 6 self-hosted Cloudflare Workers Google+Road overlay MapSource layers (IDs 830..842)."""
+    clean_host = proxy_host.strip().removeprefix("https://").removeprefix("http://").rstrip("/")
+    if not clean_host:
+        raise ValueError("proxy_host must not be empty")
+    host_only = clean_host
+    resolved_port = port if port is not None else (443 if use_https else 80)
+    if ":" in clean_host and not clean_host.endswith("]"):
+        h_part, p_part = clean_host.rsplit(":", 1)
+        if p_part.isdigit():
+            host_only = h_part
+            resolved_port = int(p_part)
+    if not is_safe_public_host(host_only):
+        raise ValueError(f"Unsafe or invalid proxy host: {host_only!r}")
+
+    key_suffix = f"&k={access_key.strip()}" if access_key.strip() else ""
+
+    return [
+        MapSource(
+            name="【自建直连】谷歌卫星+谷歌路网（无偏移 WGS84）",
+            host=host_only,
+            url_path=f"/vt?lyrs=s&hl=zh-CN&x={{$x}}&y={{$y}}&z={{$z}}{key_suffix}",
+            group="自建谷歌直连",
+            category="satellite-imagery",
+            network_route="china-direct",
+            map_id=830,
+            min_zoom=1,
+            max_zoom=21,
+            projection=PROJ_WEBMERCATOR_GLOBAL,
+            image_format=FMT_JPG,
+            port=resolved_port,
+            use_https=use_https,
+            overlay_id_1=831,
+            overlay_id_2=831,
+            is_satellite=True,
+            is_overlay=False,
+            origin="self-hosted-worker",
+            region="global",
+            notes="通过自建 Cloudflare Workers 国内直连谷歌无偏移卫星，自动绑定叠加 831",
+        ),
+        MapSource(
+            name="【自建直连】谷歌透明路网注记（无偏移 WGS84·叠加层）",
+            host=host_only,
+            url_path=f"/vt?lyrs=h&hl=zh-CN&x={{$x}}&y={{$y}}&z={{$z}}{key_suffix}",
+            group="自建谷歌直连",
+            category="overlays-thematic",
+            network_route="china-direct",
+            map_id=831,
+            min_zoom=1,
+            max_zoom=20,
+            projection=PROJ_WEBMERCATOR_GLOBAL,
+            image_format=FMT_PNG,
+            port=resolved_port,
+            use_https=use_https,
+            is_satellite=False,
+            is_overlay=True,
+            origin="self-hosted-worker",
+            region="global",
+            notes="通过自建 Workers 直连谷歌透明 PNG 路网，配合 830 使用",
+        ),
+        MapSource(
+            name="【自建直连】谷歌卫星混合（无偏移 WGS84·单层备用）",
+            host=host_only,
+            url_path=f"/vt?lyrs=y&hl=zh-CN&x={{$x}}&y={{$y}}&z={{$z}}{key_suffix}",
+            group="自建谷歌直连",
+            category="satellite-imagery",
+            network_route="china-direct",
+            map_id=832,
+            min_zoom=1,
+            max_zoom=21,
+            projection=PROJ_WEBMERCATOR_GLOBAL,
+            image_format=FMT_JPG,
+            port=resolved_port,
+            use_https=use_https,
+            is_satellite=True,
+            is_overlay=False,
+            origin="self-hosted-worker",
+            region="global",
+            notes="单层直出无偏移谷歌卫星+路网混合影像，节省 50% Worker 额度",
+        ),
+        MapSource(
+            name="【自建直连】谷歌卫星+高德路网（GCJ-02 国内对齐）",
+            host=host_only,
+            url_path=f"/vt?lyrs=s&hl=zh-CN&gl=cn&x={{$x}}&y={{$y}}&z={{$z}}{key_suffix}",
+            group="自建谷歌直连",
+            category="satellite-imagery",
+            network_route="china-direct",
+            map_id=840,
+            min_zoom=1,
+            max_zoom=21,
+            projection=PROJ_WEBMERCATOR_CHINA,
+            image_format=FMT_JPG,
+            port=resolved_port,
+            use_https=use_https,
+            overlay_id_1=841,
+            overlay_id_2=841,
+            is_satellite=True,
+            is_overlay=False,
+            origin="self-hosted-worker",
+            region="china",
+            notes="通过自建 Workers 直连谷歌火星卫星，自动绑定叠加 841 高德直连极速路网",
+        ),
+        MapSource(
+            name="【国内直连】高德透明路网注记（配合 840·GCJ-02）",
+            host="webst0{$serverpart}.is.autonavi.com",
+            url_path="/appmaptile?style=8&x={$x}&y={$y}&z={$z}",
+            group="自建谷歌直连",
+            category="overlays-thematic",
+            network_route="china-direct",
+            map_id=841,
+            min_zoom=1,
+            max_zoom=18,
+            projection=PROJ_WEBMERCATOR_CHINA,
+            image_format=FMT_PNG,
+            port=80,
+            use_https=False,
+            serverpart_start=1,
+            serverpart_end=4,
+            is_satellite=False,
+            is_overlay=True,
+            origin="china-direct-amap",
+            region="china",
+            notes="直连高德 HTTP 极速透明路网（不消耗 Worker 额度），配合 840 使用",
+        ),
+        MapSource(
+            name="【自建直连】谷歌卫星混合（GCJ-02·单层备用）",
+            host=host_only,
+            url_path=f"/vt?lyrs=y&hl=zh-CN&gl=cn&x={{$x}}&y={{$y}}&z={{$z}}{key_suffix}",
+            group="自建谷歌直连",
+            category="satellite-imagery",
+            network_route="china-direct",
+            map_id=842,
+            min_zoom=1,
+            max_zoom=21,
+            projection=PROJ_WEBMERCATOR_CHINA,
+            image_format=FMT_JPG,
+            port=resolved_port,
+            use_https=use_https,
+            is_satellite=True,
+            is_overlay=False,
+            origin="self-hosted-worker",
+            region="china",
+            notes="单层直出 GCJ-02 谷歌卫星+中文路网混合影像",
+        ),
+    ]
+
+
+def write_proxy_qr_bundle(
+    out_dir: Path,
+    proxy_host: str,
+    access_key: str = "",
+    use_https: bool = True,
+    port: int | None = None,
+    verify: bool = False,
+    timeout: float = 10.0,
+    probe_fn: Callable[[MapSource, float], ProbeResult] | None = None,
+) -> dict[str, Any]:
+    """Build and save 6 scannable OvitalMap QR PNGs + JSON manifest for a self-hosted Workers proxy."""
+    sources = build_proxy_google_sources(
+        proxy_host=proxy_host,
+        access_key=access_key,
+        use_https=use_https,
+        port=port,
+    )
+    out_dir.mkdir(parents=True, exist_ok=True)
+    prober = probe_fn or (lambda src, t: probe_source(src, timeout=t))
+
+    entries: list[dict[str, Any]] = []
+    for src in sources:
+        if verify:
+            res = prober(src, timeout)
+            src.alive = res.alive
+            src.latency_ms = res.latency_ms
+            src.http_status = res.http_status
+            src.detected_mime = res.detected_mime
+            src.tile_bytes = res.tile_bytes
+            src.probe_error = res.error
+            src.verified_at = res.verified_at
+        qr_path = out_dir / f"{src.map_id}.png"
+        payload = write_ovobj_qr_png(qr_path, src, scale=8, border=4)
+        entries.append(
+            {
+                "map_id": src.map_id,
+                "name": src.name,
+                "overlay_id": src.overlay_id_2,
+                "qr_png": str(qr_path),
+                "ovobj_qr": payload,
+                "ovital_url": src.full_ovital_url,
+                "alive": src.alive if verify else None,
+                "latency_ms": src.latency_ms if verify else None,
+                "error": src.probe_error if verify else "",
+            }
+        )
+
+    manifest = {
+        "proxy_host": proxy_host,
+        "generated_at": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
+        "verified": verify,
+        "count": len(entries),
+        "entries": entries,
+    }
+    (out_dir / "manifest.json").write_text(
+        json.dumps(manifest, ensure_ascii=False, indent=2) + "\n",
+        encoding="utf-8",
+    )
+    return manifest
