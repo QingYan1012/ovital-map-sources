@@ -177,8 +177,10 @@ def convert_xyz_url_to_ovital(
     if leftover - allowed:
         return None
 
-    # Must contain tile coordinates
-    if not ({"x", "y", "z"} <= leftover or {"$x", "$y", "$z"} <= leftover or "q" in leftover):
+    # Must contain tile coordinates (supporting both standard {y} and inverted TMS {-y} / {$y!})
+    has_xyz = "x" in leftover and "z" in leftover and ("y" in leftover or "-y" in leftover)
+    has_ov_xyz = "$x" in leftover and "$z" in leftover and ("$y" in leftover or "$y!" in leftover)
+    if not (has_xyz or has_ov_xyz or "q" in leftover):
         return None
 
     # Convert placeholders to Ovital syntax

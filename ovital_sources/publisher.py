@@ -206,6 +206,38 @@ def build_portal_html(
       display: inline-block; margin-top: 3px; padding: 1px 7px; border-radius: 999px;
       font-size: 11px; background: rgba(56,189,248,.12); color: #7dd3fc; border: 1px solid rgba(56,189,248,.25);
     }}
+    .hero-search {{
+      background: linear-gradient(135deg, rgba(14,165,233,.14), rgba(99,102,241,.10));
+      border: 1px solid rgba(56,189,248,.32); border-radius: 14px; padding: 18px; margin-bottom: 20px;
+    }}
+    .hero-bar {{ display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }}
+    .hero-bar input {{
+      flex: 1 1 320px; background: rgba(15,23,42,.88); border: 1px solid rgba(56,189,248,.4);
+      color: var(--text); border-radius: 10px; padding: 11px 14px; font-size: 14.5px; outline: none;
+    }}
+    .hero-bar input:focus {{ border-color: var(--accent); box-shadow: 0 0 0 3px rgba(56,189,248,.18); }}
+    .hot-chips {{ display: flex; flex-wrap: wrap; gap: 7px; margin-top: 10px; align-items: center; font-size: 12px; color: var(--dim); }}
+    .chip {{
+      background: rgba(30,41,59,.9); border: 1px solid var(--border); color: #cbd5e1;
+      border-radius: 999px; padding: 3px 10px; font-size: 11.5px; cursor: pointer; transition: .15s;
+    }}
+    .chip:hover {{ border-color: var(--accent); color: #fff; background: rgba(2,132,199,.35); }}
+    .guide-grid {{ display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 10px; margin-top: 14px; }}
+    .guide-card {{
+      background: rgba(15,23,42,.72); border: 1px solid var(--border); border-radius: 10px; padding: 12px 14px;
+      cursor: pointer; transition: .15s; text-align: left; color: var(--text); display: flex; flex-direction: column; gap: 4px;
+    }}
+    .guide-card:hover {{ border-color: var(--accent); transform: translateY(-1px); background: rgba(30,41,59,.9); }}
+    .guide-card .gt {{ font-size: 13.5px; font-weight: 700; }}
+    .guide-card .gd {{ font-size: 11.5px; color: var(--dim); line-height: 1.45; }}
+    .repo-grid {{ display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 10px; margin-top: 8px; }}
+    .repo-card {{
+      background: var(--surface-2); border: 1px solid var(--border); border-radius: 10px; padding: 11px 13px;
+      display: flex; flex-direction: column; justify-content: space-between; gap: 8px;
+    }}
+    .repo-card .rt {{ font-size: 13px; font-weight: 700; display: flex; align-items: center; justify-content: space-between; gap: 6px; }}
+    .repo-card .rd {{ font-size: 11.5px; color: var(--dim); }}
+    mark {{ background: rgba(250,204,21,.28); color: #fef08a; border-radius: 3px; padding: 0 2px; }}
     .toast {{
       position: fixed; right: 20px; bottom: 20px; background: #0ea5e9; color: #fff;
       padding: 10px 16px; border-radius: 10px; font-size: 13px; font-weight: 600;
@@ -224,9 +256,47 @@ def build_portal_html(
     <div class="btn-row">
       <a class="btn cn" href="#qr-china">🇨🇳 国内直连极速二维码</a>
       <a class="btn primary" href="#qr-overseas">🌍 国外谷歌叠加二维码</a>
+      <a class="btn" href="#repos-dir">📚 已接入图源库</a>
       <a class="btn" href="https://github.com/{html.escape(repo_slug)}" target="_blank" rel="noopener">GitHub 仓库</a>
     </div>
   </header>
+
+  <section class="hero-search" id="guide-hero">
+    <div class="hero-bar">
+      <input id="heroQ" type="search" placeholder="🔍 按 / 随时全库检索（支持中文同义词与多词组合：如 谷歌 卫星 / 必应 动态 / 高德 HTTP / 天地图 注记 / 户外 等高线 / 香港 / 日本）..." />
+      <button type="button" class="btn primary" onclick="jumpToCatalog()">立即检索</button>
+      <button type="button" class="btn" onclick="resetFilters()">重置</button>
+    </div>
+    <div class="hot-chips" id="hotChips">
+      <span>热门检索：</span>
+      <button type="button" class="chip" data-q="谷歌 卫星">谷歌卫星</button>
+      <button type="button" class="chip" data-q="必应 动态">必应动态最新版</button>
+      <button type="button" class="chip" data-q="高德">高德 HTTP 秒开</button>
+      <button type="button" class="chip" data-q="天地图 注记">天地图中文注记</button>
+      <button type="button" class="chip" data-q="wayback">Esri Wayback 历史卫星</button>
+      <button type="button" class="chip" data-q="路网 叠加">全部透明路网</button>
+      <button type="button" class="chip" data-q="等高线 户外">户外徒步等高线</button>
+      <button type="button" class="chip" data-q="香港">香港/台湾/日本官图</button>
+    </div>
+    <div class="guide-grid">
+      <button type="button" class="guide-card" onclick="applyGuide('china-qr')">
+        <span class="gt">🇨🇳 场景 1｜国内免代理秒开</span>
+        <span class="gd">直接扫码导入高德/Esri/Bing 卫星+路网，无需代理毫秒加载</span>
+      </button>
+      <button type="button" class="guide-card" onclick="applyGuide('cf-worker')">
+        <span class="gt">⚡ 场景 2｜国内直连谷歌卫星</span>
+        <span class="gd">用自建 Cloudflare Workers 免费每日 10 万次额度生成专属扫码</span>
+      </button>
+      <button type="button" class="guide-card" onclick="applyGuide('imagery-overlay')">
+        <span class="gt">🛣️ 场景 3｜任意影像叠加路网</span>
+        <span class="gd">一键筛选全部卫星航拍影像，点击「叠加扫码」自由搭配 27+ 路网</span>
+      </button>
+      <button type="button" class="guide-card" onclick="applyGuide('repos')">
+        <span class="gt">📚 场景 4｜按开源图源库浏览</span>
+        <span class="gd">聚合 OSM Editor Layer Index / NextGIS QMS / Leafmap 等 10 大库</span>
+      </button>
+    </div>
+  </section>
 
   <section class="stats">
     <div class="stat"><div class="val ok">{meta["live_count"]}</div><div class="lbl">真实瓦片测活可用</div></div>
@@ -299,8 +369,8 @@ def build_portal_html(
     </div>
   </section>
 
-  <section class="panel">
-    <h2>✅ 已测活可用图源列表（共 <span id="visibleCount">{meta["live_count"]}</span> 个，支持按国内/国外线路筛选）</h2>
+  <section class="panel" id="catalog">
+    <h2>✅ 已测活可用图源列表（共 <span id="visibleCount">{meta["live_count"]}</span> / {meta["live_count"]} 个 · 支持同义词检索与任意影像叠加路网）</h2>
     <div class="quick-tabs" id="quickTabs">
       <button type="button" class="tab-btn active" data-preset="all">📋 全部图源</button>
       <button type="button" class="tab-btn" data-preset="imagery">🛰️ 全部影像图源（支持叠加路网）</button>
@@ -310,7 +380,7 @@ def build_portal_html(
       <button type="button" class="tab-btn" data-preset="china">🇨🇳 国内直连极速</button>
     </div>
     <div class="controls">
-      <input id="q" type="search" placeholder="搜索图源名称、域名、分类（如：高德 / 谷歌 / Esri / 卫星 / 等高线 / 香港 / 日本）..." />
+      <input id="q" type="search" placeholder="搜索图源名称、域名、分类（支持多词空格 AND 及中文同义词）..." />
       <select id="routeFilter">
         <option value="">全部线路（国内+国外）</option>
         <option value="china-direct">🇨🇳 仅国内直连极速</option>
@@ -323,6 +393,14 @@ def build_portal_html(
         <option value="1">GCJ-02 (火星墨卡托)</option>
         <option value="2">CGCS2000/WGS84 (经纬度)</option>
       </select>
+      <select id="originFilter"><option value="">全部来源库</option></select>
+      <select id="sortFilter">
+        <option value="default">排序：默认推荐</option>
+        <option value="latency">排序：延迟最快优先</option>
+        <option value="zoom">排序：最大级别优先</option>
+        <option value="name">排序：名称 A-Z</option>
+      </select>
+      <button type="button" class="btn" onclick="resetFilters()">重置筛选</button>
     </div>
     <div class="table-wrap">
       <table>
@@ -334,6 +412,14 @@ def build_portal_html(
         <tbody id="tbody"></tbody>
       </table>
     </div>
+  </section>
+
+  <section class="panel" id="repos-dir">
+    <h2>📚 已接入的 10 大开源图源库与自动历寻源（点击一键按库筛选）</h2>
+    <p style="font-size:12.5px;color:#94a3b8;margin-bottom:8px;">
+      每 12 小时自动从以下全球权威 GIS/地图开源库拉取、去重、实时探测最新版本号并真实瓦片测活。
+    </p>
+    <div class="repo-grid" id="repoGrid"></div>
   </section>
 
   <section class="panel">
@@ -523,16 +609,163 @@ Object.entries(CAT_LABELS).forEach(([k, v]) => {{
   catSel.appendChild(opt);
 }});
 
+const UPSTREAM_REPOS = [
+  {{ key: 'curated', label: '⭐ 本仓库 2026 核心精选库', url: 'https://github.com/{html.escape(repo_slug)}/blob/{html.escape(branch)}/data/curated_sources.json', desc: '高德 HTTP 秒开 / 腾讯 / 天地图 / 最新谷歌 khms / 必应动态 / 全量路网' }},
+  {{ key: 'soneverdance/ovital', label: '🗺️ soneverdance/ovital', url: 'https://github.com/soneverdance/ovital', desc: '奥维原生 .ovmap 社区合集（含全国各省市天地图、智图、ArcGIS、Bing）' }},
+  {{ key: 'osmlab/editor-layer-index', label: '🛰️ OSM Editor Layer Index', url: 'https://github.com/osmlab/editor-layer-index', desc: 'OpenStreetMap iD/JOSM 官方 1780+ 全球航拍正射与政府测绘注册表' }},
+  {{ key: 'nextgis-qms', label: '🧭 NextGIS QuickMapServices', url: 'https://qms.nextgis.com/', desc: 'QGIS 装机量第一插件官方 API（944+ 已测活 EPSG:3857 TMS 图源）' }},
+  {{ key: 'geopandas/xyzservices', label: '🌐 geopandas/xyzservices', url: 'https://github.com/geopandas/xyzservices', desc: 'GeoPandas 维护的全球开源 XYZ 图源标准目录' }},
+  {{ key: 'opengeos-leafmap', label: '🌿 opengeos/leafmap', url: 'https://github.com/opengeos/leafmap', desc: '遥感地理空间库 Leafmap 精选卫星与全球底图集合' }},
+  {{ key: 'leaflet-extras', label: '🍃 leaflet-extras/leaflet-providers', url: 'https://github.com/leaflet-extras/leaflet-providers', desc: 'Leaflet 官方生态经典开源瓦片服务商目录' }},
+  {{ key: 'Leaflet.ChineseTmsProviders', label: '🇨🇳 Leaflet.ChineseTmsProviders', url: 'https://github.com/htoooth/Leaflet.ChineseTmsProviders', desc: '国内主流高德/腾讯/天地图/谷歌 TMS 配置库' }},
+  {{ key: 'esri-wayback', label: '⏳ Esri World Imagery Wayback', url: 'https://livingatlas.arcgis.com/wayback/', desc: 'Esri 官方最新历史卫星影像快照自动追踪流' }},
+  {{ key: 'osm-wiki', label: '📖 OSM Wiki & GitHub 自动历寻', url: 'https://wiki.openstreetmap.org/wiki/Raster_tile_providers', desc: 'OSM Wiki 光栅图源表 + klakar/QGIS_resources + GitHub 全网每日新库' }},
+];
+
+function originBucket(origin) {{
+  const o = String(origin || '').toLowerCase();
+  if (o === 'curated' || o === 'previous-live') return 'curated';
+  if (o.includes('soneverdance/ovital')) return 'soneverdance/ovital';
+  if (o.includes('editor-layer-index')) return 'osmlab/editor-layer-index';
+  if (o.includes('nextgis-qms') || o.includes('quickmapservices')) return 'nextgis-qms';
+  if (o.includes('xyzservices')) return 'geopandas/xyzservices';
+  if (o.includes('leafmap')) return 'opengeos-leafmap';
+  if (o.includes('leaflet-extras') || o.includes('leaflet-providers')) return 'leaflet-extras';
+  if (o.includes('chinesetmsproviders')) return 'Leaflet.ChineseTmsProviders';
+  if (o.includes('esri-wayback')) return 'esri-wayback';
+  return 'osm-wiki';
+}}
+
+const originCounts = {{}};
+SOURCES.forEach(s => {{
+  const b = originBucket(s.origin);
+  originCounts[b] = (originCounts[b] || 0) + 1;
+}});
+
+const originSel = document.getElementById('originFilter');
+UPSTREAM_REPOS.forEach(r => {{
+  const cnt = originCounts[r.key] || 0;
+  const opt = document.createElement('option');
+  opt.value = r.key;
+  opt.textContent = `${{r.label}} (${{cnt}})`;
+  originSel.appendChild(opt);
+}});
+
+document.getElementById('repoGrid').innerHTML = UPSTREAM_REPOS.map(r => {{
+  const cnt = originCounts[r.key] || 0;
+  return `<div class="repo-card">
+    <div>
+      <div class="rt"><span>${{esc(r.label)}}</span><span class="badge ${{cnt > 0 ? 'b-ok' : 'b-cat'}}">${{cnt}} 可用</span></div>
+      <div class="rd">${{esc(r.desc)}}</div>
+    </div>
+    <div class="btn-row">
+      <button type="button" class="btn primary copy-mini" onclick="filterByOrigin('${{r.key}}')">筛选该库</button>
+      <a class="btn copy-mini" href="${{r.url}}" target="_blank" rel="noopener">查看上游</a>
+    </div>
+  </div>`;
+}}).join('');
+
 function esc(s) {{
   return String(s).replace(/[&<>"']/g, c => ({{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}}[c]));
 }}
 
+const SYNONYMS = {{
+  '谷歌': ['google', '谷歌', 'khms', 'mt0'],
+  'google': ['google', '谷歌', 'khms'],
+  '必应': ['bing', '必应', 'virtualearth'],
+  'bing': ['bing', '必应', 'virtualearth'],
+  '高德': ['高德', 'autonavi', 'amap', 'gaode'],
+  '腾讯': ['腾讯', 'gtimg', 'qq'],
+  '天地图': ['天地图', 'tianditu'],
+  '卫星': ['卫星', '影像', '航拍', 'satellite', 'imagery', 'photo', 'ortho', 'aerial', 'wayback', 's2cloudless'],
+  '影像': ['卫星', '影像', '航拍', 'satellite', 'imagery', 'photo', 'ortho', 'aerial', 'wayback'],
+  '航拍': ['航拍', '正射', 'photo', 'ortho', 'aerial', 'seamlessphoto', 'swissimage'],
+  '路网': ['路网', '道路', '标注', '注记', 'overlay', 'road', 'transport', 'label', 'style=8', 'lyrs=h'],
+  '叠加': ['叠加', '透明', '注记', '标注', 'overlay', 'label', 'reference'],
+  '注记': ['注记', '标注', 'label', 'cia_', 'cva_', 'boundaries'],
+  '等高线': ['等高线', '地形', 'topo', 'terrain', 'hillshade', 'cyclosm'],
+  '户外': ['户外', '徒步', '骑行', '等高线', '地形', 'topo', 'hiking', 'cycling', 'cyclosm'],
+  '无偏移': ['wgs84', '无偏移'],
+  '火星': ['gcj', '火星'],
+  '国内': ['china-direct', '国内', '高德', '腾讯', '天地图'],
+  '国外': ['overseas', '国外', 'google'],
+  '动态': ['dynamic', '动态', 'comp/ch'],
+}};
+
+function matchesQuery(hay, rawQ) {{
+  const tokens = rawQ.split(/\\s+/).filter(Boolean);
+  if (!tokens.length) return true;
+  return tokens.every(tok => {{
+    const alts = SYNONYMS[tok] || [tok];
+    return alts.some(a => hay.includes(a));
+  }});
+}}
+
+function highlightText(text, rawQ) {{
+  const safe = esc(text);
+  const tokens = rawQ.split(/\\s+/).filter(t => t.length >= 2);
+  if (!tokens.length) return safe;
+  const escaped = tokens.map(t => t.replace(/[.*+?^${{}}()|[\\]\\\\]/g, '\\\\$&'));
+  return safe.replace(new RegExp('(' + escaped.join('|') + ')', 'gi'), '<mark>$1</mark>');
+}}
+
 let activePreset = 'all';
+function setPreset(p) {{
+  activePreset = p || 'all';
+  document.querySelectorAll('#quickTabs .tab-btn').forEach(b => b.classList.toggle('active', b.dataset.preset === activePreset));
+}}
 document.querySelectorAll('#quickTabs .tab-btn').forEach(btn => {{
   btn.addEventListener('click', () => {{
-    activePreset = btn.dataset.preset || 'all';
-    document.querySelectorAll('#quickTabs .tab-btn').forEach(b => b.classList.toggle('active', b === btn));
+    setPreset(btn.dataset.preset || 'all');
     render();
+  }});
+}});
+
+function syncQuery(val) {{
+  document.getElementById('q').value = val;
+  document.getElementById('heroQ').value = val;
+}}
+
+function jumpToCatalog() {{
+  render();
+  document.getElementById('catalog').scrollIntoView({{ behavior: 'smooth', block: 'start' }});
+}}
+
+function filterByOrigin(key) {{
+  resetFilters(true);
+  originSel.value = key;
+  jumpToCatalog();
+}}
+
+function resetFilters(silent) {{
+  syncQuery('');
+  setPreset('all');
+  document.getElementById('routeFilter').value = '';
+  catSel.value = '';
+  document.getElementById('projFilter').value = '';
+  originSel.value = '';
+  document.getElementById('sortFilter').value = 'default';
+  if (!silent) render();
+}}
+
+function applyGuide(mode) {{
+  if (mode === 'china-qr') {{
+    document.getElementById('qr-china').scrollIntoView({{ behavior: 'smooth' }});
+    resetFilters(true); setPreset('china'); render();
+  }} else if (mode === 'cf-worker') {{
+    document.getElementById('cf-worker').scrollIntoView({{ behavior: 'smooth' }});
+  }} else if (mode === 'imagery-overlay') {{
+    resetFilters(true); setPreset('imagery'); jumpToCatalog();
+  }} else if (mode === 'repos') {{
+    document.getElementById('repos-dir').scrollIntoView({{ behavior: 'smooth' }});
+  }}
+}}
+
+document.querySelectorAll('#hotChips .chip').forEach(c => {{
+  c.addEventListener('click', () => {{
+    resetFilters(true);
+    syncQuery(c.dataset.q || '');
+    jumpToCatalog();
   }});
 }});
 
@@ -541,8 +774,10 @@ function render() {{
   const route = document.getElementById('routeFilter').value;
   const cat = catSel.value;
   const proj = document.getElementById('projFilter').value;
+  const originKey = originSel.value;
+  const sortMode = document.getElementById('sortFilter').value;
   const rows = SOURCES.filter(s => {{
-    const hay = `${{s.name}} ${{s.group}} ${{s.host}} ${{s.url_path}} ${{s.notes}}`.toLowerCase();
+    const hay = `${{s.name}} ${{s.group}} ${{s.host}} ${{s.url_path}} ${{s.notes}} ${{s.projection}} ${{s.network_route}} ${{s.origin}}`.toLowerCase();
     if (activePreset === 'imagery') {{
       if (!s.is_satellite) return false;
     }} else if (activePreset === 'roads') {{
@@ -557,11 +792,25 @@ function render() {{
     if (route && (s.network_route || 'overseas') !== route) return false;
     if (cat && s.category !== cat) return false;
     if (proj !== '' && String(s.projection_code) !== proj) return false;
-    if (q) {{
-      if (!hay.includes(q)) return false;
-    }}
+    if (originKey && originBucket(s.origin) !== originKey) return false;
+    if (q && !matchesQuery(hay, q)) return false;
     return true;
   }});
+  if (sortMode === 'latency') {{
+    rows.sort((a, b) => (a.health.latency_ms ?? 999999) - (b.health.latency_ms ?? 999999));
+  }} else if (sortMode === 'zoom') {{
+    rows.sort((a, b) => (b.max_zoom || 0) - (a.max_zoom || 0));
+  }} else if (sortMode === 'name') {{
+    rows.sort((a, b) => a.name.localeCompare(b.name, 'zh-CN'));
+  }}
+  try {{
+    const sp = new URLSearchParams();
+    if (q) sp.set('q', q);
+    if (activePreset !== 'all') sp.set('preset', activePreset);
+    if (originKey) sp.set('origin', originKey);
+    const qs = sp.toString();
+    history.replaceState(null, '', qs ? '?' + qs : location.pathname + location.hash);
+  }} catch (_e) {{}}
   document.getElementById('visibleCount').textContent = rows.length;
   const tbody = document.getElementById('tbody');
   tbody.innerHTML = rows.map(s => {{
@@ -575,13 +824,13 @@ function render() {{
     const qrBtnLabel = s.is_satellite ? '🛣️ 叠加扫码' : '📱 扫码';
     return `<tr>
       <td><code>${{s.map_id}}</code></td>
-      <td><strong>${{esc(s.name)}}</strong><div style="font-size:11.5px;color:#94a3b8">${{esc(s.group)}}${{s.notes ? ' · ' + esc(s.notes) : ''}}</div>${{ovPill}}</td>
+      <td><strong>${{highlightText(s.name, q)}}</strong><div style="font-size:11.5px;color:#94a3b8">${{highlightText(s.group + (s.notes ? ' · ' + s.notes : ''), q)}}</div>${{ovPill}}</td>
       <td>${{routeBadge}}</td>
       <td><span class="badge b-cat">${{esc(CAT_LABELS[s.category] || s.category)}}</span></td>
       <td>${{esc(s.projection)}}</td>
       <td>Z${{s.min_zoom}}-${{s.max_zoom}}</td>
       <td><span class="badge ${{latCls}}">${{lat}}</span></td>
-      <td class="mono">${{esc(s.ovital_url)}}${{s.serverpart ? `<br><span style="color:#38bdf8">主机编号: ${{esc(s.serverpart)}}</span>` : ''}}</td>
+      <td class="mono">${{highlightText(s.ovital_url, q)}}${{s.serverpart ? `<br><span style="color:#38bdf8">主机编号: ${{esc(s.serverpart)}}</span>` : ''}}</td>
       <td class="op-col">
         <div class="btn-row">
           <button class="btn primary copy-mini" onclick="openSourceQr(${{s.map_id}})">${{qrBtnLabel}}</button>
@@ -600,10 +849,39 @@ document.getElementById('keyedBody').innerHTML = KEYED.map(k => `<tr>
   <td><button class="btn copy-mini" onclick='copyText(${{JSON.stringify("https://" + k.host + k.url_path)}})'>复制模板</button></td>
 </tr>`).join('');
 
-document.getElementById('q').addEventListener('input', render);
+document.getElementById('heroQ').addEventListener('input', e => {{
+  document.getElementById('q').value = e.target.value;
+  render();
+}});
+document.getElementById('heroQ').addEventListener('keydown', e => {{
+  if (e.key === 'Enter') jumpToCatalog();
+}});
+document.getElementById('q').addEventListener('input', e => {{
+  document.getElementById('heroQ').value = e.target.value;
+  render();
+}});
 document.getElementById('routeFilter').addEventListener('change', render);
 catSel.addEventListener('change', render);
 document.getElementById('projFilter').addEventListener('change', render);
+originSel.addEventListener('change', render);
+document.getElementById('sortFilter').addEventListener('change', render);
+document.addEventListener('keydown', e => {{
+  if (e.key === '/' && !/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName)) {{
+    e.preventDefault();
+    document.getElementById('heroQ').focus();
+  }} else if (e.key === 'Escape') {{
+    const modal = document.getElementById('qrModal');
+    if (modal.classList.contains('show')) modal.classList.remove('show');
+    else if (document.getElementById('q').value) resetFilters();
+  }}
+}});
+
+try {{
+  const initP = new URLSearchParams(location.search);
+  if (initP.get('q')) syncQuery(initP.get('q'));
+  if (initP.get('preset')) setPreset(initP.get('preset'));
+  if (initP.get('origin')) originSel.value = initP.get('origin');
+}} catch (_e) {{}}
 render();
 </script>
 </body>

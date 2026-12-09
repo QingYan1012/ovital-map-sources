@@ -23,6 +23,28 @@
       "url": "https://s3-us-west-2.amazonaws.com/config.maptiles.arcgis.com/waybackconfig.json"
     },
     {
+      "name": "osmlab-editor-layer-index",
+      "type": "editor_layer_index",
+      "url": "https://osmlab.github.io/editor-layer-index/imagery.geojson",
+      "max_sources": 80
+    },
+    {
+      "name": "nextgis-quickmapservices",
+      "type": "nextgis_qms",
+      "url": "https://qms.nextgis.com/api/v1/geoservices",
+      "max_services": 36
+    },
+    {
+      "name": "opengeos-leafmap-basemaps",
+      "type": "text_urls",
+      "url": "https://raw.githubusercontent.com/opengeos/leafmap/master/leafmap/basemaps.py"
+    },
+    {
+      "name": "leaflet-extras-providers",
+      "type": "text_urls",
+      "url": "https://raw.githubusercontent.com/leaflet-extras/leaflet-providers/master/leaflet-providers.js"
+    },
+    {
       "name": "qgis-china-xyz-gist",
       "type": "text_urls",
       "url": "https://raw.githubusercontent.com/klakar/QGIS_resources/master/collections/Geosupportsystem/python/qgis_basemaps.py"
