@@ -8,7 +8,7 @@ import sys
 from pathlib import Path
 
 from .collector import collect_all
-from .composites import build_and_write_composite_pack
+from .composites import build_and_write_composite_pack, write_proxy_qr_bundle
 from .deduplicator import assign_map_ids, deduplicate_sources
 from .ovmap_codec import read_ovmap_file
 from .prober import probe_all
@@ -160,6 +160,29 @@ def cmd_build_google_overlay(args: argparse.Namespace) -> int:
     return 0
 
 
+def cmd_build_proxy_qr(args: argparse.Namespace) -> int:
+    root = Path(args.root).resolve()
+    out_dir = Path(args.out_dir).resolve() if args.out_dir else (root / "dist" / "qr" / "custom-proxy")
+    manifest = write_proxy_qr_bundle(
+        out_dir=out_dir,
+        proxy_host=args.host,
+        access_key=args.key,
+        use_https=not args.http,
+        port=args.port,
+        verify=args.verify,
+        timeout=args.timeout,
+    )
+    print(f"Generated {manifest['count']} OvitalMap QR PNGs for {args.host} in {out_dir}", flush=True)
+    for item in manifest["entries"]:
+        ov = f" overlay->{item['overlay_id']}" if item["overlay_id"] else ""
+        if args.verify:
+            st = f"OK {item['latency_ms']}ms" if item["alive"] else f"FAIL ({item['error']})"
+            print(f"  [{item['map_id']}] {item['name']}{ov} -> {st} ({item['qr_png']})", flush=True)
+        else:
+            print(f"  [{item['map_id']}] {item['name']}{ov} -> {item['qr_png']}", flush=True)
+    return 0
+
+
 def cmd_discover(args: argparse.Namespace) -> int:
     from .discoverer import discover_web_sources
 
@@ -214,6 +237,20 @@ def build_parser() -> argparse.ArgumentParser:
     p_g.add_argument("--timeout", type=float, default=10.0, help="Per-request HTTP timeout in seconds")
     p_g.add_argument("--skip-probe", action="store_true", help="Skip live HTTP tile probing")
     p_g.set_defaults(func=cmd_build_google_overlay)
+
+    p_pq = sub.add_parser(
+        "build-proxy-qr",
+        help="Generate 6 native OvitalMap QR PNGs for your self-hosted Cloudflare Workers Google tile proxy",
+    )
+    p_pq.add_argument("--host", required=True, help="Your custom Cloudflare Workers domain (e.g. tiles.example.org)")
+    p_pq.add_argument("--key", default="", help="Optional ACCESS_KEY configured in Cloudflare Worker secret")
+    p_pq.add_argument("--http", action="store_true", help="Use HTTP instead of HTTPS (default: HTTPS)")
+    p_pq.add_argument("--port", type=int, default=None, help="Optional custom port")
+    p_pq.add_argument("--out-dir", default="", help="Output directory for QR PNGs (default: dist/qr/custom-proxy)")
+    p_pq.add_argument("--verify", action="store_true", help="Live-probe the deployed Worker tiles before finishing")
+    p_pq.add_argument("--timeout", type=float, default=10.0, help="HTTP probe timeout in seconds")
+    p_pq.add_argument("--root", default=str(_default_root()), help="Project root directory")
+    p_pq.set_defaults(func=cmd_build_proxy_qr)
 
     p_dec = sub.add_parser("decode", help="Decode and inspect a native .ovmap binary file")
     p_dec.add_argument("file", help="Path to .ovmap file")
