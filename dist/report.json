@@ -2,7 +2,7 @@
   "meta": {
     "title": "奥维互动地图最新图源订阅源 (OvitalMap Live Sources)",
     "repo": "QingYan1012/ovital-map-sources",
-    "generated_at": "2026-12-09T10:49:18Z",
+    "generated_at": "2026-12-09T11:05:42Z",
     "generated_date": "2026-12-09",
     "collected_count": 220,
     "dedup_removed_count": 52,
@@ -26,7 +26,7 @@
       "name": "OpenRailwayMap 全球铁路网（透明叠加）",
       "group": "透明叠加",
       "origin": "curated",
-      "ovital_url": "https://{$serverpart}.tiles.openrailwaymap.org/standard/{$z}/{$x}/{$y}.png",
+      "ovital_url": "https://dead.invalid/",
       "tested_url": "https://a.tiles.openrailwaymap.org/standard/10/843/388.png",
       "http_status": 403,
       "error": "http_403",

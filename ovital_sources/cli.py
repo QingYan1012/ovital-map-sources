@@ -11,6 +11,7 @@ from .collector import collect_all
 from .composites import build_and_write_composite_pack, write_proxy_qr_bundle
 from .deduplicator import assign_map_ids, deduplicate_sources
 from .live_versions import apply_live_versions, refresh_live_versions, save_live_versions
+from .overlay_binder import bind_default_road_overlays
 from .ovmap_codec import read_ovmap_file
 from .prober import probe_all
 from .publisher import DEFAULT_BRANCH, DEFAULT_REPO_SLUG, publish_all
@@ -85,6 +86,12 @@ def cmd_build(args: argparse.Namespace) -> int:
         print(f"      Probe complete: {len(live)} live, {len(dead)} dead")
 
     assign_map_ids(live)
+    ov_stats = bind_default_road_overlays(live)
+    print(
+        f"      Auto-bound road overlays for {ov_stats['bound_count']}/{ov_stats['imagery_count']} imagery sources "
+        f"(from {ov_stats['overlay_count']} live transparent road overlays)",
+        flush=True,
+    )
 
     # Build self-healing Google+Road composite overlay pack (failover-verified)
     extra_packs = []

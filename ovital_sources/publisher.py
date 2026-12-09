@@ -182,9 +182,30 @@ def build_portal_html(
     .modal-bg.show {{ display: flex; }}
     .modal {{
       background: var(--surface); border: 1px solid var(--border); border-radius: 14px;
-      padding: 20px; max-width: 400px; width: 100%; text-align: center;
+      padding: 20px; max-width: 620px; width: 100%; text-align: center; max-height: 92vh; overflow-y: auto;
     }}
-    .modal img {{ width: 240px; height: 240px; background: #fff; padding: 8px; border-radius: 10px; margin: 12px auto; display: block; }}
+    .modal-ov-row {{
+      margin: 12px 0 8px; display: flex; flex-direction: column; gap: 6px; text-align: left;
+      background: var(--surface-2); border: 1px solid var(--border); border-radius: 10px; padding: 10px 12px;
+    }}
+    .modal-ov-row label {{ font-size: 12px; font-weight: 700; color: #7dd3fc; }}
+    .modal-ov-row select {{
+      width: 100%; background: var(--bg); border: 1px solid var(--border); color: var(--text);
+      border-radius: 8px; padding: 7px 10px; font-size: 12.5px; outline: none;
+    }}
+    .modal-ov-warn {{ font-size: 11.5px; color: #fbbf24; display: none; }}
+    .modal-qr-pair {{ display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; margin: 12px 0; }}
+    .modal-qr-box {{
+      background: var(--surface-2); border: 1px solid var(--border); border-radius: 10px; padding: 12px;
+      display: flex; flex-direction: column; align-items: center; gap: 6px;
+    }}
+    .modal-qr-box .step {{ font-size: 12px; font-weight: 700; color: var(--accent); }}
+    .modal-qr-box .qname {{ font-size: 12px; font-weight: 600; color: var(--text); }}
+    .modal-qr-box img {{ width: 210px; height: 210px; background: #fff; padding: 6px; border-radius: 8px; display: block; }}
+    .ov-pill {{
+      display: inline-block; margin-top: 3px; padding: 1px 7px; border-radius: 999px;
+      font-size: 11px; background: rgba(56,189,248,.12); color: #7dd3fc; border: 1px solid rgba(56,189,248,.25);
+    }}
     .toast {{
       position: fixed; right: 20px; bottom: 20px; background: #0ea5e9; color: #fff;
       padding: 10px 16px; border-radius: 10px; font-size: 13px; font-weight: 600;
@@ -282,8 +303,9 @@ def build_portal_html(
     <h2>✅ 已测活可用图源列表（共 <span id="visibleCount">{meta["live_count"]}</span> 个，支持按国内/国外线路筛选）</h2>
     <div class="quick-tabs" id="quickTabs">
       <button type="button" class="tab-btn active" data-preset="all">📋 全部图源</button>
+      <button type="button" class="tab-btn" data-preset="imagery">🛰️ 全部影像图源（支持叠加路网）</button>
       <button type="button" class="tab-btn" data-preset="roads">🛣️ 全部路网叠加</button>
-      <button type="button" class="tab-btn" data-preset="google">🛰️ 谷歌最新系列</button>
+      <button type="button" class="tab-btn" data-preset="google">🌐 谷歌最新系列</button>
       <button type="button" class="tab-btn" data-preset="bing">🔷 必应最新系列</button>
       <button type="button" class="tab-btn" data-preset="china">🇨🇳 国内直连极速</button>
     </div>
@@ -330,9 +352,13 @@ def build_portal_html(
   <div class="modal">
     <h3 id="qrTitle" style="font-size:15px;"></h3>
     <div id="qrSub" style="font-size:12px;color:#94a3b8;margin-top:4px;">奥维电脑端「扫描二维码」或手机端「扫一扫」直接导入</div>
-    <img id="qrImg" alt="OvitalMap QR" />
+    <div class="modal-ov-row" id="qrOvBox">
+      <label for="qrOverlaySelect">🛣️ 叠加路网层（所有影像图源均可自由选择 · 自动按坐标系防偏移推荐）</label>
+      <select id="qrOverlaySelect"></select>
+      <div class="modal-ov-warn" id="qrOvWarn"></div>
+    </div>
+    <div class="modal-qr-pair" id="qrPair"></div>
     <div class="btn-row" style="justify-content:center;">
-      <button class="btn primary" id="qrCopyBtn">复制 ovobj 协议串</button>
       <button class="btn" onclick="document.getElementById('qrModal').classList.remove('show')">关闭</button>
     </div>
   </div>
@@ -342,6 +368,9 @@ def build_portal_html(
 const SOURCES = {sources_json};
 const KEYED = {keyed_json};
 const CAT_LABELS = {json.dumps(CATEGORY_LABELS, ensure_ascii=False)};
+const SOURCE_BY_ID = Object.fromEntries(SOURCES.map(s => [s.map_id, s]));
+const ROAD_OVERLAYS = SOURCES.filter(s => s.is_road_overlay);
+let currentModalSource = null;
 
 function showToast(msg) {{
   const t = document.getElementById('toast');
@@ -355,13 +384,94 @@ function copyText(text) {{
   navigator.clipboard.writeText(text).then(() => showToast('已复制：' + text.slice(0, 48)));
 }}
 
-function showQr(name, ovobj) {{
-  document.getElementById('qrTitle').textContent = name;
-  const img = document.getElementById('qrImg');
-  img.src = 'https://api.qrserver.com/v1/create-qr-code/?size=280x280&margin=12&data=' + encodeURIComponent(ovobj);
-  document.getElementById('qrCopyBtn').onclick = () => copyText(ovobj);
+function withOverlayOnOvobj(ovobj, overlayId) {{
+  const qs = ovobj.startsWith('ovobj?') ? ovobj.slice(6) : ovobj;
+  const parts = qs.split('&').filter(kv => !kv.startsWith('oy=') && !kv.startsWith('df='));
+  if (overlayId > 0) {{
+    const hnIdx = parts.findIndex(kv => kv.startsWith('hn='));
+    const ovParts = ['oy=1', 'df=' + overlayId + ',16777215,' + overlayId + ',16777215'];
+    if (hnIdx >= 0) parts.splice(hnIdx, 0, ...ovParts);
+    else parts.push(...ovParts);
+  }}
+  return 'ovobj?' + parts.join('&');
+}}
+
+function qrApiUrl(payload) {{
+  return 'https://api.qrserver.com/v1/create-qr-code/?size=240x240&margin=10&data=' + encodeURIComponent(payload);
+}}
+
+function renderModalQr() {{
+  const src = currentModalSource;
+  if (!src) return;
+  const sel = document.getElementById('qrOverlaySelect');
+  const ovId = (!src.is_overlay && sel && sel.value) ? Number(sel.value) : 0;
+  const ov = ovId > 0 ? SOURCE_BY_ID[ovId] : null;
+  const warn = document.getElementById('qrOvWarn');
+  if (ov && ov.projection_code !== src.projection_code) {{
+    warn.textContent = `⚠️ 注意：当前底图为 ${{src.projection}}，所选路网为 ${{ov.projection}}，跨坐标系叠加可能产生 300～600 米偏移。`;
+    warn.style.display = 'block';
+  }} else {{
+    warn.style.display = 'none';
+  }}
+  const boundPayload = withOverlayOnOvobj(src.ovobj_qr, ov ? ov.map_id : 0);
+  const pair = document.getElementById('qrPair');
+  if (ov) {{
+    pair.innerHTML = `
+      <div class="modal-qr-box">
+        <div class="step">① 先扫：路网叠加层</div>
+        <div class="qname">[${{ov.map_id}}] ${{esc(ov.name)}}</div>
+        <img src="${{qrApiUrl(ov.ovobj_qr)}}" alt="overlay qr" />
+        <button class="btn copy-mini" onclick='copyText(${{JSON.stringify(ov.ovobj_qr)}})'>复制路网协议串</button>
+      </div>
+      <div class="modal-qr-box">
+        <div class="step">② 再扫：影像底图（已绑定 ${{ov.map_id}}）</div>
+        <div class="qname">[${{src.map_id}}] ${{esc(src.name)}}</div>
+        <img src="${{qrApiUrl(boundPayload)}}" alt="base qr" />
+        <button class="btn primary copy-mini" onclick='copyText(${{JSON.stringify(boundPayload)}})'>复制带叠加底图协议串</button>
+      </div>`;
+  }} else {{
+    pair.innerHTML = `
+      <div class="modal-qr-box">
+        <div class="step">${{src.is_overlay ? '透明叠加图层' : '纯底图（无叠加）'}}</div>
+        <div class="qname">[${{src.map_id}}] ${{esc(src.name)}}</div>
+        <img src="${{qrApiUrl(boundPayload)}}" alt="single qr" />
+        <button class="btn primary copy-mini" onclick='copyText(${{JSON.stringify(boundPayload)}})'>复制 ovobj 协议串</button>
+      </div>`;
+  }}
+}}
+
+function openSourceQr(mapId) {{
+  const src = SOURCE_BY_ID[mapId];
+  if (!src) return;
+  currentModalSource = src;
+  document.getElementById('qrTitle').textContent = `[${{src.map_id}}] ${{src.name}}`;
+  const ovBox = document.getElementById('qrOvBox');
+  const sel = document.getElementById('qrOverlaySelect');
+  if (src.is_overlay) {{
+    ovBox.style.display = 'none';
+  }} else {{
+    ovBox.style.display = 'flex';
+    const sameProj = ROAD_OVERLAYS.filter(o => o.projection_code === src.projection_code && o.map_id !== src.map_id);
+    const otherProj = ROAD_OVERLAYS.filter(o => o.projection_code !== src.projection_code && o.map_id !== src.map_id);
+    const defaultOv = src.overlay_id_2 || src.overlay_id_1 || 0;
+    let htmlOpts = `<option value="0"${{defaultOv === 0 ? ' selected' : ''}}>🚫 不叠加路网（仅纯底图）</option>`;
+    if (sameProj.length) {{
+      htmlOpts += `<optgroup label="✅ 坐标系精准匹配推荐（${{esc(src.projection)}}·无偏移）">`;
+      htmlOpts += sameProj.map(o => `<option value="${{o.map_id}}"${{o.map_id === defaultOv ? ' selected' : ''}}>[${{o.map_id}}] ${{esc(o.name)}} (${{o.network_route === 'china-direct' ? '国内直连' : '国外源'}})</option>`).join('');
+      htmlOpts += `</optgroup>`;
+    }}
+    if (otherProj.length) {{
+      htmlOpts += `<optgroup label="⚠️ 其他坐标系路网（跨坐标可能偏移）">`;
+      htmlOpts += otherProj.map(o => `<option value="${{o.map_id}}"${{o.map_id === defaultOv ? ' selected' : ''}}>[${{o.map_id}}] ${{esc(o.name)}} (${{esc(o.projection)}})</option>`).join('');
+      htmlOpts += `</optgroup>`;
+    }}
+    sel.innerHTML = htmlOpts;
+  }}
+  renderModalQr();
   document.getElementById('qrModal').classList.add('show');
 }}
+
+document.getElementById('qrOverlaySelect').addEventListener('change', renderModalQr);
 
 function ovB64(str) {{
   const bytes = new TextEncoder().encode(str);
@@ -433,8 +543,10 @@ function render() {{
   const proj = document.getElementById('projFilter').value;
   const rows = SOURCES.filter(s => {{
     const hay = `${{s.name}} ${{s.group}} ${{s.host}} ${{s.url_path}} ${{s.notes}}`.toLowerCase();
-    if (activePreset === 'roads') {{
-      if (!(s.is_overlay || s.category === 'overlays-thematic' || /路网|道路|注记|标注|transport|railway|boundaries/.test(hay))) return false;
+    if (activePreset === 'imagery') {{
+      if (!s.is_satellite) return false;
+    }} else if (activePreset === 'roads') {{
+      if (!(s.is_road_overlay || s.is_overlay || s.category === 'overlays-thematic' || /路网|道路|注记|标注|transport|railway|boundaries/.test(hay))) return false;
     }} else if (activePreset === 'google') {{
       if (!/google\\.com|google\\.cn|谷歌/.test(hay)) return false;
     }} else if (activePreset === 'bing') {{
@@ -457,9 +569,13 @@ function render() {{
     const latCls = s.health.latency_ms != null && s.health.latency_ms < 800 ? 'b-ok' : 'b-warn';
     const isCn = (s.network_route || 'overseas') === 'china-direct';
     const routeBadge = isCn ? '<span class="badge b-cn">🇨🇳 国内直连</span>' : '<span class="badge b-os">🌍 国外源</span>';
+    const ovPill = s.overlay_name
+      ? `<div class="ov-pill">🛣️ 默认叠加 [${{s.overlay_id_2}}] ${{esc(s.overlay_name)}}</div>`
+      : (s.is_satellite ? `<div class="ov-pill">🛣️ 支持自选叠加路网</div>` : '');
+    const qrBtnLabel = s.is_satellite ? '🛣️ 叠加扫码' : '📱 扫码';
     return `<tr>
       <td><code>${{s.map_id}}</code></td>
-      <td><strong>${{esc(s.name)}}</strong><div style="font-size:11.5px;color:#94a3b8">${{esc(s.group)}}${{s.notes ? ' · ' + esc(s.notes) : ''}}</div></td>
+      <td><strong>${{esc(s.name)}}</strong><div style="font-size:11.5px;color:#94a3b8">${{esc(s.group)}}${{s.notes ? ' · ' + esc(s.notes) : ''}}</div>${{ovPill}}</td>
       <td>${{routeBadge}}</td>
       <td><span class="badge b-cat">${{esc(CAT_LABELS[s.category] || s.category)}}</span></td>
       <td>${{esc(s.projection)}}</td>
@@ -468,7 +584,7 @@ function render() {{
       <td class="mono">${{esc(s.ovital_url)}}${{s.serverpart ? `<br><span style="color:#38bdf8">主机编号: ${{esc(s.serverpart)}}</span>` : ''}}</td>
       <td class="op-col">
         <div class="btn-row">
-          <button class="btn primary copy-mini" onclick='showQr(${{JSON.stringify(s.name)}}, ${{JSON.stringify(s.ovobj_qr)}})'>📱 扫码</button>
+          <button class="btn primary copy-mini" onclick="openSourceQr(${{s.map_id}})">${{qrBtnLabel}}</button>
           <button class="btn copy-mini" onclick='copyText(${{JSON.stringify(s.ovital_url)}})'>复制 URL</button>
         </div>
       </td>
@@ -811,9 +927,22 @@ def publish_all(
         }
     )
 
+    by_id = {s.map_id: s for s in live_sources if s.map_id > 0}
+
+    def _with_required_overlays(items: list[MapSource]) -> list[MapSource]:
+        present = {s.map_id for s in items}
+        extras: list[MapSource] = []
+        for s in items:
+            for ov_id in (s.overlay_id_1, s.overlay_id_2):
+                if ov_id > 0 and ov_id not in present and ov_id in by_id:
+                    present.add(ov_id)
+                    extras.append(by_id[ov_id])
+        return [*items, *extras]
+
     curated_top = [s for s in live_sources if s.origin == "curated" or s.curated_rank <= 60]
     if not curated_top:
         curated_top = live_sources[:30]
+    curated_top = _with_required_overlays(curated_top)
     top_path = ovmap_dir / "curated-top.ovmap"
     top_bytes = write_ovmap_file(top_path, curated_top)
     ovmap_packs.append(
@@ -842,8 +971,9 @@ def publish_all(
         items = by_cat.get(cat_id, [])
         if not items:
             continue
+        pack_items = _with_required_overlays(items)
         p = by_cat_dir / fname
-        nbytes = write_ovmap_file(p, items)
+        nbytes = write_ovmap_file(p, pack_items)
         rel = f"dist/ovmap/by-category/{fname}"
         ovmap_packs.append(
             {
@@ -851,7 +981,7 @@ def publish_all(
                 "label": cat_label,
                 "filename": fname,
                 "rel_path": rel,
-                "count": len(items),
+                "count": len(pack_items),
                 "bytes": nbytes,
                 "raw_url": _raw_url(repo_slug, branch, rel),
                 "cdn_url": _cdn_url(repo_slug, branch, rel),
@@ -859,6 +989,13 @@ def publish_all(
         )
 
     # 2. Build subscription JSON
+    serialized_sources: list[dict[str, Any]] = []
+    for s in live_sources:
+        d = s.to_subscription_dict()
+        ov_id = s.overlay_id_2 or s.overlay_id_1
+        d["overlay_name"] = by_id[ov_id].name if ov_id > 0 and ov_id in by_id else ""
+        serialized_sources.append(d)
+
     subscription: dict[str, Any] = {
         "schema_version": "1.0",
         "meta": {
@@ -875,7 +1012,7 @@ def publish_all(
             "live_versions": live_versions or {},
         },
         "ovmap_packs": ovmap_packs,
-        "sources": [s.to_subscription_dict() for s in live_sources],
+        "sources": serialized_sources,
     }
 
     (dist_dir / "subscription.json").write_text(

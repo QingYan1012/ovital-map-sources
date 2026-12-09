@@ -136,6 +136,7 @@ class MapSource:
 
     def to_subscription_dict(self) -> dict[str, Any]:
         """Serialize to clean public subscription JSON entry."""
+        from .overlay_binder import is_transparent_road_overlay
         from .qr_codec import encode_ovobj_qr
 
         return {
@@ -159,8 +160,11 @@ class MapSource:
             "tile_size": self.tile_size,
             "min_zoom": self.min_zoom,
             "max_zoom": self.max_zoom,
+            "overlay_id_1": self.overlay_id_1,
+            "overlay_id_2": self.overlay_id_2,
             "is_satellite": self.is_satellite,
             "is_overlay": self.is_overlay,
+            "is_road_overlay": is_transparent_road_overlay(self),
             "requires_key": self.requires_key,
             "origin": self.origin,
             "notes": self.notes,

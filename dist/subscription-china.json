@@ -4,7 +4,7 @@
   "meta": {
     "title": "奥维互动地图订阅源 - 国内直连极速版",
     "repo": "QingYan1012/ovital-map-sources",
-    "generated_at": "2026-12-09T10:49:18Z",
+    "generated_at": "2026-12-09T11:05:42Z",
     "generated_date": "2026-12-09",
     "collected_count": 220,
     "dedup_removed_count": 52,
@@ -36,7 +36,7 @@
       "port": 80,
       "url_path": "/appmaptile?style=6&x={$x}&y={$y}&z={$z}",
       "ovital_url": "http://webst0{$serverpart}.is.autonavi.com/appmaptile?style=6&x={$x}&y={$y}&z={$z}",
-      "ovobj_qr": "ovobj?t=37&id=200&na=6auY5b635Y2r5pif5b2x5YOP5Zu_&po=0&pn=1&mt=1&mf=3&hs=1&he=4&hn=d2Vic3QweyRzZXJ2ZXJwYXJ0fS5pcy5hdXRvbmF2aS5jb20&ul=L2FwcG1hcHRpbGU-c3R5bGU9NiZ4PXskeH0meT17JHl9Jno9eyR6fQ",
+      "ovobj_qr": "ovobj?t=37&id=200&na=6auY5b635Y2r5pif5b2x5YOP5Zu_&po=0&pn=1&mt=1&mf=3&hs=1&he=4&oy=1&df=283,16777215,283,16777215&hn=d2Vic3QweyRzZXJ2ZXJwYXJ0fS5pcy5hdXRvbmF2aS5jb20&ul=L2FwcG1hcHRpbGU-c3R5bGU9NiZ4PXskeH0meT17JHl9Jno9eyR6fQ",
       "xyz_url": "http://webst01.is.autonavi.com/appmaptile?style=6&x={x}&y={y}&z={z}",
       "serverpart": "1-4",
       "projection": "GCJ-02 (火星墨卡托)",
@@ -45,8 +45,11 @@
       "tile_size": 256,
       "min_zoom": 1,
       "max_zoom": 18,
+      "overlay_id_1": 283,
+      "overlay_id_2": 283,
       "is_satellite": true,
       "is_overlay": false,
+      "is_road_overlay": false,
       "requires_key": false,
       "origin": "curated",
       "notes": "国内高清卫星影像，HTTP 直连极速秒开（GCJ-02）",
@@ -57,7 +60,8 @@
         "mime": "image/jpeg",
         "tile_bytes": 33753,
         "verified_at": "2026-12-09T10:47:28Z"
-      }
+      },
+      "overlay_name": "高德路网标注（透明叠加）"
     },
     {
       "map_id": 201,
@@ -80,8 +84,11 @@
       "tile_size": 256,
       "min_zoom": 1,
       "max_zoom": 18,
+      "overlay_id_1": 0,
+      "overlay_id_2": 0,
       "is_satellite": false,
       "is_overlay": false,
+      "is_road_overlay": false,
       "requires_key": false,
       "origin": "curated",
       "notes": "国内最新路网与POI，HTTP 直连极速秒开（GCJ-02）",
@@ -92,7 +99,8 @@
         "mime": "image/png",
         "tile_bytes": 19801,
         "verified_at": "2026-12-09T10:47:28Z"
-      }
+      },
+      "overlay_name": ""
     },
     {
       "map_id": 202,
@@ -115,8 +123,11 @@
       "tile_size": 256,
       "min_zoom": 1,
       "max_zoom": 18,
+      "overlay_id_1": 0,
+      "overlay_id_2": 0,
       "is_satellite": false,
       "is_overlay": false,
+      "is_road_overlay": false,
       "requires_key": false,
       "origin": "curated",
       "notes": "高德标准矢量底图，HTTP 极速直连",
@@ -127,7 +138,8 @@
         "mime": "image/png",
         "tile_bytes": 20103,
         "verified_at": "2026-12-09T10:47:28Z"
-      }
+      },
+      "overlay_name": ""
     },
     {
       "map_id": 203,
@@ -141,7 +153,7 @@
       "port": 443,
       "url_path": "/sateTiles/{$z}/{$x/16}/{$y!/16}/{$x}_{$y!}.jpg",
       "ovital_url": "https://p{$serverpart}.map.gtimg.com/sateTiles/{$z}/{$x/16}/{$y!/16}/{$x}_{$y!}.jpg",
-      "ovobj_qr": "ovobj?t=37&id=203&na=6IW_6K6v5Y2r5pif5b2x5YOP5Zu_&po=1&pn=1&mt=1&mf=3&pt=443&he=3&hn=cHskc2VydmVycGFydH0ubWFwLmd0aW1nLmNvbQ&ul=L3NhdGVUaWxlcy97JHp9L3skeC8xNn0veyR5IS8xNn0veyR4fV97JHkhfS5qcGc",
+      "ovobj_qr": "ovobj?t=37&id=203&na=6IW_6K6v5Y2r5pif5b2x5YOP5Zu_&po=1&pn=1&mt=1&mf=3&pt=443&he=3&oy=1&df=283,16777215,283,16777215&hn=cHskc2VydmVycGFydH0ubWFwLmd0aW1nLmNvbQ&ul=L3NhdGVUaWxlcy97JHp9L3skeC8xNn0veyR5IS8xNn0veyR4fV97JHkhfS5qcGc",
       "xyz_url": "https://p0.map.gtimg.com/sateTiles/{z}/{$x/16}/{$y!/16}/{x}_{-y}.jpg",
       "serverpart": "0-3",
       "projection": "GCJ-02 (火星墨卡托)",
@@ -150,8 +162,11 @@
       "tile_size": 256,
       "min_zoom": 1,
       "max_zoom": 18,
+      "overlay_id_1": 283,
+      "overlay_id_2": 283,
       "is_satellite": true,
       "is_overlay": false,
+      "is_road_overlay": false,
       "requires_key": false,
       "origin": "curated",
       "notes": "腾讯高清卫星影像（GCJ-02 坐标系）",
@@ -162,7 +177,8 @@
         "mime": "image/jpeg",
         "tile_bytes": 13394,
         "verified_at": "2026-12-09T10:47:28Z"
-      }
+      },
+      "overlay_name": "高德路网标注（透明叠加）"
     },
     {
       "map_id": 204,
@@ -185,8 +201,11 @@
       "tile_size": 256,
       "min_zoom": 1,
       "max_zoom": 18,
+      "overlay_id_1": 0,
+      "overlay_id_2": 0,
       "is_satellite": false,
       "is_overlay": false,
+      "is_road_overlay": false,
       "requires_key": false,
       "origin": "curated",
       "notes": "腾讯标准矢量地图",
@@ -197,7 +216,8 @@
         "mime": "image/jpeg",
         "tile_bytes": 13643,
         "verified_at": "2026-12-09T10:47:28Z"
-      }
+      },
+      "overlay_name": ""
     },
     {
       "map_id": 205,
@@ -220,8 +240,11 @@
       "tile_size": 256,
       "min_zoom": 1,
       "max_zoom": 18,
+      "overlay_id_1": 0,
+      "overlay_id_2": 0,
       "is_satellite": false,
       "is_overlay": false,
+      "is_road_overlay": false,
       "requires_key": false,
       "origin": "curated",
       "notes": "腾讯深色主题矢量地图",
@@ -232,7 +255,8 @@
         "mime": "image/jpeg",
         "tile_bytes": 7451,
         "verified_at": "2026-12-09T10:47:28Z"
-      }
+      },
+      "overlay_name": ""
     },
     {
       "map_id": 206,
@@ -255,8 +279,11 @@
       "tile_size": 256,
       "min_zoom": 1,
       "max_zoom": 19,
+      "overlay_id_1": 0,
+      "overlay_id_2": 0,
       "is_satellite": false,
       "is_overlay": false,
+      "is_road_overlay": false,
       "requires_key": false,
       "origin": "github:geopandas/xyzservices",
       "notes": "",
@@ -267,7 +294,8 @@
         "mime": "image/png",
         "tile_bytes": 22833,
         "verified_at": "2026-12-09T10:47:28Z"
-      }
+      },
+      "overlay_name": ""
     },
     {
       "map_id": 207,
@@ -281,7 +309,7 @@
       "port": 80,
       "url_path": "/sateTiles/{$z}/{$x/16}/{$y/16}/{$x}_{$y}.jpg",
       "ovital_url": "http://p{$serverpart}.map.gtimg.com/sateTiles/{$z}/{$x/16}/{$y/16}/{$x}_{$y}.jpg",
-      "ovobj_qr": "ovobj?t=37&id=207&na=6IW_6K6v5Y2r5pif5Zyw5Zu_&po=0&pn=1&mt=1&mf=3&he=3&hn=cHskc2VydmVycGFydH0ubWFwLmd0aW1nLmNvbQ&ul=L3NhdGVUaWxlcy97JHp9L3skeC8xNn0veyR5LzE2fS97JHh9X3skeX0uanBn",
+      "ovobj_qr": "ovobj?t=37&id=207&na=6IW_6K6v5Y2r5pif5Zyw5Zu_&po=0&pn=1&mt=1&mf=3&he=3&oy=1&df=283,16777215,283,16777215&hn=cHskc2VydmVycGFydH0ubWFwLmd0aW1nLmNvbQ&ul=L3NhdGVUaWxlcy97JHp9L3skeC8xNn0veyR5LzE2fS97JHh9X3skeX0uanBn",
       "xyz_url": "http://p0.map.gtimg.com/sateTiles/{z}/{$x/16}/{$y/16}/{x}_{y}.jpg",
       "serverpart": "0-3",
       "projection": "GCJ-02 (火星墨卡托)",
@@ -290,8 +318,11 @@
       "tile_size": 256,
       "min_zoom": 1,
       "max_zoom": 18,
+      "overlay_id_1": 283,
+      "overlay_id_2": 283,
       "is_satellite": true,
       "is_overlay": false,
+      "is_road_overlay": false,
       "requires_key": false,
       "origin": "github:soneverdance/ovital/腾讯地图5种.ovmap",
       "notes": "",
@@ -302,7 +333,8 @@
         "mime": "image/jpeg",
         "tile_bytes": 671,
         "verified_at": "2026-12-09T10:47:28Z"
-      }
+      },
+      "overlay_name": "高德路网标注（透明叠加）"
     },
     {
       "map_id": 209,
@@ -325,8 +357,11 @@
       "tile_size": 256,
       "min_zoom": 1,
       "max_zoom": 18,
+      "overlay_id_1": 0,
+      "overlay_id_2": 0,
       "is_satellite": false,
       "is_overlay": false,
+      "is_road_overlay": false,
       "requires_key": false,
       "origin": "github:soneverdance/ovital/腾讯地图5种.ovmap",
       "notes": "",
@@ -337,7 +372,8 @@
         "mime": "image/jpeg",
         "tile_bytes": 1714,
         "verified_at": "2026-12-09T10:47:30Z"
-      }
+      },
+      "overlay_name": ""
     },
     {
       "map_id": 531,
@@ -360,8 +396,11 @@
       "tile_size": 256,
       "min_zoom": 1,
       "max_zoom": 18,
+      "overlay_id_1": 0,
+      "overlay_id_2": 0,
       "is_satellite": false,
       "is_overlay": false,
+      "is_road_overlay": false,
       "requires_key": false,
       "origin": "github:soneverdance/ovital/高德地图3种.ovmap",
       "notes": "",
@@ -372,7 +411,8 @@
         "mime": "image/png",
         "tile_bytes": 24212,
         "verified_at": "2026-12-09T10:47:31Z"
-      }
+      },
+      "overlay_name": ""
     },
     {
       "map_id": 214,
@@ -386,7 +426,7 @@
       "port": 443,
       "url_path": "/ArcGIS/rest/services/World_Imagery/MapServer/tile/{$z}/{$y}/{$x}",
       "ovital_url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{$z}/{$y}/{$x}",
-      "ovobj_qr": "ovobj?t=37&id=214&na=RXNyaSBBcmNHSVMg5YWo55CD6auY5riF5Y2r5pif5b2x5YOP&po=1&ml=19&mt=1&mf=3&pt=443&hn=c2VydmVyLmFyY2dpc29ubGluZS5jb20&ul=L0FyY0dJUy9yZXN0L3NlcnZpY2VzL1dvcmxkX0ltYWdlcnkvTWFwU2VydmVyL3RpbGUveyR6fS97JHl9L3skeH0",
+      "ovobj_qr": "ovobj?t=37&id=214&na=RXNyaSBBcmNHSVMg5YWo55CD6auY5riF5Y2r5pif5b2x5YOP&po=1&ml=19&mt=1&mf=3&pt=443&oy=1&df=285,16777215,285,16777215&hn=c2VydmVyLmFyY2dpc29ubGluZS5jb20&ul=L0FyY0dJUy9yZXN0L3NlcnZpY2VzL1dvcmxkX0ltYWdlcnkvTWFwU2VydmVyL3RpbGUveyR6fS97JHl9L3skeH0",
       "xyz_url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}",
       "serverpart": "",
       "projection": "WGS84 (WebMercator)",
@@ -395,8 +435,11 @@
       "tile_size": 256,
       "min_zoom": 1,
       "max_zoom": 19,
+      "overlay_id_1": 285,
+      "overlay_id_2": 285,
       "is_satellite": true,
       "is_overlay": false,
+      "is_road_overlay": false,
       "requires_key": false,
       "origin": "curated",
       "notes": "Esri 官方全球无缝高清卫星影像，国内直连稳定",
@@ -407,7 +450,8 @@
         "mime": "image/jpeg",
         "tile_bytes": 25173,
         "verified_at": "2026-12-09T10:47:33Z"
-      }
+      },
+      "overlay_name": "天地图影像中文注记（透明叠加·WGS84）"
     },
     {
       "map_id": 215,
@@ -421,7 +465,7 @@
       "port": 443,
       "url_path": "/arcgis/rest/services/World_Imagery/MapServer/tile/{$z}/{$y}/{$x}",
       "ovital_url": "https://clarity.maptiles.arcgis.com/arcgis/rest/services/World_Imagery/MapServer/tile/{$z}/{$y}/{$x}",
-      "ovobj_qr": "ovobj?t=37&id=215&na=RXNyaSBBcmNHSVMgQ2xhcml0eSDotoXmuIXljavmmJ-lvbHlg48&po=1&ml=19&mt=1&mf=3&pt=443&hn=Y2xhcml0eS5tYXB0aWxlcy5hcmNnaXMuY29t&ul=L2FyY2dpcy9yZXN0L3NlcnZpY2VzL1dvcmxkX0ltYWdlcnkvTWFwU2VydmVyL3RpbGUveyR6fS97JHl9L3skeH0",
+      "ovobj_qr": "ovobj?t=37&id=215&na=RXNyaSBBcmNHSVMgQ2xhcml0eSDotoXmuIXljavmmJ-lvbHlg48&po=1&ml=19&mt=1&mf=3&pt=443&oy=1&df=285,16777215,285,16777215&hn=Y2xhcml0eS5tYXB0aWxlcy5hcmNnaXMuY29t&ul=L2FyY2dpcy9yZXN0L3NlcnZpY2VzL1dvcmxkX0ltYWdlcnkvTWFwU2VydmVyL3RpbGUveyR6fS97JHl9L3skeH0",
       "xyz_url": "https://clarity.maptiles.arcgis.com/arcgis/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}",
       "serverpart": "",
       "projection": "WGS84 (WebMercator)",
@@ -430,8 +474,11 @@
       "tile_size": 256,
       "min_zoom": 1,
       "max_zoom": 19,
+      "overlay_id_1": 285,
+      "overlay_id_2": 285,
       "is_satellite": true,
       "is_overlay": false,
+      "is_road_overlay": false,
       "requires_key": false,
       "origin": "curated",
       "notes": "Esri 优先清晰度历史高质量存档影像",
@@ -442,7 +489,8 @@
         "mime": "image/jpeg",
         "tile_bytes": 27473,
         "verified_at": "2026-12-09T10:47:33Z"
-      }
+      },
+      "overlay_name": "天地图影像中文注记（透明叠加·WGS84）"
     },
     {
       "map_id": 216,
@@ -456,7 +504,7 @@
       "port": 443,
       "url_path": "/tiles/a{$x}{$y}{$z}{4}.jpeg?g=15664",
       "ovital_url": "https://ecn.t{$serverpart}.tiles.virtualearth.net/tiles/a{$x}{$y}{$z}{4}.jpeg?g=15664",
-      "ovobj_qr": "ovobj?t=37&id=216&na=QmluZyDlv4XlupTpq5jmuIXljavmmJ-lvbHlg4-vvIjoh6rliqjov73ouKrmnIDmlrDniYjvvIk&po=1&ml=19&mt=1&mf=3&pt=443&he=3&hn=ZWNuLnR7JHNlcnZlcnBhcnR9LnRpbGVzLnZpcnR1YWxlYXJ0aC5uZXQ&ul=L3RpbGVzL2F7JHh9eyR5fXsken17NH0uanBlZz9nPTE1NjY0",
+      "ovobj_qr": "ovobj?t=37&id=216&na=QmluZyDlv4XlupTpq5jmuIXljavmmJ-lvbHlg4-vvIjoh6rliqjov73ouKrmnIDmlrDniYjvvIk&po=1&ml=19&mt=1&mf=3&pt=443&he=3&oy=1&df=285,16777215,285,16777215&hn=ZWNuLnR7JHNlcnZlcnBhcnR9LnRpbGVzLnZpcnR1YWxlYXJ0aC5uZXQ&ul=L3RpbGVzL2F7JHh9eyR5fXsken17NH0uanBlZz9nPTE1NjY0",
       "xyz_url": "https://ecn.t0.tiles.virtualearth.net/tiles/a{x}{y}{z}{4}.jpeg?g=15664",
       "serverpart": "0-3",
       "projection": "WGS84 (WebMercator)",
@@ -465,8 +513,11 @@
       "tile_size": 256,
       "min_zoom": 1,
       "max_zoom": 19,
+      "overlay_id_1": 285,
+      "overlay_id_2": 285,
       "is_satellite": true,
       "is_overlay": false,
+      "is_road_overlay": false,
       "requires_key": false,
       "origin": "curated",
       "notes": "微软必应全球卫星影像（QuadKey，CI 自动探测最新 g= 代号）",
@@ -477,7 +528,8 @@
         "mime": "image/jpeg",
         "tile_bytes": 33106,
         "verified_at": "2026-12-09T10:47:34Z"
-      }
+      },
+      "overlay_name": "天地图影像中文注记（透明叠加·WGS84）"
     },
     {
       "map_id": 217,
@@ -500,8 +552,11 @@
       "tile_size": 256,
       "min_zoom": 1,
       "max_zoom": 19,
+      "overlay_id_1": 0,
+      "overlay_id_2": 0,
       "is_satellite": true,
       "is_overlay": false,
+      "is_road_overlay": false,
       "requires_key": false,
       "origin": "curated",
       "notes": "微软必应卫星影像 + 中文路网标注（自动更新 g= 版本）",
@@ -512,7 +567,8 @@
         "mime": "image/jpeg",
         "tile_bytes": 26195,
         "verified_at": "2026-12-09T10:47:34Z"
-      }
+      },
+      "overlay_name": ""
     },
     {
       "map_id": 218,
@@ -526,7 +582,7 @@
       "port": 443,
       "url_path": "/comp/ch/{$x}{$y}{$z}{4}?mkt=zh-CN&it=A&n=z",
       "ovital_url": "https://t{$serverpart}.ssl.ak.dynamic.tiles.virtualearth.net/comp/ch/{$x}{$y}{$z}{4}?mkt=zh-CN&it=A&n=z",
-      "ovobj_qr": "ovobj?t=37&id=218&na=QmluZyDlv4XlupTmnIDmlrDliqjmgIHljavmmJ-lvbHlg4-vvIjlhY3niYjmnKzlj7fmsLjkuI3ov4fmnJ-vvIk&po=1&ml=19&mt=1&mf=3&pt=443&he=3&hn=dHskc2VydmVycGFydH0uc3NsLmFrLmR5bmFtaWMudGlsZXMudmlydHVhbGVhcnRoLm5ldA&ul=L2NvbXAvY2gveyR4fXskeX17JHp9ezR9P21rdD16aC1DTiZpdD1BJm49eg",
+      "ovobj_qr": "ovobj?t=37&id=218&na=QmluZyDlv4XlupTmnIDmlrDliqjmgIHljavmmJ-lvbHlg4-vvIjlhY3niYjmnKzlj7fmsLjkuI3ov4fmnJ-vvIk&po=1&ml=19&mt=1&mf=3&pt=443&he=3&oy=1&df=285,16777215,285,16777215&hn=dHskc2VydmVycGFydH0uc3NsLmFrLmR5bmFtaWMudGlsZXMudmlydHVhbGVhcnRoLm5ldA&ul=L2NvbXAvY2gveyR4fXskeX17JHp9ezR9P21rdD16aC1DTiZpdD1BJm49eg",
       "xyz_url": "https://t0.ssl.ak.dynamic.tiles.virtualearth.net/comp/ch/{x}{y}{z}{4}?mkt=zh-CN&it=A&n=z",
       "serverpart": "0-3",
       "projection": "WGS84 (WebMercator)",
@@ -535,8 +591,11 @@
       "tile_size": 256,
       "min_zoom": 1,
       "max_zoom": 19,
+      "overlay_id_1": 285,
+      "overlay_id_2": 285,
       "is_satellite": true,
       "is_overlay": false,
+      "is_road_overlay": false,
       "requires_key": false,
       "origin": "curated",
       "notes": "微软 Bing Maps 最新动态合成卫星节点，服务端实时下发最新影像",
@@ -547,7 +606,8 @@
         "mime": "image/jpeg",
         "tile_bytes": 33106,
         "verified_at": "2026-12-09T10:47:34Z"
-      }
+      },
+      "overlay_name": "天地图影像中文注记（透明叠加·WGS84）"
     },
     {
       "map_id": 219,
@@ -570,8 +630,11 @@
       "tile_size": 256,
       "min_zoom": 1,
       "max_zoom": 19,
+      "overlay_id_1": 0,
+      "overlay_id_2": 0,
       "is_satellite": true,
       "is_overlay": false,
+      "is_road_overlay": false,
       "requires_key": false,
       "origin": "curated",
       "notes": "微软 Bing Maps 最新动态卫星 + 实时中文道路/地名合成图",
@@ -582,7 +645,8 @@
         "mime": "image/jpeg",
         "tile_bytes": 26695,
         "verified_at": "2026-12-09T10:47:35Z"
-      }
+      },
+      "overlay_name": ""
     },
     {
       "map_id": 468,
@@ -596,7 +660,7 @@
       "port": 443,
       "url_path": "/arcgis/rest/services/World_Imagery/MapServer/tile/9598/{$z}/{$y}/{$x}",
       "ovital_url": "https://wayback.maptiles.arcgis.com/arcgis/rest/services/World_Imagery/MapServer/tile/9598/{$z}/{$y}/{$x}",
-      "ovobj_qr": "ovobj?t=37&id=468&na=QXJjZ2lzX0NsYXJpdHlfV29ybGRfSW1hZ2VyeQ&po=1&ml=20&mt=1&mf=3&pt=443&hn=d2F5YmFjay5tYXB0aWxlcy5hcmNnaXMuY29t&ul=L2FyY2dpcy9yZXN0L3NlcnZpY2VzL1dvcmxkX0ltYWdlcnkvTWFwU2VydmVyL3RpbGUvOTU5OC97JHp9L3skeX0veyR4fQ",
+      "ovobj_qr": "ovobj?t=37&id=468&na=QXJjZ2lzX0NsYXJpdHlfV29ybGRfSW1hZ2VyeQ&po=1&ml=20&mt=1&mf=3&pt=443&oy=1&df=285,16777215,285,16777215&hn=d2F5YmFjay5tYXB0aWxlcy5hcmNnaXMuY29t&ul=L2FyY2dpcy9yZXN0L3NlcnZpY2VzL1dvcmxkX0ltYWdlcnkvTWFwU2VydmVyL3RpbGUvOTU5OC97JHp9L3skeX0veyR4fQ",
       "xyz_url": "https://wayback.maptiles.arcgis.com/arcgis/rest/services/World_Imagery/MapServer/tile/9598/{z}/{y}/{x}",
       "serverpart": "",
       "projection": "WGS84 (WebMercator)",
@@ -605,8 +669,11 @@
       "tile_size": 256,
       "min_zoom": 1,
       "max_zoom": 20,
-      "is_satellite": false,
+      "overlay_id_1": 285,
+      "overlay_id_2": 285,
+      "is_satellite": true,
       "is_overlay": false,
+      "is_road_overlay": false,
       "requires_key": false,
       "origin": "github:soneverdance/ovital/ARCGIS系列32种.ovmap",
       "notes": "",
@@ -617,7 +684,8 @@
         "mime": "image/jpeg",
         "tile_bytes": 27473,
         "verified_at": "2026-12-09T10:47:36Z"
-      }
+      },
+      "overlay_name": "天地图影像中文注记（透明叠加·WGS84）"
     },
     {
       "map_id": 467,
@@ -631,7 +699,7 @@
       "port": 80,
       "url_path": "/arcgis/rest/services/World_Imagery_Firefly/MapServer/tile/{$z}/{$y}/{$x}",
       "ovital_url": "http://fly.maptiles.arcgis.com/arcgis/rest/services/World_Imagery_Firefly/MapServer/tile/{$z}/{$y}/{$x}",
-      "ovobj_qr": "ovobj?t=37&id=467&na=QXJjZ2lzX1dvcmxkX0ltYWdlcnlfRmlyZWZseQ&po=0&ml=12&mt=1&mf=3&hn=Zmx5Lm1hcHRpbGVzLmFyY2dpcy5jb20&ul=L2FyY2dpcy9yZXN0L3NlcnZpY2VzL1dvcmxkX0ltYWdlcnlfRmlyZWZseS9NYXBTZXJ2ZXIvdGlsZS97JHp9L3skeX0veyR4fQ",
+      "ovobj_qr": "ovobj?t=37&id=467&na=QXJjZ2lzX1dvcmxkX0ltYWdlcnlfRmlyZWZseQ&po=0&ml=12&mt=1&mf=3&oy=1&df=285,16777215,285,16777215&hn=Zmx5Lm1hcHRpbGVzLmFyY2dpcy5jb20&ul=L2FyY2dpcy9yZXN0L3NlcnZpY2VzL1dvcmxkX0ltYWdlcnlfRmlyZWZseS9NYXBTZXJ2ZXIvdGlsZS97JHp9L3skeX0veyR4fQ",
       "xyz_url": "http://fly.maptiles.arcgis.com/arcgis/rest/services/World_Imagery_Firefly/MapServer/tile/{z}/{y}/{x}",
       "serverpart": "",
       "projection": "WGS84 (WebMercator)",
@@ -640,8 +708,11 @@
       "tile_size": 256,
       "min_zoom": 1,
       "max_zoom": 12,
-      "is_satellite": false,
+      "overlay_id_1": 285,
+      "overlay_id_2": 285,
+      "is_satellite": true,
       "is_overlay": false,
+      "is_road_overlay": false,
       "requires_key": false,
       "origin": "github:soneverdance/ovital/ARCGIS系列32种.ovmap",
       "notes": "",
@@ -652,7 +723,8 @@
         "mime": "image/jpeg",
         "tile_bytes": 19254,
         "verified_at": "2026-12-09T10:47:36Z"
-      }
+      },
+      "overlay_name": "天地图影像中文注记（透明叠加·WGS84）"
     },
     {
       "map_id": 222,
@@ -675,8 +747,11 @@
       "tile_size": 256,
       "min_zoom": 1,
       "max_zoom": 18,
-      "is_satellite": false,
+      "overlay_id_1": 0,
+      "overlay_id_2": 0,
+      "is_satellite": true,
       "is_overlay": false,
+      "is_road_overlay": false,
       "requires_key": false,
       "origin": "github:soneverdance/ovital/Bing系列6种.ovmap",
       "notes": "",
@@ -687,7 +762,8 @@
         "mime": "image/jpeg",
         "tile_bytes": 25232,
         "verified_at": "2026-12-09T10:47:37Z"
-      }
+      },
+      "overlay_name": ""
     },
     {
       "map_id": 237,
@@ -701,7 +777,7 @@
       "port": 80,
       "url_path": "/comp/ch/{$x}{$y}{$z}{4}?mkt=en-us&it=A&shading=hill&n=z&cb=1",
       "ovital_url": "http://ecn.dynamic.t{$serverpart}.tiles.virtualearth.net/comp/ch/{$x}{$y}{$z}{4}?mkt=en-us&it=A&shading=hill&n=z&cb=1",
-      "ovobj_qr": "ovobj?t=37&id=237&na=QklOR_WNq_aYn_Wbvg&po=0&mt=1&mf=3&he=2&hn=ZWNuLmR5bmFtaWMudHskc2VydmVycGFydH0udGlsZXMudmlydHVhbGVhcnRoLm5ldA&ul=L2NvbXAvY2gveyR4fXskeX17JHp9ezR9P21rdD1lbi11cyZpdD1BJnNoYWRpbmc9aGlsbCZuPXomY2I9MQ",
+      "ovobj_qr": "ovobj?t=37&id=237&na=QklOR_WNq_aYn_Wbvg&po=0&mt=1&mf=3&he=2&oy=1&df=285,16777215,285,16777215&hn=ZWNuLmR5bmFtaWMudHskc2VydmVycGFydH0udGlsZXMudmlydHVhbGVhcnRoLm5ldA&ul=L2NvbXAvY2gveyR4fXskeX17JHp9ezR9P21rdD1lbi11cyZpdD1BJnNoYWRpbmc9aGlsbCZuPXomY2I9MQ",
       "xyz_url": "http://ecn.dynamic.t0.tiles.virtualearth.net/comp/ch/{x}{y}{z}{4}?mkt=en-us&it=A&shading=hill&n=z&cb=1",
       "serverpart": "0-2",
       "projection": "WGS84 (WebMercator)",
@@ -710,8 +786,11 @@
       "tile_size": 256,
       "min_zoom": 1,
       "max_zoom": 18,
+      "overlay_id_1": 285,
+      "overlay_id_2": 285,
       "is_satellite": true,
       "is_overlay": false,
+      "is_road_overlay": false,
       "requires_key": false,
       "origin": "github:soneverdance/ovital/Bing系列6种.ovmap",
       "notes": "",
@@ -722,7 +801,8 @@
         "mime": "image/jpeg",
         "tile_bytes": 33106,
         "verified_at": "2026-12-09T10:47:37Z"
-      }
+      },
+      "overlay_name": "天地图影像中文注记（透明叠加·WGS84）"
     },
     {
       "map_id": 224,
@@ -745,8 +825,11 @@
       "tile_size": 256,
       "min_zoom": 1,
       "max_zoom": 18,
-      "is_satellite": false,
+      "overlay_id_1": 0,
+      "overlay_id_2": 0,
+      "is_satellite": true,
       "is_overlay": false,
+      "is_road_overlay": false,
       "requires_key": false,
       "origin": "github:soneverdance/ovital/Bing系列6种.ovmap",
       "notes": "",
@@ -757,7 +840,8 @@
         "mime": "image/jpeg",
         "tile_bytes": 25290,
         "verified_at": "2026-12-09T10:47:37Z"
-      }
+      },
+      "overlay_name": ""
     },
     {
       "map_id": 223,
@@ -780,8 +864,11 @@
       "tile_size": 256,
       "min_zoom": 1,
       "max_zoom": 18,
-      "is_satellite": false,
+      "overlay_id_1": 0,
+      "overlay_id_2": 0,
+      "is_satellite": true,
       "is_overlay": false,
+      "is_road_overlay": false,
       "requires_key": false,
       "origin": "github:soneverdance/ovital/Bing系列6种.ovmap",
       "notes": "",
@@ -792,7 +879,8 @@
         "mime": "image/jpeg",
         "tile_bytes": 26715,
         "verified_at": "2026-12-09T10:47:37Z"
-      }
+      },
+      "overlay_name": ""
     },
     {
       "map_id": 225,
@@ -806,7 +894,7 @@
       "port": 443,
       "url_path": "/arcgis/rest/services/World_Imagery/WMTS/1.0.0/default028mm/MapServer/tile/63116/{$z}/{$y}/{$x}",
       "ovital_url": "https://wayback.maptiles.arcgis.com/arcgis/rest/services/World_Imagery/WMTS/1.0.0/default028mm/MapServer/tile/63116/{$z}/{$y}/{$x}",
-      "ovobj_qr": "ovobj?t=37&id=225&na=RXNyaSBXYXliYWNrIOacgOaWsOWNq_aYn_W9seWDjyAoMjAyNi0wOS0yNCk&po=1&ml=19&mt=1&pt=443&hn=d2F5YmFjay5tYXB0aWxlcy5hcmNnaXMuY29t&ul=L2FyY2dpcy9yZXN0L3NlcnZpY2VzL1dvcmxkX0ltYWdlcnkvV01UUy8xLjAuMC9kZWZhdWx0MDI4bW0vTWFwU2VydmVyL3RpbGUvNjMxMTYveyR6fS97JHl9L3skeH0",
+      "ovobj_qr": "ovobj?t=37&id=225&na=RXNyaSBXYXliYWNrIOacgOaWsOWNq_aYn_W9seWDjyAoMjAyNi0wOS0yNCk&po=1&ml=19&mt=1&pt=443&oy=1&df=285,16777215,285,16777215&hn=d2F5YmFjay5tYXB0aWxlcy5hcmNnaXMuY29t&ul=L2FyY2dpcy9yZXN0L3NlcnZpY2VzL1dvcmxkX0ltYWdlcnkvV01UUy8xLjAuMC9kZWZhdWx0MDI4bW0vTWFwU2VydmVyL3RpbGUvNjMxMTYveyR6fS97JHl9L3skeH0",
       "xyz_url": "https://wayback.maptiles.arcgis.com/arcgis/rest/services/World_Imagery/WMTS/1.0.0/default028mm/MapServer/tile/63116/{z}/{y}/{x}",
       "serverpart": "",
       "projection": "WGS84 (WebMercator)",
@@ -815,8 +903,11 @@
       "tile_size": 256,
       "min_zoom": 1,
       "max_zoom": 19,
+      "overlay_id_1": 285,
+      "overlay_id_2": 285,
       "is_satellite": true,
       "is_overlay": false,
+      "is_road_overlay": false,
       "requires_key": false,
       "origin": "discover:esri-wayback",
       "notes": "Esri 官方自动发现最新 Wayback 存档影像（发布日期 2026-09-24）",
@@ -827,7 +918,8 @@
         "mime": "image/jpeg",
         "tile_bytes": 25173,
         "verified_at": "2026-12-09T10:47:38Z"
-      }
+      },
+      "overlay_name": "天地图影像中文注记（透明叠加·WGS84）"
     },
     {
       "map_id": 226,
@@ -841,7 +933,7 @@
       "port": 443,
       "url_path": "/arcgis/rest/services/World_Imagery/WMTS/1.0.0/default028mm/MapServer/tile/43291/{$z}/{$y}/{$x}",
       "ovital_url": "https://wayback.maptiles.arcgis.com/arcgis/rest/services/World_Imagery/WMTS/1.0.0/default028mm/MapServer/tile/43291/{$z}/{$y}/{$x}",
-      "ovobj_qr": "ovobj?t=37&id=226&na=RXNyaSBXYXliYWNrIOacgOaWsOWNq_aYn_W9seWDjyAoMjAyNi0xMC0yOSk&po=1&ml=19&mt=1&pt=443&hn=d2F5YmFjay5tYXB0aWxlcy5hcmNnaXMuY29t&ul=L2FyY2dpcy9yZXN0L3NlcnZpY2VzL1dvcmxkX0ltYWdlcnkvV01UUy8xLjAuMC9kZWZhdWx0MDI4bW0vTWFwU2VydmVyL3RpbGUvNDMyOTEveyR6fS97JHl9L3skeH0",
+      "ovobj_qr": "ovobj?t=37&id=226&na=RXNyaSBXYXliYWNrIOacgOaWsOWNq_aYn_W9seWDjyAoMjAyNi0xMC0yOSk&po=1&ml=19&mt=1&pt=443&oy=1&df=285,16777215,285,16777215&hn=d2F5YmFjay5tYXB0aWxlcy5hcmNnaXMuY29t&ul=L2FyY2dpcy9yZXN0L3NlcnZpY2VzL1dvcmxkX0ltYWdlcnkvV01UUy8xLjAuMC9kZWZhdWx0MDI4bW0vTWFwU2VydmVyL3RpbGUvNDMyOTEveyR6fS97JHl9L3skeH0",
       "xyz_url": "https://wayback.maptiles.arcgis.com/arcgis/rest/services/World_Imagery/WMTS/1.0.0/default028mm/MapServer/tile/43291/{z}/{y}/{x}",
       "serverpart": "",
       "projection": "WGS84 (WebMercator)",
@@ -850,8 +942,11 @@
       "tile_size": 256,
       "min_zoom": 1,
       "max_zoom": 19,
+      "overlay_id_1": 285,
+      "overlay_id_2": 285,
       "is_satellite": true,
       "is_overlay": false,
+      "is_road_overlay": false,
       "requires_key": false,
       "origin": "discover:esri-wayback",
       "notes": "Esri 官方自动发现最新 Wayback 存档影像（发布日期 2026-10-29）",
@@ -862,7 +957,8 @@
         "mime": "image/jpeg",
         "tile_bytes": 25173,
         "verified_at": "2026-12-09T10:47:38Z"
-      }
+      },
+      "overlay_name": "天地图影像中文注记（透明叠加·WGS84）"
     },
     {
       "map_id": 227,
@@ -876,7 +972,7 @@
       "port": 443,
       "url_path": "/arcgis/rest/services/World_Imagery/WMTS/1.0.0/default028mm/MapServer/tile/3692/{$z}/{$y}/{$x}",
       "ovital_url": "https://wayback.maptiles.arcgis.com/arcgis/rest/services/World_Imagery/WMTS/1.0.0/default028mm/MapServer/tile/3692/{$z}/{$y}/{$x}",
-      "ovobj_qr": "ovobj?t=37&id=227&na=RXNyaSBXYXliYWNrIOacgOaWsOWNq_aYn_W9seWDjyAoMjAyNi0xMS0xOCk&po=1&ml=19&mt=1&pt=443&hn=d2F5YmFjay5tYXB0aWxlcy5hcmNnaXMuY29t&ul=L2FyY2dpcy9yZXN0L3NlcnZpY2VzL1dvcmxkX0ltYWdlcnkvV01UUy8xLjAuMC9kZWZhdWx0MDI4bW0vTWFwU2VydmVyL3RpbGUvMzY5Mi97JHp9L3skeX0veyR4fQ",
+      "ovobj_qr": "ovobj?t=37&id=227&na=RXNyaSBXYXliYWNrIOacgOaWsOWNq_aYn_W9seWDjyAoMjAyNi0xMS0xOCk&po=1&ml=19&mt=1&pt=443&oy=1&df=285,16777215,285,16777215&hn=d2F5YmFjay5tYXB0aWxlcy5hcmNnaXMuY29t&ul=L2FyY2dpcy9yZXN0L3NlcnZpY2VzL1dvcmxkX0ltYWdlcnkvV01UUy8xLjAuMC9kZWZhdWx0MDI4bW0vTWFwU2VydmVyL3RpbGUvMzY5Mi97JHp9L3skeX0veyR4fQ",
       "xyz_url": "https://wayback.maptiles.arcgis.com/arcgis/rest/services/World_Imagery/WMTS/1.0.0/default028mm/MapServer/tile/3692/{z}/{y}/{x}",
       "serverpart": "",
       "projection": "WGS84 (WebMercator)",
@@ -885,8 +981,11 @@
       "tile_size": 256,
       "min_zoom": 1,
       "max_zoom": 19,
+      "overlay_id_1": 285,
+      "overlay_id_2": 285,
       "is_satellite": true,
       "is_overlay": false,
+      "is_road_overlay": false,
       "requires_key": false,
       "origin": "discover:esri-wayback",
       "notes": "Esri 官方自动发现最新 Wayback 存档影像（发布日期 2026-11-18）",
@@ -897,7 +996,8 @@
         "mime": "image/jpeg",
         "tile_bytes": 25173,
         "verified_at": "2026-12-09T10:47:38Z"
-      }
+      },
+      "overlay_name": "天地图影像中文注记（透明叠加·WGS84）"
     },
     {
       "map_id": 228,
@@ -911,7 +1011,7 @@
       "port": 80,
       "url_path": "/ArcGIS/rest/services/Polar/Antarctic_Imagery/MapServer/tile/{$z}/{$y}/{$x}",
       "ovital_url": "http://server.arcgisonline.com/ArcGIS/rest/services/Polar/Antarctic_Imagery/MapServer/tile/{$z}/{$y}/{$x}",
-      "ovobj_qr": "ovobj?t=37&id=228&na=RXNyaS5BbnRhcmN0aWNJbWFnZXJ5&po=0&ml=24&mt=1&hn=c2VydmVyLmFyY2dpc29ubGluZS5jb20&ul=L0FyY0dJUy9yZXN0L3NlcnZpY2VzL1BvbGFyL0FudGFyY3RpY19JbWFnZXJ5L01hcFNlcnZlci90aWxlL3sken0veyR5fS97JHh9",
+      "ovobj_qr": "ovobj?t=37&id=228&na=RXNyaS5BbnRhcmN0aWNJbWFnZXJ5&po=0&ml=24&mt=1&oy=1&df=285,16777215,285,16777215&hn=c2VydmVyLmFyY2dpc29ubGluZS5jb20&ul=L0FyY0dJUy9yZXN0L3NlcnZpY2VzL1BvbGFyL0FudGFyY3RpY19JbWFnZXJ5L01hcFNlcnZlci90aWxlL3sken0veyR5fS97JHh9",
       "xyz_url": "http://server.arcgisonline.com/ArcGIS/rest/services/Polar/Antarctic_Imagery/MapServer/tile/{z}/{y}/{x}",
       "serverpart": "",
       "projection": "WGS84 (WebMercator)",
@@ -920,8 +1020,11 @@
       "tile_size": 256,
       "min_zoom": 1,
       "max_zoom": 24,
+      "overlay_id_1": 285,
+      "overlay_id_2": 285,
       "is_satellite": true,
       "is_overlay": false,
+      "is_road_overlay": false,
       "requires_key": false,
       "origin": "github:geopandas/xyzservices",
       "notes": "",
@@ -932,7 +1035,8 @@
         "mime": "image/jpeg",
         "tile_bytes": 2521,
         "verified_at": "2026-12-09T10:47:39Z"
-      }
+      },
+      "overlay_name": "天地图影像中文注记（透明叠加·WGS84）"
     },
     {
       "map_id": 229,
@@ -946,7 +1050,7 @@
       "port": 80,
       "url_path": "/ArcGIS/rest/services/Polar/Arctic_Imagery/MapServer/tile/{$z}/{$y}/{$x}",
       "ovital_url": "http://server.arcgisonline.com/ArcGIS/rest/services/Polar/Arctic_Imagery/MapServer/tile/{$z}/{$y}/{$x}",
-      "ovobj_qr": "ovobj?t=37&id=229&na=RXNyaS5BcmN0aWNJbWFnZXJ5&po=0&ml=24&mt=1&hn=c2VydmVyLmFyY2dpc29ubGluZS5jb20&ul=L0FyY0dJUy9yZXN0L3NlcnZpY2VzL1BvbGFyL0FyY3RpY19JbWFnZXJ5L01hcFNlcnZlci90aWxlL3sken0veyR5fS97JHh9",
+      "ovobj_qr": "ovobj?t=37&id=229&na=RXNyaS5BcmN0aWNJbWFnZXJ5&po=0&ml=24&mt=1&oy=1&df=285,16777215,285,16777215&hn=c2VydmVyLmFyY2dpc29ubGluZS5jb20&ul=L0FyY0dJUy9yZXN0L3NlcnZpY2VzL1BvbGFyL0FyY3RpY19JbWFnZXJ5L01hcFNlcnZlci90aWxlL3sken0veyR5fS97JHh9",
       "xyz_url": "http://server.arcgisonline.com/ArcGIS/rest/services/Polar/Arctic_Imagery/MapServer/tile/{z}/{y}/{x}",
       "serverpart": "",
       "projection": "WGS84 (WebMercator)",
@@ -955,8 +1059,11 @@
       "tile_size": 256,
       "min_zoom": 1,
       "max_zoom": 24,
+      "overlay_id_1": 285,
+      "overlay_id_2": 285,
       "is_satellite": true,
       "is_overlay": false,
+      "is_road_overlay": false,
       "requires_key": false,
       "origin": "github:geopandas/xyzservices",
       "notes": "",
@@ -967,7 +1074,8 @@
         "mime": "image/jpeg",
         "tile_bytes": 2419,
         "verified_at": "2026-12-09T10:47:39Z"
-      }
+      },
+      "overlay_name": "天地图影像中文注记（透明叠加·WGS84）"
     },
     {
       "map_id": 273,
@@ -990,8 +1098,11 @@
       "tile_size": 256,
       "min_zoom": 1,
       "max_zoom": 15,
+      "overlay_id_1": 0,
+      "overlay_id_2": 0,
       "is_satellite": true,
       "is_overlay": false,
+      "is_road_overlay": false,
       "requires_key": false,
       "origin": "github:soneverdance/ovital/智图系列23种.ovmap",
       "notes": "",
@@ -1002,7 +1113,8 @@
         "mime": "image/jpeg",
         "tile_bytes": 19945,
         "verified_at": "2026-12-09T10:47:43Z"
-      }
+      },
+      "overlay_name": ""
     },
     {
       "map_id": 240,
@@ -1025,8 +1137,11 @@
       "tile_size": 256,
       "min_zoom": 1,
       "max_zoom": 14,
+      "overlay_id_1": 0,
+      "overlay_id_2": 0,
       "is_satellite": false,
       "is_overlay": false,
+      "is_road_overlay": false,
       "requires_key": false,
       "origin": "curated",
       "notes": "腾讯地形渲染底图",
@@ -1037,7 +1152,8 @@
         "mime": "image/jpeg",
         "tile_bytes": 4569,
         "verified_at": "2026-12-09T10:47:43Z"
-      }
+      },
+      "overlay_name": ""
     },
     {
       "map_id": 244,
@@ -1060,8 +1176,11 @@
       "tile_size": 256,
       "min_zoom": 1,
       "max_zoom": 19,
+      "overlay_id_1": 0,
+      "overlay_id_2": 0,
       "is_satellite": false,
       "is_overlay": false,
+      "is_road_overlay": false,
       "requires_key": false,
       "origin": "curated",
       "notes": "Esri 全球综合地形与地名图",
@@ -1072,7 +1191,8 @@
         "mime": "image/jpeg",
         "tile_bytes": 19355,
         "verified_at": "2026-12-09T10:47:45Z"
-      }
+      },
+      "overlay_name": ""
     },
     {
       "map_id": 245,
@@ -1095,8 +1215,11 @@
       "tile_size": 256,
       "min_zoom": 1,
       "max_zoom": 16,
+      "overlay_id_1": 0,
+      "overlay_id_2": 0,
       "is_satellite": false,
       "is_overlay": false,
+      "is_road_overlay": false,
       "requires_key": false,
       "origin": "curated",
       "notes": "美国国家地理学会风格制图",
@@ -1107,7 +1230,8 @@
         "mime": "image/jpeg",
         "tile_bytes": 26018,
         "verified_at": "2026-12-09T10:47:45Z"
-      }
+      },
+      "overlay_name": ""
     },
     {
       "map_id": 246,
@@ -1130,8 +1254,11 @@
       "tile_size": 256,
       "min_zoom": 1,
       "max_zoom": 16,
+      "overlay_id_1": 0,
+      "overlay_id_2": 0,
       "is_satellite": false,
       "is_overlay": false,
+      "is_road_overlay": false,
       "requires_key": false,
       "origin": "curated",
       "notes": "高精度全球地形阴影渲染",
@@ -1142,7 +1269,8 @@
         "mime": "image/jpeg",
         "tile_bytes": 3752,
         "verified_at": "2026-12-09T10:47:45Z"
-      }
+      },
+      "overlay_name": ""
     },
     {
       "map_id": 490,
@@ -1156,7 +1284,7 @@
       "port": 80,
       "url_path": "/arcgis/rest/services/World_Physical_Map/MapServer/tile/{$z}/{$y}/{$x}",
       "ovital_url": "http://services.arcgisonline.com/arcgis/rest/services/World_Physical_Map/MapServer/tile/{$z}/{$y}/{$x}",
-      "ovobj_qr": "ovobj?t=37&id=490&na=QXJjZ2lzX1dvcmxkX1BoeXNpY2FsX01hcA&po=0&ml=8&mt=1&mf=3&hn=c2VydmljZXMuYXJjZ2lzb25saW5lLmNvbQ&ul=L2FyY2dpcy9yZXN0L3NlcnZpY2VzL1dvcmxkX1BoeXNpY2FsX01hcC9NYXBTZXJ2ZXIvdGlsZS97JHp9L3skeX0veyR4fQ",
+      "ovobj_qr": "ovobj?t=37&id=490&na=QXJjZ2lzX1dvcmxkX1BoeXNpY2FsX01hcA&po=0&ml=8&mt=1&mf=3&oy=1&df=285,16777215,285,16777215&hn=c2VydmljZXMuYXJjZ2lzb25saW5lLmNvbQ&ul=L2FyY2dpcy9yZXN0L3NlcnZpY2VzL1dvcmxkX1BoeXNpY2FsX01hcC9NYXBTZXJ2ZXIvdGlsZS97JHp9L3skeX0veyR4fQ",
       "xyz_url": "http://services.arcgisonline.com/arcgis/rest/services/World_Physical_Map/MapServer/tile/{z}/{y}/{x}",
       "serverpart": "",
       "projection": "WGS84 (WebMercator)",
@@ -1165,8 +1293,11 @@
       "tile_size": 256,
       "min_zoom": 1,
       "max_zoom": 8,
+      "overlay_id_1": 285,
+      "overlay_id_2": 285,
       "is_satellite": true,
       "is_overlay": false,
+      "is_road_overlay": false,
       "requires_key": false,
       "origin": "github:soneverdance/ovital/ARCGIS系列32种.ovmap",
       "notes": "",
@@ -1177,7 +1308,8 @@
         "mime": "image/jpeg",
         "tile_bytes": 17438,
         "verified_at": "2026-12-09T10:47:47Z"
-      }
+      },
+      "overlay_name": "天地图影像中文注记（透明叠加·WGS84）"
     },
     {
       "map_id": 491,
@@ -1191,7 +1323,7 @@
       "port": 80,
       "url_path": "/arcgis/rest/services/World_Shaded_Relief/MapServer/tile/{$z}/{$y}/{$x}",
       "ovital_url": "http://services.arcgisonline.com/arcgis/rest/services/World_Shaded_Relief/MapServer/tile/{$z}/{$y}/{$x}",
-      "ovobj_qr": "ovobj?t=37&id=491&na=QXJjZ2lzX1dvcmxkX1NoYWRlZF9SZWxpZWY&po=0&ml=8&mt=1&mf=3&hn=c2VydmljZXMuYXJjZ2lzb25saW5lLmNvbQ&ul=L2FyY2dpcy9yZXN0L3NlcnZpY2VzL1dvcmxkX1NoYWRlZF9SZWxpZWYvTWFwU2VydmVyL3RpbGUveyR6fS97JHl9L3skeH0",
+      "ovobj_qr": "ovobj?t=37&id=491&na=QXJjZ2lzX1dvcmxkX1NoYWRlZF9SZWxpZWY&po=0&ml=8&mt=1&mf=3&oy=1&df=285,16777215,285,16777215&hn=c2VydmljZXMuYXJjZ2lzb25saW5lLmNvbQ&ul=L2FyY2dpcy9yZXN0L3NlcnZpY2VzL1dvcmxkX1NoYWRlZF9SZWxpZWYvTWFwU2VydmVyL3RpbGUveyR6fS97JHl9L3skeH0",
       "xyz_url": "http://services.arcgisonline.com/arcgis/rest/services/World_Shaded_Relief/MapServer/tile/{z}/{y}/{x}",
       "serverpart": "",
       "projection": "WGS84 (WebMercator)",
@@ -1200,8 +1332,11 @@
       "tile_size": 256,
       "min_zoom": 1,
       "max_zoom": 8,
+      "overlay_id_1": 285,
+      "overlay_id_2": 285,
       "is_satellite": true,
       "is_overlay": false,
+      "is_road_overlay": false,
       "requires_key": false,
       "origin": "github:soneverdance/ovital/ARCGIS系列32种.ovmap",
       "notes": "",
@@ -1212,7 +1347,8 @@
         "mime": "image/jpeg",
         "tile_bytes": 5259,
         "verified_at": "2026-12-09T10:47:47Z"
-      }
+      },
+      "overlay_name": "天地图影像中文注记（透明叠加·WGS84）"
     },
     {
       "map_id": 492,
@@ -1226,7 +1362,7 @@
       "port": 80,
       "url_path": "/arcgis/rest/services/World_Terrain_Base/MapServer/tile/{$z}/{$y}/{$x}",
       "ovital_url": "http://services.arcgisonline.com/arcgis/rest/services/World_Terrain_Base/MapServer/tile/{$z}/{$y}/{$x}",
-      "ovobj_qr": "ovobj?t=37&id=492&na=QXJjZ2lzX1dvcmxkX1RlcnJhaW5fQmFzZQ&po=0&ml=13&mt=1&mf=3&hn=c2VydmljZXMuYXJjZ2lzb25saW5lLmNvbQ&ul=L2FyY2dpcy9yZXN0L3NlcnZpY2VzL1dvcmxkX1RlcnJhaW5fQmFzZS9NYXBTZXJ2ZXIvdGlsZS97JHp9L3skeX0veyR4fQ",
+      "ovobj_qr": "ovobj?t=37&id=492&na=QXJjZ2lzX1dvcmxkX1RlcnJhaW5fQmFzZQ&po=0&ml=13&mt=1&mf=3&oy=1&df=285,16777215,285,16777215&hn=c2VydmljZXMuYXJjZ2lzb25saW5lLmNvbQ&ul=L2FyY2dpcy9yZXN0L3NlcnZpY2VzL1dvcmxkX1RlcnJhaW5fQmFzZS9NYXBTZXJ2ZXIvdGlsZS97JHp9L3skeX0veyR4fQ",
       "xyz_url": "http://services.arcgisonline.com/arcgis/rest/services/World_Terrain_Base/MapServer/tile/{z}/{y}/{x}",
       "serverpart": "",
       "projection": "WGS84 (WebMercator)",
@@ -1235,8 +1371,11 @@
       "tile_size": 256,
       "min_zoom": 1,
       "max_zoom": 13,
+      "overlay_id_1": 285,
+      "overlay_id_2": 285,
       "is_satellite": true,
       "is_overlay": false,
+      "is_road_overlay": false,
       "requires_key": false,
       "origin": "github:soneverdance/ovital/ARCGIS系列32种.ovmap",
       "notes": "",
@@ -1247,7 +1386,8 @@
         "mime": "image/jpeg",
         "tile_bytes": 2521,
         "verified_at": "2026-12-09T10:47:47Z"
-      }
+      },
+      "overlay_name": "天地图影像中文注记（透明叠加·WGS84）"
     },
     {
       "map_id": 250,
@@ -1270,8 +1410,11 @@
       "tile_size": 256,
       "min_zoom": 1,
       "max_zoom": 18,
+      "overlay_id_1": 0,
+      "overlay_id_2": 0,
       "is_satellite": false,
       "is_overlay": true,
+      "is_road_overlay": false,
       "requires_key": false,
       "origin": "github:soneverdance/ovital/Bing系列6种.ovmap",
       "notes": "",
@@ -1282,7 +1425,8 @@
         "mime": "image/webp",
         "tile_bytes": 19710,
         "verified_at": "2026-12-09T10:47:48Z"
-      }
+      },
+      "overlay_name": ""
     },
     {
       "map_id": 270,
@@ -1305,8 +1449,11 @@
       "tile_size": 256,
       "min_zoom": 1,
       "max_zoom": 10,
+      "overlay_id_1": 0,
+      "overlay_id_2": 0,
       "is_satellite": false,
       "is_overlay": true,
+      "is_road_overlay": false,
       "requires_key": false,
       "origin": "github:soneverdance/ovital/智图系列23种.ovmap",
       "notes": "",
@@ -1317,7 +1464,8 @@
         "mime": "image/png",
         "tile_bytes": 84839,
         "verified_at": "2026-12-09T10:47:49Z"
-      }
+      },
+      "overlay_name": ""
     },
     {
       "map_id": 253,
@@ -1340,8 +1488,11 @@
       "tile_size": 256,
       "min_zoom": 1,
       "max_zoom": 18,
+      "overlay_id_1": 0,
+      "overlay_id_2": 0,
       "is_satellite": false,
       "is_overlay": true,
+      "is_road_overlay": false,
       "requires_key": false,
       "origin": "github:soneverdance/ovital/腾讯地图5种.ovmap",
       "notes": "",
@@ -1352,7 +1503,8 @@
         "mime": "image/jpeg",
         "tile_bytes": 1653,
         "verified_at": "2026-12-09T10:47:49Z"
-      }
+      },
+      "overlay_name": ""
     },
     {
       "map_id": 256,
@@ -1375,8 +1527,11 @@
       "tile_size": 256,
       "min_zoom": 1,
       "max_zoom": 19,
+      "overlay_id_1": 0,
+      "overlay_id_2": 0,
       "is_satellite": false,
       "is_overlay": false,
+      "is_road_overlay": false,
       "requires_key": false,
       "origin": "curated",
       "notes": "必应最新中文路网+山体阴影地形，国内可直连",
@@ -1387,7 +1542,8 @@
         "mime": "image/jpeg",
         "tile_bytes": 20798,
         "verified_at": "2026-12-09T10:47:50Z"
-      }
+      },
+      "overlay_name": ""
     },
     {
       "map_id": 257,
@@ -1410,8 +1566,11 @@
       "tile_size": 256,
       "min_zoom": 1,
       "max_zoom": 19,
+      "overlay_id_1": 0,
+      "overlay_id_2": 0,
       "is_satellite": false,
       "is_overlay": false,
+      "is_road_overlay": false,
       "requires_key": false,
       "origin": "curated",
       "notes": "必应最新深色主题中文路网，国内可直连",
@@ -1422,7 +1581,8 @@
         "mime": "image/png",
         "tile_bytes": 28769,
         "verified_at": "2026-12-09T10:47:50Z"
-      }
+      },
+      "overlay_name": ""
     },
     {
       "map_id": 258,
@@ -1445,8 +1605,11 @@
       "tile_size": 256,
       "min_zoom": 1,
       "max_zoom": 19,
+      "overlay_id_1": 0,
+      "overlay_id_2": 0,
       "is_satellite": false,
       "is_overlay": false,
+      "is_road_overlay": false,
       "requires_key": false,
       "origin": "curated",
       "notes": "必应浅灰极简矢量路网，适合叠加轨迹",
@@ -1457,7 +1620,8 @@
         "mime": "image/png",
         "tile_bytes": 26434,
         "verified_at": "2026-12-09T10:47:51Z"
-      }
+      },
+      "overlay_name": ""
     },
     {
       "map_id": 259,
@@ -1480,8 +1644,11 @@
       "tile_size": 256,
       "min_zoom": 1,
       "max_zoom": 19,
+      "overlay_id_1": 0,
+      "overlay_id_2": 0,
       "is_satellite": false,
       "is_overlay": false,
+      "is_road_overlay": false,
       "requires_key": false,
       "origin": "curated",
       "notes": "微软必应标准中文路网街道图（自动更新 g= 版本）",
@@ -1492,7 +1659,8 @@
         "mime": "image/png",
         "tile_bytes": 26913,
         "verified_at": "2026-12-09T10:47:51Z"
-      }
+      },
+      "overlay_name": ""
     },
     {
       "map_id": 479,
@@ -1506,7 +1674,7 @@
       "port": 80,
       "url_path": "/arcgis/rest/services/Canvas/World_Dark_Gray_Base/MapServer/tile/{$z}/{$y}/{$x}",
       "ovital_url": "http://services.arcgisonline.com/arcgis/rest/services/Canvas/World_Dark_Gray_Base/MapServer/tile/{$z}/{$y}/{$x}",
-      "ovobj_qr": "ovobj?t=37&id=479&na=QXJjZ2lzX1dvcmxkX0RhcmtfR3JheV9CYXNl&po=0&ml=16&mt=1&mf=3&hn=c2VydmljZXMuYXJjZ2lzb25saW5lLmNvbQ&ul=L2FyY2dpcy9yZXN0L3NlcnZpY2VzL0NhbnZhcy9Xb3JsZF9EYXJrX0dyYXlfQmFzZS9NYXBTZXJ2ZXIvdGlsZS97JHp9L3skeX0veyR4fQ",
+      "ovobj_qr": "ovobj?t=37&id=479&na=QXJjZ2lzX1dvcmxkX0RhcmtfR3JheV9CYXNl&po=0&ml=16&mt=1&mf=3&oy=1&df=285,16777215,285,16777215&hn=c2VydmljZXMuYXJjZ2lzb25saW5lLmNvbQ&ul=L2FyY2dpcy9yZXN0L3NlcnZpY2VzL0NhbnZhcy9Xb3JsZF9EYXJrX0dyYXlfQmFzZS9NYXBTZXJ2ZXIvdGlsZS97JHp9L3skeX0veyR4fQ",
       "xyz_url": "http://services.arcgisonline.com/arcgis/rest/services/Canvas/World_Dark_Gray_Base/MapServer/tile/{z}/{y}/{x}",
       "serverpart": "",
       "projection": "WGS84 (WebMercator)",
@@ -1515,8 +1683,11 @@
       "tile_size": 256,
       "min_zoom": 1,
       "max_zoom": 16,
+      "overlay_id_1": 285,
+      "overlay_id_2": 285,
       "is_satellite": true,
       "is_overlay": false,
+      "is_road_overlay": false,
       "requires_key": false,
       "origin": "github:soneverdance/ovital/ARCGIS系列32种.ovmap",
       "notes": "",
@@ -1527,7 +1698,8 @@
         "mime": "image/jpeg",
         "tile_bytes": 5509,
         "verified_at": "2026-12-09T10:47:53Z"
-      }
+      },
+      "overlay_name": "天地图影像中文注记（透明叠加·WGS84）"
     },
     {
       "map_id": 477,
@@ -1541,7 +1713,7 @@
       "port": 80,
       "url_path": "/arcgis/rest/services/Canvas/World_Light_Gray_Base/MapServer/tile/{$z}/{$y}/{$x}",
       "ovital_url": "http://services.arcgisonline.com/arcgis/rest/services/Canvas/World_Light_Gray_Base/MapServer/tile/{$z}/{$y}/{$x}",
-      "ovobj_qr": "ovobj?t=37&id=477&na=QXJjZ2lzX1dvcmxkX0xpZ2h0X0dyYXlfQmFzZQ&po=0&mt=1&mf=3&hn=c2VydmljZXMuYXJjZ2lzb25saW5lLmNvbQ&ul=L2FyY2dpcy9yZXN0L3NlcnZpY2VzL0NhbnZhcy9Xb3JsZF9MaWdodF9HcmF5X0Jhc2UvTWFwU2VydmVyL3RpbGUveyR6fS97JHl9L3skeH0",
+      "ovobj_qr": "ovobj?t=37&id=477&na=QXJjZ2lzX1dvcmxkX0xpZ2h0X0dyYXlfQmFzZQ&po=0&mt=1&mf=3&oy=1&df=285,16777215,285,16777215&hn=c2VydmljZXMuYXJjZ2lzb25saW5lLmNvbQ&ul=L2FyY2dpcy9yZXN0L3NlcnZpY2VzL0NhbnZhcy9Xb3JsZF9MaWdodF9HcmF5X0Jhc2UvTWFwU2VydmVyL3RpbGUveyR6fS97JHl9L3skeH0",
       "xyz_url": "http://services.arcgisonline.com/arcgis/rest/services/Canvas/World_Light_Gray_Base/MapServer/tile/{z}/{y}/{x}",
       "serverpart": "",
       "projection": "WGS84 (WebMercator)",
@@ -1550,8 +1722,11 @@
       "tile_size": 256,
       "min_zoom": 1,
       "max_zoom": 18,
+      "overlay_id_1": 285,
+      "overlay_id_2": 285,
       "is_satellite": true,
       "is_overlay": false,
+      "is_road_overlay": false,
       "requires_key": false,
       "origin": "github:soneverdance/ovital/ARCGIS系列32种.ovmap",
       "notes": "",
@@ -1562,7 +1737,8 @@
         "mime": "image/jpeg",
         "tile_bytes": 5609,
         "verified_at": "2026-12-09T10:47:53Z"
-      }
+      },
+      "overlay_name": "天地图影像中文注记（透明叠加·WGS84）"
     },
     {
       "map_id": 463,
@@ -1576,7 +1752,7 @@
       "port": 80,
       "url_path": "/arcgis/rest/services/Ocean/World_Ocean_Base/MapServer/tile/{$z}/{$y}/{$x}",
       "ovital_url": "http://services.arcgisonline.com/arcgis/rest/services/Ocean/World_Ocean_Base/MapServer/tile/{$z}/{$y}/{$x}",
-      "ovobj_qr": "ovobj?t=37&id=463&na=QXJjZ2lzX1dvcmxkX09jZWFuX0Jhc2U&po=0&ml=16&mt=1&mf=3&hn=c2VydmljZXMuYXJjZ2lzb25saW5lLmNvbQ&ul=L2FyY2dpcy9yZXN0L3NlcnZpY2VzL09jZWFuL1dvcmxkX09jZWFuX0Jhc2UvTWFwU2VydmVyL3RpbGUveyR6fS97JHl9L3skeH0",
+      "ovobj_qr": "ovobj?t=37&id=463&na=QXJjZ2lzX1dvcmxkX09jZWFuX0Jhc2U&po=0&ml=16&mt=1&mf=3&oy=1&df=285,16777215,285,16777215&hn=c2VydmljZXMuYXJjZ2lzb25saW5lLmNvbQ&ul=L2FyY2dpcy9yZXN0L3NlcnZpY2VzL09jZWFuL1dvcmxkX09jZWFuX0Jhc2UvTWFwU2VydmVyL3RpbGUveyR6fS97JHl9L3skeH0",
       "xyz_url": "http://services.arcgisonline.com/arcgis/rest/services/Ocean/World_Ocean_Base/MapServer/tile/{z}/{y}/{x}",
       "serverpart": "",
       "projection": "WGS84 (WebMercator)",
@@ -1585,8 +1761,11 @@
       "tile_size": 256,
       "min_zoom": 1,
       "max_zoom": 16,
+      "overlay_id_1": 285,
+      "overlay_id_2": 285,
       "is_satellite": true,
       "is_overlay": false,
+      "is_road_overlay": false,
       "requires_key": false,
       "origin": "github:soneverdance/ovital/ARCGIS系列32种.ovmap",
       "notes": "",
@@ -1597,7 +1776,8 @@
         "mime": "image/jpeg",
         "tile_bytes": 12947,
         "verified_at": "2026-12-09T10:47:53Z"
-      }
+      },
+      "overlay_name": "天地图影像中文注记（透明叠加·WGS84）"
     },
     {
       "map_id": 476,
@@ -1620,8 +1800,11 @@
       "tile_size": 256,
       "min_zoom": 1,
       "max_zoom": 22,
+      "overlay_id_1": 0,
+      "overlay_id_2": 0,
       "is_satellite": false,
       "is_overlay": false,
+      "is_road_overlay": false,
       "requires_key": false,
       "origin": "github:soneverdance/ovital/ARCGIS系列32种.ovmap",
       "notes": "",
@@ -1632,7 +1815,8 @@
         "mime": "image/jpeg",
         "tile_bytes": 26467,
         "verified_at": "2026-12-09T10:47:54Z"
-      }
+      },
+      "overlay_name": ""
     },
     {
       "map_id": 267,
@@ -1655,8 +1839,11 @@
       "tile_size": 256,
       "min_zoom": 1,
       "max_zoom": 18,
+      "overlay_id_1": 0,
+      "overlay_id_2": 0,
       "is_satellite": false,
       "is_overlay": true,
+      "is_road_overlay": false,
       "requires_key": false,
       "origin": "github:soneverdance/ovital/Bing系列6种.ovmap",
       "notes": "",
@@ -1667,7 +1854,8 @@
         "mime": "image/png",
         "tile_bytes": 29225,
         "verified_at": "2026-12-09T10:47:54Z"
-      }
+      },
+      "overlay_name": ""
     },
     {
       "map_id": 268,
@@ -1690,8 +1878,11 @@
       "tile_size": 256,
       "min_zoom": 1,
       "max_zoom": 24,
+      "overlay_id_1": 0,
+      "overlay_id_2": 0,
       "is_satellite": false,
       "is_overlay": false,
+      "is_road_overlay": false,
       "requires_key": false,
       "origin": "github:geopandas/xyzservices",
       "notes": "",
@@ -1702,7 +1893,8 @@
         "mime": "image/jpeg",
         "tile_bytes": 14226,
         "verified_at": "2026-12-09T10:47:55Z"
-      }
+      },
+      "overlay_name": ""
     },
     {
       "map_id": 280,
@@ -1725,8 +1917,11 @@
       "tile_size": 256,
       "min_zoom": 1,
       "max_zoom": 18,
+      "overlay_id_1": 0,
+      "overlay_id_2": 0,
       "is_satellite": false,
       "is_overlay": false,
+      "is_road_overlay": false,
       "requires_key": false,
       "origin": "github:htoooth/Leaflet.ChineseTmsProviders",
       "notes": "",
@@ -1737,7 +1932,8 @@
         "mime": "image/png",
         "tile_bytes": 6270,
         "verified_at": "2026-12-09T10:47:58Z"
-      }
+      },
+      "overlay_name": ""
     },
     {
       "map_id": 283,
@@ -1760,8 +1956,11 @@
       "tile_size": 256,
       "min_zoom": 1,
       "max_zoom": 18,
+      "overlay_id_1": 0,
+      "overlay_id_2": 0,
       "is_satellite": false,
       "is_overlay": true,
+      "is_road_overlay": true,
       "requires_key": false,
       "origin": "curated",
       "notes": "透明路网与中文地名注记，HTTP 直连秒开，可叠加卫星底图",
@@ -1772,7 +1971,8 @@
         "mime": "image/png",
         "tile_bytes": 79551,
         "verified_at": "2026-12-09T10:47:59Z"
-      }
+      },
+      "overlay_name": ""
     },
     {
       "map_id": 284,
@@ -1795,8 +1995,11 @@
       "tile_size": 256,
       "min_zoom": 1,
       "max_zoom": 18,
+      "overlay_id_1": 0,
+      "overlay_id_2": 0,
       "is_satellite": false,
       "is_overlay": true,
+      "is_road_overlay": true,
       "requires_key": false,
       "origin": "curated",
       "notes": "纯道路网叠加层（无地名文字），HTTP 极速直连",
@@ -1807,7 +2010,8 @@
         "mime": "image/png",
         "tile_bytes": 166977,
         "verified_at": "2026-12-09T10:47:59Z"
-      }
+      },
+      "overlay_name": ""
     },
     {
       "map_id": 285,
@@ -1830,8 +2034,11 @@
       "tile_size": 256,
       "min_zoom": 1,
       "max_zoom": 18,
+      "overlay_id_1": 0,
+      "overlay_id_2": 0,
       "is_satellite": false,
       "is_overlay": true,
+      "is_road_overlay": true,
       "requires_key": false,
       "origin": "curated",
       "notes": "国家天地图无偏移 WGS84 影像透明中文地名路网注记，国内直连",
@@ -1842,7 +2049,8 @@
         "mime": "image/png",
         "tile_bytes": 15129,
         "verified_at": "2026-12-09T10:48:00Z"
-      }
+      },
+      "overlay_name": ""
     },
     {
       "map_id": 286,
@@ -1865,8 +2073,11 @@
       "tile_size": 256,
       "min_zoom": 1,
       "max_zoom": 18,
+      "overlay_id_1": 0,
+      "overlay_id_2": 0,
       "is_satellite": false,
       "is_overlay": true,
+      "is_road_overlay": true,
       "requires_key": false,
       "origin": "curated",
       "notes": "腾讯透明纯道路骨架层，国内直连（GCJ-02）",
@@ -1877,7 +2088,8 @@
         "mime": "image/png",
         "tile_bytes": 6960,
         "verified_at": "2026-12-09T10:48:00Z"
-      }
+      },
+      "overlay_name": ""
     },
     {
       "map_id": 287,
@@ -1900,8 +2112,11 @@
       "tile_size": 256,
       "min_zoom": 1,
       "max_zoom": 18,
+      "overlay_id_1": 0,
+      "overlay_id_2": 0,
       "is_satellite": false,
       "is_overlay": true,
+      "is_road_overlay": true,
       "requires_key": false,
       "origin": "curated",
       "notes": "腾讯透明中文路网与地名注记，国内直连可叠加卫星底图（GCJ-02）",
@@ -1912,7 +2127,8 @@
         "mime": "image/png",
         "tile_bytes": 16814,
         "verified_at": "2026-12-09T10:48:00Z"
-      }
+      },
+      "overlay_name": ""
     },
     {
       "map_id": 292,
@@ -1935,8 +2151,11 @@
       "tile_size": 256,
       "min_zoom": 1,
       "max_zoom": 19,
+      "overlay_id_1": 0,
+      "overlay_id_2": 0,
       "is_satellite": false,
       "is_overlay": true,
+      "is_road_overlay": true,
       "requires_key": false,
       "origin": "curated",
       "notes": "透明地名与行政边界叠加层（国内直连稳定）",
@@ -1947,7 +2166,8 @@
         "mime": "image/png",
         "tile_bytes": 1849,
         "verified_at": "2026-12-09T10:48:02Z"
-      }
+      },
+      "overlay_name": ""
     },
     {
       "map_id": 293,
@@ -1970,8 +2190,11 @@
       "tile_size": 256,
       "min_zoom": 1,
       "max_zoom": 19,
+      "overlay_id_1": 0,
+      "overlay_id_2": 0,
       "is_satellite": false,
       "is_overlay": true,
+      "is_road_overlay": true,
       "requires_key": false,
       "origin": "curated",
       "notes": "Esri 官方无偏移 WGS84 透明全球公路与交通路网叠加层，国内直连",
@@ -1982,7 +2205,8 @@
         "mime": "image/png",
         "tile_bytes": 26968,
         "verified_at": "2026-12-09T10:48:02Z"
-      }
+      },
+      "overlay_name": ""
     },
     {
       "map_id": 462,
@@ -2005,8 +2229,11 @@
       "tile_size": 256,
       "min_zoom": 1,
       "max_zoom": 12,
+      "overlay_id_1": 0,
+      "overlay_id_2": 0,
       "is_satellite": false,
       "is_overlay": true,
+      "is_road_overlay": false,
       "requires_key": false,
       "origin": "github:soneverdance/ovital/ARCGIS系列32种.ovmap",
       "notes": "",
@@ -2017,7 +2244,8 @@
         "mime": "image/jpeg",
         "tile_bytes": 24534,
         "verified_at": "2026-12-09T10:48:04Z"
-      }
+      },
+      "overlay_name": ""
     },
     {
       "map_id": 485,
@@ -2040,8 +2268,11 @@
       "tile_size": 256,
       "min_zoom": 1,
       "max_zoom": 12,
+      "overlay_id_1": 0,
+      "overlay_id_2": 0,
       "is_satellite": false,
       "is_overlay": true,
+      "is_road_overlay": true,
       "requires_key": false,
       "origin": "github:soneverdance/ovital/ARCGIS系列32种.ovmap",
       "notes": "",
@@ -2052,7 +2283,8 @@
         "mime": "image/png",
         "tile_bytes": 2152,
         "verified_at": "2026-12-09T10:48:04Z"
-      }
+      },
+      "overlay_name": ""
     },
     {
       "map_id": 480,
@@ -2075,8 +2307,11 @@
       "tile_size": 256,
       "min_zoom": 1,
       "max_zoom": 18,
+      "overlay_id_1": 0,
+      "overlay_id_2": 0,
       "is_satellite": false,
       "is_overlay": true,
+      "is_road_overlay": true,
       "requires_key": false,
       "origin": "github:soneverdance/ovital/ARCGIS系列32种.ovmap",
       "notes": "",
@@ -2087,7 +2322,8 @@
         "mime": "image/png",
         "tile_bytes": 2308,
         "verified_at": "2026-12-09T10:48:04Z"
-      }
+      },
+      "overlay_name": ""
     },
     {
       "map_id": 478,
@@ -2110,8 +2346,11 @@
       "tile_size": 256,
       "min_zoom": 1,
       "max_zoom": 18,
+      "overlay_id_1": 0,
+      "overlay_id_2": 0,
       "is_satellite": false,
       "is_overlay": true,
+      "is_road_overlay": true,
       "requires_key": false,
       "origin": "github:soneverdance/ovital/ARCGIS系列32种.ovmap",
       "notes": "",
@@ -2122,7 +2361,8 @@
         "mime": "image/png",
         "tile_bytes": 2269,
         "verified_at": "2026-12-09T10:48:05Z"
-      }
+      },
+      "overlay_name": ""
     },
     {
       "map_id": 464,
@@ -2145,8 +2385,11 @@
       "tile_size": 256,
       "min_zoom": 1,
       "max_zoom": 16,
+      "overlay_id_1": 0,
+      "overlay_id_2": 0,
       "is_satellite": false,
       "is_overlay": true,
+      "is_road_overlay": true,
       "requires_key": false,
       "origin": "github:soneverdance/ovital/ARCGIS系列32种.ovmap",
       "notes": "",
@@ -2157,7 +2400,8 @@
         "mime": "image/png",
         "tile_bytes": 2049,
         "verified_at": "2026-12-09T10:48:05Z"
-      }
+      },
+      "overlay_name": ""
     },
     {
       "map_id": 487,
@@ -2180,8 +2424,11 @@
       "tile_size": 256,
       "min_zoom": 1,
       "max_zoom": 13,
+      "overlay_id_1": 0,
+      "overlay_id_2": 0,
       "is_satellite": false,
       "is_overlay": true,
+      "is_road_overlay": true,
       "requires_key": false,
       "origin": "github:soneverdance/ovital/ARCGIS系列32种.ovmap",
       "notes": "",
@@ -2192,7 +2439,8 @@
         "mime": "image/png",
         "tile_bytes": 875,
         "verified_at": "2026-12-09T10:48:05Z"
-      }
+      },
+      "overlay_name": ""
     },
     {
       "map_id": 297,
@@ -2215,8 +2463,11 @@
       "tile_size": 256,
       "min_zoom": 1,
       "max_zoom": 24,
+      "overlay_id_1": 0,
+      "overlay_id_2": 0,
       "is_satellite": false,
       "is_overlay": true,
+      "is_road_overlay": true,
       "requires_key": false,
       "origin": "github:geopandas/xyzservices",
       "notes": "",
@@ -2227,7 +2478,8 @@
         "mime": "image/png",
         "tile_bytes": 875,
         "verified_at": "2026-12-09T10:48:05Z"
-      }
+      },
+      "overlay_name": ""
     },
     {
       "map_id": 304,
@@ -2250,8 +2502,11 @@
       "tile_size": 256,
       "min_zoom": 1,
       "max_zoom": 10,
+      "overlay_id_1": 0,
+      "overlay_id_2": 0,
       "is_satellite": true,
       "is_overlay": false,
+      "is_road_overlay": false,
       "requires_key": false,
       "origin": "github:soneverdance/ovital/智图系列23种.ovmap",
       "notes": "",
@@ -2262,7 +2517,8 @@
         "mime": "image/png",
         "tile_bytes": 5639,
         "verified_at": "2026-12-09T10:48:09Z"
-      }
+      },
+      "overlay_name": ""
     },
     {
       "map_id": 305,
@@ -2285,8 +2541,11 @@
       "tile_size": 256,
       "min_zoom": 1,
       "max_zoom": 10,
+      "overlay_id_1": 0,
+      "overlay_id_2": 0,
       "is_satellite": false,
       "is_overlay": true,
+      "is_road_overlay": true,
       "requires_key": false,
       "origin": "github:soneverdance/ovital/智图系列23种.ovmap",
       "notes": "",
@@ -2297,7 +2556,8 @@
         "mime": "image/png",
         "tile_bytes": 2697,
         "verified_at": "2026-12-09T10:48:09Z"
-      }
+      },
+      "overlay_name": ""
     },
     {
       "map_id": 306,
@@ -2320,8 +2580,11 @@
       "tile_size": 256,
       "min_zoom": 1,
       "max_zoom": 10,
+      "overlay_id_1": 0,
+      "overlay_id_2": 0,
       "is_satellite": false,
       "is_overlay": true,
+      "is_road_overlay": false,
       "requires_key": false,
       "origin": "github:soneverdance/ovital/智图系列23种.ovmap",
       "notes": "",
@@ -2332,7 +2595,8 @@
         "mime": "image/png",
         "tile_bytes": 2713,
         "verified_at": "2026-12-09T10:48:10Z"
-      }
+      },
+      "overlay_name": ""
     },
     {
       "map_id": 307,
@@ -2355,8 +2619,11 @@
       "tile_size": 256,
       "min_zoom": 1,
       "max_zoom": 10,
+      "overlay_id_1": 0,
+      "overlay_id_2": 0,
       "is_satellite": false,
       "is_overlay": true,
+      "is_road_overlay": false,
       "requires_key": false,
       "origin": "github:soneverdance/ovital/智图系列23种.ovmap",
       "notes": "",
@@ -2367,7 +2634,8 @@
         "mime": "image/png",
         "tile_bytes": 177,
         "verified_at": "2026-12-09T10:48:10Z"
-      }
+      },
+      "overlay_name": ""
     },
     {
       "map_id": 308,
@@ -2390,8 +2658,11 @@
       "tile_size": 256,
       "min_zoom": 1,
       "max_zoom": 10,
+      "overlay_id_1": 0,
+      "overlay_id_2": 0,
       "is_satellite": false,
       "is_overlay": true,
+      "is_road_overlay": false,
       "requires_key": false,
       "origin": "github:soneverdance/ovital/智图系列23种.ovmap",
       "notes": "",
@@ -2402,7 +2673,8 @@
         "mime": "image/png",
         "tile_bytes": 10122,
         "verified_at": "2026-12-09T10:48:11Z"
-      }
+      },
+      "overlay_name": ""
     },
     {
       "map_id": 309,
@@ -2425,8 +2697,11 @@
       "tile_size": 256,
       "min_zoom": 1,
       "max_zoom": 18,
+      "overlay_id_1": 0,
+      "overlay_id_2": 0,
       "is_satellite": false,
       "is_overlay": true,
+      "is_road_overlay": true,
       "requires_key": false,
       "origin": "github:soneverdance/ovital/腾讯地图5种.ovmap",
       "notes": "",
@@ -2437,7 +2712,8 @@
         "mime": "image/png",
         "tile_bytes": 169,
         "verified_at": "2026-12-09T10:48:11Z"
-      }
+      },
+      "overlay_name": ""
     },
     {
       "map_id": 312,
@@ -2460,8 +2736,11 @@
       "tile_size": 256,
       "min_zoom": 1,
       "max_zoom": 20,
+      "overlay_id_1": 0,
+      "overlay_id_2": 0,
       "is_satellite": false,
       "is_overlay": false,
+      "is_road_overlay": false,
       "requires_key": false,
       "origin": "curated",
       "notes": "香港特别行政区地政总署官方底图",
@@ -2472,7 +2751,8 @@
         "mime": "image/png",
         "tile_bytes": 46563,
         "verified_at": "2026-12-09T10:48:14Z"
-      }
+      },
+      "overlay_name": ""
     },
     {
       "map_id": 313,
@@ -2486,7 +2766,7 @@
       "port": 443,
       "url_path": "/gs/api/v1.0.0/xyz/imagery/wgs84/{$z}/{$x}/{$y}.png",
       "ovital_url": "https://mapapi.geodata.gov.hk/gs/api/v1.0.0/xyz/imagery/wgs84/{$z}/{$x}/{$y}.png",
-      "ovobj_qr": "ovobj?t=37&id=313&na=6aaZ5riv5Zyw5pS-5oC7572y6Iiq5ouN5b2x5YOP77yITGFuZHNE77yJ&po=1&ml=19&mt=1&pt=443&hn=bWFwYXBpLmdlb2RhdGEuZ292Lmhr&ul=L2dzL2FwaS92MS4wLjAveHl6L2ltYWdlcnkvd2dzODQveyR6fS97JHh9L3skeX0ucG5n",
+      "ovobj_qr": "ovobj?t=37&id=313&na=6aaZ5riv5Zyw5pS-5oC7572y6Iiq5ouN5b2x5YOP77yITGFuZHNE77yJ&po=1&ml=19&mt=1&pt=443&oy=1&df=314,16777215,314,16777215&hn=bWFwYXBpLmdlb2RhdGEuZ292Lmhr&ul=L2dzL2FwaS92MS4wLjAveHl6L2ltYWdlcnkvd2dzODQveyR6fS97JHh9L3skeX0ucG5n",
       "xyz_url": "https://mapapi.geodata.gov.hk/gs/api/v1.0.0/xyz/imagery/wgs84/{z}/{x}/{y}.png",
       "serverpart": "",
       "projection": "WGS84 (WebMercator)",
@@ -2495,8 +2775,11 @@
       "tile_size": 256,
       "min_zoom": 1,
       "max_zoom": 19,
+      "overlay_id_1": 314,
+      "overlay_id_2": 314,
       "is_satellite": true,
       "is_overlay": false,
+      "is_road_overlay": false,
       "requires_key": false,
       "origin": "curated",
       "notes": "香港地政总署超清航拍影像",
@@ -2507,7 +2790,8 @@
         "mime": "image/png",
         "tile_bytes": 180577,
         "verified_at": "2026-12-09T10:48:14Z"
-      }
+      },
+      "overlay_name": "香港地政总署中文标注（透明叠加）"
     },
     {
       "map_id": 314,
@@ -2530,8 +2814,11 @@
       "tile_size": 256,
       "min_zoom": 1,
       "max_zoom": 20,
+      "overlay_id_1": 0,
+      "overlay_id_2": 0,
       "is_satellite": false,
       "is_overlay": true,
+      "is_road_overlay": true,
       "requires_key": false,
       "origin": "curated",
       "notes": "香港地政总署繁体中文地名叠加层",
@@ -2542,7 +2829,8 @@
         "mime": "image/png",
         "tile_bytes": 3352,
         "verified_at": "2026-12-09T10:48:14Z"
-      }
+      },
+      "overlay_name": ""
     },
     {
       "map_id": 421,
@@ -2565,8 +2853,11 @@
       "tile_size": 256,
       "min_zoom": 1,
       "max_zoom": 18,
+      "overlay_id_1": 0,
+      "overlay_id_2": 0,
       "is_satellite": false,
       "is_overlay": true,
+      "is_road_overlay": false,
       "requires_key": false,
       "origin": "github:soneverdance/ovital/天地图国家节点27种.ovmap",
       "notes": "",
@@ -2577,7 +2868,8 @@
         "mime": "image/png",
         "tile_bytes": 190,
         "verified_at": "2026-12-09T10:48:25Z"
-      }
+      },
+      "overlay_name": ""
     },
     {
       "map_id": 410,
@@ -2600,8 +2892,11 @@
       "tile_size": 256,
       "min_zoom": 1,
       "max_zoom": 18,
+      "overlay_id_1": 0,
+      "overlay_id_2": 0,
       "is_satellite": true,
       "is_overlay": false,
+      "is_road_overlay": false,
       "requires_key": false,
       "origin": "github:soneverdance/ovital/天地图国家节点27种.ovmap",
       "notes": "",
@@ -2612,7 +2907,8 @@
         "mime": "image/jpeg",
         "tile_bytes": 5079,
         "verified_at": "2026-12-09T10:48:27Z"
-      }
+      },
+      "overlay_name": ""
     },
     {
       "map_id": 413,
@@ -2635,8 +2931,11 @@
       "tile_size": 256,
       "min_zoom": 1,
       "max_zoom": 10,
+      "overlay_id_1": 0,
+      "overlay_id_2": 0,
       "is_satellite": false,
       "is_overlay": true,
+      "is_road_overlay": true,
       "requires_key": false,
       "origin": "github:soneverdance/ovital/天地图国家节点27种.ovmap",
       "notes": "",
@@ -2647,7 +2946,8 @@
         "mime": "image/png",
         "tile_bytes": 213,
         "verified_at": "2026-12-09T10:48:27Z"
-      }
+      },
+      "overlay_name": ""
     },
     {
       "map_id": 406,
@@ -2661,7 +2961,7 @@
       "port": 80,
       "url_path": "/DataServer?T=img_w&tk=4267820f43926eaf808d61dc07269beb&x={$x}&y={$y}&l={$z}",
       "ovital_url": "http://t{$serverpart}.tianditu.gov.cn/DataServer?T=img_w&tk=4267820f43926eaf808d61dc07269beb&x={$x}&y={$y}&l={$z}",
-      "ovobj_qr": "ovobj?t=37&id=406&na=5aSp5Zyw5Zu_5b2x5YOP5bqV5Zu_55CD6Z2i5aKo5Y2h5omY5oqV5b2x&po=0&mt=1&mf=3&he=6&hn=dHskc2VydmVycGFydH0udGlhbmRpdHUuZ292LmNu&ul=L0RhdGFTZXJ2ZXI-VD1pbWdfdyZ0az00MjY3ODIwZjQzOTI2ZWFmODA4ZDYxZGMwNzI2OWJlYiZ4PXskeH0meT17JHl9Jmw9eyR6fQ",
+      "ovobj_qr": "ovobj?t=37&id=406&na=5aSp5Zyw5Zu_5b2x5YOP5bqV5Zu_55CD6Z2i5aKo5Y2h5omY5oqV5b2x&po=0&mt=1&mf=3&he=6&oy=1&df=285,16777215,285,16777215&hn=dHskc2VydmVycGFydH0udGlhbmRpdHUuZ292LmNu&ul=L0RhdGFTZXJ2ZXI-VD1pbWdfdyZ0az00MjY3ODIwZjQzOTI2ZWFmODA4ZDYxZGMwNzI2OWJlYiZ4PXskeH0meT17JHl9Jmw9eyR6fQ",
       "xyz_url": "http://t0.tianditu.gov.cn/DataServer?T=img_w&tk=4267820f43926eaf808d61dc07269beb&x={x}&y={y}&l={z}",
       "serverpart": "0-6",
       "projection": "WGS84 (WebMercator)",
@@ -2670,8 +2970,11 @@
       "tile_size": 256,
       "min_zoom": 1,
       "max_zoom": 18,
+      "overlay_id_1": 285,
+      "overlay_id_2": 285,
       "is_satellite": true,
       "is_overlay": false,
+      "is_road_overlay": false,
       "requires_key": false,
       "origin": "github:soneverdance/ovital/天地图国家节点27种.ovmap",
       "notes": "",
@@ -2682,7 +2985,8 @@
         "mime": "image/jpeg",
         "tile_bytes": 21833,
         "verified_at": "2026-12-09T10:48:27Z"
-      }
+      },
+      "overlay_name": "天地图影像中文注记（透明叠加·WGS84）"
     },
     {
       "map_id": 407,
@@ -2705,8 +3009,11 @@
       "tile_size": 256,
       "min_zoom": 1,
       "max_zoom": 18,
+      "overlay_id_1": 0,
+      "overlay_id_2": 0,
       "is_satellite": false,
       "is_overlay": true,
+      "is_road_overlay": true,
       "requires_key": false,
       "origin": "github:soneverdance/ovital/天地图国家节点27种.ovmap",
       "notes": "",
@@ -2717,7 +3024,8 @@
         "mime": "image/png",
         "tile_bytes": 16667,
         "verified_at": "2026-12-09T10:48:27Z"
-      }
+      },
+      "overlay_name": ""
     },
     {
       "map_id": 442,
@@ -2731,7 +3039,7 @@
       "port": 80,
       "url_path": "/mapjs2/rest/services/MapJS/js_yxdt_latest/MapServer/tile/{$z}/{$y}/{$x}",
       "ovital_url": "http://jiangsu.tianditu.gov.cn/mapjs2/rest/services/MapJS/js_yxdt_latest/MapServer/tile/{$z}/{$y}/{$x}",
-      "ovobj_qr": "ovobj?t=37&id=442&na=5aSp5Zyw5Zu_5rGf6IuP55yB5b2x5YOP5Zu_&po=0&pn=2&ml=21&mt=1&mf=3&hn=amlhbmdzdS50aWFuZGl0dS5nb3YuY24&ul=L21hcGpzMi9yZXN0L3NlcnZpY2VzL01hcEpTL2pzX3l4ZHRfbGF0ZXN0L01hcFNlcnZlci90aWxlL3sken0veyR5fS97JHh9",
+      "ovobj_qr": "ovobj?t=37&id=442&na=5aSp5Zyw5Zu_5rGf6IuP55yB5b2x5YOP5Zu_&po=0&pn=2&ml=21&mt=1&mf=3&oy=1&df=443,16777215,443,16777215&hn=amlhbmdzdS50aWFuZGl0dS5nb3YuY24&ul=L21hcGpzMi9yZXN0L3NlcnZpY2VzL01hcEpTL2pzX3l4ZHRfbGF0ZXN0L01hcFNlcnZlci90aWxlL3sken0veyR5fS97JHh9",
       "xyz_url": "http://jiangsu.tianditu.gov.cn/mapjs2/rest/services/MapJS/js_yxdt_latest/MapServer/tile/{z}/{y}/{x}",
       "serverpart": "",
       "projection": "CGCS2000/WGS84 (经纬度)",
@@ -2740,8 +3048,11 @@
       "tile_size": 256,
       "min_zoom": 1,
       "max_zoom": 21,
+      "overlay_id_1": 443,
+      "overlay_id_2": 443,
       "is_satellite": true,
       "is_overlay": false,
+      "is_road_overlay": false,
       "requires_key": false,
       "origin": "github:soneverdance/ovital/天地图江苏分站8种.ovmap",
       "notes": "",
@@ -2752,7 +3063,8 @@
         "mime": "image/png",
         "tile_bytes": 157589,
         "verified_at": "2026-12-09T10:48:27Z"
-      }
+      },
+      "overlay_name": "天地图江苏省影像注记"
     },
     {
       "map_id": 446,
@@ -2766,7 +3078,7 @@
       "port": 80,
       "url_path": "/mapjs2/rest/services/MapJS/js_yxdt_2016/MapServer/tile/{$z}/{$y}/{$x}",
       "ovital_url": "http://jiangsu.tianditu.gov.cn/mapjs2/rest/services/MapJS/js_yxdt_2016/MapServer/tile/{$z}/{$y}/{$x}",
-      "ovobj_qr": "ovobj?t=37&id=446&na=5aSp5Zyw5Zu_5rGf6IuP55yB5b2x5YOP5Zu_MjAxNg&po=0&pn=2&ml=21&mt=1&mf=3&hn=amlhbmdzdS50aWFuZGl0dS5nb3YuY24&ul=L21hcGpzMi9yZXN0L3NlcnZpY2VzL01hcEpTL2pzX3l4ZHRfMjAxNi9NYXBTZXJ2ZXIvdGlsZS97JHp9L3skeX0veyR4fQ",
+      "ovobj_qr": "ovobj?t=37&id=446&na=5aSp5Zyw5Zu_5rGf6IuP55yB5b2x5YOP5Zu_MjAxNg&po=0&pn=2&ml=21&mt=1&mf=3&oy=1&df=443,16777215,443,16777215&hn=amlhbmdzdS50aWFuZGl0dS5nb3YuY24&ul=L21hcGpzMi9yZXN0L3NlcnZpY2VzL01hcEpTL2pzX3l4ZHRfMjAxNi9NYXBTZXJ2ZXIvdGlsZS97JHp9L3skeX0veyR4fQ",
       "xyz_url": "http://jiangsu.tianditu.gov.cn/mapjs2/rest/services/MapJS/js_yxdt_2016/MapServer/tile/{z}/{y}/{x}",
       "serverpart": "",
       "projection": "CGCS2000/WGS84 (经纬度)",
@@ -2775,8 +3087,11 @@
       "tile_size": 256,
       "min_zoom": 1,
       "max_zoom": 21,
+      "overlay_id_1": 443,
+      "overlay_id_2": 443,
       "is_satellite": true,
       "is_overlay": false,
+      "is_road_overlay": false,
       "requires_key": false,
       "origin": "github:soneverdance/ovital/天地图江苏分站8种.ovmap",
       "notes": "",
@@ -2787,7 +3102,8 @@
         "mime": "image/png",
         "tile_bytes": 137848,
         "verified_at": "2026-12-09T10:48:27Z"
-      }
+      },
+      "overlay_name": "天地图江苏省影像注记"
     },
     {
       "map_id": 445,
@@ -2801,7 +3117,7 @@
       "port": 80,
       "url_path": "/mapjs2/rest/services/MapJS/js_yxdt_2018/MapServer/tile/{$z}/{$y}/{$x}",
       "ovital_url": "http://jiangsu.tianditu.gov.cn/mapjs2/rest/services/MapJS/js_yxdt_2018/MapServer/tile/{$z}/{$y}/{$x}",
-      "ovobj_qr": "ovobj?t=37&id=445&na=5aSp5Zyw5Zu_5rGf6IuP55yB5b2x5YOP5Zu_MjAxOA&po=0&pn=2&ml=21&mt=1&mf=3&hn=amlhbmdzdS50aWFuZGl0dS5nb3YuY24&ul=L21hcGpzMi9yZXN0L3NlcnZpY2VzL01hcEpTL2pzX3l4ZHRfMjAxOC9NYXBTZXJ2ZXIvdGlsZS97JHp9L3skeX0veyR4fQ",
+      "ovobj_qr": "ovobj?t=37&id=445&na=5aSp5Zyw5Zu_5rGf6IuP55yB5b2x5YOP5Zu_MjAxOA&po=0&pn=2&ml=21&mt=1&mf=3&oy=1&df=443,16777215,443,16777215&hn=amlhbmdzdS50aWFuZGl0dS5nb3YuY24&ul=L21hcGpzMi9yZXN0L3NlcnZpY2VzL01hcEpTL2pzX3l4ZHRfMjAxOC9NYXBTZXJ2ZXIvdGlsZS97JHp9L3skeX0veyR4fQ",
       "xyz_url": "http://jiangsu.tianditu.gov.cn/mapjs2/rest/services/MapJS/js_yxdt_2018/MapServer/tile/{z}/{y}/{x}",
       "serverpart": "",
       "projection": "CGCS2000/WGS84 (经纬度)",
@@ -2810,8 +3126,11 @@
       "tile_size": 256,
       "min_zoom": 1,
       "max_zoom": 21,
+      "overlay_id_1": 443,
+      "overlay_id_2": 443,
       "is_satellite": true,
       "is_overlay": false,
+      "is_road_overlay": false,
       "requires_key": false,
       "origin": "github:soneverdance/ovital/天地图江苏分站8种.ovmap",
       "notes": "",
@@ -2822,7 +3141,8 @@
         "mime": "image/png",
         "tile_bytes": 140197,
         "verified_at": "2026-12-09T10:48:27Z"
-      }
+      },
+      "overlay_name": "天地图江苏省影像注记"
     },
     {
       "map_id": 443,
@@ -2845,8 +3165,11 @@
       "tile_size": 256,
       "min_zoom": 1,
       "max_zoom": 21,
+      "overlay_id_1": 0,
+      "overlay_id_2": 0,
       "is_satellite": false,
       "is_overlay": true,
+      "is_road_overlay": true,
       "requires_key": false,
       "origin": "github:soneverdance/ovital/天地图江苏分站8种.ovmap",
       "notes": "",
@@ -2857,7 +3180,8 @@
         "mime": "image/png",
         "tile_bytes": 29108,
         "verified_at": "2026-12-09T10:48:28Z"
-      }
+      },
+      "overlay_name": ""
     },
     {
       "map_id": 402,
@@ -2880,8 +3204,11 @@
       "tile_size": 256,
       "min_zoom": 1,
       "max_zoom": 18,
+      "overlay_id_1": 0,
+      "overlay_id_2": 0,
       "is_satellite": true,
       "is_overlay": false,
+      "is_road_overlay": false,
       "requires_key": false,
       "origin": "github:soneverdance/ovital/天地图国家节点27种.ovmap",
       "notes": "",
@@ -2892,7 +3219,8 @@
         "mime": "image/png",
         "tile_bytes": 18053,
         "verified_at": "2026-12-09T10:48:29Z"
-      }
+      },
+      "overlay_name": ""
     },
     {
       "map_id": 401,
@@ -2915,8 +3243,11 @@
       "tile_size": 256,
       "min_zoom": 1,
       "max_zoom": 18,
+      "overlay_id_1": 0,
+      "overlay_id_2": 0,
       "is_satellite": true,
       "is_overlay": false,
+      "is_road_overlay": false,
       "requires_key": false,
       "origin": "github:soneverdance/ovital/天地图国家节点27种.ovmap",
       "notes": "",
@@ -2927,7 +3258,8 @@
         "mime": "image/png",
         "tile_bytes": 23299,
         "verified_at": "2026-12-09T10:48:29Z"
-      }
+      },
+      "overlay_name": ""
     },
     {
       "map_id": 431,
@@ -2950,8 +3282,11 @@
       "tile_size": 256,
       "min_zoom": 1,
       "max_zoom": 18,
+      "overlay_id_1": 0,
+      "overlay_id_2": 0,
       "is_satellite": false,
       "is_overlay": false,
+      "is_road_overlay": false,
       "requires_key": false,
       "origin": "github:soneverdance/ovital/天地图江苏分站8种.ovmap",
       "notes": "",
@@ -2962,7 +3297,8 @@
         "mime": "image/png",
         "tile_bytes": 40394,
         "verified_at": "2026-12-09T10:48:29Z"
-      }
+      },
+      "overlay_name": ""
     },
     {
       "map_id": 433,
@@ -2985,8 +3321,11 @@
       "tile_size": 256,
       "min_zoom": 1,
       "max_zoom": 18,
+      "overlay_id_1": 0,
+      "overlay_id_2": 0,
       "is_satellite": false,
       "is_overlay": false,
+      "is_road_overlay": false,
       "requires_key": false,
       "origin": "github:soneverdance/ovital/天地图江苏分站8种.ovmap",
       "notes": "",
@@ -2997,7 +3336,8 @@
         "mime": "image/png",
         "tile_bytes": 39985,
         "verified_at": "2026-12-09T10:48:30Z"
-      }
+      },
+      "overlay_name": ""
     },
     {
       "map_id": 432,
@@ -3020,8 +3360,11 @@
       "tile_size": 256,
       "min_zoom": 1,
       "max_zoom": 18,
+      "overlay_id_1": 0,
+      "overlay_id_2": 0,
       "is_satellite": false,
       "is_overlay": false,
+      "is_road_overlay": false,
       "requires_key": false,
       "origin": "github:soneverdance/ovital/天地图江苏分站8种.ovmap",
       "notes": "",
@@ -3032,7 +3375,8 @@
         "mime": "image/png",
         "tile_bytes": 38315,
         "verified_at": "2026-12-09T10:48:30Z"
-      }
+      },
+      "overlay_name": ""
     }
   ]
 }
