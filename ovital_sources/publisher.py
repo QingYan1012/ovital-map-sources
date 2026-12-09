@@ -330,6 +330,8 @@ def build_portal_html(
       <button type="button" class="chip" data-q="wayback">Esri Wayback 历史卫星</button>
       <button type="button" class="chip" data-q="路网 叠加">全部透明路网</button>
       <button type="button" class="chip" data-q="等高线 户外">户外徒步等高线</button>
+      <button type="button" class="chip" data-q="生态">生态保护区/红线</button>
+      <button type="button" class="chip" data-q="空域">航空空域/禁飞区</button>
       <button type="button" class="chip" data-q="香港">香港/台湾/日本官图</button>
     </div>
     <div class="guide-grid">
@@ -930,6 +932,12 @@ const SYNONYMS = {{
   '国内': ['china-direct', '国内', '高德', '腾讯', '天地图'],
   '国外': ['overseas', '国外', 'google'],
   '动态': ['dynamic', '动态', 'comp/ch'],
+  '生态': ['生态', '保护区', '红线', '森林', 'wdpa', 'unep-wcmc', 'globalforestwatch'],
+  '红线': ['红线', '保护区', '生态', 'wdpa', 'unep-wcmc'],
+  '保护区': ['保护区', '国家公园', '红线', 'wdpa', 'unep-wcmc'],
+  '空域': ['空域', '禁飞', '航空', '无人机', 'openflightmaps', 'openaip', 'aero'],
+  '禁飞': ['禁飞', '空域', '航空', '无人机', 'openflightmaps', 'openaip'],
+  '无人机': ['无人机', '禁飞', '空域', 'openflightmaps', 'openaip'],
 }};
 
 function matchesQuery(hay, rawQ) {{

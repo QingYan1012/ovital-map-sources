@@ -118,5 +118,20 @@
     "min_zoom": 1,
     "max_zoom": 22,
     "notes": "Mapbox 免费额度内高清晰度全球卫星混合图"
+  },
+  {
+    "name": "OpenAIP 全球航空空域与无人机禁飞/限飞区（含中国机场空域·透明叠加）",
+    "provider": "OpenAIP",
+    "apply_url": "https://www.openaip.net/users/clients",
+    "host": "api.tiles.openaip.net",
+    "serverpart": "",
+    "port": 443,
+    "use_https": true,
+    "url_path": "/api/data/openaip/{$z}/{$x}/{$y}.png?apiKey=YOUR_OPENAIP_API_KEY",
+    "projection": "WGS84 (WebMercator)",
+    "format": "png",
+    "min_zoom": 4,
+    "max_zoom": 14,
+    "notes": "免费注册获取 apiKey 即可查看全球机场、管制/限制/禁飞/危险空域（仅作航线规划参考，国内实飞前务必以民航局 UOM 实时空域为准）"
   }
 ]

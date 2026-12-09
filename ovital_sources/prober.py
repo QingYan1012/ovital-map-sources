@@ -68,6 +68,8 @@ REGIONAL_PROBES: list[tuple[tuple[str, ...], tuple[float, float, tuple[int, ...]
     (("ordnance", "os.uk", "nls.uk"), (51.5074, -0.1278, (10, 8, 6))),
     (("germany", "openstreetmap.de", "bkg.bund.de", "basemap.de"), (52.5200, 13.4050, (10, 8, 12))),
     (("nl.", "pdok.nl", "netherlands"), (52.3676, 4.9041, (10, 8, 12))),
+    (("openflightmaps", "newaydata.com"), (48.8566, 2.3522, (8, 7, 9))),
+    (("wdpa", "unep-wcmc.org", "globalforestwatch"), (39.9042, 116.4074, (6, 5, 7))),
 ]
 
 # Default probes: Beijing (dense urban for both China & Global), fallback London/Global

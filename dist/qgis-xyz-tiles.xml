@@ -234,4 +234,7 @@
   <xyztiles name="[天地图江苏] 极夜蓝风格江苏省矢量地图" url="http://218.2.231.245/historyraster/rest/services/historyVector/js_sldt_blue/MapServer/tile/{z}/{y}/{x}" zmin="1" zmax="18" tilePixelRatio="1" authcfg="" password="" referer="" username="" />
   <xyztiles name="[天地图江苏] 浅灰色风格江苏省矢量地图" url="http://218.2.231.245/historyraster/rest/services/historyVector/js_sldt_grey/MapServer/tile/{z}/{y}/{x}" zmin="1" zmax="18" tilePixelRatio="1" authcfg="" password="" referer="" username="" />
   <xyztiles name="[天地图江苏] 蓝黑色风格江苏省矢量地图" url="http://218.2.231.245/historyraster/rest/services/historyVector/js_sldt_black/MapServer/tile/{z}/{y}/{x}" zmin="1" zmax="18" tilePixelRatio="1" authcfg="" password="" referer="" username="" />
+  <xyztiles name="[生态与空域] WDPA 全球自然保护区与国家公园红线（透明叠加）" url="https://data-gis.unep-wcmc.org/server/rest/services/ProtectedSites/The_World_Database_of_Protected_Areas/MapServer/tile/{z}/{y}/{x}" zmin="1" zmax="14" tilePixelRatio="1" authcfg="" password="" referer="" username="" />
+  <xyztiles name="[生态与空域] Global Forest Watch 森林生态变化监测（透明叠加）" url="https://tiles.globalforestwatch.org/umd_tree_cover_loss/latest/dynamic/{z}/{x}/{y}.png" zmin="1" zmax="12" tilePixelRatio="1" authcfg="" password="" referer="" username="" />
+  <xyztiles name="[生态与空域] OpenFlightMaps 航空空域与禁飞/管制区（透明叠加）" url="https://nwy-tiles-api.prod.newaydata.com/tiles/{z}/{x}/{y}.png?path=latest/aero/latest" zmin="4" zmax="14" tilePixelRatio="1" authcfg="" password="" referer="" username="" />
 </qgsXYZTilesConnections>
