@@ -8,7 +8,7 @@
  *  - Deterministic shard balancing across `mt0..mt3.google.com` + Cloudflare Edge Cache (7 days).
  */
 
-const ALLOWED_LYRS = new Set(["s", "y", "h", "m", "p", "t"]);
+const ALLOWED_LYRS = new Set(["s", "y", "h", "m", "p", "t", "r"]);
 const EDGE_CACHE_TTL_SECONDS = 60 * 60 * 24 * 7; // 7 days
 
 function jsonResponse(obj, status = 200) {
@@ -77,7 +77,7 @@ export default {
       const x = url.searchParams.get("x");
       const y = url.searchParams.get("y");
       const z = url.searchParams.get("z");
-      const v = url.searchParams.get("v") || "992";
+      const v = url.searchParams.get("v") || "1017";
       if (!isValidCoord(x) || !isValidCoord(y) || !isValidCoord(z) || !/^\d{1,5}$/.test(v)) {
         return new Response("Bad Request: invalid kh tile parameters", { status: 400 });
       }

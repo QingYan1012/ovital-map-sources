@@ -4,23 +4,23 @@
   "meta": {
     "title": "奥维互动地图订阅源 - 国内直连极速版",
     "repo": "QingYan1012/ovital-map-sources",
-    "generated_at": "2026-12-09T04:12:52Z",
+    "generated_at": "2026-12-09T10:49:18Z",
     "generated_date": "2026-12-09",
-    "collected_count": 555,
-    "dedup_removed_count": 182,
-    "unique_count": 373,
-    "live_count": 80,
-    "dead_count": 218,
+    "collected_count": 220,
+    "dedup_removed_count": 52,
+    "unique_count": 168,
+    "live_count": 86,
+    "dead_count": 1,
     "origin_stats": {
-      "curated_2026": 49,
-      "previous_live_pool": 122,
-      "github:htoooth/Leaflet.ChineseTmsProviders": 12,
-      "github:geopandas/xyzservices": 29,
-      "github:soneverdance/ovital": 269,
-      "discover:qgis-china-xyz-gist": 1,
-      "discover:esri-wayback-latest": 3,
-      "discover:osm-wiki-raster-tiles": 52,
-      "discover:github-search": 18
+      "curated_2026": 65,
+      "previous_live_pool": 155
+    },
+    "live_versions": {
+      "google_kh_version": 1017,
+      "bing_generation": 15664,
+      "sentinel2_year": 2025,
+      "checked_at": "2026-12-09T10:47:12Z",
+      "probed": true
     }
   },
   "sources": [
@@ -30,12 +30,14 @@
       "group": "国内主流",
       "category": "china-mainstream",
       "region": "china",
-      "scheme": "https",
+      "network_route": "china-direct",
+      "scheme": "http",
       "host": "webst0{$serverpart}.is.autonavi.com",
-      "port": 443,
+      "port": 80,
       "url_path": "/appmaptile?style=6&x={$x}&y={$y}&z={$z}",
-      "ovital_url": "https://webst0{$serverpart}.is.autonavi.com/appmaptile?style=6&x={$x}&y={$y}&z={$z}",
-      "xyz_url": "https://webst01.is.autonavi.com/appmaptile?style=6&x={x}&y={y}&z={z}",
+      "ovital_url": "http://webst0{$serverpart}.is.autonavi.com/appmaptile?style=6&x={$x}&y={$y}&z={$z}",
+      "ovobj_qr": "ovobj?t=37&id=200&na=6auY5b635Y2r5pif5b2x5YOP5Zu_&po=0&pn=1&mt=1&mf=3&hs=1&he=4&hn=d2Vic3QweyRzZXJ2ZXJwYXJ0fS5pcy5hdXRvbmF2aS5jb20&ul=L2FwcG1hcHRpbGU-c3R5bGU9NiZ4PXskeH0meT17JHl9Jno9eyR6fQ",
+      "xyz_url": "http://webst01.is.autonavi.com/appmaptile?style=6&x={x}&y={y}&z={z}",
       "serverpart": "1-4",
       "projection": "GCJ-02 (火星墨卡托)",
       "projection_code": 1,
@@ -47,17 +49,15 @@
       "is_overlay": false,
       "requires_key": false,
       "origin": "curated",
-      "notes": "国内高清卫星影像，GCJ-02 坐标系",
+      "notes": "国内高清卫星影像，HTTP 直连极速秒开（GCJ-02）",
       "health": {
         "alive": true,
-        "latency_ms": 3873,
+        "latency_ms": 11733,
         "http_status": 200,
         "mime": "image/jpeg",
         "tile_bytes": 33753,
-        "verified_at": "2026-12-09T04:11:05Z"
-      },
-      "ovobj_qr": "ovobj?t=37&id=200&na=6auY5b635Y2r5pif5b2x5YOP5Zu_&po=1&pn=1&mt=1&mf=3&pt=443&hs=1&he=4&hn=d2Vic3QweyRzZXJ2ZXJwYXJ0fS5pcy5hdXRvbmF2aS5jb20&ul=L2FwcG1hcHRpbGU-c3R5bGU9NiZ4PXskeH0meT17JHl9Jno9eyR6fQ",
-      "network_route": "china-direct"
+        "verified_at": "2026-12-09T10:47:28Z"
+      }
     },
     {
       "map_id": 201,
@@ -65,12 +65,14 @@
       "group": "国内主流",
       "category": "china-mainstream",
       "region": "china",
-      "scheme": "https",
+      "network_route": "china-direct",
+      "scheme": "http",
       "host": "webrd0{$serverpart}.is.autonavi.com",
-      "port": 443,
+      "port": 80,
       "url_path": "/appmaptile?lang=zh_cn&size=1&scale=1&style=8&x={$x}&y={$y}&z={$z}",
-      "ovital_url": "https://webrd0{$serverpart}.is.autonavi.com/appmaptile?lang=zh_cn&size=1&scale=1&style=8&x={$x}&y={$y}&z={$z}",
-      "xyz_url": "https://webrd01.is.autonavi.com/appmaptile?lang=zh_cn&size=1&scale=1&style=8&x={x}&y={y}&z={z}",
+      "ovital_url": "http://webrd0{$serverpart}.is.autonavi.com/appmaptile?lang=zh_cn&size=1&scale=1&style=8&x={$x}&y={$y}&z={$z}",
+      "ovobj_qr": "ovobj?t=37&id=201&na=6auY5b6355_i6YeP55S15a2Q5Zyw5Zu_&po=0&pn=1&mt=1&hs=1&he=4&hn=d2VicmQweyRzZXJ2ZXJwYXJ0fS5pcy5hdXRvbmF2aS5jb20&ul=L2FwcG1hcHRpbGU-bGFuZz16aF9jbiZzaXplPTEmc2NhbGU9MSZzdHlsZT04Jng9eyR4fSZ5PXskeX0mej17JHp9",
+      "xyz_url": "http://webrd01.is.autonavi.com/appmaptile?lang=zh_cn&size=1&scale=1&style=8&x={x}&y={y}&z={z}",
       "serverpart": "1-4",
       "projection": "GCJ-02 (火星墨卡托)",
       "projection_code": 1,
@@ -82,17 +84,15 @@
       "is_overlay": false,
       "requires_key": false,
       "origin": "curated",
-      "notes": "国内最新路网与POI，GCJ-02 坐标系",
+      "notes": "国内最新路网与POI，HTTP 直连极速秒开（GCJ-02）",
       "health": {
         "alive": true,
-        "latency_ms": 6275,
+        "latency_ms": 5289,
         "http_status": 200,
         "mime": "image/png",
         "tile_bytes": 19801,
-        "verified_at": "2026-12-09T04:11:05Z"
-      },
-      "ovobj_qr": "ovobj?t=37&id=201&na=6auY5b6355_i6YeP55S15a2Q5Zyw5Zu_&po=1&pn=1&mt=1&pt=443&hs=1&he=4&hn=d2VicmQweyRzZXJ2ZXJwYXJ0fS5pcy5hdXRvbmF2aS5jb20&ul=L2FwcG1hcHRpbGU-bGFuZz16aF9jbiZzaXplPTEmc2NhbGU9MSZzdHlsZT04Jng9eyR4fSZ5PXskeX0mej17JHp9",
-      "network_route": "china-direct"
+        "verified_at": "2026-12-09T10:47:28Z"
+      }
     },
     {
       "map_id": 202,
@@ -100,12 +100,14 @@
       "group": "国内主流",
       "category": "china-mainstream",
       "region": "china",
-      "scheme": "https",
+      "network_route": "china-direct",
+      "scheme": "http",
       "host": "wprd0{$serverpart}.is.autonavi.com",
-      "port": 443,
+      "port": 80,
       "url_path": "/appmaptile?x={$x}&y={$y}&z={$z}&lang=zh_cn&size=1&scl=1&style=7",
-      "ovital_url": "https://wprd0{$serverpart}.is.autonavi.com/appmaptile?x={$x}&y={$y}&z={$z}&lang=zh_cn&size=1&scl=1&style=7",
-      "xyz_url": "https://wprd01.is.autonavi.com/appmaptile?x={x}&y={y}&z={z}&lang=zh_cn&size=1&scl=1&style=7",
+      "ovital_url": "http://wprd0{$serverpart}.is.autonavi.com/appmaptile?x={$x}&y={$y}&z={$z}&lang=zh_cn&size=1&scl=1&style=7",
+      "ovobj_qr": "ovobj?t=37&id=202&na=6auY5b635qCH5YeG55S15a2Q5Zyw5Zu_77yId3ByZO_8iQ&po=0&pn=1&mt=1&hs=1&he=4&hn=d3ByZDB7JHNlcnZlcnBhcnR9LmlzLmF1dG9uYXZpLmNvbQ&ul=L2FwcG1hcHRpbGU-eD17JHh9Jnk9eyR5fSZ6PXsken0mbGFuZz16aF9jbiZzaXplPTEmc2NsPTEmc3R5bGU9Nw",
+      "xyz_url": "http://wprd01.is.autonavi.com/appmaptile?x={x}&y={y}&z={z}&lang=zh_cn&size=1&scl=1&style=7",
       "serverpart": "1-4",
       "projection": "GCJ-02 (火星墨卡托)",
       "projection_code": 1,
@@ -117,17 +119,15 @@
       "is_overlay": false,
       "requires_key": false,
       "origin": "curated",
-      "notes": "高德标准矢量底图",
+      "notes": "高德标准矢量底图，HTTP 极速直连",
       "health": {
         "alive": true,
-        "latency_ms": 10361,
+        "latency_ms": 11429,
         "http_status": 200,
         "mime": "image/png",
         "tile_bytes": 20103,
-        "verified_at": "2026-12-09T04:11:05Z"
-      },
-      "ovobj_qr": "ovobj?t=37&id=202&na=6auY5b635qCH5YeG55S15a2Q5Zyw5Zu_77yId3ByZO_8iQ&po=1&pn=1&mt=1&pt=443&hs=1&he=4&hn=d3ByZDB7JHNlcnZlcnBhcnR9LmlzLmF1dG9uYXZpLmNvbQ&ul=L2FwcG1hcHRpbGU-eD17JHh9Jnk9eyR5fSZ6PXsken0mbGFuZz16aF9jbiZzaXplPTEmc2NsPTEmc3R5bGU9Nw",
-      "network_route": "china-direct"
+        "verified_at": "2026-12-09T10:47:28Z"
+      }
     },
     {
       "map_id": 203,
@@ -135,11 +135,13 @@
       "group": "国内主流",
       "category": "china-mainstream",
       "region": "china",
+      "network_route": "china-direct",
       "scheme": "https",
       "host": "p{$serverpart}.map.gtimg.com",
       "port": 443,
       "url_path": "/sateTiles/{$z}/{$x/16}/{$y!/16}/{$x}_{$y!}.jpg",
       "ovital_url": "https://p{$serverpart}.map.gtimg.com/sateTiles/{$z}/{$x/16}/{$y!/16}/{$x}_{$y!}.jpg",
+      "ovobj_qr": "ovobj?t=37&id=203&na=6IW_6K6v5Y2r5pif5b2x5YOP5Zu_&po=1&pn=1&mt=1&mf=3&pt=443&he=3&hn=cHskc2VydmVycGFydH0ubWFwLmd0aW1nLmNvbQ&ul=L3NhdGVUaWxlcy97JHp9L3skeC8xNn0veyR5IS8xNn0veyR4fV97JHkhfS5qcGc",
       "xyz_url": "https://p0.map.gtimg.com/sateTiles/{z}/{$x/16}/{$y!/16}/{x}_{-y}.jpg",
       "serverpart": "0-3",
       "projection": "GCJ-02 (火星墨卡托)",
@@ -155,14 +157,12 @@
       "notes": "腾讯高清卫星影像（GCJ-02 坐标系）",
       "health": {
         "alive": true,
-        "latency_ms": 5621,
+        "latency_ms": 2416,
         "http_status": 200,
         "mime": "image/jpeg",
         "tile_bytes": 13394,
-        "verified_at": "2026-12-09T04:11:05Z"
-      },
-      "ovobj_qr": "ovobj?t=37&id=203&na=6IW_6K6v5Y2r5pif5b2x5YOP5Zu_&po=1&pn=1&mt=1&mf=3&pt=443&he=3&hn=cHskc2VydmVycGFydH0ubWFwLmd0aW1nLmNvbQ&ul=L3NhdGVUaWxlcy97JHp9L3skeC8xNn0veyR5IS8xNn0veyR4fV97JHkhfS5qcGc",
-      "network_route": "china-direct"
+        "verified_at": "2026-12-09T10:47:28Z"
+      }
     },
     {
       "map_id": 204,
@@ -170,11 +170,13 @@
       "group": "国内主流",
       "category": "china-mainstream",
       "region": "china",
+      "network_route": "china-direct",
       "scheme": "https",
       "host": "rt{$serverpart}.map.gtimg.com",
       "port": 443,
       "url_path": "/tile?z={$z}&x={$x}&y={$y!}&type=vector&styleid=0",
       "ovital_url": "https://rt{$serverpart}.map.gtimg.com/tile?z={$z}&x={$x}&y={$y!}&type=vector&styleid=0",
+      "ovobj_qr": "ovobj?t=37&id=204&na=6IW_6K6v5qCH5YeG55S15a2Q5Zyw5Zu_&po=1&pn=1&mt=1&pt=443&he=3&hn=cnR7JHNlcnZlcnBhcnR9Lm1hcC5ndGltZy5jb20&ul=L3RpbGU-ej17JHp9Jng9eyR4fSZ5PXskeSF9JnR5cGU9dmVjdG9yJnN0eWxlaWQ9MA",
       "xyz_url": "https://rt0.map.gtimg.com/tile?z={z}&x={x}&y={-y}&type=vector&styleid=0",
       "serverpart": "0-3",
       "projection": "GCJ-02 (火星墨卡托)",
@@ -190,14 +192,12 @@
       "notes": "腾讯标准矢量地图",
       "health": {
         "alive": true,
-        "latency_ms": 1833,
+        "latency_ms": 2401,
         "http_status": 200,
         "mime": "image/jpeg",
-        "tile_bytes": 21047,
-        "verified_at": "2026-12-09T04:11:05Z"
-      },
-      "ovobj_qr": "ovobj?t=37&id=204&na=6IW_6K6v5qCH5YeG55S15a2Q5Zyw5Zu_&po=1&pn=1&mt=1&pt=443&he=3&hn=cnR7JHNlcnZlcnBhcnR9Lm1hcC5ndGltZy5jb20&ul=L3RpbGU-ej17JHp9Jng9eyR4fSZ5PXskeSF9JnR5cGU9dmVjdG9yJnN0eWxlaWQ9MA",
-      "network_route": "china-direct"
+        "tile_bytes": 13643,
+        "verified_at": "2026-12-09T10:47:28Z"
+      }
     },
     {
       "map_id": 205,
@@ -205,11 +205,13 @@
       "group": "国内主流",
       "category": "china-mainstream",
       "region": "china",
+      "network_route": "china-direct",
       "scheme": "https",
       "host": "rt{$serverpart}.map.gtimg.com",
       "port": 443,
       "url_path": "/tile?z={$z}&x={$x}&y={$y!}&styleid=4&scene=0",
       "ovital_url": "https://rt{$serverpart}.map.gtimg.com/tile?z={$z}&x={$x}&y={$y!}&styleid=4&scene=0",
+      "ovobj_qr": "ovobj?t=37&id=205&na=6IW_6K6v5pqX6buR55S15a2Q5Zyw5Zu_&po=1&pn=1&mt=1&pt=443&he=3&hn=cnR7JHNlcnZlcnBhcnR9Lm1hcC5ndGltZy5jb20&ul=L3RpbGU-ej17JHp9Jng9eyR4fSZ5PXskeSF9JnN0eWxlaWQ9NCZzY2VuZT0w",
       "xyz_url": "https://rt0.map.gtimg.com/tile?z={z}&x={x}&y={-y}&styleid=4&scene=0",
       "serverpart": "0-3",
       "projection": "GCJ-02 (火星墨卡托)",
@@ -225,14 +227,12 @@
       "notes": "腾讯深色主题矢量地图",
       "health": {
         "alive": true,
-        "latency_ms": 1817,
+        "latency_ms": 2431,
         "http_status": 200,
         "mime": "image/jpeg",
-        "tile_bytes": 13036,
-        "verified_at": "2026-12-09T04:11:05Z"
-      },
-      "ovobj_qr": "ovobj?t=37&id=205&na=6IW_6K6v5pqX6buR55S15a2Q5Zyw5Zu_&po=1&pn=1&mt=1&pt=443&he=3&hn=cnR7JHNlcnZlcnBhcnR9Lm1hcC5ndGltZy5jb20&ul=L3RpbGU-ej17JHp9Jng9eyR4fSZ5PXskeSF9JnN0eWxlaWQ9NCZzY2VuZT0w",
-      "network_route": "china-direct"
+        "tile_bytes": 7451,
+        "verified_at": "2026-12-09T10:47:28Z"
+      }
     },
     {
       "map_id": 206,
@@ -240,11 +240,13 @@
       "group": "Gaode",
       "category": "china-mainstream",
       "region": "global",
+      "network_route": "china-direct",
       "scheme": "http",
       "host": "webrd01.is.autonavi.com",
       "port": 80,
       "url_path": "/appmaptile?lang=zh_cn&size=1&scale=1&style=7&x={$x}&y={$y}&z={$z}",
       "ovital_url": "http://webrd01.is.autonavi.com/appmaptile?lang=zh_cn&size=1&scale=1&style=7&x={$x}&y={$y}&z={$z}",
+      "ovobj_qr": "ovobj?t=37&id=206&na=R2FvZGUuTm9ybWFs&po=0&ml=19&mt=1&hn=d2VicmQwMS5pcy5hdXRvbmF2aS5jb20&ul=L2FwcG1hcHRpbGU-bGFuZz16aF9jbiZzaXplPTEmc2NhbGU9MSZzdHlsZT03Jng9eyR4fSZ5PXskeX0mej17JHp9",
       "xyz_url": "http://webrd01.is.autonavi.com/appmaptile?lang=zh_cn&size=1&scale=1&style=7&x={x}&y={y}&z={z}",
       "serverpart": "",
       "projection": "WGS84 (WebMercator)",
@@ -260,14 +262,12 @@
       "notes": "",
       "health": {
         "alive": true,
-        "latency_ms": 5803,
+        "latency_ms": 5171,
         "http_status": 200,
         "mime": "image/png",
         "tile_bytes": 22833,
-        "verified_at": "2026-12-09T04:11:05Z"
-      },
-      "ovobj_qr": "ovobj?t=37&id=206&na=R2FvZGUuTm9ybWFs&po=0&ml=19&mt=1&hn=d2VicmQwMS5pcy5hdXRvbmF2aS5jb20&ul=L2FwcG1hcHRpbGU-bGFuZz16aF9jbiZzaXplPTEmc2NhbGU9MSZzdHlsZT03Jng9eyR4fSZ5PXskeX0mej17JHp9",
-      "network_route": "china-direct"
+        "verified_at": "2026-12-09T10:47:28Z"
+      }
     },
     {
       "map_id": 207,
@@ -275,11 +275,13 @@
       "group": "腾讯系列",
       "category": "china-mainstream",
       "region": "global",
+      "network_route": "china-direct",
       "scheme": "http",
       "host": "p{$serverpart}.map.gtimg.com",
       "port": 80,
       "url_path": "/sateTiles/{$z}/{$x/16}/{$y/16}/{$x}_{$y}.jpg",
       "ovital_url": "http://p{$serverpart}.map.gtimg.com/sateTiles/{$z}/{$x/16}/{$y/16}/{$x}_{$y}.jpg",
+      "ovobj_qr": "ovobj?t=37&id=207&na=6IW_6K6v5Y2r5pif5Zyw5Zu_&po=0&pn=1&mt=1&mf=3&he=3&hn=cHskc2VydmVycGFydH0ubWFwLmd0aW1nLmNvbQ&ul=L3NhdGVUaWxlcy97JHp9L3skeC8xNn0veyR5LzE2fS97JHh9X3skeX0uanBn",
       "xyz_url": "http://p0.map.gtimg.com/sateTiles/{z}/{$x/16}/{$y/16}/{x}_{y}.jpg",
       "serverpart": "0-3",
       "projection": "GCJ-02 (火星墨卡托)",
@@ -295,14 +297,12 @@
       "notes": "",
       "health": {
         "alive": true,
-        "latency_ms": 5257,
+        "latency_ms": 2286,
         "http_status": 200,
         "mime": "image/jpeg",
         "tile_bytes": 671,
-        "verified_at": "2026-12-09T04:11:05Z"
-      },
-      "ovobj_qr": "ovobj?t=37&id=207&na=6IW_6K6v5Y2r5pif5Zyw5Zu_&po=0&pn=1&mt=1&mf=3&he=3&hn=cHskc2VydmVycGFydH0ubWFwLmd0aW1nLmNvbQ&ul=L3NhdGVUaWxlcy97JHp9L3skeC8xNn0veyR5LzE2fS97JHh9X3skeX0uanBn",
-      "network_route": "china-direct"
+        "verified_at": "2026-12-09T10:47:28Z"
+      }
     },
     {
       "map_id": 209,
@@ -310,11 +310,13 @@
       "group": "腾讯系列",
       "category": "china-mainstream",
       "region": "global",
+      "network_route": "china-direct",
       "scheme": "http",
       "host": "rt{$serverpart}.map.gtimg.com",
       "port": 80,
       "url_path": "/realtimerender?z={$z}&x={$x}&y={$y}&type=vector&style=0",
       "ovital_url": "http://rt{$serverpart}.map.gtimg.com/realtimerender?z={$z}&x={$x}&y={$y}&type=vector&style=0",
+      "ovobj_qr": "ovobj?t=37&id=209&na=6IW_6K6v5Zyw5Zu_&po=0&pn=1&mt=1&mf=3&he=3&hn=cnR7JHNlcnZlcnBhcnR9Lm1hcC5ndGltZy5jb20&ul=L3JlYWx0aW1lcmVuZGVyP3o9eyR6fSZ4PXskeH0meT17JHl9JnR5cGU9dmVjdG9yJnN0eWxlPTA",
       "xyz_url": "http://rt0.map.gtimg.com/realtimerender?z={z}&x={x}&y={y}&type=vector&style=0",
       "serverpart": "0-3",
       "projection": "GCJ-02 (火星墨卡托)",
@@ -330,14 +332,12 @@
       "notes": "",
       "health": {
         "alive": true,
-        "latency_ms": 483,
+        "latency_ms": 358,
         "http_status": 200,
         "mime": "image/jpeg",
         "tile_bytes": 1714,
-        "verified_at": "2026-12-09T04:11:05Z"
-      },
-      "ovobj_qr": "ovobj?t=37&id=209&na=6IW_6K6v5Zyw5Zu_&po=0&pn=1&mt=1&mf=3&he=3&hn=cnR7JHNlcnZlcnBhcnR9Lm1hcC5ndGltZy5jb20&ul=L3JlYWx0aW1lcmVuZGVyP3o9eyR6fSZ4PXskeH0meT17JHl9JnR5cGU9dmVjdG9yJnN0eWxlPTA",
-      "network_route": "china-direct"
+        "verified_at": "2026-12-09T10:47:30Z"
+      }
     },
     {
       "map_id": 531,
@@ -345,11 +345,13 @@
       "group": "高德系列",
       "category": "china-mainstream",
       "region": "global",
+      "network_route": "china-direct",
       "scheme": "http",
       "host": "webst0{$serverpart}.is.autonavi.com",
       "port": 80,
       "url_path": "/appmaptile?style=7&x={$x}&y={$y}&z={$z}",
       "ovital_url": "http://webst0{$serverpart}.is.autonavi.com/appmaptile?style=7&x={$x}&y={$y}&z={$z}",
+      "ovobj_qr": "ovobj?t=37&id=531&na=6auY5b635Zyw5Zu_5aSn5a2X5L2T77yI6ICB54mI77yJ&po=0&pn=1&mt=1&hs=1&he=4&hn=d2Vic3QweyRzZXJ2ZXJwYXJ0fS5pcy5hdXRvbmF2aS5jb20&ul=L2FwcG1hcHRpbGU-c3R5bGU9NyZ4PXskeH0meT17JHl9Jno9eyR6fQ",
       "xyz_url": "http://webst01.is.autonavi.com/appmaptile?style=7&x={x}&y={y}&z={z}",
       "serverpart": "1-4",
       "projection": "GCJ-02 (火星墨卡托)",
@@ -365,26 +367,26 @@
       "notes": "",
       "health": {
         "alive": true,
-        "latency_ms": 3471,
+        "latency_ms": 9171,
         "http_status": 200,
         "mime": "image/png",
         "tile_bytes": 24212,
-        "verified_at": "2026-12-09T04:11:05Z"
-      },
-      "ovobj_qr": "ovobj?t=37&id=531&na=6auY5b635Zyw5Zu_5aSn5a2X5L2T77yI6ICB54mI77yJ&po=0&pn=1&mt=1&hs=1&he=4&hn=d2Vic3QweyRzZXJ2ZXJwYXJ0fS5pcy5hdXRvbmF2aS5jb20&ul=L2FwcG1hcHRpbGU-c3R5bGU9NyZ4PXskeH0meT17JHl9Jno9eyR6fQ",
-      "network_route": "china-direct"
+        "verified_at": "2026-12-09T10:47:31Z"
+      }
     },
     {
-      "map_id": 212,
+      "map_id": 214,
       "name": "Esri ArcGIS 全球高清卫星影像",
       "group": "高清卫星",
       "category": "satellite-imagery",
       "region": "global",
+      "network_route": "china-direct",
       "scheme": "https",
       "host": "server.arcgisonline.com",
       "port": 443,
       "url_path": "/ArcGIS/rest/services/World_Imagery/MapServer/tile/{$z}/{$y}/{$x}",
       "ovital_url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{$z}/{$y}/{$x}",
+      "ovobj_qr": "ovobj?t=37&id=214&na=RXNyaSBBcmNHSVMg5YWo55CD6auY5riF5Y2r5pif5b2x5YOP&po=1&ml=19&mt=1&mf=3&pt=443&hn=c2VydmVyLmFyY2dpc29ubGluZS5jb20&ul=L0FyY0dJUy9yZXN0L3NlcnZpY2VzL1dvcmxkX0ltYWdlcnkvTWFwU2VydmVyL3RpbGUveyR6fS97JHl9L3skeH0",
       "xyz_url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}",
       "serverpart": "",
       "projection": "WGS84 (WebMercator)",
@@ -400,26 +402,26 @@
       "notes": "Esri 官方全球无缝高清卫星影像，国内直连稳定",
       "health": {
         "alive": true,
-        "latency_ms": 1240,
+        "latency_ms": 1563,
         "http_status": 200,
         "mime": "image/jpeg",
         "tile_bytes": 25173,
-        "verified_at": "2026-12-09T04:11:05Z"
-      },
-      "ovobj_qr": "ovobj?t=37&id=212&na=RXNyaSBBcmNHSVMg5YWo55CD6auY5riF5Y2r5pif5b2x5YOP&po=1&ml=19&mt=1&mf=3&pt=443&hn=c2VydmVyLmFyY2dpc29ubGluZS5jb20&ul=L0FyY0dJUy9yZXN0L3NlcnZpY2VzL1dvcmxkX0ltYWdlcnkvTWFwU2VydmVyL3RpbGUveyR6fS97JHl9L3skeH0",
-      "network_route": "china-direct"
+        "verified_at": "2026-12-09T10:47:33Z"
+      }
     },
     {
-      "map_id": 213,
+      "map_id": 215,
       "name": "Esri ArcGIS Clarity 超清卫星影像",
       "group": "高清卫星",
       "category": "satellite-imagery",
       "region": "global",
+      "network_route": "china-direct",
       "scheme": "https",
       "host": "clarity.maptiles.arcgis.com",
       "port": 443,
       "url_path": "/arcgis/rest/services/World_Imagery/MapServer/tile/{$z}/{$y}/{$x}",
       "ovital_url": "https://clarity.maptiles.arcgis.com/arcgis/rest/services/World_Imagery/MapServer/tile/{$z}/{$y}/{$x}",
+      "ovobj_qr": "ovobj?t=37&id=215&na=RXNyaSBBcmNHSVMgQ2xhcml0eSDotoXmuIXljavmmJ-lvbHlg48&po=1&ml=19&mt=1&mf=3&pt=443&hn=Y2xhcml0eS5tYXB0aWxlcy5hcmNnaXMuY29t&ul=L2FyY2dpcy9yZXN0L3NlcnZpY2VzL1dvcmxkX0ltYWdlcnkvTWFwU2VydmVyL3RpbGUveyR6fS97JHl9L3skeH0",
       "xyz_url": "https://clarity.maptiles.arcgis.com/arcgis/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}",
       "serverpart": "",
       "projection": "WGS84 (WebMercator)",
@@ -435,27 +437,27 @@
       "notes": "Esri 优先清晰度历史高质量存档影像",
       "health": {
         "alive": true,
-        "latency_ms": 1433,
+        "latency_ms": 1648,
         "http_status": 200,
         "mime": "image/jpeg",
         "tile_bytes": 27473,
-        "verified_at": "2026-12-09T04:11:05Z"
-      },
-      "ovobj_qr": "ovobj?t=37&id=213&na=RXNyaSBBcmNHSVMgQ2xhcml0eSDotoXmuIXljavmmJ-lvbHlg48&po=1&ml=19&mt=1&mf=3&pt=443&hn=Y2xhcml0eS5tYXB0aWxlcy5hcmNnaXMuY29t&ul=L2FyY2dpcy9yZXN0L3NlcnZpY2VzL1dvcmxkX0ltYWdlcnkvTWFwU2VydmVyL3RpbGUveyR6fS97JHl9L3skeH0",
-      "network_route": "china-direct"
+        "verified_at": "2026-12-09T10:47:33Z"
+      }
     },
     {
-      "map_id": 214,
-      "name": "Bing 必应高清卫星影像",
+      "map_id": 216,
+      "name": "Bing 必应高清卫星影像（自动追踪最新版）",
       "group": "高清卫星",
       "category": "satellite-imagery",
       "region": "global",
+      "network_route": "china-direct",
       "scheme": "https",
       "host": "ecn.t{$serverpart}.tiles.virtualearth.net",
       "port": 443,
-      "url_path": "/tiles/a{$x}{$y}{$z}{4}.jpeg?g=14800",
-      "ovital_url": "https://ecn.t{$serverpart}.tiles.virtualearth.net/tiles/a{$x}{$y}{$z}{4}.jpeg?g=14800",
-      "xyz_url": "https://ecn.t0.tiles.virtualearth.net/tiles/a{x}{y}{z}{4}.jpeg?g=14800",
+      "url_path": "/tiles/a{$x}{$y}{$z}{4}.jpeg?g=15664",
+      "ovital_url": "https://ecn.t{$serverpart}.tiles.virtualearth.net/tiles/a{$x}{$y}{$z}{4}.jpeg?g=15664",
+      "ovobj_qr": "ovobj?t=37&id=216&na=QmluZyDlv4XlupTpq5jmuIXljavmmJ-lvbHlg4-vvIjoh6rliqjov73ouKrmnIDmlrDniYjvvIk&po=1&ml=19&mt=1&mf=3&pt=443&he=3&hn=ZWNuLnR7JHNlcnZlcnBhcnR9LnRpbGVzLnZpcnR1YWxlYXJ0aC5uZXQ&ul=L3RpbGVzL2F7JHh9eyR5fXsken17NH0uanBlZz9nPTE1NjY0",
+      "xyz_url": "https://ecn.t0.tiles.virtualearth.net/tiles/a{x}{y}{z}{4}.jpeg?g=15664",
       "serverpart": "0-3",
       "projection": "WGS84 (WebMercator)",
       "projection_code": 0,
@@ -467,30 +469,30 @@
       "is_overlay": false,
       "requires_key": false,
       "origin": "curated",
-      "notes": "微软必应全球卫星影像（QuadKey 四叉树协议）",
+      "notes": "微软必应全球卫星影像（QuadKey，CI 自动探测最新 g= 代号）",
       "health": {
         "alive": true,
-        "latency_ms": 1563,
+        "latency_ms": 1816,
         "http_status": 200,
         "mime": "image/jpeg",
         "tile_bytes": 33106,
-        "verified_at": "2026-12-09T04:11:05Z"
-      },
-      "ovobj_qr": "ovobj?t=37&id=214&na=QmluZyDlv4XlupTpq5jmuIXljavmmJ-lvbHlg48&po=1&ml=19&mt=1&mf=3&pt=443&he=3&hn=ZWNuLnR7JHNlcnZlcnBhcnR9LnRpbGVzLnZpcnR1YWxlYXJ0aC5uZXQ&ul=L3RpbGVzL2F7JHh9eyR5fXsken17NH0uanBlZz9nPTE0ODAw",
-      "network_route": "china-direct"
+        "verified_at": "2026-12-09T10:47:34Z"
+      }
     },
     {
-      "map_id": 215,
-      "name": "Bing 必应卫星混合图（中文标注）",
+      "map_id": 217,
+      "name": "Bing 必应卫星混合图（中文标注·自动追踪最新版）",
       "group": "高清卫星",
       "category": "satellite-imagery",
       "region": "global",
+      "network_route": "china-direct",
       "scheme": "https",
       "host": "ecn.t{$serverpart}.tiles.virtualearth.net",
       "port": 443,
-      "url_path": "/tiles/h{$x}{$y}{$z}{4}.jpeg?g=14800&mkt=zh-CN",
-      "ovital_url": "https://ecn.t{$serverpart}.tiles.virtualearth.net/tiles/h{$x}{$y}{$z}{4}.jpeg?g=14800&mkt=zh-CN",
-      "xyz_url": "https://ecn.t0.tiles.virtualearth.net/tiles/h{x}{y}{z}{4}.jpeg?g=14800&mkt=zh-CN",
+      "url_path": "/tiles/h{$x}{$y}{$z}{4}.jpeg?g=15664&mkt=zh-CN",
+      "ovital_url": "https://ecn.t{$serverpart}.tiles.virtualearth.net/tiles/h{$x}{$y}{$z}{4}.jpeg?g=15664&mkt=zh-CN",
+      "ovobj_qr": "ovobj?t=37&id=217&na=QmluZyDlv4XlupTljavmmJ-mt7flkIjlm77vvIjkuK3mlofmoIfms6jCt_iHquWKqOi-vei4quacgOaWsOeJiO_8iQ&po=1&ml=19&mt=1&mf=3&pt=443&he=3&hn=ZWNuLnR7JHNlcnZlcnBhcnR9LnRpbGVzLnZpcnR1YWxlYXJ0aC5uZXQ&ul=L3RpbGVzL2h7JHh9eyR5fXsken17NH0uanBlZz9nPTE1NjY0Jm1rdD16aC1DTg",
+      "xyz_url": "https://ecn.t0.tiles.virtualearth.net/tiles/h{x}{y}{z}{4}.jpeg?g=15664&mkt=zh-CN",
       "serverpart": "0-3",
       "projection": "WGS84 (WebMercator)",
       "projection_code": 0,
@@ -502,122 +504,85 @@
       "is_overlay": false,
       "requires_key": false,
       "origin": "curated",
-      "notes": "微软必应卫星影像 + 中文标注",
+      "notes": "微软必应卫星影像 + 中文路网标注（自动更新 g= 版本）",
       "health": {
         "alive": true,
-        "latency_ms": 1554,
+        "latency_ms": 1737,
         "http_status": 200,
         "mime": "image/jpeg",
         "tile_bytes": 26195,
-        "verified_at": "2026-12-09T04:11:05Z"
-      },
-      "ovobj_qr": "ovobj?t=37&id=215&na=QmluZyDlv4XlupTljavmmJ-mt7flkIjlm77vvIjkuK3mlofmoIfms6jvvIk&po=1&ml=19&mt=1&mf=3&pt=443&he=3&hn=ZWNuLnR7JHNlcnZlcnBhcnR9LnRpbGVzLnZpcnR1YWxlYXJ0aC5uZXQ&ul=L3RpbGVzL2h7JHh9eyR5fXsken17NH0uanBlZz9nPTE0ODAwJm1rdD16aC1DTg",
-      "network_route": "china-direct"
+        "verified_at": "2026-12-09T10:47:34Z"
+      }
     },
     {
       "map_id": 218,
-      "name": "Esri Wayback 最新卫星影像 (2026-11-18)",
+      "name": "Bing 必应最新动态卫星影像（免版本号永不过期）",
       "group": "高清卫星",
       "category": "satellite-imagery",
       "region": "global",
+      "network_route": "china-direct",
       "scheme": "https",
-      "host": "wayback.maptiles.arcgis.com",
+      "host": "t{$serverpart}.ssl.ak.dynamic.tiles.virtualearth.net",
       "port": 443,
-      "url_path": "/arcgis/rest/services/World_Imagery/WMTS/1.0.0/default028mm/MapServer/tile/3692/{$z}/{$y}/{$x}",
-      "ovital_url": "https://wayback.maptiles.arcgis.com/arcgis/rest/services/World_Imagery/WMTS/1.0.0/default028mm/MapServer/tile/3692/{$z}/{$y}/{$x}",
-      "xyz_url": "https://wayback.maptiles.arcgis.com/arcgis/rest/services/World_Imagery/WMTS/1.0.0/default028mm/MapServer/tile/3692/{z}/{y}/{x}",
-      "serverpart": "",
+      "url_path": "/comp/ch/{$x}{$y}{$z}{4}?mkt=zh-CN&it=A&n=z",
+      "ovital_url": "https://t{$serverpart}.ssl.ak.dynamic.tiles.virtualearth.net/comp/ch/{$x}{$y}{$z}{4}?mkt=zh-CN&it=A&n=z",
+      "ovobj_qr": "ovobj?t=37&id=218&na=QmluZyDlv4XlupTmnIDmlrDliqjmgIHljavmmJ-lvbHlg4-vvIjlhY3niYjmnKzlj7fmsLjkuI3ov4fmnJ-vvIk&po=1&ml=19&mt=1&mf=3&pt=443&he=3&hn=dHskc2VydmVycGFydH0uc3NsLmFrLmR5bmFtaWMudGlsZXMudmlydHVhbGVhcnRoLm5ldA&ul=L2NvbXAvY2gveyR4fXskeX17JHp9ezR9P21rdD16aC1DTiZpdD1BJm49eg",
+      "xyz_url": "https://t0.ssl.ak.dynamic.tiles.virtualearth.net/comp/ch/{x}{y}{z}{4}?mkt=zh-CN&it=A&n=z",
+      "serverpart": "0-3",
       "projection": "WGS84 (WebMercator)",
       "projection_code": 0,
-      "format": "png",
+      "format": "jpg",
       "tile_size": 256,
       "min_zoom": 1,
       "max_zoom": 19,
       "is_satellite": true,
       "is_overlay": false,
       "requires_key": false,
-      "origin": "discover:esri-wayback",
-      "notes": "Esri 官方自动发现最新 Wayback 存档影像（发布日期 2026-11-18）",
+      "origin": "curated",
+      "notes": "微软 Bing Maps 最新动态合成卫星节点，服务端实时下发最新影像",
       "health": {
         "alive": true,
-        "latency_ms": 2530,
+        "latency_ms": 1802,
         "http_status": 200,
         "mime": "image/jpeg",
-        "tile_bytes": 25173,
-        "verified_at": "2026-12-09T04:11:06Z"
-      },
-      "ovobj_qr": "ovobj?t=37&id=218&na=RXNyaSBXYXliYWNrIOacgOaWsOWNq_aYn_W9seWDjyAoMjAyNi0xMS0xOCk&po=1&ml=19&mt=1&pt=443&hn=d2F5YmFjay5tYXB0aWxlcy5hcmNnaXMuY29t&ul=L2FyY2dpcy9yZXN0L3NlcnZpY2VzL1dvcmxkX0ltYWdlcnkvV01UUy8xLjAuMC9kZWZhdWx0MDI4bW0vTWFwU2VydmVyL3RpbGUvMzY5Mi97JHp9L3skeX0veyR4fQ",
-      "network_route": "china-direct"
+        "tile_bytes": 33106,
+        "verified_at": "2026-12-09T10:47:34Z"
+      }
     },
     {
       "map_id": 219,
-      "name": "Esri Wayback 最新卫星影像 (2026-10-29)",
+      "name": "Bing 必应最新动态卫星混合路网（中文）",
       "group": "高清卫星",
       "category": "satellite-imagery",
       "region": "global",
+      "network_route": "china-direct",
       "scheme": "https",
-      "host": "wayback.maptiles.arcgis.com",
+      "host": "t{$serverpart}.ssl.ak.dynamic.tiles.virtualearth.net",
       "port": 443,
-      "url_path": "/arcgis/rest/services/World_Imagery/WMTS/1.0.0/default028mm/MapServer/tile/43291/{$z}/{$y}/{$x}",
-      "ovital_url": "https://wayback.maptiles.arcgis.com/arcgis/rest/services/World_Imagery/WMTS/1.0.0/default028mm/MapServer/tile/43291/{$z}/{$y}/{$x}",
-      "xyz_url": "https://wayback.maptiles.arcgis.com/arcgis/rest/services/World_Imagery/WMTS/1.0.0/default028mm/MapServer/tile/43291/{z}/{y}/{x}",
-      "serverpart": "",
+      "url_path": "/comp/ch/{$x}{$y}{$z}{4}?mkt=zh-CN&it=A,G,L&n=z",
+      "ovital_url": "https://t{$serverpart}.ssl.ak.dynamic.tiles.virtualearth.net/comp/ch/{$x}{$y}{$z}{4}?mkt=zh-CN&it=A,G,L&n=z",
+      "ovobj_qr": "ovobj?t=37&id=219&na=QmluZyDlv4XlupTmnIDmlrDliqjmgIHljavmmJ-mt7flkIjot6-nvZHvvIjkuK3mlofvvIk&po=1&ml=19&mt=1&mf=3&pt=443&he=3&hn=dHskc2VydmVycGFydH0uc3NsLmFrLmR5bmFtaWMudGlsZXMudmlydHVhbGVhcnRoLm5ldA&ul=L2NvbXAvY2gveyR4fXskeX17JHp9ezR9P21rdD16aC1DTiZpdD1BLEcsTCZuPXo",
+      "xyz_url": "https://t0.ssl.ak.dynamic.tiles.virtualearth.net/comp/ch/{x}{y}{z}{4}?mkt=zh-CN&it=A,G,L&n=z",
+      "serverpart": "0-3",
       "projection": "WGS84 (WebMercator)",
       "projection_code": 0,
-      "format": "png",
+      "format": "jpg",
       "tile_size": 256,
       "min_zoom": 1,
       "max_zoom": 19,
       "is_satellite": true,
       "is_overlay": false,
       "requires_key": false,
-      "origin": "discover:esri-wayback",
-      "notes": "Esri 官方自动发现最新 Wayback 存档影像（发布日期 2026-10-29）",
+      "origin": "curated",
+      "notes": "微软 Bing Maps 最新动态卫星 + 实时中文道路/地名合成图",
       "health": {
         "alive": true,
-        "latency_ms": 2469,
+        "latency_ms": 1655,
         "http_status": 200,
         "mime": "image/jpeg",
-        "tile_bytes": 25173,
-        "verified_at": "2026-12-09T04:11:06Z"
-      },
-      "ovobj_qr": "ovobj?t=37&id=219&na=RXNyaSBXYXliYWNrIOacgOaWsOWNq_aYn_W9seWDjyAoMjAyNi0xMC0yOSk&po=1&ml=19&mt=1&pt=443&hn=d2F5YmFjay5tYXB0aWxlcy5hcmNnaXMuY29t&ul=L2FyY2dpcy9yZXN0L3NlcnZpY2VzL1dvcmxkX0ltYWdlcnkvV01UUy8xLjAuMC9kZWZhdWx0MDI4bW0vTWFwU2VydmVyL3RpbGUvNDMyOTEveyR6fS97JHl9L3skeH0",
-      "network_route": "china-direct"
-    },
-    {
-      "map_id": 220,
-      "name": "Esri Wayback 最新卫星影像 (2026-09-24)",
-      "group": "高清卫星",
-      "category": "satellite-imagery",
-      "region": "global",
-      "scheme": "https",
-      "host": "wayback.maptiles.arcgis.com",
-      "port": 443,
-      "url_path": "/arcgis/rest/services/World_Imagery/WMTS/1.0.0/default028mm/MapServer/tile/63116/{$z}/{$y}/{$x}",
-      "ovital_url": "https://wayback.maptiles.arcgis.com/arcgis/rest/services/World_Imagery/WMTS/1.0.0/default028mm/MapServer/tile/63116/{$z}/{$y}/{$x}",
-      "xyz_url": "https://wayback.maptiles.arcgis.com/arcgis/rest/services/World_Imagery/WMTS/1.0.0/default028mm/MapServer/tile/63116/{z}/{y}/{x}",
-      "serverpart": "",
-      "projection": "WGS84 (WebMercator)",
-      "projection_code": 0,
-      "format": "png",
-      "tile_size": 256,
-      "min_zoom": 1,
-      "max_zoom": 19,
-      "is_satellite": true,
-      "is_overlay": false,
-      "requires_key": false,
-      "origin": "discover:esri-wayback",
-      "notes": "Esri 官方自动发现最新 Wayback 存档影像（发布日期 2026-09-24）",
-      "health": {
-        "alive": true,
-        "latency_ms": 2323,
-        "http_status": 200,
-        "mime": "image/jpeg",
-        "tile_bytes": 25173,
-        "verified_at": "2026-12-09T04:11:06Z"
-      },
-      "ovobj_qr": "ovobj?t=37&id=220&na=RXNyaSBXYXliYWNrIOacgOaWsOWNq_aYn_W9seWDjyAoMjAyNi0wOS0yNCk&po=1&ml=19&mt=1&pt=443&hn=d2F5YmFjay5tYXB0aWxlcy5hcmNnaXMuY29t&ul=L2FyY2dpcy9yZXN0L3NlcnZpY2VzL1dvcmxkX0ltYWdlcnkvV01UUy8xLjAuMC9kZWZhdWx0MDI4bW0vTWFwU2VydmVyL3RpbGUvNjMxMTYveyR6fS97JHl9L3skeH0",
-      "network_route": "china-direct"
+        "tile_bytes": 26695,
+        "verified_at": "2026-12-09T10:47:35Z"
+      }
     },
     {
       "map_id": 468,
@@ -625,11 +590,13 @@
       "group": "Arcgis系列",
       "category": "satellite-imagery",
       "region": "global",
+      "network_route": "china-direct",
       "scheme": "https",
       "host": "wayback.maptiles.arcgis.com",
       "port": 443,
       "url_path": "/arcgis/rest/services/World_Imagery/MapServer/tile/9598/{$z}/{$y}/{$x}",
       "ovital_url": "https://wayback.maptiles.arcgis.com/arcgis/rest/services/World_Imagery/MapServer/tile/9598/{$z}/{$y}/{$x}",
+      "ovobj_qr": "ovobj?t=37&id=468&na=QXJjZ2lzX0NsYXJpdHlfV29ybGRfSW1hZ2VyeQ&po=1&ml=20&mt=1&mf=3&pt=443&hn=d2F5YmFjay5tYXB0aWxlcy5hcmNnaXMuY29t&ul=L2FyY2dpcy9yZXN0L3NlcnZpY2VzL1dvcmxkX0ltYWdlcnkvTWFwU2VydmVyL3RpbGUvOTU5OC97JHp9L3skeX0veyR4fQ",
       "xyz_url": "https://wayback.maptiles.arcgis.com/arcgis/rest/services/World_Imagery/MapServer/tile/9598/{z}/{y}/{x}",
       "serverpart": "",
       "projection": "WGS84 (WebMercator)",
@@ -645,14 +612,12 @@
       "notes": "",
       "health": {
         "alive": true,
-        "latency_ms": 2440,
+        "latency_ms": 3571,
         "http_status": 200,
         "mime": "image/jpeg",
         "tile_bytes": 27473,
-        "verified_at": "2026-12-09T04:11:06Z"
-      },
-      "ovobj_qr": "ovobj?t=37&id=468&na=QXJjZ2lzX0NsYXJpdHlfV29ybGRfSW1hZ2VyeQ&po=1&ml=20&mt=1&mf=3&pt=443&hn=d2F5YmFjay5tYXB0aWxlcy5hcmNnaXMuY29t&ul=L2FyY2dpcy9yZXN0L3NlcnZpY2VzL1dvcmxkX0ltYWdlcnkvTWFwU2VydmVyL3RpbGUvOTU5OC97JHp9L3skeX0veyR4fQ",
-      "network_route": "china-direct"
+        "verified_at": "2026-12-09T10:47:36Z"
+      }
     },
     {
       "map_id": 467,
@@ -660,11 +625,13 @@
       "group": "Arcgis系列",
       "category": "satellite-imagery",
       "region": "global",
+      "network_route": "china-direct",
       "scheme": "http",
       "host": "fly.maptiles.arcgis.com",
       "port": 80,
       "url_path": "/arcgis/rest/services/World_Imagery_Firefly/MapServer/tile/{$z}/{$y}/{$x}",
       "ovital_url": "http://fly.maptiles.arcgis.com/arcgis/rest/services/World_Imagery_Firefly/MapServer/tile/{$z}/{$y}/{$x}",
+      "ovobj_qr": "ovobj?t=37&id=467&na=QXJjZ2lzX1dvcmxkX0ltYWdlcnlfRmlyZWZseQ&po=0&ml=12&mt=1&mf=3&hn=Zmx5Lm1hcHRpbGVzLmFyY2dpcy5jb20&ul=L2FyY2dpcy9yZXN0L3NlcnZpY2VzL1dvcmxkX0ltYWdlcnlfRmlyZWZseS9NYXBTZXJ2ZXIvdGlsZS97JHp9L3skeX0veyR4fQ",
       "xyz_url": "http://fly.maptiles.arcgis.com/arcgis/rest/services/World_Imagery_Firefly/MapServer/tile/{z}/{y}/{x}",
       "serverpart": "",
       "projection": "WGS84 (WebMercator)",
@@ -680,26 +647,26 @@
       "notes": "",
       "health": {
         "alive": true,
-        "latency_ms": 1058,
+        "latency_ms": 1180,
         "http_status": 200,
         "mime": "image/jpeg",
         "tile_bytes": 19254,
-        "verified_at": "2026-12-09T04:11:06Z"
-      },
-      "ovobj_qr": "ovobj?t=37&id=467&na=QXJjZ2lzX1dvcmxkX0ltYWdlcnlfRmlyZWZseQ&po=0&ml=12&mt=1&mf=3&hn=Zmx5Lm1hcHRpbGVzLmFyY2dpcy5jb20&ul=L2FyY2dpcy9yZXN0L3NlcnZpY2VzL1dvcmxkX0ltYWdlcnlfRmlyZWZseS9NYXBTZXJ2ZXIvdGlsZS97JHp9L3skeX0veyR4fQ",
-      "network_route": "china-direct"
+        "verified_at": "2026-12-09T10:47:36Z"
+      }
     },
     {
-      "map_id": 221,
+      "map_id": 222,
       "name": "Bing卫星中文地名混合图（路网偏）",
       "group": "Bing系列",
       "category": "satellite-imagery",
       "region": "global",
+      "network_route": "china-direct",
       "scheme": "http",
       "host": "t.ssl.ak.dynamic.tiles.virtualearth.net",
       "port": 80,
       "url_path": "/comp/ch/{$x}{$y}{$z}{4}?mkt=zh-CN&it=A,L&og=1429",
       "ovital_url": "http://t.ssl.ak.dynamic.tiles.virtualearth.net/comp/ch/{$x}{$y}{$z}{4}?mkt=zh-CN&it=A,L&og=1429",
+      "ovobj_qr": "ovobj?t=37&id=222&na=QmluZ_WNq_aYn_S4reaWh_WcsOWQjea3t_WQiOWbvu_8iOi3r_e9keWBj__8iQ&po=0&mt=1&mf=3&hn=dC5zc2wuYWsuZHluYW1pYy50aWxlcy52aXJ0dWFsZWFydGgubmV0&ul=L2NvbXAvY2gveyR4fXskeX17JHp9ezR9P21rdD16aC1DTiZpdD1BLEwmb2c9MTQyOQ",
       "xyz_url": "http://t.ssl.ak.dynamic.tiles.virtualearth.net/comp/ch/{x}{y}{z}{4}?mkt=zh-CN&it=A,L&og=1429",
       "serverpart": "",
       "projection": "WGS84 (WebMercator)",
@@ -715,14 +682,12 @@
       "notes": "",
       "health": {
         "alive": true,
-        "latency_ms": 1142,
+        "latency_ms": 1322,
         "http_status": 200,
         "mime": "image/jpeg",
         "tile_bytes": 25232,
-        "verified_at": "2026-12-09T04:11:06Z"
-      },
-      "ovobj_qr": "ovobj?t=37&id=221&na=QmluZ_WNq_aYn_S4reaWh_WcsOWQjea3t_WQiOWbvu_8iOi3r_e9keWBj__8iQ&po=0&mt=1&mf=3&hn=dC5zc2wuYWsuZHluYW1pYy50aWxlcy52aXJ0dWFsZWFydGgubmV0&ul=L2NvbXAvY2gveyR4fXskeX17JHp9ezR9P21rdD16aC1DTiZpdD1BLEwmb2c9MTQyOQ",
-      "network_route": "china-direct"
+        "verified_at": "2026-12-09T10:47:37Z"
+      }
     },
     {
       "map_id": 237,
@@ -730,11 +695,13 @@
       "group": "Bing系列",
       "category": "satellite-imagery",
       "region": "global",
+      "network_route": "china-direct",
       "scheme": "http",
       "host": "ecn.dynamic.t{$serverpart}.tiles.virtualearth.net",
       "port": 80,
       "url_path": "/comp/ch/{$x}{$y}{$z}{4}?mkt=en-us&it=A&shading=hill&n=z&cb=1",
       "ovital_url": "http://ecn.dynamic.t{$serverpart}.tiles.virtualearth.net/comp/ch/{$x}{$y}{$z}{4}?mkt=en-us&it=A&shading=hill&n=z&cb=1",
+      "ovobj_qr": "ovobj?t=37&id=237&na=QklOR_WNq_aYn_Wbvg&po=0&mt=1&mf=3&he=2&hn=ZWNuLmR5bmFtaWMudHskc2VydmVycGFydH0udGlsZXMudmlydHVhbGVhcnRoLm5ldA&ul=L2NvbXAvY2gveyR4fXskeX17JHp9ezR9P21rdD1lbi11cyZpdD1BJnNoYWRpbmc9aGlsbCZuPXomY2I9MQ",
       "xyz_url": "http://ecn.dynamic.t0.tiles.virtualearth.net/comp/ch/{x}{y}{z}{4}?mkt=en-us&it=A&shading=hill&n=z&cb=1",
       "serverpart": "0-2",
       "projection": "WGS84 (WebMercator)",
@@ -750,14 +717,12 @@
       "notes": "",
       "health": {
         "alive": true,
-        "latency_ms": 1187,
+        "latency_ms": 1385,
         "http_status": 200,
         "mime": "image/jpeg",
         "tile_bytes": 33106,
-        "verified_at": "2026-12-09T04:11:06Z"
-      },
-      "ovobj_qr": "ovobj?t=37&id=237&na=QklOR_WNq_aYn_Wbvg&po=0&mt=1&mf=3&he=2&hn=ZWNuLmR5bmFtaWMudHskc2VydmVycGFydH0udGlsZXMudmlydHVhbGVhcnRoLm5ldA&ul=L2NvbXAvY2gveyR4fXskeX17JHp9ezR9P21rdD1lbi11cyZpdD1BJnNoYWRpbmc9aGlsbCZuPXomY2I9MQ",
-      "network_route": "china-direct"
+        "verified_at": "2026-12-09T10:47:37Z"
+      }
     },
     {
       "map_id": 224,
@@ -765,11 +730,13 @@
       "group": "Bing系列",
       "category": "satellite-imagery",
       "region": "global",
+      "network_route": "china-direct",
       "scheme": "http",
       "host": "t.ssl.ak.dynamic.tiles.virtualearth.net",
       "port": 80,
       "url_path": "/comp/ch/{$x}{$y}{$z}{4}?it=A,L&og=1446&mkt=zh",
       "ovital_url": "http://t.ssl.ak.dynamic.tiles.virtualearth.net/comp/ch/{$x}{$y}{$z}{4}?it=A,L&og=1446&mkt=zh",
+      "ovobj_qr": "ovobj?t=37&id=224&na=QmluZ_WNq_aYn_iLseaWh_WcsOWQjea3t_WQiOWbvu_8iOWcsOWQjeWBj__8iQ&po=0&mt=1&mf=3&hn=dC5zc2wuYWsuZHluYW1pYy50aWxlcy52aXJ0dWFsZWFydGgubmV0&ul=L2NvbXAvY2gveyR4fXskeX17JHp9ezR9P2l0PUEsTCZvZz0xNDQ2Jm1rdD16aA",
       "xyz_url": "http://t.ssl.ak.dynamic.tiles.virtualearth.net/comp/ch/{x}{y}{z}{4}?it=A,L&og=1446&mkt=zh",
       "serverpart": "",
       "projection": "WGS84 (WebMercator)",
@@ -785,26 +752,26 @@
       "notes": "",
       "health": {
         "alive": true,
-        "latency_ms": 1139,
+        "latency_ms": 1417,
         "http_status": 200,
         "mime": "image/jpeg",
         "tile_bytes": 25290,
-        "verified_at": "2026-12-09T04:11:06Z"
-      },
-      "ovobj_qr": "ovobj?t=37&id=224&na=QmluZ_WNq_aYn_iLseaWh_WcsOWQjea3t_WQiOWbvu_8iOWcsOWQjeWBj__8iQ&po=0&mt=1&mf=3&hn=dC5zc2wuYWsuZHluYW1pYy50aWxlcy52aXJ0dWFsZWFydGgubmV0&ul=L2NvbXAvY2gveyR4fXskeX17JHp9ezR9P2l0PUEsTCZvZz0xNDQ2Jm1rdD16aA",
-      "network_route": "china-direct"
+        "verified_at": "2026-12-09T10:47:37Z"
+      }
     },
     {
-      "map_id": 222,
+      "map_id": 223,
       "name": "BING卫星路网英文地名混合图（路网偏）",
       "group": "Bing系列",
       "category": "satellite-imagery",
       "region": "global",
+      "network_route": "china-direct",
       "scheme": "http",
       "host": "ecn.dynamic.t{$serverpart}.tiles.virtualearth.net",
       "port": 80,
       "url_path": "/comp/ch/{$x}{$y}{$z}{4}?mkt=en-us&it=A,G,L&og=1419&n=z",
       "ovital_url": "http://ecn.dynamic.t{$serverpart}.tiles.virtualearth.net/comp/ch/{$x}{$y}{$z}{4}?mkt=en-us&it=A,G,L&og=1419&n=z",
+      "ovobj_qr": "ovobj?t=37&id=223&na=QklOR_WNq_aYn_i3r_e9keiLseaWh_WcsOWQjea3t_WQiOWbvu_8iOi3r_e9keWBj__8iQ&po=0&mt=1&mf=3&he=2&hn=ZWNuLmR5bmFtaWMudHskc2VydmVycGFydH0udGlsZXMudmlydHVhbGVhcnRoLm5ldA&ul=L2NvbXAvY2gveyR4fXskeX17JHp9ezR9P21rdD1lbi11cyZpdD1BLEcsTCZvZz0xNDE5Jm49eg",
       "xyz_url": "http://ecn.dynamic.t0.tiles.virtualearth.net/comp/ch/{x}{y}{z}{4}?mkt=en-us&it=A,G,L&og=1419&n=z",
       "serverpart": "0-2",
       "projection": "WGS84 (WebMercator)",
@@ -820,26 +787,131 @@
       "notes": "",
       "health": {
         "alive": true,
-        "latency_ms": 1132,
+        "latency_ms": 1398,
         "http_status": 200,
         "mime": "image/jpeg",
         "tile_bytes": 26715,
-        "verified_at": "2026-12-09T04:11:06Z"
-      },
-      "ovobj_qr": "ovobj?t=37&id=222&na=QklOR_WNq_aYn_i3r_e9keiLseaWh_WcsOWQjea3t_WQiOWbvu_8iOi3r_e9keWBj__8iQ&po=0&mt=1&mf=3&he=2&hn=ZWNuLmR5bmFtaWMudHskc2VydmVycGFydH0udGlsZXMudmlydHVhbGVhcnRoLm5ldA&ul=L2NvbXAvY2gveyR4fXskeX17JHp9ezR9P21rdD1lbi11cyZpdD1BLEcsTCZvZz0xNDE5Jm49eg",
-      "network_route": "china-direct"
+        "verified_at": "2026-12-09T10:47:37Z"
+      }
     },
     {
-      "map_id": 223,
+      "map_id": 225,
+      "name": "Esri Wayback 最新卫星影像 (2026-09-24)",
+      "group": "高清卫星",
+      "category": "satellite-imagery",
+      "region": "global",
+      "network_route": "china-direct",
+      "scheme": "https",
+      "host": "wayback.maptiles.arcgis.com",
+      "port": 443,
+      "url_path": "/arcgis/rest/services/World_Imagery/WMTS/1.0.0/default028mm/MapServer/tile/63116/{$z}/{$y}/{$x}",
+      "ovital_url": "https://wayback.maptiles.arcgis.com/arcgis/rest/services/World_Imagery/WMTS/1.0.0/default028mm/MapServer/tile/63116/{$z}/{$y}/{$x}",
+      "ovobj_qr": "ovobj?t=37&id=225&na=RXNyaSBXYXliYWNrIOacgOaWsOWNq_aYn_W9seWDjyAoMjAyNi0wOS0yNCk&po=1&ml=19&mt=1&pt=443&hn=d2F5YmFjay5tYXB0aWxlcy5hcmNnaXMuY29t&ul=L2FyY2dpcy9yZXN0L3NlcnZpY2VzL1dvcmxkX0ltYWdlcnkvV01UUy8xLjAuMC9kZWZhdWx0MDI4bW0vTWFwU2VydmVyL3RpbGUvNjMxMTYveyR6fS97JHl9L3skeH0",
+      "xyz_url": "https://wayback.maptiles.arcgis.com/arcgis/rest/services/World_Imagery/WMTS/1.0.0/default028mm/MapServer/tile/63116/{z}/{y}/{x}",
+      "serverpart": "",
+      "projection": "WGS84 (WebMercator)",
+      "projection_code": 0,
+      "format": "png",
+      "tile_size": 256,
+      "min_zoom": 1,
+      "max_zoom": 19,
+      "is_satellite": true,
+      "is_overlay": false,
+      "requires_key": false,
+      "origin": "discover:esri-wayback",
+      "notes": "Esri 官方自动发现最新 Wayback 存档影像（发布日期 2026-09-24）",
+      "health": {
+        "alive": true,
+        "latency_ms": 4019,
+        "http_status": 200,
+        "mime": "image/jpeg",
+        "tile_bytes": 25173,
+        "verified_at": "2026-12-09T10:47:38Z"
+      }
+    },
+    {
+      "map_id": 226,
+      "name": "Esri Wayback 最新卫星影像 (2026-10-29)",
+      "group": "高清卫星",
+      "category": "satellite-imagery",
+      "region": "global",
+      "network_route": "china-direct",
+      "scheme": "https",
+      "host": "wayback.maptiles.arcgis.com",
+      "port": 443,
+      "url_path": "/arcgis/rest/services/World_Imagery/WMTS/1.0.0/default028mm/MapServer/tile/43291/{$z}/{$y}/{$x}",
+      "ovital_url": "https://wayback.maptiles.arcgis.com/arcgis/rest/services/World_Imagery/WMTS/1.0.0/default028mm/MapServer/tile/43291/{$z}/{$y}/{$x}",
+      "ovobj_qr": "ovobj?t=37&id=226&na=RXNyaSBXYXliYWNrIOacgOaWsOWNq_aYn_W9seWDjyAoMjAyNi0xMC0yOSk&po=1&ml=19&mt=1&pt=443&hn=d2F5YmFjay5tYXB0aWxlcy5hcmNnaXMuY29t&ul=L2FyY2dpcy9yZXN0L3NlcnZpY2VzL1dvcmxkX0ltYWdlcnkvV01UUy8xLjAuMC9kZWZhdWx0MDI4bW0vTWFwU2VydmVyL3RpbGUvNDMyOTEveyR6fS97JHl9L3skeH0",
+      "xyz_url": "https://wayback.maptiles.arcgis.com/arcgis/rest/services/World_Imagery/WMTS/1.0.0/default028mm/MapServer/tile/43291/{z}/{y}/{x}",
+      "serverpart": "",
+      "projection": "WGS84 (WebMercator)",
+      "projection_code": 0,
+      "format": "png",
+      "tile_size": 256,
+      "min_zoom": 1,
+      "max_zoom": 19,
+      "is_satellite": true,
+      "is_overlay": false,
+      "requires_key": false,
+      "origin": "discover:esri-wayback",
+      "notes": "Esri 官方自动发现最新 Wayback 存档影像（发布日期 2026-10-29）",
+      "health": {
+        "alive": true,
+        "latency_ms": 4128,
+        "http_status": 200,
+        "mime": "image/jpeg",
+        "tile_bytes": 25173,
+        "verified_at": "2026-12-09T10:47:38Z"
+      }
+    },
+    {
+      "map_id": 227,
+      "name": "Esri Wayback 最新卫星影像 (2026-11-18)",
+      "group": "高清卫星",
+      "category": "satellite-imagery",
+      "region": "global",
+      "network_route": "china-direct",
+      "scheme": "https",
+      "host": "wayback.maptiles.arcgis.com",
+      "port": 443,
+      "url_path": "/arcgis/rest/services/World_Imagery/WMTS/1.0.0/default028mm/MapServer/tile/3692/{$z}/{$y}/{$x}",
+      "ovital_url": "https://wayback.maptiles.arcgis.com/arcgis/rest/services/World_Imagery/WMTS/1.0.0/default028mm/MapServer/tile/3692/{$z}/{$y}/{$x}",
+      "ovobj_qr": "ovobj?t=37&id=227&na=RXNyaSBXYXliYWNrIOacgOaWsOWNq_aYn_W9seWDjyAoMjAyNi0xMS0xOCk&po=1&ml=19&mt=1&pt=443&hn=d2F5YmFjay5tYXB0aWxlcy5hcmNnaXMuY29t&ul=L2FyY2dpcy9yZXN0L3NlcnZpY2VzL1dvcmxkX0ltYWdlcnkvV01UUy8xLjAuMC9kZWZhdWx0MDI4bW0vTWFwU2VydmVyL3RpbGUvMzY5Mi97JHp9L3skeX0veyR4fQ",
+      "xyz_url": "https://wayback.maptiles.arcgis.com/arcgis/rest/services/World_Imagery/WMTS/1.0.0/default028mm/MapServer/tile/3692/{z}/{y}/{x}",
+      "serverpart": "",
+      "projection": "WGS84 (WebMercator)",
+      "projection_code": 0,
+      "format": "png",
+      "tile_size": 256,
+      "min_zoom": 1,
+      "max_zoom": 19,
+      "is_satellite": true,
+      "is_overlay": false,
+      "requires_key": false,
+      "origin": "discover:esri-wayback",
+      "notes": "Esri 官方自动发现最新 Wayback 存档影像（发布日期 2026-11-18）",
+      "health": {
+        "alive": true,
+        "latency_ms": 3242,
+        "http_status": 200,
+        "mime": "image/jpeg",
+        "tile_bytes": 25173,
+        "verified_at": "2026-12-09T10:47:38Z"
+      }
+    },
+    {
+      "map_id": 228,
       "name": "Esri.AntarcticImagery",
       "group": "Esri",
       "category": "satellite-imagery",
       "region": "global",
+      "network_route": "china-direct",
       "scheme": "http",
       "host": "server.arcgisonline.com",
       "port": 80,
       "url_path": "/ArcGIS/rest/services/Polar/Antarctic_Imagery/MapServer/tile/{$z}/{$y}/{$x}",
       "ovital_url": "http://server.arcgisonline.com/ArcGIS/rest/services/Polar/Antarctic_Imagery/MapServer/tile/{$z}/{$y}/{$x}",
+      "ovobj_qr": "ovobj?t=37&id=228&na=RXNyaS5BbnRhcmN0aWNJbWFnZXJ5&po=0&ml=24&mt=1&hn=c2VydmVyLmFyY2dpc29ubGluZS5jb20&ul=L0FyY0dJUy9yZXN0L3NlcnZpY2VzL1BvbGFyL0FudGFyY3RpY19JbWFnZXJ5L01hcFNlcnZlci90aWxlL3sken0veyR5fS97JHh9",
       "xyz_url": "http://server.arcgisonline.com/ArcGIS/rest/services/Polar/Antarctic_Imagery/MapServer/tile/{z}/{y}/{x}",
       "serverpart": "",
       "projection": "WGS84 (WebMercator)",
@@ -855,26 +927,26 @@
       "notes": "",
       "health": {
         "alive": true,
-        "latency_ms": 1771,
+        "latency_ms": 3261,
         "http_status": 200,
         "mime": "image/jpeg",
         "tile_bytes": 2521,
-        "verified_at": "2026-12-09T04:11:07Z"
-      },
-      "ovobj_qr": "ovobj?t=37&id=223&na=RXNyaS5BbnRhcmN0aWNJbWFnZXJ5&po=0&ml=24&mt=1&hn=c2VydmVyLmFyY2dpc29ubGluZS5jb20&ul=L0FyY0dJUy9yZXN0L3NlcnZpY2VzL1BvbGFyL0FudGFyY3RpY19JbWFnZXJ5L01hcFNlcnZlci90aWxlL3sken0veyR5fS97JHh9",
-      "network_route": "china-direct"
+        "verified_at": "2026-12-09T10:47:39Z"
+      }
     },
     {
-      "map_id": 225,
+      "map_id": 229,
       "name": "Esri.ArcticImagery",
       "group": "Esri",
       "category": "satellite-imagery",
       "region": "global",
+      "network_route": "china-direct",
       "scheme": "http",
       "host": "server.arcgisonline.com",
       "port": 80,
       "url_path": "/ArcGIS/rest/services/Polar/Arctic_Imagery/MapServer/tile/{$z}/{$y}/{$x}",
       "ovital_url": "http://server.arcgisonline.com/ArcGIS/rest/services/Polar/Arctic_Imagery/MapServer/tile/{$z}/{$y}/{$x}",
+      "ovobj_qr": "ovobj?t=37&id=229&na=RXNyaS5BcmN0aWNJbWFnZXJ5&po=0&ml=24&mt=1&hn=c2VydmVyLmFyY2dpc29ubGluZS5jb20&ul=L0FyY0dJUy9yZXN0L3NlcnZpY2VzL1BvbGFyL0FyY3RpY19JbWFnZXJ5L01hcFNlcnZlci90aWxlL3sken0veyR5fS97JHh9",
       "xyz_url": "http://server.arcgisonline.com/ArcGIS/rest/services/Polar/Arctic_Imagery/MapServer/tile/{z}/{y}/{x}",
       "serverpart": "",
       "projection": "WGS84 (WebMercator)",
@@ -890,14 +962,12 @@
       "notes": "",
       "health": {
         "alive": true,
-        "latency_ms": 1791,
+        "latency_ms": 2933,
         "http_status": 200,
         "mime": "image/jpeg",
         "tile_bytes": 2419,
-        "verified_at": "2026-12-09T04:11:07Z"
-      },
-      "ovobj_qr": "ovobj?t=37&id=225&na=RXNyaS5BcmN0aWNJbWFnZXJ5&po=0&ml=24&mt=1&hn=c2VydmVyLmFyY2dpc29ubGluZS5jb20&ul=L0FyY0dJUy9yZXN0L3NlcnZpY2VzL1BvbGFyL0FyY3RpY19JbWFnZXJ5L01hcFNlcnZlci90aWxlL3sken0veyR5fS97JHh9",
-      "network_route": "china-direct"
+        "verified_at": "2026-12-09T10:47:39Z"
+      }
     },
     {
       "map_id": 273,
@@ -905,11 +975,13 @@
       "group": "智图系列",
       "category": "satellite-imagery",
       "region": "global",
+      "network_route": "china-direct",
       "scheme": "http",
       "host": "thematic.geoq.cn",
       "port": 80,
       "url_path": "/arcgis/rest/services/ThematicMaps/Beijing_Block/MapServer/tile/{$z}/{$y}/{$x}",
       "ovital_url": "http://thematic.geoq.cn/arcgis/rest/services/ThematicMaps/Beijing_Block/MapServer/tile/{$z}/{$y}/{$x}",
+      "ovobj_qr": "ovobj?t=37&id=273&na=5pm65Zu_5YyX5Lqs6KGX5Yy65LiT6aKY5Zu_&po=0&pn=1&ml=15&mt=1&hn=dGhlbWF0aWMuZ2VvcS5jbg&ul=L2FyY2dpcy9yZXN0L3NlcnZpY2VzL1RoZW1hdGljTWFwcy9CZWlqaW5nX0Jsb2NrL01hcFNlcnZlci90aWxlL3sken0veyR5fS97JHh9",
       "xyz_url": "http://thematic.geoq.cn/arcgis/rest/services/ThematicMaps/Beijing_Block/MapServer/tile/{z}/{y}/{x}",
       "serverpart": "",
       "projection": "GCJ-02 (火星墨卡托)",
@@ -925,26 +997,26 @@
       "notes": "",
       "health": {
         "alive": true,
-        "latency_ms": 5698,
+        "latency_ms": 5519,
         "http_status": 200,
         "mime": "image/jpeg",
         "tile_bytes": 19945,
-        "verified_at": "2026-12-09T04:11:09Z"
-      },
-      "ovobj_qr": "ovobj?t=37&id=273&na=5pm65Zu_5YyX5Lqs6KGX5Yy65LiT6aKY5Zu_&po=0&pn=1&ml=15&mt=1&hn=dGhlbWF0aWMuZ2VvcS5jbg&ul=L2FyY2dpcy9yZXN0L3NlcnZpY2VzL1RoZW1hdGljTWFwcy9CZWlqaW5nX0Jsb2NrL01hcFNlcnZlci90aWxlL3sken0veyR5fS97JHh9",
-      "network_route": "china-direct"
+        "verified_at": "2026-12-09T10:47:43Z"
+      }
     },
     {
-      "map_id": 235,
+      "map_id": 240,
       "name": "腾讯地形晕渲地图",
       "group": "户外地形",
       "category": "outdoor-topo",
       "region": "china",
+      "network_route": "china-direct",
       "scheme": "https",
       "host": "p{$serverpart}.map.gtimg.com",
       "port": 443,
       "url_path": "/demTiles/{$z}/{$x/16}/{$y!/16}/{$x}_{$y!}.jpg",
       "ovital_url": "https://p{$serverpart}.map.gtimg.com/demTiles/{$z}/{$x/16}/{$y!/16}/{$x}_{$y!}.jpg",
+      "ovobj_qr": "ovobj?t=37&id=240&na=6IW_6K6v5Zyw5b2i5pmV5riy5Zyw5Zu_&po=1&pn=1&ml=14&mt=1&mf=3&pt=443&he=3&hn=cHskc2VydmVycGFydH0ubWFwLmd0aW1nLmNvbQ&ul=L2RlbVRpbGVzL3sken0veyR4LzE2fS97JHkhLzE2fS97JHh9X3skeSF9LmpwZw",
       "xyz_url": "https://p0.map.gtimg.com/demTiles/{z}/{$x/16}/{$y!/16}/{x}_{-y}.jpg",
       "serverpart": "0-3",
       "projection": "GCJ-02 (火星墨卡托)",
@@ -960,26 +1032,26 @@
       "notes": "腾讯地形渲染底图",
       "health": {
         "alive": true,
-        "latency_ms": 303,
+        "latency_ms": 1548,
         "http_status": 200,
         "mime": "image/jpeg",
         "tile_bytes": 4569,
-        "verified_at": "2026-12-09T04:11:09Z"
-      },
-      "ovobj_qr": "ovobj?t=37&id=235&na=6IW_6K6v5Zyw5b2i5pmV5riy5Zyw5Zu_&po=1&pn=1&ml=14&mt=1&mf=3&pt=443&he=3&hn=cHskc2VydmVycGFydH0ubWFwLmd0aW1nLmNvbQ&ul=L2RlbVRpbGVzL3sken0veyR4LzE2fS97JHkhLzE2fS97JHh9X3skeSF9LmpwZw",
-      "network_route": "china-direct"
+        "verified_at": "2026-12-09T10:47:43Z"
+      }
     },
     {
-      "map_id": 240,
+      "map_id": 244,
       "name": "Esri World Topo 全球地形图",
       "group": "户外地形",
       "category": "outdoor-topo",
       "region": "global",
+      "network_route": "china-direct",
       "scheme": "https",
       "host": "server.arcgisonline.com",
       "port": 443,
       "url_path": "/ArcGIS/rest/services/World_Topo_Map/MapServer/tile/{$z}/{$y}/{$x}",
       "ovital_url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Topo_Map/MapServer/tile/{$z}/{$y}/{$x}",
+      "ovobj_qr": "ovobj?t=37&id=244&na=RXNyaSBXb3JsZCBUb3BvIOWFqOeQg_WcsOW9ouWbvg&po=1&ml=19&mt=1&mf=3&pt=443&hn=c2VydmVyLmFyY2dpc29ubGluZS5jb20&ul=L0FyY0dJUy9yZXN0L3NlcnZpY2VzL1dvcmxkX1RvcG9fTWFwL01hcFNlcnZlci90aWxlL3sken0veyR5fS97JHh9",
       "xyz_url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Topo_Map/MapServer/tile/{z}/{y}/{x}",
       "serverpart": "",
       "projection": "WGS84 (WebMercator)",
@@ -995,26 +1067,26 @@
       "notes": "Esri 全球综合地形与地名图",
       "health": {
         "alive": true,
-        "latency_ms": 1165,
+        "latency_ms": 1417,
         "http_status": 200,
         "mime": "image/jpeg",
         "tile_bytes": 19355,
-        "verified_at": "2026-12-09T04:11:09Z"
-      },
-      "ovobj_qr": "ovobj?t=37&id=240&na=RXNyaSBXb3JsZCBUb3BvIOWFqOeQg_WcsOW9ouWbvg&po=1&ml=19&mt=1&mf=3&pt=443&hn=c2VydmVyLmFyY2dpc29ubGluZS5jb20&ul=L0FyY0dJUy9yZXN0L3NlcnZpY2VzL1dvcmxkX1RvcG9fTWFwL01hcFNlcnZlci90aWxlL3sken0veyR5fS97JHh9",
-      "network_route": "china-direct"
+        "verified_at": "2026-12-09T10:47:45Z"
+      }
     },
     {
-      "map_id": 241,
+      "map_id": 245,
       "name": "Esri NatGeo 国家地理经典地图",
       "group": "户外地形",
       "category": "outdoor-topo",
       "region": "global",
+      "network_route": "china-direct",
       "scheme": "https",
       "host": "server.arcgisonline.com",
       "port": 443,
       "url_path": "/ArcGIS/rest/services/NatGeo_World_Map/MapServer/tile/{$z}/{$y}/{$x}",
       "ovital_url": "https://server.arcgisonline.com/ArcGIS/rest/services/NatGeo_World_Map/MapServer/tile/{$z}/{$y}/{$x}",
+      "ovobj_qr": "ovobj?t=37&id=245&na=RXNyaSBOYXRHZW8g5Zu95a625Zyw55CG57uP5YW45Zyw5Zu_&po=1&ml=16&mt=1&mf=3&pt=443&hn=c2VydmVyLmFyY2dpc29ubGluZS5jb20&ul=L0FyY0dJUy9yZXN0L3NlcnZpY2VzL05hdEdlb19Xb3JsZF9NYXAvTWFwU2VydmVyL3RpbGUveyR6fS97JHl9L3skeH0",
       "xyz_url": "https://server.arcgisonline.com/ArcGIS/rest/services/NatGeo_World_Map/MapServer/tile/{z}/{y}/{x}",
       "serverpart": "",
       "projection": "WGS84 (WebMercator)",
@@ -1030,26 +1102,26 @@
       "notes": "美国国家地理学会风格制图",
       "health": {
         "alive": true,
-        "latency_ms": 1163,
+        "latency_ms": 1483,
         "http_status": 200,
         "mime": "image/jpeg",
         "tile_bytes": 26018,
-        "verified_at": "2026-12-09T04:11:09Z"
-      },
-      "ovobj_qr": "ovobj?t=37&id=241&na=RXNyaSBOYXRHZW8g5Zu95a625Zyw55CG57uP5YW45Zyw5Zu_&po=1&ml=16&mt=1&mf=3&pt=443&hn=c2VydmVyLmFyY2dpc29ubGluZS5jb20&ul=L0FyY0dJUy9yZXN0L3NlcnZpY2VzL05hdEdlb19Xb3JsZF9NYXAvTWFwU2VydmVyL3RpbGUveyR6fS97JHl9L3skeH0",
-      "network_route": "china-direct"
+        "verified_at": "2026-12-09T10:47:45Z"
+      }
     },
     {
-      "map_id": 242,
+      "map_id": 246,
       "name": "Esri 全球山体阴影（Hillshade）",
       "group": "户外地形",
       "category": "outdoor-topo",
       "region": "global",
+      "network_route": "china-direct",
       "scheme": "https",
       "host": "server.arcgisonline.com",
       "port": 443,
       "url_path": "/ArcGIS/rest/services/Elevation/World_Hillshade/MapServer/tile/{$z}/{$y}/{$x}",
       "ovital_url": "https://server.arcgisonline.com/ArcGIS/rest/services/Elevation/World_Hillshade/MapServer/tile/{$z}/{$y}/{$x}",
+      "ovobj_qr": "ovobj?t=37&id=246&na=RXNyaSDlhajnkIPlsbHkvZPpmLTlvbHvvIhIaWxsc2hhZGXvvIk&po=1&ml=16&mt=1&mf=3&pt=443&hn=c2VydmVyLmFyY2dpc29ubGluZS5jb20&ul=L0FyY0dJUy9yZXN0L3NlcnZpY2VzL0VsZXZhdGlvbi9Xb3JsZF9IaWxsc2hhZGUvTWFwU2VydmVyL3RpbGUveyR6fS97JHl9L3skeH0",
       "xyz_url": "https://server.arcgisonline.com/ArcGIS/rest/services/Elevation/World_Hillshade/MapServer/tile/{z}/{y}/{x}",
       "serverpart": "",
       "projection": "WGS84 (WebMercator)",
@@ -1065,14 +1137,12 @@
       "notes": "高精度全球地形阴影渲染",
       "health": {
         "alive": true,
-        "latency_ms": 1031,
+        "latency_ms": 1633,
         "http_status": 200,
         "mime": "image/jpeg",
         "tile_bytes": 3752,
-        "verified_at": "2026-12-09T04:11:10Z"
-      },
-      "ovobj_qr": "ovobj?t=37&id=242&na=RXNyaSDlhajnkIPlsbHkvZPpmLTlvbHvvIhIaWxsc2hhZGXvvIk&po=1&ml=16&mt=1&mf=3&pt=443&hn=c2VydmVyLmFyY2dpc29ubGluZS5jb20&ul=L0FyY0dJUy9yZXN0L3NlcnZpY2VzL0VsZXZhdGlvbi9Xb3JsZF9IaWxsc2hhZGUvTWFwU2VydmVyL3RpbGUveyR6fS97JHl9L3skeH0",
-      "network_route": "china-direct"
+        "verified_at": "2026-12-09T10:47:45Z"
+      }
     },
     {
       "map_id": 490,
@@ -1080,11 +1150,13 @@
       "group": "Arcgis系列",
       "category": "outdoor-topo",
       "region": "global",
+      "network_route": "china-direct",
       "scheme": "http",
       "host": "services.arcgisonline.com",
       "port": 80,
       "url_path": "/arcgis/rest/services/World_Physical_Map/MapServer/tile/{$z}/{$y}/{$x}",
       "ovital_url": "http://services.arcgisonline.com/arcgis/rest/services/World_Physical_Map/MapServer/tile/{$z}/{$y}/{$x}",
+      "ovobj_qr": "ovobj?t=37&id=490&na=QXJjZ2lzX1dvcmxkX1BoeXNpY2FsX01hcA&po=0&ml=8&mt=1&mf=3&hn=c2VydmljZXMuYXJjZ2lzb25saW5lLmNvbQ&ul=L2FyY2dpcy9yZXN0L3NlcnZpY2VzL1dvcmxkX1BoeXNpY2FsX01hcC9NYXBTZXJ2ZXIvdGlsZS97JHp9L3skeX0veyR4fQ",
       "xyz_url": "http://services.arcgisonline.com/arcgis/rest/services/World_Physical_Map/MapServer/tile/{z}/{y}/{x}",
       "serverpart": "",
       "projection": "WGS84 (WebMercator)",
@@ -1100,14 +1172,12 @@
       "notes": "",
       "health": {
         "alive": true,
-        "latency_ms": 1881,
+        "latency_ms": 3180,
         "http_status": 200,
         "mime": "image/jpeg",
         "tile_bytes": 17438,
-        "verified_at": "2026-12-09T04:11:11Z"
-      },
-      "ovobj_qr": "ovobj?t=37&id=490&na=QXJjZ2lzX1dvcmxkX1BoeXNpY2FsX01hcA&po=0&ml=8&mt=1&mf=3&hn=c2VydmljZXMuYXJjZ2lzb25saW5lLmNvbQ&ul=L2FyY2dpcy9yZXN0L3NlcnZpY2VzL1dvcmxkX1BoeXNpY2FsX01hcC9NYXBTZXJ2ZXIvdGlsZS97JHp9L3skeX0veyR4fQ",
-      "network_route": "china-direct"
+        "verified_at": "2026-12-09T10:47:47Z"
+      }
     },
     {
       "map_id": 491,
@@ -1115,11 +1185,13 @@
       "group": "Arcgis系列",
       "category": "outdoor-topo",
       "region": "global",
+      "network_route": "china-direct",
       "scheme": "http",
       "host": "services.arcgisonline.com",
       "port": 80,
       "url_path": "/arcgis/rest/services/World_Shaded_Relief/MapServer/tile/{$z}/{$y}/{$x}",
       "ovital_url": "http://services.arcgisonline.com/arcgis/rest/services/World_Shaded_Relief/MapServer/tile/{$z}/{$y}/{$x}",
+      "ovobj_qr": "ovobj?t=37&id=491&na=QXJjZ2lzX1dvcmxkX1NoYWRlZF9SZWxpZWY&po=0&ml=8&mt=1&mf=3&hn=c2VydmljZXMuYXJjZ2lzb25saW5lLmNvbQ&ul=L2FyY2dpcy9yZXN0L3NlcnZpY2VzL1dvcmxkX1NoYWRlZF9SZWxpZWYvTWFwU2VydmVyL3RpbGUveyR6fS97JHl9L3skeH0",
       "xyz_url": "http://services.arcgisonline.com/arcgis/rest/services/World_Shaded_Relief/MapServer/tile/{z}/{y}/{x}",
       "serverpart": "",
       "projection": "WGS84 (WebMercator)",
@@ -1135,14 +1207,12 @@
       "notes": "",
       "health": {
         "alive": true,
-        "latency_ms": 1817,
+        "latency_ms": 3111,
         "http_status": 200,
         "mime": "image/jpeg",
         "tile_bytes": 5259,
-        "verified_at": "2026-12-09T04:11:11Z"
-      },
-      "ovobj_qr": "ovobj?t=37&id=491&na=QXJjZ2lzX1dvcmxkX1NoYWRlZF9SZWxpZWY&po=0&ml=8&mt=1&mf=3&hn=c2VydmljZXMuYXJjZ2lzb25saW5lLmNvbQ&ul=L2FyY2dpcy9yZXN0L3NlcnZpY2VzL1dvcmxkX1NoYWRlZF9SZWxpZWYvTWFwU2VydmVyL3RpbGUveyR6fS97JHl9L3skeH0",
-      "network_route": "china-direct"
+        "verified_at": "2026-12-09T10:47:47Z"
+      }
     },
     {
       "map_id": 492,
@@ -1150,11 +1220,13 @@
       "group": "Arcgis系列",
       "category": "outdoor-topo",
       "region": "global",
+      "network_route": "china-direct",
       "scheme": "http",
       "host": "services.arcgisonline.com",
       "port": 80,
       "url_path": "/arcgis/rest/services/World_Terrain_Base/MapServer/tile/{$z}/{$y}/{$x}",
       "ovital_url": "http://services.arcgisonline.com/arcgis/rest/services/World_Terrain_Base/MapServer/tile/{$z}/{$y}/{$x}",
+      "ovobj_qr": "ovobj?t=37&id=492&na=QXJjZ2lzX1dvcmxkX1RlcnJhaW5fQmFzZQ&po=0&ml=13&mt=1&mf=3&hn=c2VydmljZXMuYXJjZ2lzb25saW5lLmNvbQ&ul=L2FyY2dpcy9yZXN0L3NlcnZpY2VzL1dvcmxkX1RlcnJhaW5fQmFzZS9NYXBTZXJ2ZXIvdGlsZS97JHp9L3skeX0veyR4fQ",
       "xyz_url": "http://services.arcgisonline.com/arcgis/rest/services/World_Terrain_Base/MapServer/tile/{z}/{y}/{x}",
       "serverpart": "",
       "projection": "WGS84 (WebMercator)",
@@ -1170,26 +1242,26 @@
       "notes": "",
       "health": {
         "alive": true,
-        "latency_ms": 1811,
+        "latency_ms": 2502,
         "http_status": 200,
         "mime": "image/jpeg",
         "tile_bytes": 2521,
-        "verified_at": "2026-12-09T04:11:11Z"
-      },
-      "ovobj_qr": "ovobj?t=37&id=492&na=QXJjZ2lzX1dvcmxkX1RlcnJhaW5fQmFzZQ&po=0&ml=13&mt=1&mf=3&hn=c2VydmljZXMuYXJjZ2lzb25saW5lLmNvbQ&ul=L2FyY2dpcy9yZXN0L3NlcnZpY2VzL1dvcmxkX1RlcnJhaW5fQmFzZS9NYXBTZXJ2ZXIvdGlsZS97JHp9L3skeX0veyR4fQ",
-      "network_route": "china-direct"
+        "verified_at": "2026-12-09T10:47:47Z"
+      }
     },
     {
-      "map_id": 246,
+      "map_id": 250,
       "name": "Bing地形图",
       "group": "Bing系列",
       "category": "outdoor-topo",
       "region": "global",
+      "network_route": "china-direct",
       "scheme": "http",
       "host": "t.ssl.ak.dynamic.tiles.virtualearth.net",
       "port": 80,
       "url_path": "/comp/ch/{$x}{$y}{$z}{4}?mkt=zh-CN&it=G,LC,BX,RL&shading=t&n=z&og=1526&cstl=vb&o=webp",
       "ovital_url": "http://t.ssl.ak.dynamic.tiles.virtualearth.net/comp/ch/{$x}{$y}{$z}{4}?mkt=zh-CN&it=G,LC,BX,RL&shading=t&n=z&og=1526&cstl=vb&o=webp",
+      "ovobj_qr": "ovobj?t=37&id=250&na=QmluZ_WcsOW9ouWbvg&po=0&pn=1&mf=3&hn=dC5zc2wuYWsuZHluYW1pYy50aWxlcy52aXJ0dWFsZWFydGgubmV0&ul=L2NvbXAvY2gveyR4fXskeX17JHp9ezR9P21rdD16aC1DTiZpdD1HLExDLEJYLFJMJnNoYWRpbmc9dCZuPXomb2c9MTUyNiZjc3RsPXZiJm89d2VicA",
       "xyz_url": "http://t.ssl.ak.dynamic.tiles.virtualearth.net/comp/ch/{x}{y}{z}{4}?mkt=zh-CN&it=G,LC,BX,RL&shading=t&n=z&og=1526&cstl=vb&o=webp",
       "serverpart": "",
       "projection": "GCJ-02 (火星墨卡托)",
@@ -1205,14 +1277,12 @@
       "notes": "",
       "health": {
         "alive": true,
-        "latency_ms": 1127,
+        "latency_ms": 1558,
         "http_status": 200,
         "mime": "image/webp",
         "tile_bytes": 19710,
-        "verified_at": "2026-12-09T04:11:11Z"
-      },
-      "ovobj_qr": "ovobj?t=37&id=246&na=QmluZ_WcsOW9ouWbvg&po=0&pn=1&mf=3&hn=dC5zc2wuYWsuZHluYW1pYy50aWxlcy52aXJ0dWFsZWFydGgubmV0&ul=L2NvbXAvY2gveyR4fXskeX17JHp9ezR9P21rdD16aC1DTiZpdD1HLExDLEJYLFJMJnNoYWRpbmc9dCZuPXomb2c9MTUyNiZjc3RsPXZiJm89d2VicA",
-      "network_route": "china-direct"
+        "verified_at": "2026-12-09T10:47:48Z"
+      }
     },
     {
       "map_id": 270,
@@ -1220,11 +1290,13 @@
       "group": "智图系列",
       "category": "outdoor-topo",
       "region": "global",
+      "network_route": "china-direct",
       "scheme": "http",
       "host": "thematic.geoq.cn",
       "port": 80,
       "url_path": "/arcgis/rest/services/ThematicMaps/hillshade/MapServer/tile/{$z}/{$y}/{$x}",
       "ovital_url": "http://thematic.geoq.cn/arcgis/rest/services/ThematicMaps/hillshade/MapServer/tile/{$z}/{$y}/{$x}",
+      "ovobj_qr": "ovobj?t=37&id=270&na=5pm65Zu_5bGx5L2T6Zi05b2x5LiT6aKY5Zu_&po=0&ml=10&hn=dGhlbWF0aWMuZ2VvcS5jbg&ul=L2FyY2dpcy9yZXN0L3NlcnZpY2VzL1RoZW1hdGljTWFwcy9oaWxsc2hhZGUvTWFwU2VydmVyL3RpbGUveyR6fS97JHl9L3skeH0",
       "xyz_url": "http://thematic.geoq.cn/arcgis/rest/services/ThematicMaps/hillshade/MapServer/tile/{z}/{y}/{x}",
       "serverpart": "",
       "projection": "WGS84 (WebMercator)",
@@ -1240,26 +1312,26 @@
       "notes": "",
       "health": {
         "alive": true,
-        "latency_ms": 574,
+        "latency_ms": 512,
         "http_status": 200,
         "mime": "image/png",
         "tile_bytes": 84839,
-        "verified_at": "2026-12-09T04:11:11Z"
-      },
-      "ovobj_qr": "ovobj?t=37&id=270&na=5pm65Zu_5bGx5L2T6Zi05b2x5LiT6aKY5Zu_&po=0&ml=10&hn=dGhlbWF0aWMuZ2VvcS5jbg&ul=L2FyY2dpcy9yZXN0L3NlcnZpY2VzL1RoZW1hdGljTWFwcy9oaWxsc2hhZGUvTWFwU2VydmVyL3RpbGUveyR6fS97JHl9L3skeH0",
-      "network_route": "china-direct"
+        "verified_at": "2026-12-09T10:47:49Z"
+      }
     },
     {
-      "map_id": 249,
+      "map_id": 253,
       "name": "腾讯地形图",
       "group": "腾讯系列",
       "category": "outdoor-topo",
       "region": "global",
+      "network_route": "china-direct",
       "scheme": "http",
       "host": "p{$serverpart}.map.gtimg.com",
       "port": 80,
       "url_path": "/demTiles/{$z}/{$x/16}/{$y/16}/{$x}_{$y}.jpg",
       "ovital_url": "http://p{$serverpart}.map.gtimg.com/demTiles/{$z}/{$x/16}/{$y/16}/{$x}_{$y}.jpg",
+      "ovobj_qr": "ovobj?t=37&id=253&na=6IW_6K6v5Zyw5b2i5Zu_&po=0&pn=1&mf=3&he=3&hn=cHskc2VydmVycGFydH0ubWFwLmd0aW1nLmNvbQ&ul=L2RlbVRpbGVzL3sken0veyR4LzE2fS97JHkvMTZ9L3skeH1feyR5fS5qcGc",
       "xyz_url": "http://p0.map.gtimg.com/demTiles/{z}/{$x/16}/{$y/16}/{x}_{y}.jpg",
       "serverpart": "0-3",
       "projection": "GCJ-02 (火星墨卡托)",
@@ -1275,27 +1347,27 @@
       "notes": "",
       "health": {
         "alive": true,
-        "latency_ms": 160,
+        "latency_ms": 194,
         "http_status": 200,
         "mime": "image/jpeg",
         "tile_bytes": 1653,
-        "verified_at": "2026-12-09T04:11:11Z"
-      },
-      "ovobj_qr": "ovobj?t=37&id=249&na=6IW_6K6v5Zyw5b2i5Zu_&po=0&pn=1&mf=3&he=3&hn=cHskc2VydmVycGFydH0ubWFwLmd0aW1nLmNvbQ&ul=L2RlbVRpbGVzL3sken0veyR4LzE2fS97JHkvMTZ9L3skeH1feyR5fS5qcGc",
-      "network_route": "china-direct"
+        "verified_at": "2026-12-09T10:47:49Z"
+      }
     },
     {
-      "map_id": 251,
-      "name": "Bing 必应矢量街道图（中文）",
+      "map_id": 256,
+      "name": "Bing 必应最新动态中文路网地形（国内直连）",
       "group": "全球矢量",
       "category": "vector-street",
       "region": "global",
+      "network_route": "china-direct",
       "scheme": "https",
-      "host": "ecn.t{$serverpart}.tiles.virtualearth.net",
+      "host": "t{$serverpart}.ssl.ak.dynamic.tiles.virtualearth.net",
       "port": 443,
-      "url_path": "/tiles/r{$x}{$y}{$z}{4}.jpeg?g=14800&mkt=zh-CN",
-      "ovital_url": "https://ecn.t{$serverpart}.tiles.virtualearth.net/tiles/r{$x}{$y}{$z}{4}.jpeg?g=14800&mkt=zh-CN",
-      "xyz_url": "https://ecn.t0.tiles.virtualearth.net/tiles/r{x}{y}{z}{4}.jpeg?g=14800&mkt=zh-CN",
+      "url_path": "/comp/ch/{$x}{$y}{$z}{4}?mkt=zh-CN&it=G,L&shading=hill&n=z",
+      "ovital_url": "https://t{$serverpart}.ssl.ak.dynamic.tiles.virtualearth.net/comp/ch/{$x}{$y}{$z}{4}?mkt=zh-CN&it=G,L&shading=hill&n=z",
+      "ovobj_qr": "ovobj?t=37&id=256&na=QmluZyDlv4XlupTmnIDmlrDliqjmgIHkuK3mlofot6-nvZHlnLDlvaLvvIjlm73lhoXnm7Tov57vvIk&po=1&ml=19&mt=1&mf=3&pt=443&he=3&hn=dHskc2VydmVycGFydH0uc3NsLmFrLmR5bmFtaWMudGlsZXMudmlydHVhbGVhcnRoLm5ldA&ul=L2NvbXAvY2gveyR4fXskeX17JHp9ezR9P21rdD16aC1DTiZpdD1HLEwmc2hhZGluZz1oaWxsJm49eg",
+      "xyz_url": "https://t0.ssl.ak.dynamic.tiles.virtualearth.net/comp/ch/{x}{y}{z}{4}?mkt=zh-CN&it=G,L&shading=hill&n=z",
       "serverpart": "0-3",
       "projection": "WGS84 (WebMercator)",
       "projection_code": 0,
@@ -1307,17 +1379,120 @@
       "is_overlay": false,
       "requires_key": false,
       "origin": "curated",
-      "notes": "微软必应标准街道图",
+      "notes": "必应最新中文路网+山体阴影地形，国内可直连",
       "health": {
         "alive": true,
-        "latency_ms": 1398,
+        "latency_ms": 1554,
+        "http_status": 200,
+        "mime": "image/jpeg",
+        "tile_bytes": 20798,
+        "verified_at": "2026-12-09T10:47:50Z"
+      }
+    },
+    {
+      "map_id": 257,
+      "name": "Bing 必应最新暗黑中文路网图（国内直连）",
+      "group": "全球矢量",
+      "category": "vector-street",
+      "region": "global",
+      "network_route": "china-direct",
+      "scheme": "https",
+      "host": "t{$serverpart}.ssl.ak.dynamic.tiles.virtualearth.net",
+      "port": 443,
+      "url_path": "/comp/ch/{$x}{$y}{$z}{4}?mkt=zh-CN&it=G,L&cstl=vbd&n=z",
+      "ovital_url": "https://t{$serverpart}.ssl.ak.dynamic.tiles.virtualearth.net/comp/ch/{$x}{$y}{$z}{4}?mkt=zh-CN&it=G,L&cstl=vbd&n=z",
+      "ovobj_qr": "ovobj?t=37&id=257&na=QmluZyDlv4XlupTmnIDmlrDmmpfpu5HkuK3mlofot6-nvZHlm77vvIjlm73lhoXnm7Tov57vvIk&po=1&ml=19&mt=1&pt=443&he=3&hn=dHskc2VydmVycGFydH0uc3NsLmFrLmR5bmFtaWMudGlsZXMudmlydHVhbGVhcnRoLm5ldA&ul=L2NvbXAvY2gveyR4fXskeX17JHp9ezR9P21rdD16aC1DTiZpdD1HLEwmY3N0bD12YmQmbj16",
+      "xyz_url": "https://t0.ssl.ak.dynamic.tiles.virtualearth.net/comp/ch/{x}{y}{z}{4}?mkt=zh-CN&it=G,L&cstl=vbd&n=z",
+      "serverpart": "0-3",
+      "projection": "WGS84 (WebMercator)",
+      "projection_code": 0,
+      "format": "png",
+      "tile_size": 256,
+      "min_zoom": 1,
+      "max_zoom": 19,
+      "is_satellite": false,
+      "is_overlay": false,
+      "requires_key": false,
+      "origin": "curated",
+      "notes": "必应最新深色主题中文路网，国内可直连",
+      "health": {
+        "alive": true,
+        "latency_ms": 1729,
+        "http_status": 200,
+        "mime": "image/png",
+        "tile_bytes": 28769,
+        "verified_at": "2026-12-09T10:47:50Z"
+      }
+    },
+    {
+      "map_id": 258,
+      "name": "Bing 必应最新浅灰极简路网图",
+      "group": "全球矢量",
+      "category": "vector-street",
+      "region": "global",
+      "network_route": "china-direct",
+      "scheme": "https",
+      "host": "t{$serverpart}.ssl.ak.dynamic.tiles.virtualearth.net",
+      "port": 443,
+      "url_path": "/comp/ch/{$x}{$y}{$z}{4}?mkt=zh-CN&it=G,L&cstl=vb&n=z",
+      "ovital_url": "https://t{$serverpart}.ssl.ak.dynamic.tiles.virtualearth.net/comp/ch/{$x}{$y}{$z}{4}?mkt=zh-CN&it=G,L&cstl=vb&n=z",
+      "ovobj_qr": "ovobj?t=37&id=258&na=QmluZyDlv4XlupTmnIDmlrDmtYXngbDmnoHnroDot6-nvZHlm74&po=1&ml=19&mt=1&pt=443&he=3&hn=dHskc2VydmVycGFydH0uc3NsLmFrLmR5bmFtaWMudGlsZXMudmlydHVhbGVhcnRoLm5ldA&ul=L2NvbXAvY2gveyR4fXskeX17JHp9ezR9P21rdD16aC1DTiZpdD1HLEwmY3N0bD12YiZuPXo",
+      "xyz_url": "https://t0.ssl.ak.dynamic.tiles.virtualearth.net/comp/ch/{x}{y}{z}{4}?mkt=zh-CN&it=G,L&cstl=vb&n=z",
+      "serverpart": "0-3",
+      "projection": "WGS84 (WebMercator)",
+      "projection_code": 0,
+      "format": "png",
+      "tile_size": 256,
+      "min_zoom": 1,
+      "max_zoom": 19,
+      "is_satellite": false,
+      "is_overlay": false,
+      "requires_key": false,
+      "origin": "curated",
+      "notes": "必应浅灰极简矢量路网，适合叠加轨迹",
+      "health": {
+        "alive": true,
+        "latency_ms": 2124,
+        "http_status": 200,
+        "mime": "image/png",
+        "tile_bytes": 26434,
+        "verified_at": "2026-12-09T10:47:51Z"
+      }
+    },
+    {
+      "map_id": 259,
+      "name": "Bing 必应矢量街道图（中文·自动追踪最新版）",
+      "group": "全球矢量",
+      "category": "vector-street",
+      "region": "global",
+      "network_route": "china-direct",
+      "scheme": "https",
+      "host": "ecn.t{$serverpart}.tiles.virtualearth.net",
+      "port": 443,
+      "url_path": "/tiles/r{$x}{$y}{$z}{4}.jpeg?g=15664&mkt=zh-CN",
+      "ovital_url": "https://ecn.t{$serverpart}.tiles.virtualearth.net/tiles/r{$x}{$y}{$z}{4}.jpeg?g=15664&mkt=zh-CN",
+      "ovobj_qr": "ovobj?t=37&id=259&na=QmluZyDlv4XlupTnn6Lph4-ooZfpgZPlm77vvIjkuK3mlofCt_iHquWKqOi-vei4quacgOaWsOeJiO_8iQ&po=1&ml=19&mt=1&pt=443&he=3&hn=ZWNuLnR7JHNlcnZlcnBhcnR9LnRpbGVzLnZpcnR1YWxlYXJ0aC5uZXQ&ul=L3RpbGVzL3J7JHh9eyR5fXsken17NH0uanBlZz9nPTE1NjY0Jm1rdD16aC1DTg",
+      "xyz_url": "https://ecn.t0.tiles.virtualearth.net/tiles/r{x}{y}{z}{4}.jpeg?g=15664&mkt=zh-CN",
+      "serverpart": "0-3",
+      "projection": "WGS84 (WebMercator)",
+      "projection_code": 0,
+      "format": "png",
+      "tile_size": 256,
+      "min_zoom": 1,
+      "max_zoom": 19,
+      "is_satellite": false,
+      "is_overlay": false,
+      "requires_key": false,
+      "origin": "curated",
+      "notes": "微软必应标准中文路网街道图（自动更新 g= 版本）",
+      "health": {
+        "alive": true,
+        "latency_ms": 1918,
         "http_status": 200,
         "mime": "image/png",
         "tile_bytes": 26913,
-        "verified_at": "2026-12-09T04:11:12Z"
-      },
-      "ovobj_qr": "ovobj?t=37&id=251&na=QmluZyDlv4XlupTnn6Lph4-ooZfpgZPlm77vvIjkuK3mlofvvIk&po=1&ml=19&mt=1&mf=3&pt=443&he=3&hn=ZWNuLnR7JHNlcnZlcnBhcnR9LnRpbGVzLnZpcnR1YWxlYXJ0aC5uZXQ&ul=L3RpbGVzL3J7JHh9eyR5fXsken17NH0uanBlZz9nPTE0ODAwJm1rdD16aC1DTg",
-      "network_route": "china-direct"
+        "verified_at": "2026-12-09T10:47:51Z"
+      }
     },
     {
       "map_id": 479,
@@ -1325,11 +1500,13 @@
       "group": "Arcgis系列",
       "category": "vector-street",
       "region": "global",
+      "network_route": "china-direct",
       "scheme": "http",
       "host": "services.arcgisonline.com",
       "port": 80,
       "url_path": "/arcgis/rest/services/Canvas/World_Dark_Gray_Base/MapServer/tile/{$z}/{$y}/{$x}",
       "ovital_url": "http://services.arcgisonline.com/arcgis/rest/services/Canvas/World_Dark_Gray_Base/MapServer/tile/{$z}/{$y}/{$x}",
+      "ovobj_qr": "ovobj?t=37&id=479&na=QXJjZ2lzX1dvcmxkX0RhcmtfR3JheV9CYXNl&po=0&ml=16&mt=1&mf=3&hn=c2VydmljZXMuYXJjZ2lzb25saW5lLmNvbQ&ul=L2FyY2dpcy9yZXN0L3NlcnZpY2VzL0NhbnZhcy9Xb3JsZF9EYXJrX0dyYXlfQmFzZS9NYXBTZXJ2ZXIvdGlsZS97JHp9L3skeX0veyR4fQ",
       "xyz_url": "http://services.arcgisonline.com/arcgis/rest/services/Canvas/World_Dark_Gray_Base/MapServer/tile/{z}/{y}/{x}",
       "serverpart": "",
       "projection": "WGS84 (WebMercator)",
@@ -1345,14 +1522,12 @@
       "notes": "",
       "health": {
         "alive": true,
-        "latency_ms": 2065,
+        "latency_ms": 2547,
         "http_status": 200,
         "mime": "image/jpeg",
         "tile_bytes": 5509,
-        "verified_at": "2026-12-09T04:11:13Z"
-      },
-      "ovobj_qr": "ovobj?t=37&id=479&na=QXJjZ2lzX1dvcmxkX0RhcmtfR3JheV9CYXNl&po=0&ml=16&mt=1&mf=3&hn=c2VydmljZXMuYXJjZ2lzb25saW5lLmNvbQ&ul=L2FyY2dpcy9yZXN0L3NlcnZpY2VzL0NhbnZhcy9Xb3JsZF9EYXJrX0dyYXlfQmFzZS9NYXBTZXJ2ZXIvdGlsZS97JHp9L3skeX0veyR4fQ",
-      "network_route": "china-direct"
+        "verified_at": "2026-12-09T10:47:53Z"
+      }
     },
     {
       "map_id": 477,
@@ -1360,11 +1535,13 @@
       "group": "Arcgis系列",
       "category": "vector-street",
       "region": "global",
+      "network_route": "china-direct",
       "scheme": "http",
       "host": "services.arcgisonline.com",
       "port": 80,
       "url_path": "/arcgis/rest/services/Canvas/World_Light_Gray_Base/MapServer/tile/{$z}/{$y}/{$x}",
       "ovital_url": "http://services.arcgisonline.com/arcgis/rest/services/Canvas/World_Light_Gray_Base/MapServer/tile/{$z}/{$y}/{$x}",
+      "ovobj_qr": "ovobj?t=37&id=477&na=QXJjZ2lzX1dvcmxkX0xpZ2h0X0dyYXlfQmFzZQ&po=0&mt=1&mf=3&hn=c2VydmljZXMuYXJjZ2lzb25saW5lLmNvbQ&ul=L2FyY2dpcy9yZXN0L3NlcnZpY2VzL0NhbnZhcy9Xb3JsZF9MaWdodF9HcmF5X0Jhc2UvTWFwU2VydmVyL3RpbGUveyR6fS97JHl9L3skeH0",
       "xyz_url": "http://services.arcgisonline.com/arcgis/rest/services/Canvas/World_Light_Gray_Base/MapServer/tile/{z}/{y}/{x}",
       "serverpart": "",
       "projection": "WGS84 (WebMercator)",
@@ -1380,14 +1557,12 @@
       "notes": "",
       "health": {
         "alive": true,
-        "latency_ms": 1877,
+        "latency_ms": 2454,
         "http_status": 200,
         "mime": "image/jpeg",
         "tile_bytes": 5609,
-        "verified_at": "2026-12-09T04:11:13Z"
-      },
-      "ovobj_qr": "ovobj?t=37&id=477&na=QXJjZ2lzX1dvcmxkX0xpZ2h0X0dyYXlfQmFzZQ&po=0&mt=1&mf=3&hn=c2VydmljZXMuYXJjZ2lzb25saW5lLmNvbQ&ul=L2FyY2dpcy9yZXN0L3NlcnZpY2VzL0NhbnZhcy9Xb3JsZF9MaWdodF9HcmF5X0Jhc2UvTWFwU2VydmVyL3RpbGUveyR6fS97JHl9L3skeH0",
-      "network_route": "china-direct"
+        "verified_at": "2026-12-09T10:47:53Z"
+      }
     },
     {
       "map_id": 463,
@@ -1395,11 +1570,13 @@
       "group": "Arcgis系列",
       "category": "vector-street",
       "region": "global",
+      "network_route": "china-direct",
       "scheme": "http",
       "host": "services.arcgisonline.com",
       "port": 80,
       "url_path": "/arcgis/rest/services/Ocean/World_Ocean_Base/MapServer/tile/{$z}/{$y}/{$x}",
       "ovital_url": "http://services.arcgisonline.com/arcgis/rest/services/Ocean/World_Ocean_Base/MapServer/tile/{$z}/{$y}/{$x}",
+      "ovobj_qr": "ovobj?t=37&id=463&na=QXJjZ2lzX1dvcmxkX09jZWFuX0Jhc2U&po=0&ml=16&mt=1&mf=3&hn=c2VydmljZXMuYXJjZ2lzb25saW5lLmNvbQ&ul=L2FyY2dpcy9yZXN0L3NlcnZpY2VzL09jZWFuL1dvcmxkX09jZWFuX0Jhc2UvTWFwU2VydmVyL3RpbGUveyR6fS97JHl9L3skeH0",
       "xyz_url": "http://services.arcgisonline.com/arcgis/rest/services/Ocean/World_Ocean_Base/MapServer/tile/{z}/{y}/{x}",
       "serverpart": "",
       "projection": "WGS84 (WebMercator)",
@@ -1415,14 +1592,12 @@
       "notes": "",
       "health": {
         "alive": true,
-        "latency_ms": 1863,
+        "latency_ms": 2496,
         "http_status": 200,
         "mime": "image/jpeg",
         "tile_bytes": 12947,
-        "verified_at": "2026-12-09T04:11:14Z"
-      },
-      "ovobj_qr": "ovobj?t=37&id=463&na=QXJjZ2lzX1dvcmxkX09jZWFuX0Jhc2U&po=0&ml=16&mt=1&mf=3&hn=c2VydmljZXMuYXJjZ2lzb25saW5lLmNvbQ&ul=L2FyY2dpcy9yZXN0L3NlcnZpY2VzL09jZWFuL1dvcmxkX09jZWFuX0Jhc2UvTWFwU2VydmVyL3RpbGUveyR6fS97JHl9L3skeH0",
-      "network_route": "china-direct"
+        "verified_at": "2026-12-09T10:47:53Z"
+      }
     },
     {
       "map_id": 476,
@@ -1430,11 +1605,13 @@
       "group": "Arcgis系列",
       "category": "vector-street",
       "region": "global",
+      "network_route": "china-direct",
       "scheme": "https",
       "host": "server.arcgisonline.com",
       "port": 443,
       "url_path": "/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{$z}/{$y}/{$x}",
       "ovital_url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{$z}/{$y}/{$x}",
+      "ovobj_qr": "ovobj?t=37&id=476&na=QXJjZ2lzX1dvcmxkX1N0cmVldF9NYXA&po=1&ml=22&mt=1&mf=3&pt=443&hn=c2VydmVyLmFyY2dpc29ubGluZS5jb20&ul=L0FyY0dJUy9yZXN0L3NlcnZpY2VzL1dvcmxkX1N0cmVldF9NYXAvTWFwU2VydmVyL3RpbGUveyR6fS97JHl9L3skeH0",
       "xyz_url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}",
       "serverpart": "",
       "projection": "WGS84 (WebMercator)",
@@ -1450,26 +1627,26 @@
       "notes": "",
       "health": {
         "alive": true,
-        "latency_ms": 1339,
+        "latency_ms": 1644,
         "http_status": 200,
         "mime": "image/jpeg",
         "tile_bytes": 26467,
-        "verified_at": "2026-12-09T04:11:14Z"
-      },
-      "ovobj_qr": "ovobj?t=37&id=476&na=QXJjZ2lzX1dvcmxkX1N0cmVldF9NYXA&po=1&ml=22&mt=1&mf=3&pt=443&hn=c2VydmVyLmFyY2dpc29ubGluZS5jb20&ul=L0FyY0dJUy9yZXN0L3NlcnZpY2VzL1dvcmxkX1N0cmVldF9NYXAvTWFwU2VydmVyL3RpbGUveyR6fS97JHl9L3skeH0",
-      "network_route": "china-direct"
+        "verified_at": "2026-12-09T10:47:54Z"
+      }
     },
     {
-      "map_id": 259,
+      "map_id": 267,
       "name": "Bing夜景图",
       "group": "Bing系列",
       "category": "vector-street",
       "region": "global",
+      "network_route": "china-direct",
       "scheme": "http",
       "host": "t.ssl.ak.dynamic.tiles.virtualearth.net",
       "port": 80,
       "url_path": "/comp/ch/{$x}{$y}{$z}{4}?mkt=zh-CN&it=G,LC,BX,RL&n=z&og=1526&cstl=vbd",
       "ovital_url": "http://t.ssl.ak.dynamic.tiles.virtualearth.net/comp/ch/{$x}{$y}{$z}{4}?mkt=zh-CN&it=G,LC,BX,RL&n=z&og=1526&cstl=vbd",
+      "ovobj_qr": "ovobj?t=37&id=267&na=QmluZ_WknOaZr_Wbvg&po=0&pn=1&mf=3&hn=dC5zc2wuYWsuZHluYW1pYy50aWxlcy52aXJ0dWFsZWFydGgubmV0&ul=L2NvbXAvY2gveyR4fXskeX17JHp9ezR9P21rdD16aC1DTiZpdD1HLExDLEJYLFJMJm49eiZvZz0xNTI2JmNzdGw9dmJk",
       "xyz_url": "http://t.ssl.ak.dynamic.tiles.virtualearth.net/comp/ch/{x}{y}{z}{4}?mkt=zh-CN&it=G,LC,BX,RL&n=z&og=1526&cstl=vbd",
       "serverpart": "",
       "projection": "GCJ-02 (火星墨卡托)",
@@ -1485,61 +1662,26 @@
       "notes": "",
       "health": {
         "alive": true,
-        "latency_ms": 1177,
+        "latency_ms": 1268,
         "http_status": 200,
         "mime": "image/png",
         "tile_bytes": 29225,
-        "verified_at": "2026-12-09T04:11:14Z"
-      },
-      "ovobj_qr": "ovobj?t=37&id=259&na=QmluZ_WknOaZr_Wbvg&po=0&pn=1&mf=3&hn=dC5zc2wuYWsuZHluYW1pYy50aWxlcy52aXJ0dWFsZWFydGgubmV0&ul=L2NvbXAvY2gveyR4fXskeX17JHp9ezR9P21rdD16aC1DTiZpdD1HLExDLEJYLFJMJm49eiZvZz0xNTI2JmNzdGw9dmJk",
-      "network_route": "china-direct"
+        "verified_at": "2026-12-09T10:47:54Z"
+      }
     },
     {
-      "map_id": 260,
-      "name": "ecn.t3.tiles.virtualearth.net / tiles",
-      "group": "自动发现·ECN",
-      "category": "vector-street",
-      "region": "global",
-      "scheme": "http",
-      "host": "ecn.t3.tiles.virtualearth.net",
-      "port": 80,
-      "url_path": "/tiles/a{$x}{$y}{$z}{4}.jpeg?g=1",
-      "ovital_url": "http://ecn.t3.tiles.virtualearth.net/tiles/a{$x}{$y}{$z}{4}.jpeg?g=1",
-      "xyz_url": "http://ecn.t3.tiles.virtualearth.net/tiles/a{x}{y}{z}{4}.jpeg?g=1",
-      "serverpart": "",
-      "projection": "WGS84 (WebMercator)",
-      "projection_code": 0,
-      "format": "jpg",
-      "tile_size": 256,
-      "min_zoom": 1,
-      "max_zoom": 18,
-      "is_satellite": false,
-      "is_overlay": false,
-      "requires_key": false,
-      "origin": "discover:qgis-china-xyz-gist",
-      "notes": "",
-      "health": {
-        "alive": true,
-        "latency_ms": 1223,
-        "http_status": 200,
-        "mime": "image/jpeg",
-        "tile_bytes": 33106,
-        "verified_at": "2026-12-09T04:11:14Z"
-      },
-      "ovobj_qr": "ovobj?t=37&id=260&na=ZWNuLnQzLnRpbGVzLnZpcnR1YWxlYXJ0aC5uZXQgLyB0aWxlcw&po=0&mt=1&mf=3&hn=ZWNuLnQzLnRpbGVzLnZpcnR1YWxlYXJ0aC5uZXQ&ul=L3RpbGVzL2F7JHh9eyR5fXsken17NH0uanBlZz9nPTE",
-      "network_route": "china-direct"
-    },
-    {
-      "map_id": 261,
+      "map_id": 268,
       "name": "Esri.ArcticOceanBase",
       "group": "Esri",
       "category": "vector-street",
       "region": "global",
+      "network_route": "china-direct",
       "scheme": "http",
       "host": "server.arcgisonline.com",
       "port": 80,
       "url_path": "/ArcGIS/rest/services/Polar/Arctic_Ocean_Base/MapServer/tile/{$z}/{$y}/{$x}",
       "ovital_url": "http://server.arcgisonline.com/ArcGIS/rest/services/Polar/Arctic_Ocean_Base/MapServer/tile/{$z}/{$y}/{$x}",
+      "ovobj_qr": "ovobj?t=37&id=268&na=RXNyaS5BcmN0aWNPY2VhbkJhc2U&po=0&ml=24&mt=1&hn=c2VydmVyLmFyY2dpc29ubGluZS5jb20&ul=L0FyY0dJUy9yZXN0L3NlcnZpY2VzL1BvbGFyL0FyY3RpY19PY2Vhbl9CYXNlL01hcFNlcnZlci90aWxlL3sken0veyR5fS97JHh9",
       "xyz_url": "http://server.arcgisonline.com/ArcGIS/rest/services/Polar/Arctic_Ocean_Base/MapServer/tile/{z}/{y}/{x}",
       "serverpart": "",
       "projection": "WGS84 (WebMercator)",
@@ -1555,26 +1697,26 @@
       "notes": "",
       "health": {
         "alive": true,
-        "latency_ms": 3020,
+        "latency_ms": 2592,
         "http_status": 200,
         "mime": "image/jpeg",
         "tile_bytes": 14226,
-        "verified_at": "2026-12-09T04:11:15Z"
-      },
-      "ovobj_qr": "ovobj?t=37&id=261&na=RXNyaS5BcmN0aWNPY2VhbkJhc2U&po=0&ml=24&mt=1&hn=c2VydmVyLmFyY2dpc29ubGluZS5jb20&ul=L0FyY0dJUy9yZXN0L3NlcnZpY2VzL1BvbGFyL0FyY3RpY19PY2Vhbl9CYXNlL01hcFNlcnZlci90aWxlL3sken0veyR5fS97JHh9",
-      "network_route": "china-direct"
+        "verified_at": "2026-12-09T10:47:55Z"
+      }
     },
     {
-      "map_id": 272,
+      "map_id": 280,
       "name": "智图GeoQ_TMS_17",
       "group": "智图GeoQ",
       "category": "vector-street",
       "region": "global",
+      "network_route": "china-direct",
       "scheme": "https",
       "host": "thematic.geoq.cn",
       "port": 443,
       "url_path": "/arcgis/rest/services/ThematicMaps/WorldHydroMap/MapServer/tile/{$z}/{$y}/{$x}",
       "ovital_url": "https://thematic.geoq.cn/arcgis/rest/services/ThematicMaps/WorldHydroMap/MapServer/tile/{$z}/{$y}/{$x}",
+      "ovobj_qr": "ovobj?t=37&id=280&na=5pm65Zu_R2VvUV9UTVNfMTc&po=1&pn=1&mt=1&pt=443&he=7&hn=dGhlbWF0aWMuZ2VvcS5jbg&ul=L2FyY2dpcy9yZXN0L3NlcnZpY2VzL1RoZW1hdGljTWFwcy9Xb3JsZEh5ZHJvTWFwL01hcFNlcnZlci90aWxlL3sken0veyR5fS97JHh9",
       "xyz_url": "https://thematic.geoq.cn/arcgis/rest/services/ThematicMaps/WorldHydroMap/MapServer/tile/{z}/{y}/{x}",
       "serverpart": "0-7",
       "projection": "GCJ-02 (火星墨卡托)",
@@ -1590,27 +1732,27 @@
       "notes": "",
       "health": {
         "alive": true,
-        "latency_ms": 501,
+        "latency_ms": 5626,
         "http_status": 200,
         "mime": "image/png",
         "tile_bytes": 6270,
-        "verified_at": "2026-12-09T04:11:17Z"
-      },
-      "ovobj_qr": "ovobj?t=37&id=272&na=5pm65Zu_R2VvUV9UTVNfMTc&po=1&pn=1&mt=1&pt=443&he=7&hn=dGhlbWF0aWMuZ2VvcS5jbg&ul=L2FyY2dpcy9yZXN0L3NlcnZpY2VzL1RoZW1hdGljTWFwcy9Xb3JsZEh5ZHJvTWFwL01hcFNlcnZlci90aWxlL3sken0veyR5fS97JHh9",
-      "network_route": "china-direct"
+        "verified_at": "2026-12-09T10:47:58Z"
+      }
     },
     {
-      "map_id": 276,
+      "map_id": 283,
       "name": "高德路网标注（透明叠加）",
       "group": "透明叠加",
       "category": "overlays-thematic",
       "region": "china",
-      "scheme": "https",
+      "network_route": "china-direct",
+      "scheme": "http",
       "host": "webst0{$serverpart}.is.autonavi.com",
-      "port": 443,
+      "port": 80,
       "url_path": "/appmaptile?style=8&x={$x}&y={$y}&z={$z}",
-      "ovital_url": "https://webst0{$serverpart}.is.autonavi.com/appmaptile?style=8&x={$x}&y={$y}&z={$z}",
-      "xyz_url": "https://webst01.is.autonavi.com/appmaptile?style=8&x={x}&y={y}&z={z}",
+      "ovital_url": "http://webst0{$serverpart}.is.autonavi.com/appmaptile?style=8&x={$x}&y={$y}&z={$z}",
+      "ovobj_qr": "ovobj?t=37&id=283&na=6auY5b636Lev572R5qCH5rOo77yI6YCP5piO5Y_g5Yqg77yJ&po=0&pn=1&hs=1&he=4&hn=d2Vic3QweyRzZXJ2ZXJwYXJ0fS5pcy5hdXRvbmF2aS5jb20&ul=L2FwcG1hcHRpbGU-c3R5bGU9OCZ4PXskeH0meT17JHl9Jno9eyR6fQ",
+      "xyz_url": "http://webst01.is.autonavi.com/appmaptile?style=8&x={x}&y={y}&z={z}",
       "serverpart": "1-4",
       "projection": "GCJ-02 (火星墨卡托)",
       "projection_code": 1,
@@ -1622,30 +1764,30 @@
       "is_overlay": true,
       "requires_key": false,
       "origin": "curated",
-      "notes": "透明路网与中文地名注记，可叠加卫星底图",
+      "notes": "透明路网与中文地名注记，HTTP 直连秒开，可叠加卫星底图",
       "health": {
         "alive": true,
-        "latency_ms": 1953,
+        "latency_ms": 3398,
         "http_status": 200,
         "mime": "image/png",
-        "tile_bytes": 82511,
-        "verified_at": "2026-12-09T04:11:17Z"
-      },
-      "ovobj_qr": "ovobj?t=37&id=276&na=6auY5b636Lev572R5qCH5rOo77yI6YCP5piO5Y_g5Yqg77yJ&po=1&pn=1&pt=443&hs=1&he=4&hn=d2Vic3QweyRzZXJ2ZXJwYXJ0fS5pcy5hdXRvbmF2aS5jb20&ul=L2FwcG1hcHRpbGU-c3R5bGU9OCZ4PXskeH0meT17JHl9Jno9eyR6fQ",
-      "network_route": "china-direct"
+        "tile_bytes": 79551,
+        "verified_at": "2026-12-09T10:47:59Z"
+      }
     },
     {
-      "map_id": 277,
-      "name": "高德纯路网无文字",
+      "map_id": 284,
+      "name": "高德纯路网无文字（透明叠加）",
       "group": "透明叠加",
       "category": "overlays-thematic",
       "region": "china",
-      "scheme": "https",
+      "network_route": "china-direct",
+      "scheme": "http",
       "host": "wprd0{$serverpart}.is.autonavi.com",
-      "port": 443,
+      "port": 80,
       "url_path": "/appmaptile?x={$x}&y={$y}&z={$z}&lang=zh_cn&size=1&scl=2&style=8",
-      "ovital_url": "https://wprd0{$serverpart}.is.autonavi.com/appmaptile?x={$x}&y={$y}&z={$z}&lang=zh_cn&size=1&scl=2&style=8",
-      "xyz_url": "https://wprd01.is.autonavi.com/appmaptile?x={x}&y={y}&z={z}&lang=zh_cn&size=1&scl=2&style=8",
+      "ovital_url": "http://wprd0{$serverpart}.is.autonavi.com/appmaptile?x={$x}&y={$y}&z={$z}&lang=zh_cn&size=1&scl=2&style=8",
+      "ovobj_qr": "ovobj?t=37&id=284&na=6auY5b6357qv6Lev572R5peg5paH5a2X77yI6YCP5piO5Y_g5Yqg77yJ&po=0&pn=1&hs=1&he=4&hn=d3ByZDB7JHNlcnZlcnBhcnR9LmlzLmF1dG9uYXZpLmNvbQ&ul=L2FwcG1hcHRpbGU-eD17JHh9Jnk9eyR5fSZ6PXsken0mbGFuZz16aF9jbiZzaXplPTEmc2NsPTImc3R5bGU9OA",
+      "xyz_url": "http://wprd01.is.autonavi.com/appmaptile?x={x}&y={y}&z={z}&lang=zh_cn&size=1&scl=2&style=8",
       "serverpart": "1-4",
       "projection": "GCJ-02 (火星墨卡托)",
       "projection_code": 1,
@@ -1657,29 +1799,134 @@
       "is_overlay": true,
       "requires_key": false,
       "origin": "curated",
-      "notes": "纯道路网叠加层（无地名文字）",
+      "notes": "纯道路网叠加层（无地名文字），HTTP 极速直连",
       "health": {
         "alive": true,
-        "latency_ms": 1904,
+        "latency_ms": 5476,
         "http_status": 200,
         "mime": "image/png",
         "tile_bytes": 166977,
-        "verified_at": "2026-12-09T04:11:17Z"
-      },
-      "ovobj_qr": "ovobj?t=37&id=277&na=6auY5b6357qv6Lev572R5peg5paH5a2X&po=1&pn=1&pt=443&hs=1&he=4&hn=d3ByZDB7JHNlcnZlcnBhcnR9LmlzLmF1dG9uYXZpLmNvbQ&ul=L2FwcG1hcHRpbGU-eD17JHh9Jnk9eyR5fSZ6PXsken0mbGFuZz16aF9jbiZzaXplPTEmc2NsPTImc3R5bGU9OA",
-      "network_route": "china-direct"
+        "verified_at": "2026-12-09T10:47:59Z"
+      }
     },
     {
-      "map_id": 279,
+      "map_id": 285,
+      "name": "天地图影像中文注记（透明叠加·WGS84）",
+      "group": "透明叠加",
+      "category": "overlays-thematic",
+      "region": "china",
+      "network_route": "china-direct",
+      "scheme": "http",
+      "host": "t{$serverpart}.tianditu.gov.cn",
+      "port": 80,
+      "url_path": "/DataServer?T=cia_w&tk=915de993ea6873664830bf5d8217723c&x={$x}&y={$y}&l={$z}",
+      "ovital_url": "http://t{$serverpart}.tianditu.gov.cn/DataServer?T=cia_w&tk=915de993ea6873664830bf5d8217723c&x={$x}&y={$y}&l={$z}",
+      "ovobj_qr": "ovobj?t=37&id=285&na=5aSp5Zyw5Zu_5b2x5YOP5Lit5paH5rOo6K6w77yI6YCP5piO5Y_g5YqgwrdXR1M4NO_8iQ&po=0&he=7&hn=dHskc2VydmVycGFydH0udGlhbmRpdHUuZ292LmNu&ul=L0RhdGFTZXJ2ZXI-VD1jaWFfdyZ0az05MTVkZTk5M2VhNjg3MzY2NDgzMGJmNWQ4MjE3NzIzYyZ4PXskeH0meT17JHl9Jmw9eyR6fQ",
+      "xyz_url": "http://t0.tianditu.gov.cn/DataServer?T=cia_w&tk=915de993ea6873664830bf5d8217723c&x={x}&y={y}&l={z}",
+      "serverpart": "0-7",
+      "projection": "WGS84 (WebMercator)",
+      "projection_code": 0,
+      "format": "png",
+      "tile_size": 256,
+      "min_zoom": 1,
+      "max_zoom": 18,
+      "is_satellite": false,
+      "is_overlay": true,
+      "requires_key": false,
+      "origin": "curated",
+      "notes": "国家天地图无偏移 WGS84 影像透明中文地名路网注记，国内直连",
+      "health": {
+        "alive": true,
+        "latency_ms": 5394,
+        "http_status": 200,
+        "mime": "image/png",
+        "tile_bytes": 15129,
+        "verified_at": "2026-12-09T10:48:00Z"
+      }
+    },
+    {
+      "map_id": 286,
+      "name": "腾讯纯道路骨架（透明叠加）",
+      "group": "透明叠加",
+      "category": "overlays-thematic",
+      "region": "china",
+      "network_route": "china-direct",
+      "scheme": "https",
+      "host": "rt{$serverpart}.map.gtimg.com",
+      "port": 443,
+      "url_path": "/tile?z={$z}&x={$x}&y={$y!}&type=vector&styleid=2&version=255",
+      "ovital_url": "https://rt{$serverpart}.map.gtimg.com/tile?z={$z}&x={$x}&y={$y!}&type=vector&styleid=2&version=255",
+      "ovobj_qr": "ovobj?t=37&id=286&na=6IW_6K6v57qv6YGT6Lev6aqo5p6277yI6YCP5piO5Y_g5Yqg77yJ&po=1&pn=1&pt=443&he=3&hn=cnR7JHNlcnZlcnBhcnR9Lm1hcC5ndGltZy5jb20&ul=L3RpbGU-ej17JHp9Jng9eyR4fSZ5PXskeSF9JnR5cGU9dmVjdG9yJnN0eWxlaWQ9MiZ2ZXJzaW9uPTI1NQ",
+      "xyz_url": "https://rt0.map.gtimg.com/tile?z={z}&x={x}&y={-y}&type=vector&styleid=2&version=255",
+      "serverpart": "0-3",
+      "projection": "GCJ-02 (火星墨卡托)",
+      "projection_code": 1,
+      "format": "png",
+      "tile_size": 256,
+      "min_zoom": 1,
+      "max_zoom": 18,
+      "is_satellite": false,
+      "is_overlay": true,
+      "requires_key": false,
+      "origin": "curated",
+      "notes": "腾讯透明纯道路骨架层，国内直连（GCJ-02）",
+      "health": {
+        "alive": true,
+        "latency_ms": 1427,
+        "http_status": 200,
+        "mime": "image/png",
+        "tile_bytes": 6960,
+        "verified_at": "2026-12-09T10:48:00Z"
+      }
+    },
+    {
+      "map_id": 287,
+      "name": "腾讯路网地名标注（透明叠加）",
+      "group": "透明叠加",
+      "category": "overlays-thematic",
+      "region": "china",
+      "network_route": "china-direct",
+      "scheme": "https",
+      "host": "rt{$serverpart}.map.gtimg.com",
+      "port": 443,
+      "url_path": "/tile?z={$z}&x={$x}&y={$y!}&type=vector&styleid=3&version=255",
+      "ovital_url": "https://rt{$serverpart}.map.gtimg.com/tile?z={$z}&x={$x}&y={$y!}&type=vector&styleid=3&version=255",
+      "ovobj_qr": "ovobj?t=37&id=287&na=6IW_6K6v6Lev572R5Zyw5ZCN5qCH5rOo77yI6YCP5piO5Y_g5Yqg77yJ&po=1&pn=1&pt=443&he=3&hn=cnR7JHNlcnZlcnBhcnR9Lm1hcC5ndGltZy5jb20&ul=L3RpbGU-ej17JHp9Jng9eyR4fSZ5PXskeSF9JnR5cGU9dmVjdG9yJnN0eWxlaWQ9MyZ2ZXJzaW9uPTI1NQ",
+      "xyz_url": "https://rt0.map.gtimg.com/tile?z={z}&x={x}&y={-y}&type=vector&styleid=3&version=255",
+      "serverpart": "0-3",
+      "projection": "GCJ-02 (火星墨卡托)",
+      "projection_code": 1,
+      "format": "png",
+      "tile_size": 256,
+      "min_zoom": 1,
+      "max_zoom": 18,
+      "is_satellite": false,
+      "is_overlay": true,
+      "requires_key": false,
+      "origin": "curated",
+      "notes": "腾讯透明中文路网与地名注记，国内直连可叠加卫星底图（GCJ-02）",
+      "health": {
+        "alive": true,
+        "latency_ms": 1214,
+        "http_status": 200,
+        "mime": "image/png",
+        "tile_bytes": 16814,
+        "verified_at": "2026-12-09T10:48:00Z"
+      }
+    },
+    {
+      "map_id": 292,
       "name": "Esri 全球地名与境界标注（透明叠加）",
       "group": "透明叠加",
       "category": "overlays-thematic",
       "region": "global",
+      "network_route": "china-direct",
       "scheme": "https",
       "host": "server.arcgisonline.com",
       "port": 443,
       "url_path": "/ArcGIS/rest/services/Reference/World_Boundaries_and_Places/MapServer/tile/{$z}/{$y}/{$x}",
       "ovital_url": "https://server.arcgisonline.com/ArcGIS/rest/services/Reference/World_Boundaries_and_Places/MapServer/tile/{$z}/{$y}/{$x}",
+      "ovobj_qr": "ovobj?t=37&id=292&na=RXNyaSDlhajnkIPlnLDlkI3kuI7looPnlYzmoIfms6jvvIjpgI-mmI7lj6DliqDvvIk&po=1&ml=19&pt=443&hn=c2VydmVyLmFyY2dpc29ubGluZS5jb20&ul=L0FyY0dJUy9yZXN0L3NlcnZpY2VzL1JlZmVyZW5jZS9Xb3JsZF9Cb3VuZGFyaWVzX2FuZF9QbGFjZXMvTWFwU2VydmVyL3RpbGUveyR6fS97JHl9L3skeH0",
       "xyz_url": "https://server.arcgisonline.com/ArcGIS/rest/services/Reference/World_Boundaries_and_Places/MapServer/tile/{z}/{y}/{x}",
       "serverpart": "",
       "projection": "WGS84 (WebMercator)",
@@ -1692,17 +1939,50 @@
       "is_overlay": true,
       "requires_key": false,
       "origin": "curated",
-      "notes": "透明地名与行政边界叠加层",
+      "notes": "透明地名与行政边界叠加层（国内直连稳定）",
       "health": {
         "alive": true,
-        "latency_ms": 1018,
+        "latency_ms": 1457,
         "http_status": 200,
         "mime": "image/png",
         "tile_bytes": 1849,
-        "verified_at": "2026-12-09T04:11:17Z"
-      },
-      "ovobj_qr": "ovobj?t=37&id=279&na=RXNyaSDlhajnkIPlnLDlkI3kuI7looPnlYzmoIfms6jvvIjpgI-mmI7lj6DliqDvvIk&po=1&ml=19&pt=443&hn=c2VydmVyLmFyY2dpc29ubGluZS5jb20&ul=L0FyY0dJUy9yZXN0L3NlcnZpY2VzL1JlZmVyZW5jZS9Xb3JsZF9Cb3VuZGFyaWVzX2FuZF9QbGFjZXMvTWFwU2VydmVyL3RpbGUveyR6fS97JHl9L3skeH0",
-      "network_route": "china-direct"
+        "verified_at": "2026-12-09T10:48:02Z"
+      }
+    },
+    {
+      "map_id": 293,
+      "name": "Esri 全球透明交通路网（透明叠加）",
+      "group": "透明叠加",
+      "category": "overlays-thematic",
+      "region": "global",
+      "network_route": "china-direct",
+      "scheme": "https",
+      "host": "server.arcgisonline.com",
+      "port": 443,
+      "url_path": "/ArcGIS/rest/services/Reference/World_Transportation/MapServer/tile/{$z}/{$y}/{$x}",
+      "ovital_url": "https://server.arcgisonline.com/ArcGIS/rest/services/Reference/World_Transportation/MapServer/tile/{$z}/{$y}/{$x}",
+      "ovobj_qr": "ovobj?t=37&id=293&na=RXNyaSDlhajnkIPpgI-mmI7kuqTpgJrot6-nvZHvvIjpgI-mmI7lj6DliqDvvIk&po=1&ml=19&pt=443&hn=c2VydmVyLmFyY2dpc29ubGluZS5jb20&ul=L0FyY0dJUy9yZXN0L3NlcnZpY2VzL1JlZmVyZW5jZS9Xb3JsZF9UcmFuc3BvcnRhdGlvbi9NYXBTZXJ2ZXIvdGlsZS97JHp9L3skeX0veyR4fQ",
+      "xyz_url": "https://server.arcgisonline.com/ArcGIS/rest/services/Reference/World_Transportation/MapServer/tile/{z}/{y}/{x}",
+      "serverpart": "",
+      "projection": "WGS84 (WebMercator)",
+      "projection_code": 0,
+      "format": "png",
+      "tile_size": 256,
+      "min_zoom": 1,
+      "max_zoom": 19,
+      "is_satellite": false,
+      "is_overlay": true,
+      "requires_key": false,
+      "origin": "curated",
+      "notes": "Esri 官方无偏移 WGS84 透明全球公路与交通路网叠加层，国内直连",
+      "health": {
+        "alive": true,
+        "latency_ms": 1644,
+        "http_status": 200,
+        "mime": "image/png",
+        "tile_bytes": 26968,
+        "verified_at": "2026-12-09T10:48:02Z"
+      }
     },
     {
       "map_id": 462,
@@ -1710,11 +1990,13 @@
       "group": "Arcgis系列",
       "category": "overlays-thematic",
       "region": "global",
+      "network_route": "china-direct",
       "scheme": "http",
       "host": "services.arcgisonline.com",
       "port": 80,
       "url_path": "/arcgis/rest/services/Specialty/World_Navigation_Charts/MapServer/tile/{$z}/{$y}/{$x}",
       "ovital_url": "http://services.arcgisonline.com/arcgis/rest/services/Specialty/World_Navigation_Charts/MapServer/tile/{$z}/{$y}/{$x}",
+      "ovobj_qr": "ovobj?t=37&id=462&na=QXJjZ2lzIFdvcmxkX05hdmlnYXRpb25fQ2hhcnRz&po=0&ml=12&hn=c2VydmljZXMuYXJjZ2lzb25saW5lLmNvbQ&ul=L2FyY2dpcy9yZXN0L3NlcnZpY2VzL1NwZWNpYWx0eS9Xb3JsZF9OYXZpZ2F0aW9uX0NoYXJ0cy9NYXBTZXJ2ZXIvdGlsZS97JHp9L3skeX0veyR4fQ",
       "xyz_url": "http://services.arcgisonline.com/arcgis/rest/services/Specialty/World_Navigation_Charts/MapServer/tile/{z}/{y}/{x}",
       "serverpart": "",
       "projection": "WGS84 (WebMercator)",
@@ -1730,14 +2012,12 @@
       "notes": "",
       "health": {
         "alive": true,
-        "latency_ms": 1931,
+        "latency_ms": 2674,
         "http_status": 200,
         "mime": "image/jpeg",
         "tile_bytes": 24534,
-        "verified_at": "2026-12-09T04:11:17Z"
-      },
-      "ovobj_qr": "ovobj?t=37&id=462&na=QXJjZ2lzIFdvcmxkX05hdmlnYXRpb25fQ2hhcnRz&po=0&ml=12&hn=c2VydmljZXMuYXJjZ2lzb25saW5lLmNvbQ&ul=L2FyY2dpcy9yZXN0L3NlcnZpY2VzL1NwZWNpYWx0eS9Xb3JsZF9OYXZpZ2F0aW9uX0NoYXJ0cy9NYXBTZXJ2ZXIvdGlsZS97JHp9L3skeX0veyR4fQ",
-      "network_route": "china-direct"
+        "verified_at": "2026-12-09T10:48:04Z"
+      }
     },
     {
       "map_id": 485,
@@ -1745,11 +2025,13 @@
       "group": "Arcgis系列",
       "category": "overlays-thematic",
       "region": "global",
+      "network_route": "china-direct",
       "scheme": "http",
       "host": "services.arcgisonline.com",
       "port": 80,
       "url_path": "/arcgis/rest/services/Reference/World_Boundaries_and_Places_Alternate/MapServer/tile/{$z}/{$y}/{$x}",
       "ovital_url": "http://services.arcgisonline.com/arcgis/rest/services/Reference/World_Boundaries_and_Places_Alternate/MapServer/tile/{$z}/{$y}/{$x}",
+      "ovobj_qr": "ovobj?t=37&id=485&na=QXJjZ2lzX1dvcmxkX0JvdW5kYXJpZXNfYW5kX1BsYWNlc19BbHRlcm5hdGXlpIfnlKg&po=0&ml=12&hn=c2VydmljZXMuYXJjZ2lzb25saW5lLmNvbQ&ul=L2FyY2dpcy9yZXN0L3NlcnZpY2VzL1JlZmVyZW5jZS9Xb3JsZF9Cb3VuZGFyaWVzX2FuZF9QbGFjZXNfQWx0ZXJuYXRlL01hcFNlcnZlci90aWxlL3sken0veyR5fS97JHh9",
       "xyz_url": "http://services.arcgisonline.com/arcgis/rest/services/Reference/World_Boundaries_and_Places_Alternate/MapServer/tile/{z}/{y}/{x}",
       "serverpart": "",
       "projection": "WGS84 (WebMercator)",
@@ -1765,14 +2047,12 @@
       "notes": "",
       "health": {
         "alive": true,
-        "latency_ms": 1787,
+        "latency_ms": 2493,
         "http_status": 200,
         "mime": "image/png",
         "tile_bytes": 2152,
-        "verified_at": "2026-12-09T04:11:18Z"
-      },
-      "ovobj_qr": "ovobj?t=37&id=485&na=QXJjZ2lzX1dvcmxkX0JvdW5kYXJpZXNfYW5kX1BsYWNlc19BbHRlcm5hdGXlpIfnlKg&po=0&ml=12&hn=c2VydmljZXMuYXJjZ2lzb25saW5lLmNvbQ&ul=L2FyY2dpcy9yZXN0L3NlcnZpY2VzL1JlZmVyZW5jZS9Xb3JsZF9Cb3VuZGFyaWVzX2FuZF9QbGFjZXNfQWx0ZXJuYXRlL01hcFNlcnZlci90aWxlL3sken0veyR5fS97JHh9",
-      "network_route": "china-direct"
+        "verified_at": "2026-12-09T10:48:04Z"
+      }
     },
     {
       "map_id": 480,
@@ -1780,11 +2060,13 @@
       "group": "Arcgis系列",
       "category": "overlays-thematic",
       "region": "global",
+      "network_route": "china-direct",
       "scheme": "http",
       "host": "services.arcgisonline.com",
       "port": 80,
       "url_path": "/arcgis/rest/services/Canvas/World_Dark_Gray_Reference/MapServer/tile/{$z}/{$y}/{$x}",
       "ovital_url": "http://services.arcgisonline.com/arcgis/rest/services/Canvas/World_Dark_Gray_Reference/MapServer/tile/{$z}/{$y}/{$x}",
+      "ovobj_qr": "ovobj?t=37&id=480&na=QXJjZ2lzX1dvcmxkX0RhcmtfR3JheV9SZWZlcmVuY2U&po=0&hn=c2VydmljZXMuYXJjZ2lzb25saW5lLmNvbQ&ul=L2FyY2dpcy9yZXN0L3NlcnZpY2VzL0NhbnZhcy9Xb3JsZF9EYXJrX0dyYXlfUmVmZXJlbmNlL01hcFNlcnZlci90aWxlL3sken0veyR5fS97JHh9",
       "xyz_url": "http://services.arcgisonline.com/arcgis/rest/services/Canvas/World_Dark_Gray_Reference/MapServer/tile/{z}/{y}/{x}",
       "serverpart": "",
       "projection": "WGS84 (WebMercator)",
@@ -1800,14 +2082,12 @@
       "notes": "",
       "health": {
         "alive": true,
-        "latency_ms": 2419,
+        "latency_ms": 2406,
         "http_status": 200,
         "mime": "image/png",
         "tile_bytes": 2308,
-        "verified_at": "2026-12-09T04:11:18Z"
-      },
-      "ovobj_qr": "ovobj?t=37&id=480&na=QXJjZ2lzX1dvcmxkX0RhcmtfR3JheV9SZWZlcmVuY2U&po=0&hn=c2VydmljZXMuYXJjZ2lzb25saW5lLmNvbQ&ul=L2FyY2dpcy9yZXN0L3NlcnZpY2VzL0NhbnZhcy9Xb3JsZF9EYXJrX0dyYXlfUmVmZXJlbmNlL01hcFNlcnZlci90aWxlL3sken0veyR5fS97JHh9",
-      "network_route": "china-direct"
+        "verified_at": "2026-12-09T10:48:04Z"
+      }
     },
     {
       "map_id": 478,
@@ -1815,11 +2095,13 @@
       "group": "Arcgis系列",
       "category": "overlays-thematic",
       "region": "global",
+      "network_route": "china-direct",
       "scheme": "http",
       "host": "services.arcgisonline.com",
       "port": 80,
       "url_path": "/arcgis/rest/services/Canvas/World_Light_Gray_Reference/MapServer/tile/{$z}/{$y}/{$x}",
       "ovital_url": "http://services.arcgisonline.com/arcgis/rest/services/Canvas/World_Light_Gray_Reference/MapServer/tile/{$z}/{$y}/{$x}",
+      "ovobj_qr": "ovobj?t=37&id=478&na=QXJjZ2lzX1dvcmxkX0xpZ2h0X0dyYXlfUmVmZXJlbmNl&po=0&hn=c2VydmljZXMuYXJjZ2lzb25saW5lLmNvbQ&ul=L2FyY2dpcy9yZXN0L3NlcnZpY2VzL0NhbnZhcy9Xb3JsZF9MaWdodF9HcmF5X1JlZmVyZW5jZS9NYXBTZXJ2ZXIvdGlsZS97JHp9L3skeX0veyR4fQ",
       "xyz_url": "http://services.arcgisonline.com/arcgis/rest/services/Canvas/World_Light_Gray_Reference/MapServer/tile/{z}/{y}/{x}",
       "serverpart": "",
       "projection": "WGS84 (WebMercator)",
@@ -1835,14 +2117,12 @@
       "notes": "",
       "health": {
         "alive": true,
-        "latency_ms": 1762,
+        "latency_ms": 2549,
         "http_status": 200,
         "mime": "image/png",
         "tile_bytes": 2269,
-        "verified_at": "2026-12-09T04:11:18Z"
-      },
-      "ovobj_qr": "ovobj?t=37&id=478&na=QXJjZ2lzX1dvcmxkX0xpZ2h0X0dyYXlfUmVmZXJlbmNl&po=0&hn=c2VydmljZXMuYXJjZ2lzb25saW5lLmNvbQ&ul=L2FyY2dpcy9yZXN0L3NlcnZpY2VzL0NhbnZhcy9Xb3JsZF9MaWdodF9HcmF5X1JlZmVyZW5jZS9NYXBTZXJ2ZXIvdGlsZS97JHp9L3skeX0veyR4fQ",
-      "network_route": "china-direct"
+        "verified_at": "2026-12-09T10:48:05Z"
+      }
     },
     {
       "map_id": 464,
@@ -1850,11 +2130,13 @@
       "group": "Arcgis系列",
       "category": "overlays-thematic",
       "region": "global",
+      "network_route": "china-direct",
       "scheme": "http",
       "host": "services.arcgisonline.com",
       "port": 80,
       "url_path": "/arcgis/rest/services/Ocean/World_Ocean_Reference/MapServer/tile/{$z}/{$y}/{$x}",
       "ovital_url": "http://services.arcgisonline.com/arcgis/rest/services/Ocean/World_Ocean_Reference/MapServer/tile/{$z}/{$y}/{$x}",
+      "ovobj_qr": "ovobj?t=37&id=464&na=QXJjZ2lzX1dvcmxkX09jZWFuX1JlZmVyZW5jZQ&po=0&ml=16&hn=c2VydmljZXMuYXJjZ2lzb25saW5lLmNvbQ&ul=L2FyY2dpcy9yZXN0L3NlcnZpY2VzL09jZWFuL1dvcmxkX09jZWFuX1JlZmVyZW5jZS9NYXBTZXJ2ZXIvdGlsZS97JHp9L3skeX0veyR4fQ",
       "xyz_url": "http://services.arcgisonline.com/arcgis/rest/services/Ocean/World_Ocean_Reference/MapServer/tile/{z}/{y}/{x}",
       "serverpart": "",
       "projection": "WGS84 (WebMercator)",
@@ -1870,14 +2152,12 @@
       "notes": "",
       "health": {
         "alive": true,
-        "latency_ms": 1794,
+        "latency_ms": 2450,
         "http_status": 200,
         "mime": "image/png",
         "tile_bytes": 2049,
-        "verified_at": "2026-12-09T04:11:18Z"
-      },
-      "ovobj_qr": "ovobj?t=37&id=464&na=QXJjZ2lzX1dvcmxkX09jZWFuX1JlZmVyZW5jZQ&po=0&ml=16&hn=c2VydmljZXMuYXJjZ2lzb25saW5lLmNvbQ&ul=L2FyY2dpcy9yZXN0L3NlcnZpY2VzL09jZWFuL1dvcmxkX09jZWFuX1JlZmVyZW5jZS9NYXBTZXJ2ZXIvdGlsZS97JHp9L3skeX0veyR4fQ",
-      "network_route": "china-direct"
+        "verified_at": "2026-12-09T10:48:05Z"
+      }
     },
     {
       "map_id": 487,
@@ -1885,11 +2165,13 @@
       "group": "Arcgis系列",
       "category": "overlays-thematic",
       "region": "global",
+      "network_route": "china-direct",
       "scheme": "http",
       "host": "services.arcgisonline.com",
       "port": 80,
       "url_path": "/arcgis/rest/services/Reference/World_Reference_Overlay/MapServer/tile/{$z}/{$y}/{$x}",
       "ovital_url": "http://services.arcgisonline.com/arcgis/rest/services/Reference/World_Reference_Overlay/MapServer/tile/{$z}/{$y}/{$x}",
+      "ovobj_qr": "ovobj?t=37&id=487&na=QXJjZ2lzX1dvcmxkX1JlZmVyZW5jZV9PdmVybGF5&po=0&ml=13&hn=c2VydmljZXMuYXJjZ2lzb25saW5lLmNvbQ&ul=L2FyY2dpcy9yZXN0L3NlcnZpY2VzL1JlZmVyZW5jZS9Xb3JsZF9SZWZlcmVuY2VfT3ZlcmxheS9NYXBTZXJ2ZXIvdGlsZS97JHp9L3skeX0veyR4fQ",
       "xyz_url": "http://services.arcgisonline.com/arcgis/rest/services/Reference/World_Reference_Overlay/MapServer/tile/{z}/{y}/{x}",
       "serverpart": "",
       "projection": "WGS84 (WebMercator)",
@@ -1905,61 +2187,26 @@
       "notes": "",
       "health": {
         "alive": true,
-        "latency_ms": 1823,
+        "latency_ms": 2949,
         "http_status": 200,
         "mime": "image/png",
         "tile_bytes": 875,
-        "verified_at": "2026-12-09T04:11:18Z"
-      },
-      "ovobj_qr": "ovobj?t=37&id=487&na=QXJjZ2lzX1dvcmxkX1JlZmVyZW5jZV9PdmVybGF5&po=0&ml=13&hn=c2VydmljZXMuYXJjZ2lzb25saW5lLmNvbQ&ul=L2FyY2dpcy9yZXN0L3NlcnZpY2VzL1JlZmVyZW5jZS9Xb3JsZF9SZWZlcmVuY2VfT3ZlcmxheS9NYXBTZXJ2ZXIvdGlsZS97JHp9L3skeX0veyR4fQ",
-      "network_route": "china-direct"
+        "verified_at": "2026-12-09T10:48:05Z"
+      }
     },
     {
-      "map_id": 488,
-      "name": "Arcgis_World_Transportation",
-      "group": "Arcgis系列",
-      "category": "overlays-thematic",
-      "region": "global",
-      "scheme": "http",
-      "host": "services.arcgisonline.com",
-      "port": 80,
-      "url_path": "/arcgis/rest/services/Reference/World_Transportation/MapServer/tile/{$z}/{$y}/{$x}",
-      "ovital_url": "http://services.arcgisonline.com/arcgis/rest/services/Reference/World_Transportation/MapServer/tile/{$z}/{$y}/{$x}",
-      "xyz_url": "http://services.arcgisonline.com/arcgis/rest/services/Reference/World_Transportation/MapServer/tile/{z}/{y}/{x}",
-      "serverpart": "",
-      "projection": "WGS84 (WebMercator)",
-      "projection_code": 0,
-      "format": "png",
-      "tile_size": 256,
-      "min_zoom": 1,
-      "max_zoom": 23,
-      "is_satellite": false,
-      "is_overlay": true,
-      "requires_key": false,
-      "origin": "github:soneverdance/ovital/ARCGIS系列32种.ovmap",
-      "notes": "",
-      "health": {
-        "alive": true,
-        "latency_ms": 2022,
-        "http_status": 200,
-        "mime": "image/png",
-        "tile_bytes": 26968,
-        "verified_at": "2026-12-09T04:11:18Z"
-      },
-      "ovobj_qr": "ovobj?t=37&id=488&na=QXJjZ2lzX1dvcmxkX1RyYW5zcG9ydGF0aW9u&po=0&ml=23&hn=c2VydmljZXMuYXJjZ2lzb25saW5lLmNvbQ&ul=L2FyY2dpcy9yZXN0L3NlcnZpY2VzL1JlZmVyZW5jZS9Xb3JsZF9UcmFuc3BvcnRhdGlvbi9NYXBTZXJ2ZXIvdGlsZS97JHp9L3skeX0veyR4fQ",
-      "network_route": "china-direct"
-    },
-    {
-      "map_id": 283,
+      "map_id": 297,
       "name": "Esri.ArcticOceanReference",
       "group": "Esri",
       "category": "overlays-thematic",
       "region": "global",
+      "network_route": "china-direct",
       "scheme": "http",
       "host": "server.arcgisonline.com",
       "port": 80,
       "url_path": "/ArcGIS/rest/services/Polar/Arctic_Ocean_Reference/MapServer/tile/{$z}/{$y}/{$x}",
       "ovital_url": "http://server.arcgisonline.com/ArcGIS/rest/services/Polar/Arctic_Ocean_Reference/MapServer/tile/{$z}/{$y}/{$x}",
+      "ovobj_qr": "ovobj?t=37&id=297&na=RXNyaS5BcmN0aWNPY2VhblJlZmVyZW5jZQ&po=0&ml=24&hn=c2VydmVyLmFyY2dpc29ubGluZS5jb20&ul=L0FyY0dJUy9yZXN0L3NlcnZpY2VzL1BvbGFyL0FyY3RpY19PY2Vhbl9SZWZlcmVuY2UvTWFwU2VydmVyL3RpbGUveyR6fS97JHl9L3skeH0",
       "xyz_url": "http://server.arcgisonline.com/ArcGIS/rest/services/Polar/Arctic_Ocean_Reference/MapServer/tile/{z}/{y}/{x}",
       "serverpart": "",
       "projection": "WGS84 (WebMercator)",
@@ -1975,26 +2222,26 @@
       "notes": "",
       "health": {
         "alive": true,
-        "latency_ms": 2396,
+        "latency_ms": 2347,
         "http_status": 200,
         "mime": "image/png",
         "tile_bytes": 875,
-        "verified_at": "2026-12-09T04:11:18Z"
-      },
-      "ovobj_qr": "ovobj?t=37&id=283&na=RXNyaS5BcmN0aWNPY2VhblJlZmVyZW5jZQ&po=0&ml=24&hn=c2VydmVyLmFyY2dpc29ubGluZS5jb20&ul=L0FyY0dJUy9yZXN0L3NlcnZpY2VzL1BvbGFyL0FyY3RpY19PY2Vhbl9SZWZlcmVuY2UvTWFwU2VydmVyL3RpbGUveyR6fS97JHl9L3skeH0",
-      "network_route": "china-direct"
+        "verified_at": "2026-12-09T10:48:05Z"
+      }
     },
     {
-      "map_id": 290,
+      "map_id": 304,
       "name": "智图世界水系无注记专题图",
       "group": "智图系列",
       "category": "overlays-thematic",
       "region": "global",
+      "network_route": "china-direct",
       "scheme": "http",
       "host": "thematic.geoq.cn",
       "port": 80,
       "url_path": "/arcgis/rest/services/ThematicMaps/hydrogrphic_net_symbolonly/MapServer/tile/{$z}/{$y}/{$x}",
       "ovital_url": "http://thematic.geoq.cn/arcgis/rest/services/ThematicMaps/hydrogrphic_net_symbolonly/MapServer/tile/{$z}/{$y}/{$x}",
+      "ovobj_qr": "ovobj?t=37&id=304&na=5pm65Zu_5LiW55WM5rC057O75peg5rOo6K6w5LiT6aKY5Zu_&po=0&pn=1&ml=10&mt=1&hn=dGhlbWF0aWMuZ2VvcS5jbg&ul=L2FyY2dpcy9yZXN0L3NlcnZpY2VzL1RoZW1hdGljTWFwcy9oeWRyb2dycGhpY19uZXRfc3ltYm9sb25seS9NYXBTZXJ2ZXIvdGlsZS97JHp9L3skeX0veyR4fQ",
       "xyz_url": "http://thematic.geoq.cn/arcgis/rest/services/ThematicMaps/hydrogrphic_net_symbolonly/MapServer/tile/{z}/{y}/{x}",
       "serverpart": "",
       "projection": "GCJ-02 (火星墨卡托)",
@@ -2010,26 +2257,26 @@
       "notes": "",
       "health": {
         "alive": true,
-        "latency_ms": 5446,
+        "latency_ms": 5371,
         "http_status": 200,
         "mime": "image/png",
         "tile_bytes": 5639,
-        "verified_at": "2026-12-09T04:11:21Z"
-      },
-      "ovobj_qr": "ovobj?t=37&id=290&na=5pm65Zu_5LiW55WM5rC057O75peg5rOo6K6w5LiT6aKY5Zu_&po=0&pn=1&ml=10&mt=1&hn=dGhlbWF0aWMuZ2VvcS5jbg&ul=L2FyY2dpcy9yZXN0L3NlcnZpY2VzL1RoZW1hdGljTWFwcy9oeWRyb2dycGhpY19uZXRfc3ltYm9sb25seS9NYXBTZXJ2ZXIvdGlsZS97JHp9L3skeX0veyR4fQ",
-      "network_route": "china-direct"
+        "verified_at": "2026-12-09T10:48:09Z"
+      }
     },
     {
-      "map_id": 291,
+      "map_id": 305,
       "name": "智图世界水系标注专题图",
       "group": "智图系列",
       "category": "overlays-thematic",
       "region": "global",
+      "network_route": "china-direct",
       "scheme": "http",
       "host": "thematic.geoq.cn",
       "port": 80,
       "url_path": "/arcgis/rest/services/ThematicMaps/hydrogrphic_net_labelonly/MapServer/tile/{$z}/{$y}/{$x}",
       "ovital_url": "http://thematic.geoq.cn/arcgis/rest/services/ThematicMaps/hydrogrphic_net_labelonly/MapServer/tile/{$z}/{$y}/{$x}",
+      "ovobj_qr": "ovobj?t=37&id=305&na=5pm65Zu_5LiW55WM5rC057O75qCH5rOo5LiT6aKY5Zu_&po=0&pn=1&ml=10&hn=dGhlbWF0aWMuZ2VvcS5jbg&ul=L2FyY2dpcy9yZXN0L3NlcnZpY2VzL1RoZW1hdGljTWFwcy9oeWRyb2dycGhpY19uZXRfbGFiZWxvbmx5L01hcFNlcnZlci90aWxlL3sken0veyR5fS97JHh9",
       "xyz_url": "http://thematic.geoq.cn/arcgis/rest/services/ThematicMaps/hydrogrphic_net_labelonly/MapServer/tile/{z}/{y}/{x}",
       "serverpart": "",
       "projection": "GCJ-02 (火星墨卡托)",
@@ -2045,26 +2292,26 @@
       "notes": "",
       "health": {
         "alive": true,
-        "latency_ms": 5053,
+        "latency_ms": 5126,
         "http_status": 200,
         "mime": "image/png",
         "tile_bytes": 2697,
-        "verified_at": "2026-12-09T04:11:21Z"
-      },
-      "ovobj_qr": "ovobj?t=37&id=291&na=5pm65Zu_5LiW55WM5rC057O75qCH5rOo5LiT6aKY5Zu_&po=0&pn=1&ml=10&hn=dGhlbWF0aWMuZ2VvcS5jbg&ul=L2FyY2dpcy9yZXN0L3NlcnZpY2VzL1RoZW1hdGljTWFwcy9oeWRyb2dycGhpY19uZXRfbGFiZWxvbmx5L01hcFNlcnZlci90aWxlL3sken0veyR5fS97JHh9",
-      "network_route": "china-direct"
+        "verified_at": "2026-12-09T10:48:09Z"
+      }
     },
     {
-      "map_id": 292,
+      "map_id": 306,
       "name": "智图植被专题图",
       "group": "智图系列",
       "category": "overlays-thematic",
       "region": "global",
+      "network_route": "china-direct",
       "scheme": "http",
       "host": "thematic.geoq.cn",
       "port": 80,
       "url_path": "/arcgis/rest/services/ThematicMaps/vegetation/MapServer/tile/{$z}/{$y}/{$x}",
       "ovital_url": "http://thematic.geoq.cn/arcgis/rest/services/ThematicMaps/vegetation/MapServer/tile/{$z}/{$y}/{$x}",
+      "ovobj_qr": "ovobj?t=37&id=306&na=5pm65Zu_5qSN6KKr5LiT6aKY5Zu_&po=0&pn=1&ml=10&hn=dGhlbWF0aWMuZ2VvcS5jbg&ul=L2FyY2dpcy9yZXN0L3NlcnZpY2VzL1RoZW1hdGljTWFwcy92ZWdldGF0aW9uL01hcFNlcnZlci90aWxlL3sken0veyR5fS97JHh9",
       "xyz_url": "http://thematic.geoq.cn/arcgis/rest/services/ThematicMaps/vegetation/MapServer/tile/{z}/{y}/{x}",
       "serverpart": "",
       "projection": "GCJ-02 (火星墨卡托)",
@@ -2080,26 +2327,26 @@
       "notes": "",
       "health": {
         "alive": true,
-        "latency_ms": 246,
+        "latency_ms": 233,
         "http_status": 200,
         "mime": "image/png",
         "tile_bytes": 2713,
-        "verified_at": "2026-12-09T04:11:21Z"
-      },
-      "ovobj_qr": "ovobj?t=37&id=292&na=5pm65Zu_5qSN6KKr5LiT6aKY5Zu_&po=0&pn=1&ml=10&hn=dGhlbWF0aWMuZ2VvcS5jbg&ul=L2FyY2dpcy9yZXN0L3NlcnZpY2VzL1RoZW1hdGljTWFwcy92ZWdldGF0aW9uL01hcFNlcnZlci90aWxlL3sken0veyR5fS97JHh9",
-      "network_route": "china-direct"
+        "verified_at": "2026-12-09T10:48:10Z"
+      }
     },
     {
-      "map_id": 293,
+      "map_id": 307,
       "name": "智图海洋专题图",
       "group": "智图系列",
       "category": "overlays-thematic",
       "region": "global",
+      "network_route": "china-direct",
       "scheme": "http",
       "host": "thematic.geoq.cn",
       "port": 80,
       "url_path": "/arcgis/rest/services/ThematicMaps/ocean/MapServer/tile/{$z}/{$y}/{$x}",
       "ovital_url": "http://thematic.geoq.cn/arcgis/rest/services/ThematicMaps/ocean/MapServer/tile/{$z}/{$y}/{$x}",
+      "ovobj_qr": "ovobj?t=37&id=307&na=5pm65Zu_5rW35rSL5LiT6aKY5Zu_&po=0&pn=1&ml=10&hn=dGhlbWF0aWMuZ2VvcS5jbg&ul=L2FyY2dpcy9yZXN0L3NlcnZpY2VzL1RoZW1hdGljTWFwcy9vY2Vhbi9NYXBTZXJ2ZXIvdGlsZS97JHp9L3skeX0veyR4fQ",
       "xyz_url": "http://thematic.geoq.cn/arcgis/rest/services/ThematicMaps/ocean/MapServer/tile/{z}/{y}/{x}",
       "serverpart": "",
       "projection": "GCJ-02 (火星墨卡托)",
@@ -2115,26 +2362,26 @@
       "notes": "",
       "health": {
         "alive": true,
-        "latency_ms": 245,
+        "latency_ms": 225,
         "http_status": 200,
         "mime": "image/png",
         "tile_bytes": 177,
-        "verified_at": "2026-12-09T04:11:22Z"
-      },
-      "ovobj_qr": "ovobj?t=37&id=293&na=5pm65Zu_5rW35rSL5LiT6aKY5Zu_&po=0&pn=1&ml=10&hn=dGhlbWF0aWMuZ2VvcS5jbg&ul=L2FyY2dpcy9yZXN0L3NlcnZpY2VzL1RoZW1hdGljTWFwcy9vY2Vhbi9NYXBTZXJ2ZXIvdGlsZS97JHp9L3skeX0veyR4fQ",
-      "network_route": "china-direct"
+        "verified_at": "2026-12-09T10:48:10Z"
+      }
     },
     {
-      "map_id": 294,
+      "map_id": 308,
       "name": "智图行政区域",
       "group": "智图系列",
       "category": "overlays-thematic",
       "region": "global",
+      "network_route": "china-direct",
       "scheme": "http",
       "host": "thematic.geoq.cn",
       "port": 80,
       "url_path": "/arcgis/rest/services/ThematicMaps/administrative_division_boundaryandlabel/MapServer/tile/{$z}/{$y}/{$x}",
       "ovital_url": "http://thematic.geoq.cn/arcgis/rest/services/ThematicMaps/administrative_division_boundaryandlabel/MapServer/tile/{$z}/{$y}/{$x}",
+      "ovobj_qr": "ovobj?t=37&id=308&na=5pm65Zu_6KGM5pS-5Yy65Z_f&po=0&pn=1&ml=10&hn=dGhlbWF0aWMuZ2VvcS5jbg&ul=L2FyY2dpcy9yZXN0L3NlcnZpY2VzL1RoZW1hdGljTWFwcy9hZG1pbmlzdHJhdGl2ZV9kaXZpc2lvbl9ib3VuZGFyeWFuZGxhYmVsL01hcFNlcnZlci90aWxlL3sken0veyR5fS97JHh9",
       "xyz_url": "http://thematic.geoq.cn/arcgis/rest/services/ThematicMaps/administrative_division_boundaryandlabel/MapServer/tile/{z}/{y}/{x}",
       "serverpart": "",
       "projection": "GCJ-02 (火星墨卡托)",
@@ -2150,26 +2397,26 @@
       "notes": "",
       "health": {
         "alive": true,
-        "latency_ms": 252,
+        "latency_ms": 375,
         "http_status": 200,
         "mime": "image/png",
         "tile_bytes": 10122,
-        "verified_at": "2026-12-09T04:11:23Z"
-      },
-      "ovobj_qr": "ovobj?t=37&id=294&na=5pm65Zu_6KGM5pS-5Yy65Z_f&po=0&pn=1&ml=10&hn=dGhlbWF0aWMuZ2VvcS5jbg&ul=L2FyY2dpcy9yZXN0L3NlcnZpY2VzL1RoZW1hdGljTWFwcy9hZG1pbmlzdHJhdGl2ZV9kaXZpc2lvbl9ib3VuZGFyeWFuZGxhYmVsL01hcFNlcnZlci90aWxlL3sken0veyR5fS97JHh9",
-      "network_route": "china-direct"
+        "verified_at": "2026-12-09T10:48:11Z"
+      }
     },
     {
-      "map_id": 295,
+      "map_id": 309,
       "name": "腾讯路网小字体",
       "group": "腾讯系列",
       "category": "overlays-thematic",
       "region": "global",
+      "network_route": "china-direct",
       "scheme": "http",
       "host": "rt{$serverpart}.map.gtimg.com",
       "port": 80,
       "url_path": "/tile?z={$z}&x={$x}&y={$y}&styleid=2&version=110",
       "ovital_url": "http://rt{$serverpart}.map.gtimg.com/tile?z={$z}&x={$x}&y={$y}&styleid=2&version=110",
+      "ovobj_qr": "ovobj?t=37&id=309&na=6IW_6K6v6Lev572R5bCP5a2X5L2T&po=0&pn=1&he=3&hn=cnR7JHNlcnZlcnBhcnR9Lm1hcC5ndGltZy5jb20&ul=L3RpbGU-ej17JHp9Jng9eyR4fSZ5PXskeX0mc3R5bGVpZD0yJnZlcnNpb249MTEw",
       "xyz_url": "http://rt0.map.gtimg.com/tile?z={z}&x={x}&y={y}&styleid=2&version=110",
       "serverpart": "0-3",
       "projection": "GCJ-02 (火星墨卡托)",
@@ -2185,26 +2432,26 @@
       "notes": "",
       "health": {
         "alive": true,
-        "latency_ms": 3565,
+        "latency_ms": 5571,
         "http_status": 200,
         "mime": "image/png",
         "tile_bytes": 169,
-        "verified_at": "2026-12-09T04:11:24Z"
-      },
-      "ovobj_qr": "ovobj?t=37&id=295&na=6IW_6K6v6Lev572R5bCP5a2X5L2T&po=0&pn=1&he=3&hn=cnR7JHNlcnZlcnBhcnR9Lm1hcC5ndGltZy5jb20&ul=L3RpbGU-ej17JHp9Jng9eyR4fSZ5PXskeX0mc3R5bGVpZD0yJnZlcnNpb249MTEw",
-      "network_route": "china-direct"
+        "verified_at": "2026-12-09T10:48:11Z"
+      }
     },
     {
-      "map_id": 298,
+      "map_id": 312,
       "name": "香港地政总署矢量底图（LandsD）",
       "group": "港澳台与亚太",
       "category": "asia-pacific-official",
       "region": "asia-pacific",
+      "network_route": "china-direct",
       "scheme": "https",
       "host": "mapapi.geodata.gov.hk",
       "port": 443,
       "url_path": "/gs/api/v1.0.0/xyz/basemap/wgs84/{$z}/{$x}/{$y}.png",
       "ovital_url": "https://mapapi.geodata.gov.hk/gs/api/v1.0.0/xyz/basemap/wgs84/{$z}/{$x}/{$y}.png",
+      "ovobj_qr": "ovobj?t=37&id=312&na=6aaZ5riv5Zyw5pS-5oC7572y55_i6YeP5bqV5Zu_77yITGFuZHNE77yJ&po=1&ml=20&mt=1&pt=443&hn=bWFwYXBpLmdlb2RhdGEuZ292Lmhr&ul=L2dzL2FwaS92MS4wLjAveHl6L2Jhc2VtYXAvd2dzODQveyR6fS97JHh9L3skeX0ucG5n",
       "xyz_url": "https://mapapi.geodata.gov.hk/gs/api/v1.0.0/xyz/basemap/wgs84/{z}/{x}/{y}.png",
       "serverpart": "",
       "projection": "WGS84 (WebMercator)",
@@ -2220,26 +2467,26 @@
       "notes": "香港特别行政区地政总署官方底图",
       "health": {
         "alive": true,
-        "latency_ms": 1680,
+        "latency_ms": 2181,
         "http_status": 200,
         "mime": "image/png",
         "tile_bytes": 46563,
-        "verified_at": "2026-12-09T04:11:24Z"
-      },
-      "ovobj_qr": "ovobj?t=37&id=298&na=6aaZ5riv5Zyw5pS-5oC7572y55_i6YeP5bqV5Zu_77yITGFuZHNE77yJ&po=1&ml=20&mt=1&pt=443&hn=bWFwYXBpLmdlb2RhdGEuZ292Lmhr&ul=L2dzL2FwaS92MS4wLjAveHl6L2Jhc2VtYXAvd2dzODQveyR6fS97JHh9L3skeX0ucG5n",
-      "network_route": "china-direct"
+        "verified_at": "2026-12-09T10:48:14Z"
+      }
     },
     {
-      "map_id": 299,
+      "map_id": 313,
       "name": "香港地政总署航拍影像（LandsD）",
       "group": "港澳台与亚太",
       "category": "asia-pacific-official",
       "region": "asia-pacific",
+      "network_route": "china-direct",
       "scheme": "https",
       "host": "mapapi.geodata.gov.hk",
       "port": 443,
       "url_path": "/gs/api/v1.0.0/xyz/imagery/wgs84/{$z}/{$x}/{$y}.png",
       "ovital_url": "https://mapapi.geodata.gov.hk/gs/api/v1.0.0/xyz/imagery/wgs84/{$z}/{$x}/{$y}.png",
+      "ovobj_qr": "ovobj?t=37&id=313&na=6aaZ5riv5Zyw5pS-5oC7572y6Iiq5ouN5b2x5YOP77yITGFuZHNE77yJ&po=1&ml=19&mt=1&pt=443&hn=bWFwYXBpLmdlb2RhdGEuZ292Lmhr&ul=L2dzL2FwaS92MS4wLjAveHl6L2ltYWdlcnkvd2dzODQveyR6fS97JHh9L3skeX0ucG5n",
       "xyz_url": "https://mapapi.geodata.gov.hk/gs/api/v1.0.0/xyz/imagery/wgs84/{z}/{x}/{y}.png",
       "serverpart": "",
       "projection": "WGS84 (WebMercator)",
@@ -2255,26 +2502,26 @@
       "notes": "香港地政总署超清航拍影像",
       "health": {
         "alive": true,
-        "latency_ms": 1992,
+        "latency_ms": 2710,
         "http_status": 200,
         "mime": "image/png",
         "tile_bytes": 180577,
-        "verified_at": "2026-12-09T04:11:25Z"
-      },
-      "ovobj_qr": "ovobj?t=37&id=299&na=6aaZ5riv5Zyw5pS-5oC7572y6Iiq5ouN5b2x5YOP77yITGFuZHNE77yJ&po=1&ml=19&mt=1&pt=443&hn=bWFwYXBpLmdlb2RhdGEuZ292Lmhr&ul=L2dzL2FwaS92MS4wLjAveHl6L2ltYWdlcnkvd2dzODQveyR6fS97JHh9L3skeX0ucG5n",
-      "network_route": "china-direct"
+        "verified_at": "2026-12-09T10:48:14Z"
+      }
     },
     {
-      "map_id": 300,
+      "map_id": 314,
       "name": "香港地政总署中文标注（透明叠加）",
       "group": "港澳台与亚太",
       "category": "asia-pacific-official",
       "region": "asia-pacific",
+      "network_route": "china-direct",
       "scheme": "https",
       "host": "mapapi.geodata.gov.hk",
       "port": 443,
       "url_path": "/gs/api/v1.0.0/xyz/label/hk/tc/wgs84/{$z}/{$x}/{$y}.png",
       "ovital_url": "https://mapapi.geodata.gov.hk/gs/api/v1.0.0/xyz/label/hk/tc/wgs84/{$z}/{$x}/{$y}.png",
+      "ovobj_qr": "ovobj?t=37&id=314&na=6aaZ5riv5Zyw5pS-5oC7572y5Lit5paH5qCH5rOo77yI6YCP5piO5Y_g5Yqg77yJ&po=1&ml=20&pt=443&hn=bWFwYXBpLmdlb2RhdGEuZ292Lmhr&ul=L2dzL2FwaS92MS4wLjAveHl6L2xhYmVsL2hrL3RjL3dnczg0L3sken0veyR4fS97JHl9LnBuZw",
       "xyz_url": "https://mapapi.geodata.gov.hk/gs/api/v1.0.0/xyz/label/hk/tc/wgs84/{z}/{x}/{y}.png",
       "serverpart": "",
       "projection": "WGS84 (WebMercator)",
@@ -2290,14 +2537,12 @@
       "notes": "香港地政总署繁体中文地名叠加层",
       "health": {
         "alive": true,
-        "latency_ms": 1176,
+        "latency_ms": 1608,
         "http_status": 200,
         "mime": "image/png",
         "tile_bytes": 3352,
-        "verified_at": "2026-12-09T04:11:26Z"
-      },
-      "ovobj_qr": "ovobj?t=37&id=300&na=6aaZ5riv5Zyw5pS-5oC7572y5Lit5paH5qCH5rOo77yI6YCP5piO5Y_g5Yqg77yJ&po=1&ml=20&pt=443&hn=bWFwYXBpLmdlb2RhdGEuZ292Lmhr&ul=L2dzL2FwaS92MS4wLjAveHl6L2xhYmVsL2hrL3RjL3dnczg0L3sken0veyR4fS97JHl9LnBuZw",
-      "network_route": "china-direct"
+        "verified_at": "2026-12-09T10:48:14Z"
+      }
     },
     {
       "map_id": 421,
@@ -2305,11 +2550,13 @@
       "group": "天地图系列",
       "category": "tianditu-provincial",
       "region": "global",
+      "network_route": "china-direct",
       "scheme": "http",
       "host": "t{$serverpart}.tianditu.gov.cn",
       "port": 80,
       "url_path": "/shuishen_w/wmts?tk=915de993ea6873664830bf5d8217723c&SERVICE=WMTS&REQUEST=GetTile&VERSION=1.0.0&LAYER=shuishen&STYLE=default&TILEMATRIXSET=w&FORMAT=tiles&transparent=true&TILEMATRIX={$z}&TILEROW={$y}&TILECOL={$x}",
       "ovital_url": "http://t{$serverpart}.tianditu.gov.cn/shuishen_w/wmts?tk=915de993ea6873664830bf5d8217723c&SERVICE=WMTS&REQUEST=GetTile&VERSION=1.0.0&LAYER=shuishen&STYLE=default&TILEMATRIXSET=w&FORMAT=tiles&transparent=true&TILEMATRIX={$z}&TILEROW={$y}&TILECOL={$x}",
+      "ovobj_qr": "ovobj?t=37&id=421&na=5aSp5Zyw5Zu_5Lit5Zu96L_R5rW35rW35rSL562J5rex6Z2i&po=0&he=6&hn=dHskc2VydmVycGFydH0udGlhbmRpdHUuZ292LmNu&ul=L3NodWlzaGVuX3cvd210cz90az05MTVkZTk5M2VhNjg3MzY2NDgzMGJmNWQ4MjE3NzIzYyZTRVJWSUNFPVdNVFMmUkVRVUVTVD1HZXRUaWxlJlZFUlNJT049MS4wLjAmTEFZRVI9c2h1aXNoZW4mU1RZTEU9ZGVmYXVsdCZUSUxFTUFUUklYU0VUPXcmRk9STUFUPXRpbGVzJnRyYW5zcGFyZW50PXRydWUmVElMRU1BVFJJWD17JHp9JlRJTEVST1c9eyR5fSZUSUxFQ09MPXskeH0",
       "xyz_url": "http://t0.tianditu.gov.cn/shuishen_w/wmts?tk=915de993ea6873664830bf5d8217723c&SERVICE=WMTS&REQUEST=GetTile&VERSION=1.0.0&LAYER=shuishen&STYLE=default&TILEMATRIXSET=w&FORMAT=tiles&transparent=true&TILEMATRIX={z}&TILEROW={y}&TILECOL={x}",
       "serverpart": "0-6",
       "projection": "WGS84 (WebMercator)",
@@ -2325,14 +2572,12 @@
       "notes": "",
       "health": {
         "alive": true,
-        "latency_ms": 3720,
+        "latency_ms": 1383,
         "http_status": 200,
         "mime": "image/png",
         "tile_bytes": 190,
-        "verified_at": "2026-12-09T04:11:50Z"
-      },
-      "ovobj_qr": "ovobj?t=37&id=421&na=5aSp5Zyw5Zu_5Lit5Zu96L_R5rW35rW35rSL562J5rex6Z2i&po=0&he=6&hn=dHskc2VydmVycGFydH0udGlhbmRpdHUuZ292LmNu&ul=L3NodWlzaGVuX3cvd210cz90az05MTVkZTk5M2VhNjg3MzY2NDgzMGJmNWQ4MjE3NzIzYyZTRVJWSUNFPVdNVFMmUkVRVUVTVD1HZXRUaWxlJlZFUlNJT049MS4wLjAmTEFZRVI9c2h1aXNoZW4mU1RZTEU9ZGVmYXVsdCZUSUxFTUFUUklYU0VUPXcmRk9STUFUPXRpbGVzJnRyYW5zcGFyZW50PXRydWUmVElMRU1BVFJJWD17JHp9JlRJTEVST1c9eyR5fSZUSUxFQ09MPXskeH0",
-      "network_route": "china-direct"
+        "verified_at": "2026-12-09T10:48:25Z"
+      }
     },
     {
       "map_id": 410,
@@ -2340,11 +2585,13 @@
       "group": "天地图系列",
       "category": "tianditu-provincial",
       "region": "global",
+      "network_route": "china-direct",
       "scheme": "http",
       "host": "t{$serverpart}.tianditu.gov.cn",
       "port": 80,
       "url_path": "/DataServer?T=ter_w&tk=bd4db1e806f3089bf333fd83c2e40685&x={$x}&y={$y}&l={$z}",
       "ovital_url": "http://t{$serverpart}.tianditu.gov.cn/DataServer?T=ter_w&tk=bd4db1e806f3089bf333fd83c2e40685&x={$x}&y={$y}&l={$z}",
+      "ovobj_qr": "ovobj?t=37&id=410&na=5aSp5Zyw5Zu_5Zyw5b2i5bqV5Zu_55CD6Z2i5aKo5Y2h5omY5oqV5b2x&po=0&mt=1&mf=3&he=6&hn=dHskc2VydmVycGFydH0udGlhbmRpdHUuZ292LmNu&ul=L0RhdGFTZXJ2ZXI-VD10ZXJfdyZ0az1iZDRkYjFlODA2ZjMwODliZjMzM2ZkODNjMmU0MDY4NSZ4PXskeH0meT17JHl9Jmw9eyR6fQ",
       "xyz_url": "http://t0.tianditu.gov.cn/DataServer?T=ter_w&tk=bd4db1e806f3089bf333fd83c2e40685&x={x}&y={y}&l={z}",
       "serverpart": "0-6",
       "projection": "WGS84 (WebMercator)",
@@ -2360,14 +2607,12 @@
       "notes": "",
       "health": {
         "alive": true,
-        "latency_ms": 2057,
+        "latency_ms": 240,
         "http_status": 200,
         "mime": "image/jpeg",
         "tile_bytes": 5079,
-        "verified_at": "2026-12-09T04:11:52Z"
-      },
-      "ovobj_qr": "ovobj?t=37&id=410&na=5aSp5Zyw5Zu_5Zyw5b2i5bqV5Zu_55CD6Z2i5aKo5Y2h5omY5oqV5b2x&po=0&mt=1&mf=3&he=6&hn=dHskc2VydmVycGFydH0udGlhbmRpdHUuZ292LmNu&ul=L0RhdGFTZXJ2ZXI-VD10ZXJfdyZ0az1iZDRkYjFlODA2ZjMwODliZjMzM2ZkODNjMmU0MDY4NSZ4PXskeH0meT17JHl9Jmw9eyR6fQ",
-      "network_route": "china-direct"
+        "verified_at": "2026-12-09T10:48:27Z"
+      }
     },
     {
       "map_id": 413,
@@ -2375,11 +2620,13 @@
       "group": "天地图系列",
       "category": "tianditu-provincial",
       "region": "global",
+      "network_route": "china-direct",
       "scheme": "http",
       "host": "t{$serverpart}.tianditu.gov.cn",
       "port": 80,
       "url_path": "/DataServer?T=ibo_c&tk=dd32148a58cdbe73ea4dec079b2cc10a&x={$x}&y={$y}&l={$z}",
       "ovital_url": "http://t{$serverpart}.tianditu.gov.cn/DataServer?T=ibo_c&tk=dd32148a58cdbe73ea4dec079b2cc10a&x={$x}&y={$y}&l={$z}",
+      "ovobj_qr": "ovobj?t=37&id=413&na=5aSp5Zyw5Zu_5aKD55WM77yI55yB57qn5Lul5LiK77yJ57uP57qs5bqm5oqV5b2x&po=0&pn=2&ml=10&he=6&hn=dHskc2VydmVycGFydH0udGlhbmRpdHUuZ292LmNu&ul=L0RhdGFTZXJ2ZXI-VD1pYm9fYyZ0az1kZDMyMTQ4YTU4Y2RiZTczZWE0ZGVjMDc5YjJjYzEwYSZ4PXskeH0meT17JHl9Jmw9eyR6fQ",
       "xyz_url": "http://t0.tianditu.gov.cn/DataServer?T=ibo_c&tk=dd32148a58cdbe73ea4dec079b2cc10a&x={x}&y={y}&l={z}",
       "serverpart": "0-6",
       "projection": "CGCS2000/WGS84 (经纬度)",
@@ -2395,14 +2642,12 @@
       "notes": "",
       "health": {
         "alive": true,
-        "latency_ms": 191,
+        "latency_ms": 174,
         "http_status": 200,
         "mime": "image/png",
         "tile_bytes": 213,
-        "verified_at": "2026-12-09T04:11:52Z"
-      },
-      "ovobj_qr": "ovobj?t=37&id=413&na=5aSp5Zyw5Zu_5aKD55WM77yI55yB57qn5Lul5LiK77yJ57uP57qs5bqm5oqV5b2x&po=0&pn=2&ml=10&he=6&hn=dHskc2VydmVycGFydH0udGlhbmRpdHUuZ292LmNu&ul=L0RhdGFTZXJ2ZXI-VD1pYm9fYyZ0az1kZDMyMTQ4YTU4Y2RiZTczZWE0ZGVjMDc5YjJjYzEwYSZ4PXskeH0meT17JHl9Jmw9eyR6fQ",
-      "network_route": "china-direct"
+        "verified_at": "2026-12-09T10:48:27Z"
+      }
     },
     {
       "map_id": 406,
@@ -2410,11 +2655,13 @@
       "group": "天地图系列",
       "category": "tianditu-provincial",
       "region": "global",
+      "network_route": "china-direct",
       "scheme": "http",
       "host": "t{$serverpart}.tianditu.gov.cn",
       "port": 80,
       "url_path": "/DataServer?T=img_w&tk=4267820f43926eaf808d61dc07269beb&x={$x}&y={$y}&l={$z}",
       "ovital_url": "http://t{$serverpart}.tianditu.gov.cn/DataServer?T=img_w&tk=4267820f43926eaf808d61dc07269beb&x={$x}&y={$y}&l={$z}",
+      "ovobj_qr": "ovobj?t=37&id=406&na=5aSp5Zyw5Zu_5b2x5YOP5bqV5Zu_55CD6Z2i5aKo5Y2h5omY5oqV5b2x&po=0&mt=1&mf=3&he=6&hn=dHskc2VydmVycGFydH0udGlhbmRpdHUuZ292LmNu&ul=L0RhdGFTZXJ2ZXI-VD1pbWdfdyZ0az00MjY3ODIwZjQzOTI2ZWFmODA4ZDYxZGMwNzI2OWJlYiZ4PXskeH0meT17JHl9Jmw9eyR6fQ",
       "xyz_url": "http://t0.tianditu.gov.cn/DataServer?T=img_w&tk=4267820f43926eaf808d61dc07269beb&x={x}&y={y}&l={z}",
       "serverpart": "0-6",
       "projection": "WGS84 (WebMercator)",
@@ -2430,49 +2677,12 @@
       "notes": "",
       "health": {
         "alive": true,
-        "latency_ms": 385,
+        "latency_ms": 253,
         "http_status": 200,
         "mime": "image/jpeg",
         "tile_bytes": 21833,
-        "verified_at": "2026-12-09T04:11:54Z"
-      },
-      "ovobj_qr": "ovobj?t=37&id=406&na=5aSp5Zyw5Zu_5b2x5YOP5bqV5Zu_55CD6Z2i5aKo5Y2h5omY5oqV5b2x&po=0&mt=1&mf=3&he=6&hn=dHskc2VydmVycGFydH0udGlhbmRpdHUuZ292LmNu&ul=L0RhdGFTZXJ2ZXI-VD1pbWdfdyZ0az00MjY3ODIwZjQzOTI2ZWFmODA4ZDYxZGMwNzI2OWJlYiZ4PXskeH0meT17JHl9Jmw9eyR6fQ",
-      "network_route": "china-direct"
-    },
-    {
-      "map_id": 408,
-      "name": "天地图影像注记球面墨卡托投影",
-      "group": "天地图系列",
-      "category": "tianditu-provincial",
-      "region": "global",
-      "scheme": "http",
-      "host": "t{$serverpart}.tianditu.gov.cn",
-      "port": 80,
-      "url_path": "/DataServer?T=cia_w&tk=915de993ea6873664830bf5d8217723c&x={$x}&y={$y}&l={$z}",
-      "ovital_url": "http://t{$serverpart}.tianditu.gov.cn/DataServer?T=cia_w&tk=915de993ea6873664830bf5d8217723c&x={$x}&y={$y}&l={$z}",
-      "xyz_url": "http://t0.tianditu.gov.cn/DataServer?T=cia_w&tk=915de993ea6873664830bf5d8217723c&x={x}&y={y}&l={z}",
-      "serverpart": "0-6",
-      "projection": "WGS84 (WebMercator)",
-      "projection_code": 0,
-      "format": "png",
-      "tile_size": 256,
-      "min_zoom": 1,
-      "max_zoom": 18,
-      "is_satellite": false,
-      "is_overlay": true,
-      "requires_key": false,
-      "origin": "github:soneverdance/ovital/天地图国家节点27种.ovmap",
-      "notes": "",
-      "health": {
-        "alive": true,
-        "latency_ms": 320,
-        "http_status": 200,
-        "mime": "image/png",
-        "tile_bytes": 15129,
-        "verified_at": "2026-12-09T04:11:54Z"
-      },
-      "ovobj_qr": "ovobj?t=37&id=408&na=5aSp5Zyw5Zu_5b2x5YOP5rOo6K6w55CD6Z2i5aKo5Y2h5omY5oqV5b2x&po=0&he=6&hn=dHskc2VydmVycGFydH0udGlhbmRpdHUuZ292LmNu&ul=L0RhdGFTZXJ2ZXI-VD1jaWFfdyZ0az05MTVkZTk5M2VhNjg3MzY2NDgzMGJmNWQ4MjE3NzIzYyZ4PXskeH0meT17JHl9Jmw9eyR6fQ",
-      "network_route": "china-direct"
+        "verified_at": "2026-12-09T10:48:27Z"
+      }
     },
     {
       "map_id": 407,
@@ -2480,11 +2690,13 @@
       "group": "天地图系列",
       "category": "tianditu-provincial",
       "region": "global",
+      "network_route": "china-direct",
       "scheme": "http",
       "host": "t{$serverpart}.tianditu.gov.cn",
       "port": 80,
       "url_path": "/DataServer?T=cia_c&tk=d5b24677cd5d66023be61f408eeaf45a&x={$x}&y={$y}&l={$z}",
       "ovital_url": "http://t{$serverpart}.tianditu.gov.cn/DataServer?T=cia_c&tk=d5b24677cd5d66023be61f408eeaf45a&x={$x}&y={$y}&l={$z}",
+      "ovobj_qr": "ovobj?t=37&id=407&na=5aSp5Zyw5Zu_5b2x5YOP5rOo6K6w57uP57qs5bqm5oqV5b2x&po=0&pn=2&he=6&hn=dHskc2VydmVycGFydH0udGlhbmRpdHUuZ292LmNu&ul=L0RhdGFTZXJ2ZXI-VD1jaWFfYyZ0az1kNWIyNDY3N2NkNWQ2NjAyM2JlNjFmNDA4ZWVhZjQ1YSZ4PXskeH0meT17JHl9Jmw9eyR6fQ",
       "xyz_url": "http://t0.tianditu.gov.cn/DataServer?T=cia_c&tk=d5b24677cd5d66023be61f408eeaf45a&x={x}&y={y}&l={z}",
       "serverpart": "0-6",
       "projection": "CGCS2000/WGS84 (经纬度)",
@@ -2500,14 +2712,12 @@
       "notes": "",
       "health": {
         "alive": true,
-        "latency_ms": 292,
+        "latency_ms": 364,
         "http_status": 200,
         "mime": "image/png",
         "tile_bytes": 16667,
-        "verified_at": "2026-12-09T04:11:54Z"
-      },
-      "ovobj_qr": "ovobj?t=37&id=407&na=5aSp5Zyw5Zu_5b2x5YOP5rOo6K6w57uP57qs5bqm5oqV5b2x&po=0&pn=2&he=6&hn=dHskc2VydmVycGFydH0udGlhbmRpdHUuZ292LmNu&ul=L0RhdGFTZXJ2ZXI-VD1jaWFfYyZ0az1kNWIyNDY3N2NkNWQ2NjAyM2JlNjFmNDA4ZWVhZjQ1YSZ4PXskeH0meT17JHl9Jmw9eyR6fQ",
-      "network_route": "china-direct"
+        "verified_at": "2026-12-09T10:48:27Z"
+      }
     },
     {
       "map_id": 442,
@@ -2515,11 +2725,13 @@
       "group": "天地图江苏",
       "category": "tianditu-provincial",
       "region": "global",
+      "network_route": "china-direct",
       "scheme": "http",
       "host": "jiangsu.tianditu.gov.cn",
       "port": 80,
       "url_path": "/mapjs2/rest/services/MapJS/js_yxdt_latest/MapServer/tile/{$z}/{$y}/{$x}",
       "ovital_url": "http://jiangsu.tianditu.gov.cn/mapjs2/rest/services/MapJS/js_yxdt_latest/MapServer/tile/{$z}/{$y}/{$x}",
+      "ovobj_qr": "ovobj?t=37&id=442&na=5aSp5Zyw5Zu_5rGf6IuP55yB5b2x5YOP5Zu_&po=0&pn=2&ml=21&mt=1&mf=3&hn=amlhbmdzdS50aWFuZGl0dS5nb3YuY24&ul=L21hcGpzMi9yZXN0L3NlcnZpY2VzL01hcEpTL2pzX3l4ZHRfbGF0ZXN0L01hcFNlcnZlci90aWxlL3sken0veyR5fS97JHh9",
       "xyz_url": "http://jiangsu.tianditu.gov.cn/mapjs2/rest/services/MapJS/js_yxdt_latest/MapServer/tile/{z}/{y}/{x}",
       "serverpart": "",
       "projection": "CGCS2000/WGS84 (经纬度)",
@@ -2535,14 +2747,12 @@
       "notes": "",
       "health": {
         "alive": true,
-        "latency_ms": 5892,
+        "latency_ms": 22871,
         "http_status": 200,
         "mime": "image/png",
         "tile_bytes": 157589,
-        "verified_at": "2026-12-09T04:11:54Z"
-      },
-      "ovobj_qr": "ovobj?t=37&id=442&na=5aSp5Zyw5Zu_5rGf6IuP55yB5b2x5YOP5Zu_&po=0&pn=2&ml=21&mt=1&mf=3&hn=amlhbmdzdS50aWFuZGl0dS5nb3YuY24&ul=L21hcGpzMi9yZXN0L3NlcnZpY2VzL01hcEpTL2pzX3l4ZHRfbGF0ZXN0L01hcFNlcnZlci90aWxlL3sken0veyR5fS97JHh9",
-      "network_route": "china-direct"
+        "verified_at": "2026-12-09T10:48:27Z"
+      }
     },
     {
       "map_id": 446,
@@ -2550,11 +2760,13 @@
       "group": "天地图江苏",
       "category": "tianditu-provincial",
       "region": "global",
+      "network_route": "china-direct",
       "scheme": "http",
       "host": "jiangsu.tianditu.gov.cn",
       "port": 80,
       "url_path": "/mapjs2/rest/services/MapJS/js_yxdt_2016/MapServer/tile/{$z}/{$y}/{$x}",
       "ovital_url": "http://jiangsu.tianditu.gov.cn/mapjs2/rest/services/MapJS/js_yxdt_2016/MapServer/tile/{$z}/{$y}/{$x}",
+      "ovobj_qr": "ovobj?t=37&id=446&na=5aSp5Zyw5Zu_5rGf6IuP55yB5b2x5YOP5Zu_MjAxNg&po=0&pn=2&ml=21&mt=1&mf=3&hn=amlhbmdzdS50aWFuZGl0dS5nb3YuY24&ul=L21hcGpzMi9yZXN0L3NlcnZpY2VzL01hcEpTL2pzX3l4ZHRfMjAxNi9NYXBTZXJ2ZXIvdGlsZS97JHp9L3skeX0veyR4fQ",
       "xyz_url": "http://jiangsu.tianditu.gov.cn/mapjs2/rest/services/MapJS/js_yxdt_2016/MapServer/tile/{z}/{y}/{x}",
       "serverpart": "",
       "projection": "CGCS2000/WGS84 (经纬度)",
@@ -2570,14 +2782,12 @@
       "notes": "",
       "health": {
         "alive": true,
-        "latency_ms": 5749,
+        "latency_ms": 13261,
         "http_status": 200,
         "mime": "image/png",
         "tile_bytes": 137848,
-        "verified_at": "2026-12-09T04:11:54Z"
-      },
-      "ovobj_qr": "ovobj?t=37&id=446&na=5aSp5Zyw5Zu_5rGf6IuP55yB5b2x5YOP5Zu_MjAxNg&po=0&pn=2&ml=21&mt=1&mf=3&hn=amlhbmdzdS50aWFuZGl0dS5nb3YuY24&ul=L21hcGpzMi9yZXN0L3NlcnZpY2VzL01hcEpTL2pzX3l4ZHRfMjAxNi9NYXBTZXJ2ZXIvdGlsZS97JHp9L3skeX0veyR4fQ",
-      "network_route": "china-direct"
+        "verified_at": "2026-12-09T10:48:27Z"
+      }
     },
     {
       "map_id": 445,
@@ -2585,11 +2795,13 @@
       "group": "天地图江苏",
       "category": "tianditu-provincial",
       "region": "global",
+      "network_route": "china-direct",
       "scheme": "http",
       "host": "jiangsu.tianditu.gov.cn",
       "port": 80,
       "url_path": "/mapjs2/rest/services/MapJS/js_yxdt_2018/MapServer/tile/{$z}/{$y}/{$x}",
       "ovital_url": "http://jiangsu.tianditu.gov.cn/mapjs2/rest/services/MapJS/js_yxdt_2018/MapServer/tile/{$z}/{$y}/{$x}",
+      "ovobj_qr": "ovobj?t=37&id=445&na=5aSp5Zyw5Zu_5rGf6IuP55yB5b2x5YOP5Zu_MjAxOA&po=0&pn=2&ml=21&mt=1&mf=3&hn=amlhbmdzdS50aWFuZGl0dS5nb3YuY24&ul=L21hcGpzMi9yZXN0L3NlcnZpY2VzL01hcEpTL2pzX3l4ZHRfMjAxOC9NYXBTZXJ2ZXIvdGlsZS97JHp9L3skeX0veyR4fQ",
       "xyz_url": "http://jiangsu.tianditu.gov.cn/mapjs2/rest/services/MapJS/js_yxdt_2018/MapServer/tile/{z}/{y}/{x}",
       "serverpart": "",
       "projection": "CGCS2000/WGS84 (经纬度)",
@@ -2605,14 +2817,12 @@
       "notes": "",
       "health": {
         "alive": true,
-        "latency_ms": 702,
+        "latency_ms": 11354,
         "http_status": 200,
         "mime": "image/png",
         "tile_bytes": 140197,
-        "verified_at": "2026-12-09T04:11:55Z"
-      },
-      "ovobj_qr": "ovobj?t=37&id=445&na=5aSp5Zyw5Zu_5rGf6IuP55yB5b2x5YOP5Zu_MjAxOA&po=0&pn=2&ml=21&mt=1&mf=3&hn=amlhbmdzdS50aWFuZGl0dS5nb3YuY24&ul=L21hcGpzMi9yZXN0L3NlcnZpY2VzL01hcEpTL2pzX3l4ZHRfMjAxOC9NYXBTZXJ2ZXIvdGlsZS97JHp9L3skeX0veyR4fQ",
-      "network_route": "china-direct"
+        "verified_at": "2026-12-09T10:48:27Z"
+      }
     },
     {
       "map_id": 443,
@@ -2620,11 +2830,13 @@
       "group": "天地图江苏",
       "category": "tianditu-provincial",
       "region": "global",
+      "network_route": "china-direct",
       "scheme": "http",
       "host": "jiangsu.tianditu.gov.cn",
       "port": 80,
       "url_path": "/mapjs2/rest/services/MapJS/js_yxzj_latest/MapServer/tile/{$z}/{$y}/{$x}",
       "ovital_url": "http://jiangsu.tianditu.gov.cn/mapjs2/rest/services/MapJS/js_yxzj_latest/MapServer/tile/{$z}/{$y}/{$x}",
+      "ovobj_qr": "ovobj?t=37&id=443&na=5aSp5Zyw5Zu_5rGf6IuP55yB5b2x5YOP5rOo6K6w&po=0&pn=2&ml=21&hn=amlhbmdzdS50aWFuZGl0dS5nb3YuY24&ul=L21hcGpzMi9yZXN0L3NlcnZpY2VzL01hcEpTL2pzX3l4empfbGF0ZXN0L01hcFNlcnZlci90aWxlL3sken0veyR5fS97JHh9",
       "xyz_url": "http://jiangsu.tianditu.gov.cn/mapjs2/rest/services/MapJS/js_yxzj_latest/MapServer/tile/{z}/{y}/{x}",
       "serverpart": "",
       "projection": "CGCS2000/WGS84 (经纬度)",
@@ -2640,14 +2852,12 @@
       "notes": "",
       "health": {
         "alive": true,
-        "latency_ms": 362,
+        "latency_ms": 834,
         "http_status": 200,
         "mime": "image/png",
         "tile_bytes": 29108,
-        "verified_at": "2026-12-09T04:11:55Z"
-      },
-      "ovobj_qr": "ovobj?t=37&id=443&na=5aSp5Zyw5Zu_5rGf6IuP55yB5b2x5YOP5rOo6K6w&po=0&pn=2&ml=21&hn=amlhbmdzdS50aWFuZGl0dS5nb3YuY24&ul=L21hcGpzMi9yZXN0L3NlcnZpY2VzL01hcEpTL2pzX3l4empfbGF0ZXN0L01hcFNlcnZlci90aWxlL3sken0veyR5fS97JHh9",
-      "network_route": "china-direct"
+        "verified_at": "2026-12-09T10:48:28Z"
+      }
     },
     {
       "map_id": 402,
@@ -2655,11 +2865,13 @@
       "group": "天地图系列",
       "category": "tianditu-provincial",
       "region": "global",
+      "network_route": "china-direct",
       "scheme": "http",
       "host": "t{$serverpart}.tianditu.gov.cn",
       "port": 80,
       "url_path": "/DataServer?T=vec_w&tk=95f9ccab2e663ea84e7ebb8d386c0e67&x={$x}&y={$y}&l={$z}",
       "ovital_url": "http://t{$serverpart}.tianditu.gov.cn/DataServer?T=vec_w&tk=95f9ccab2e663ea84e7ebb8d386c0e67&x={$x}&y={$y}&l={$z}",
+      "ovobj_qr": "ovobj?t=37&id=402&na=5aSp5Zyw5Zu_55_i6YeP5bqV5Zu_55CD6Z2i5aKo5Y2h5omY5oqV5b2x&po=0&mt=1&he=6&hn=dHskc2VydmVycGFydH0udGlhbmRpdHUuZ292LmNu&ul=L0RhdGFTZXJ2ZXI-VD12ZWNfdyZ0az05NWY5Y2NhYjJlNjYzZWE4NGU3ZWJiOGQzODZjMGU2NyZ4PXskeH0meT17JHl9Jmw9eyR6fQ",
       "xyz_url": "http://t0.tianditu.gov.cn/DataServer?T=vec_w&tk=95f9ccab2e663ea84e7ebb8d386c0e67&x={x}&y={y}&l={z}",
       "serverpart": "0-6",
       "projection": "WGS84 (WebMercator)",
@@ -2675,14 +2887,12 @@
       "notes": "",
       "health": {
         "alive": true,
-        "latency_ms": 2458,
+        "latency_ms": 374,
         "http_status": 200,
         "mime": "image/png",
         "tile_bytes": 18053,
-        "verified_at": "2026-12-09T04:12:00Z"
-      },
-      "ovobj_qr": "ovobj?t=37&id=402&na=5aSp5Zyw5Zu_55_i6YeP5bqV5Zu_55CD6Z2i5aKo5Y2h5omY5oqV5b2x&po=0&mt=1&he=6&hn=dHskc2VydmVycGFydH0udGlhbmRpdHUuZ292LmNu&ul=L0RhdGFTZXJ2ZXI-VD12ZWNfdyZ0az05NWY5Y2NhYjJlNjYzZWE4NGU3ZWJiOGQzODZjMGU2NyZ4PXskeH0meT17JHl9Jmw9eyR6fQ",
-      "network_route": "china-direct"
+        "verified_at": "2026-12-09T10:48:29Z"
+      }
     },
     {
       "map_id": 401,
@@ -2690,11 +2900,13 @@
       "group": "天地图系列",
       "category": "tianditu-provincial",
       "region": "global",
+      "network_route": "china-direct",
       "scheme": "http",
       "host": "t{$serverpart}.tianditu.gov.cn",
       "port": 80,
       "url_path": "/DataServer?T=vec_c&tk=4d31097b672c8fd94163bd51c5d62f68&x={$x}&y={$y}&l={$z}",
       "ovital_url": "http://t{$serverpart}.tianditu.gov.cn/DataServer?T=vec_c&tk=4d31097b672c8fd94163bd51c5d62f68&x={$x}&y={$y}&l={$z}",
+      "ovobj_qr": "ovobj?t=37&id=401&na=5aSp5Zyw5Zu_55_i6YeP5bqV5Zu_57uP57qs5bqm5oqV5b2x&po=0&pn=2&mt=1&he=6&hn=dHskc2VydmVycGFydH0udGlhbmRpdHUuZ292LmNu&ul=L0RhdGFTZXJ2ZXI-VD12ZWNfYyZ0az00ZDMxMDk3YjY3MmM4ZmQ5NDE2M2JkNTFjNWQ2MmY2OCZ4PXskeH0meT17JHl9Jmw9eyR6fQ",
       "xyz_url": "http://t0.tianditu.gov.cn/DataServer?T=vec_c&tk=4d31097b672c8fd94163bd51c5d62f68&x={x}&y={y}&l={z}",
       "serverpart": "0-6",
       "projection": "CGCS2000/WGS84 (经纬度)",
@@ -2710,14 +2922,12 @@
       "notes": "",
       "health": {
         "alive": true,
-        "latency_ms": 2152,
+        "latency_ms": 360,
         "http_status": 200,
         "mime": "image/png",
         "tile_bytes": 23299,
-        "verified_at": "2026-12-09T04:12:01Z"
-      },
-      "ovobj_qr": "ovobj?t=37&id=401&na=5aSp5Zyw5Zu_55_i6YeP5bqV5Zu_57uP57qs5bqm5oqV5b2x&po=0&pn=2&mt=1&he=6&hn=dHskc2VydmVycGFydH0udGlhbmRpdHUuZ292LmNu&ul=L0RhdGFTZXJ2ZXI-VD12ZWNfYyZ0az00ZDMxMDk3YjY3MmM4ZmQ5NDE2M2JkNTFjNWQ2MmY2OCZ4PXskeH0meT17JHl9Jmw9eyR6fQ",
-      "network_route": "china-direct"
+        "verified_at": "2026-12-09T10:48:29Z"
+      }
     },
     {
       "map_id": 431,
@@ -2725,11 +2935,13 @@
       "group": "天地图江苏",
       "category": "tianditu-provincial",
       "region": "global",
+      "network_route": "china-direct",
       "scheme": "http",
       "host": "218.2.231.245",
       "port": 80,
       "url_path": "/historyraster/rest/services/historyVector/js_sldt_blue/MapServer/tile/{$z}/{$y}/{$x}",
       "ovital_url": "http://218.2.231.245/historyraster/rest/services/historyVector/js_sldt_blue/MapServer/tile/{$z}/{$y}/{$x}",
+      "ovobj_qr": "ovobj?t=37&id=431&na=5p6B5aSc6JOd6aOO5qC85rGf6IuP55yB55_i6YeP5Zyw5Zu_&po=0&pn=2&mt=1&hn=MjE4LjIuMjMxLjI0NQ&ul=L2hpc3RvcnlyYXN0ZXIvcmVzdC9zZXJ2aWNlcy9oaXN0b3J5VmVjdG9yL2pzX3NsZHRfYmx1ZS9NYXBTZXJ2ZXIvdGlsZS97JHp9L3skeX0veyR4fQ",
       "xyz_url": "http://218.2.231.245/historyraster/rest/services/historyVector/js_sldt_blue/MapServer/tile/{z}/{y}/{x}",
       "serverpart": "",
       "projection": "CGCS2000/WGS84 (经纬度)",
@@ -2745,14 +2957,12 @@
       "notes": "",
       "health": {
         "alive": true,
-        "latency_ms": 580,
+        "latency_ms": 552,
         "http_status": 200,
         "mime": "image/png",
         "tile_bytes": 40394,
-        "verified_at": "2026-12-09T04:12:10Z"
-      },
-      "ovobj_qr": "ovobj?t=37&id=431&na=5p6B5aSc6JOd6aOO5qC85rGf6IuP55yB55_i6YeP5Zyw5Zu_&po=0&pn=2&mt=1&hn=MjE4LjIuMjMxLjI0NQ&ul=L2hpc3RvcnlyYXN0ZXIvcmVzdC9zZXJ2aWNlcy9oaXN0b3J5VmVjdG9yL2pzX3NsZHRfYmx1ZS9NYXBTZXJ2ZXIvdGlsZS97JHp9L3skeX0veyR4fQ",
-      "network_route": "china-direct"
+        "verified_at": "2026-12-09T10:48:29Z"
+      }
     },
     {
       "map_id": 433,
@@ -2760,47 +2970,14 @@
       "group": "天地图江苏",
       "category": "tianditu-provincial",
       "region": "global",
+      "network_route": "china-direct",
       "scheme": "http",
       "host": "218.2.231.245",
       "port": 80,
       "url_path": "/historyraster/rest/services/historyVector/js_sldt_grey/MapServer/tile/{$z}/{$y}/{$x}",
       "ovital_url": "http://218.2.231.245/historyraster/rest/services/historyVector/js_sldt_grey/MapServer/tile/{$z}/{$y}/{$x}",
-      "xyz_url": "http://218.2.231.245/historyraster/rest/services/historyVector/js_sldt_grey/MapServer/tile/{z}/{y}/{x}",
-      "serverpart": "",
-      "projection": "CGCS2000/WGS84 (经纬度)",
-      "projection_code": 2,
-      "format": "png",
-      "tile_size": 256,
-      "min_zoom": 1,
-      "max_zoom": 18,
-      "is_satellite": false,
-      "is_overlay": false,
-      "requires_key": false,
-      "origin": "github:soneverdance/ovital/天地图江苏分站8种.ovmap",
-      "notes": "",
-      "health": {
-        "alive": true,
-        "latency_ms": 536,
-        "http_status": 200,
-        "mime": "image/png",
-        "tile_bytes": 39985,
-        "verified_at": "2026-12-09T04:12:10Z"
-      },
       "ovobj_qr": "ovobj?t=37&id=433&na=5rWF54Gw6Imy6aOO5qC85rGf6IuP55yB55_i6YeP5Zyw5Zu_&po=0&pn=2&mt=1&hn=MjE4LjIuMjMxLjI0NQ&ul=L2hpc3RvcnlyYXN0ZXIvcmVzdC9zZXJ2aWNlcy9oaXN0b3J5VmVjdG9yL2pzX3NsZHRfZ3JleS9NYXBTZXJ2ZXIvdGlsZS97JHp9L3skeX0veyR4fQ",
-      "network_route": "china-direct"
-    },
-    {
-      "map_id": 432,
-      "name": "蓝黑色风格江苏省矢量地图",
-      "group": "天地图江苏",
-      "category": "tianditu-provincial",
-      "region": "global",
-      "scheme": "http",
-      "host": "218.2.231.245",
-      "port": 80,
-      "url_path": "/historyraster/rest/services/historyVector/js_sldt_black/MapServer/tile/{$z}/{$y}/{$x}",
-      "ovital_url": "http://218.2.231.245/historyraster/rest/services/historyVector/js_sldt_black/MapServer/tile/{$z}/{$y}/{$x}",
-      "xyz_url": "http://218.2.231.245/historyraster/rest/services/historyVector/js_sldt_black/MapServer/tile/{z}/{y}/{x}",
+      "xyz_url": "http://218.2.231.245/historyraster/rest/services/historyVector/js_sldt_grey/MapServer/tile/{z}/{y}/{x}",
       "serverpart": "",
       "projection": "CGCS2000/WGS84 (经纬度)",
       "projection_code": 2,
@@ -2818,11 +2995,44 @@
         "latency_ms": 492,
         "http_status": 200,
         "mime": "image/png",
-        "tile_bytes": 38315,
-        "verified_at": "2026-12-09T04:12:14Z"
-      },
+        "tile_bytes": 39985,
+        "verified_at": "2026-12-09T10:48:30Z"
+      }
+    },
+    {
+      "map_id": 432,
+      "name": "蓝黑色风格江苏省矢量地图",
+      "group": "天地图江苏",
+      "category": "tianditu-provincial",
+      "region": "global",
+      "network_route": "china-direct",
+      "scheme": "http",
+      "host": "218.2.231.245",
+      "port": 80,
+      "url_path": "/historyraster/rest/services/historyVector/js_sldt_black/MapServer/tile/{$z}/{$y}/{$x}",
+      "ovital_url": "http://218.2.231.245/historyraster/rest/services/historyVector/js_sldt_black/MapServer/tile/{$z}/{$y}/{$x}",
       "ovobj_qr": "ovobj?t=37&id=432&na=6JOd6buR6Imy6aOO5qC85rGf6IuP55yB55_i6YeP5Zyw5Zu_&po=0&pn=2&mt=1&hn=MjE4LjIuMjMxLjI0NQ&ul=L2hpc3RvcnlyYXN0ZXIvcmVzdC9zZXJ2aWNlcy9oaXN0b3J5VmVjdG9yL2pzX3NsZHRfYmxhY2svTWFwU2VydmVyL3RpbGUveyR6fS97JHl9L3skeH0",
-      "network_route": "china-direct"
+      "xyz_url": "http://218.2.231.245/historyraster/rest/services/historyVector/js_sldt_black/MapServer/tile/{z}/{y}/{x}",
+      "serverpart": "",
+      "projection": "CGCS2000/WGS84 (经纬度)",
+      "projection_code": 2,
+      "format": "png",
+      "tile_size": 256,
+      "min_zoom": 1,
+      "max_zoom": 18,
+      "is_satellite": false,
+      "is_overlay": false,
+      "requires_key": false,
+      "origin": "github:soneverdance/ovital/天地图江苏分站8种.ovmap",
+      "notes": "",
+      "health": {
+        "alive": true,
+        "latency_ms": 1116,
+        "http_status": 200,
+        "mime": "image/png",
+        "tile_bytes": 38315,
+        "verified_at": "2026-12-09T10:48:30Z"
+      }
     }
   ]
 }

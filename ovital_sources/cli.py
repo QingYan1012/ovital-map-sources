@@ -10,6 +10,7 @@ from pathlib import Path
 from .collector import collect_all
 from .composites import build_and_write_composite_pack, write_proxy_qr_bundle
 from .deduplicator import assign_map_ids, deduplicate_sources
+from .live_versions import apply_live_versions, refresh_live_versions, save_live_versions
 from .ovmap_codec import read_ovmap_file
 from .prober import probe_all
 from .publisher import DEFAULT_BRANCH, DEFAULT_REPO_SLUG, publish_all
@@ -26,7 +27,20 @@ def cmd_build(args: argparse.Namespace) -> int:
     seeds_path = root / "data" / "discovery_seeds.json"
     registry_path = root / "data" / "discovered_upstreams.json"
     prev_sub_path = root / "dist" / "subscription.json"
+    versions_path = root / "dist" / "live-versions.json"
     extra_dir = Path(args.extra_ovmap_dir).resolve() if args.extra_ovmap_dir else None
+
+    print("[0/4] Refreshing live upstream versions (Google kh/v, Bing g=, Sentinel-2)...", flush=True)
+    live_versions = refresh_live_versions(
+        seed_path=versions_path,
+        skip_probe=args.skip_probe,
+        timeout=min(args.timeout, 6.0),
+    )
+    print(
+        f"      Live versions: Google kh/v={live_versions.google_kh_version}, "
+        f"Bing g={live_versions.bing_generation}, Sentinel-2={live_versions.sentinel2_year}",
+        flush=True,
+    )
 
     print("[1/4] Collecting & autonomously discovering latest public map sources...", flush=True)
     collected, origin_stats = collect_all(
@@ -39,7 +53,8 @@ def cmd_build(args: argparse.Namespace) -> int:
         previous_subscription_path=None if args.fresh else prev_sub_path,
         discover_max_repos=args.discover_max_repos,
     )
-    print(f"      Collected {len(collected)} raw sources: {origin_stats}", flush=True)
+    upgraded = apply_live_versions(collected, live_versions)
+    print(f"      Collected {len(collected)} raw sources (upgraded {upgraded} version-pinned URLs): {origin_stats}", flush=True)
 
     print("[2/4] Deduplicating and normalizing endpoints...", flush=True)
     unique, removed = deduplicate_sources(collected)
@@ -83,6 +98,7 @@ def cmd_build(args: argparse.Namespace) -> int:
             branch=args.branch,
             timeout=args.timeout,
             skip_probe=args.skip_probe,
+            live_versions=live_versions,
         )
         print(
             f"        google-road-overlay.ovmap: {gfeed['live_count']}/{gfeed['total_slots']} live "
@@ -102,6 +118,8 @@ def cmd_build(args: argparse.Namespace) -> int:
             }
         )
 
+    save_live_versions(versions_path, live_versions)
+
     print("[4/4] Publishing .ovmap packs, JSON subscription feeds, QGIS XML, portal & README...", flush=True)
     sub = publish_all(
         root_dir=root,
@@ -114,6 +132,7 @@ def cmd_build(args: argparse.Namespace) -> int:
         repo_slug=args.repo,
         branch=args.branch,
         extra_packs=extra_packs,
+        live_versions=live_versions.to_dict(),
     )
     print(
         f"Done! Published {sub['meta']['live_count']} live sources across "
@@ -140,6 +159,13 @@ def cmd_decode(args: argparse.Namespace) -> int:
 def cmd_build_google_overlay(args: argparse.Namespace) -> int:
     root = Path(args.root).resolve()
     spec_path = root / "data" / "google_overlay_spec.json"
+    versions_path = root / "dist" / "live-versions.json"
+    live_versions = refresh_live_versions(
+        seed_path=versions_path,
+        skip_probe=args.skip_probe,
+        timeout=min(args.timeout, 6.0),
+    )
+    save_live_versions(versions_path, live_versions)
     feed = build_and_write_composite_pack(
         root_dir=root,
         spec_path=spec_path,
@@ -147,6 +173,7 @@ def cmd_build_google_overlay(args: argparse.Namespace) -> int:
         branch=args.branch,
         timeout=args.timeout,
         skip_probe=args.skip_probe,
+        live_versions=live_versions,
     )
     print(
         f"Built {feed['ovmap']['rel_path']} ({feed['live_count']}/{feed['total_slots']} live, "

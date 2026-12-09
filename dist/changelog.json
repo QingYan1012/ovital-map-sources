@@ -1,209 +1,139 @@
 {
-  "generated_at": "2026-12-09T04:12:52Z",
-  "previous_live_count": 122,
-  "current_live_count": 155,
-  "added_count": 33,
-  "removed_count": 0,
-  "summary": "+33 / -0 (total 155)",
+  "generated_at": "2026-12-09T10:49:18Z",
+  "previous_live_count": 155,
+  "current_live_count": 167,
+  "added_count": 17,
+  "removed_count": 5,
+  "summary": "+17 / -5 (total 167)",
   "added": [
     {
-      "name": "腾讯卫星地图",
-      "category": "china-mainstream",
-      "origin": "github:soneverdance/ovital/腾讯地图5种.ovmap",
-      "ovital_url": "http://p{$serverpart}.map.gtimg.com/sateTiles/{$z}/{$x/16}/{$y/16}/{$x}_{$y}.jpg"
-    },
-    {
-      "name": "Esri Wayback 最新卫星影像 (2026-11-18)",
+      "name": "Google Earth 超清卫星（khms 自动追踪最新版）",
       "category": "satellite-imagery",
-      "origin": "discover:esri-wayback",
-      "ovital_url": "https://wayback.maptiles.arcgis.com/arcgis/rest/services/World_Imagery/WMTS/1.0.0/default028mm/MapServer/tile/3692/{$z}/{$y}/{$x}"
+      "origin": "curated",
+      "ovital_url": "https://khms{$serverpart}.google.com/kh/v=1017&x={$x}&y={$y}&z={$z}"
     },
     {
-      "name": "Esri Wayback 最新卫星影像 (2026-10-29)",
+      "name": "Google 卫星混合图（火星坐标 GCJ-02）",
       "category": "satellite-imagery",
-      "origin": "discover:esri-wayback",
-      "ovital_url": "https://wayback.maptiles.arcgis.com/arcgis/rest/services/World_Imagery/WMTS/1.0.0/default028mm/MapServer/tile/43291/{$z}/{$y}/{$x}"
+      "origin": "curated",
+      "ovital_url": "https://mt{$serverpart}.google.com/vt/lyrs=y&hl=zh-CN&gl=cn&x={$x}&y={$y}&z={$z}"
     },
     {
-      "name": "Esri Wayback 最新卫星影像 (2026-09-24)",
+      "name": "Bing 必应高清卫星影像（自动追踪最新版）",
       "category": "satellite-imagery",
-      "origin": "discover:esri-wayback",
-      "ovital_url": "https://wayback.maptiles.arcgis.com/arcgis/rest/services/World_Imagery/WMTS/1.0.0/default028mm/MapServer/tile/63116/{$z}/{$y}/{$x}"
+      "origin": "curated",
+      "ovital_url": "https://ecn.t{$serverpart}.tiles.virtualearth.net/tiles/a{$x}{$y}{$z}{4}.jpeg?g=15664"
     },
     {
-      "name": "api.thunderforest.com / cycle",
-      "category": "outdoor-topo",
-      "origin": "discover:osm-wiki",
-      "ovital_url": "https://api.thunderforest.com/cycle/{$z}/{$x}/{$y}.png"
+      "name": "Bing 必应卫星混合图（中文标注·自动追踪最新版）",
+      "category": "satellite-imagery",
+      "origin": "curated",
+      "ovital_url": "https://ecn.t{$serverpart}.tiles.virtualearth.net/tiles/h{$x}{$y}{$z}{4}.jpeg?g=15664&mkt=zh-CN"
     },
     {
-      "name": "api.thunderforest.com / outdoors",
-      "category": "outdoor-topo",
-      "origin": "discover:osm-wiki",
-      "ovital_url": "https://api.thunderforest.com/outdoors/{$z}/{$x}/{$y}.png"
+      "name": "Bing 必应最新动态卫星影像（免版本号永不过期）",
+      "category": "satellite-imagery",
+      "origin": "curated",
+      "ovital_url": "https://t{$serverpart}.ssl.ak.dynamic.tiles.virtualearth.net/comp/ch/{$x}{$y}{$z}{4}?mkt=zh-CN&it=A&n=z"
     },
     {
-      "name": "api.thunderforest.com / landscape",
+      "name": "Bing 必应最新动态卫星混合路网（中文）",
+      "category": "satellite-imagery",
+      "origin": "curated",
+      "ovital_url": "https://t{$serverpart}.ssl.ak.dynamic.tiles.virtualearth.net/comp/ch/{$x}{$y}{$z}{4}?mkt=zh-CN&it=A,G,L&n=z"
+    },
+    {
+      "name": "EOX Sentinel-2 无云卫星影像 (2025)",
+      "category": "satellite-imagery",
+      "origin": "curated",
+      "ovital_url": "https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless-2025_3857/default/GoogleMapsCompatible/{$z}/{$y}/{$x}.jpg"
+    },
+    {
+      "name": "Google 经典路网街道图（中文 lyrs=r）",
       "category": "vector-street",
-      "origin": "discover:osm-wiki",
-      "ovital_url": "https://api.thunderforest.com/landscape/{$z}/{$x}/{$y}.png"
+      "origin": "curated",
+      "ovital_url": "https://mt{$serverpart}.google.com/vt/lyrs=r&hl=zh-CN&x={$x}&y={$y}&z={$z}"
     },
     {
-      "name": "api.thunderforest.com / transport",
+      "name": "Bing 必应最新动态中文路网地形（国内直连）",
       "category": "vector-street",
-      "origin": "discover:osm-wiki",
-      "ovital_url": "https://api.thunderforest.com/transport/{$z}/{$x}/{$y}.png"
+      "origin": "curated",
+      "ovital_url": "https://t{$serverpart}.ssl.ak.dynamic.tiles.virtualearth.net/comp/ch/{$x}{$y}{$z}{4}?mkt=zh-CN&it=G,L&shading=hill&n=z"
+    },
+    {
+      "name": "Bing 必应最新暗黑中文路网图（国内直连）",
+      "category": "vector-street",
+      "origin": "curated",
+      "ovital_url": "https://t{$serverpart}.ssl.ak.dynamic.tiles.virtualearth.net/comp/ch/{$x}{$y}{$z}{4}?mkt=zh-CN&it=G,L&cstl=vbd&n=z"
+    },
+    {
+      "name": "Bing 必应最新浅灰极简路网图",
+      "category": "vector-street",
+      "origin": "curated",
+      "ovital_url": "https://t{$serverpart}.ssl.ak.dynamic.tiles.virtualearth.net/comp/ch/{$x}{$y}{$z}{4}?mkt=zh-CN&it=G,L&cstl=vb&n=z"
+    },
+    {
+      "name": "Bing 必应矢量街道图（中文·自动追踪最新版）",
+      "category": "vector-street",
+      "origin": "curated",
+      "ovital_url": "https://ecn.t{$serverpart}.tiles.virtualearth.net/tiles/r{$x}{$y}{$z}{4}.jpeg?g=15664&mkt=zh-CN"
+    },
+    {
+      "name": "腾讯纯道路骨架（透明叠加）",
+      "category": "overlays-thematic",
+      "origin": "curated",
+      "ovital_url": "https://rt{$serverpart}.map.gtimg.com/tile?z={$z}&x={$x}&y={$y!}&type=vector&styleid=2&version=255"
+    },
+    {
+      "name": "腾讯路网地名标注（透明叠加）",
+      "category": "overlays-thematic",
+      "origin": "curated",
+      "ovital_url": "https://rt{$serverpart}.map.gtimg.com/tile?z={$z}&x={$x}&y={$y!}&type=vector&styleid=3&version=255"
+    },
+    {
+      "name": "Google 纯路网地名注记（透明叠加·GCJ-02）",
+      "category": "overlays-thematic",
+      "origin": "curated",
+      "ovital_url": "https://mt{$serverpart}.google.com/vt/lyrs=h&hl=zh-CN&gl=cn&x={$x}&y={$y}&z={$z}"
+    },
+    {
+      "name": "CartoDB Dark 暗黑透明地名注记（叠加层）",
+      "category": "overlays-thematic",
+      "origin": "curated",
+      "ovital_url": "https://{$serverpart}.basemaps.cartocdn.com/dark_only_labels/{$z}/{$x}/{$y}.png"
+    },
+    {
+      "name": "CartoDB Voyager 透明地名路网注记（叠加层）",
+      "category": "overlays-thematic",
+      "origin": "curated",
+      "ovital_url": "https://{$serverpart}.basemaps.cartocdn.com/rastertiles/voyager_only_labels/{$z}/{$x}/{$y}.png"
+    }
+  ],
+  "removed": [
+    {
+      "name": "Bing 必应高清卫星影像",
+      "category": "satellite-imagery",
+      "ovital_url": "https://ecn.t{$serverpart}.tiles.virtualearth.net/tiles/a{$x}{$y}{$z}{4}.jpeg?g=14800"
+    },
+    {
+      "name": "Bing 必应卫星混合图（中文标注）",
+      "category": "satellite-imagery",
+      "ovital_url": "https://ecn.t{$serverpart}.tiles.virtualearth.net/tiles/h{$x}{$y}{$z}{4}.jpeg?g=14800&mkt=zh-CN"
+    },
+    {
+      "name": "EOX Sentinel-2 无云卫星影像 (2024)",
+      "category": "satellite-imagery",
+      "ovital_url": "https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless-2024_3857/default/GoogleMapsCompatible/{$z}/{$y}/{$x}.jpg"
+    },
+    {
+      "name": "Bing 必应矢量街道图（中文）",
+      "category": "vector-street",
+      "ovital_url": "https://ecn.t{$serverpart}.tiles.virtualearth.net/tiles/r{$x}{$y}{$z}{4}.jpeg?g=14800&mkt=zh-CN"
     },
     {
       "name": "ecn.t3.tiles.virtualearth.net / tiles",
       "category": "vector-street",
-      "origin": "discover:qgis-china-xyz-gist",
       "ovital_url": "http://ecn.t3.tiles.virtualearth.net/tiles/a{$x}{$y}{$z}{4}.jpeg?g=1"
-    },
-    {
-      "name": "map.atownsend.org.uk / hot",
-      "category": "vector-street",
-      "origin": "discover:osm-wiki",
-      "ovital_url": "https://map.atownsend.org.uk/hot/{$z}/{$x}/{$y}.png"
-    },
-    {
-      "name": "tile.memomaps.de / tilegen",
-      "category": "vector-street",
-      "origin": "discover:osm-wiki",
-      "ovital_url": "https://tile.memomaps.de/tilegen/{$z}/{$x}/{$y}.png"
-    },
-    {
-      "name": "tile.openstreetmap.be / osmbe",
-      "category": "vector-street",
-      "origin": "discover:osm-wiki",
-      "ovital_url": "https://tile.openstreetmap.be/osmbe/{$z}/{$x}/{$y}.png"
-    },
-    {
-      "name": "tile.openstreetmap.de / tiles",
-      "category": "vector-street",
-      "origin": "discover:osm-wiki",
-      "ovital_url": "https://tile.openstreetmap.de/{$z}/{$x}/{$y}.png"
-    },
-    {
-      "name": "tile.openstreetmap.fr / osmfr",
-      "category": "vector-street",
-      "origin": "discover:osm-wiki",
-      "ovital_url": "https://{$serverpart}.tile.openstreetmap.fr/osmfr/{$z}/{$x}/{$y}.png"
-    },
-    {
-      "name": "tile.osm.ch / osm-swiss-style",
-      "category": "vector-street",
-      "origin": "discover:osm-wiki",
-      "ovital_url": "https://tile.osm.ch/osm-swiss-style/{$z}/{$x}/{$y}.png"
-    },
-    {
-      "name": "tile.osm.ch / switzerland",
-      "category": "vector-street",
-      "origin": "discover:osm-wiki",
-      "ovital_url": "https://tile.osm.ch/switzerland/{$z}/{$x}/{$y}.png"
-    },
-    {
-      "name": "東京図測量原図(農林機構)",
-      "category": "vector-street",
-      "origin": "discover:github:kobiwa/QGIS_XYZTiles/古地図.xml",
-      "ovital_url": "https://boiledorange73.sakura.ne.jp/ws/tile/Tokyo5000-900913/{$z}/{$x}/{$y}.jpg"
-    },
-    {
-      "name": "迅速測図(農林機構)",
-      "category": "vector-street",
-      "origin": "discover:github:kobiwa/QGIS_XYZTiles/古地図.xml",
-      "ovital_url": "https://boiledorange73.sakura.ne.jp/ws/tile/Kanto_Rapid-900913/{$z}/{$x}/{$y}.jpg"
-    },
-    {
-      "name": "tile.waymarkedtrails.org / riding",
-      "category": "overlays-thematic",
-      "origin": "discover:osm-wiki",
-      "ovital_url": "https://tile.waymarkedtrails.org/riding/{$z}/{$x}/{$y}.png"
-    },
-    {
-      "name": "地理院タイル(English)",
-      "category": "asia-pacific-official",
-      "origin": "discover:github:kobiwa/QGIS_XYZTiles/地理院タイル.xml",
-      "ovital_url": "https://cyberjapandata.gsi.go.jp/xyz/english/{$z}/{$x}/{$y}.png"
-    },
-    {
-      "name": "地理院タイル(土地利用図)",
-      "category": "asia-pacific-official",
-      "origin": "discover:github:kobiwa/QGIS_XYZTiles/地理院タイル.xml",
-      "ovital_url": "https://cyberjapandata.gsi.go.jp/xyz/lum200k/{$z}/{$x}/{$y}.png"
-    },
-    {
-      "name": "地理院タイル(淡色地図)",
-      "category": "asia-pacific-official",
-      "origin": "discover:github:kobiwa/QGIS_XYZTiles/地理院タイル.xml",
-      "ovital_url": "https://cyberjapandata.gsi.go.jp/xyz/pale/{$z}/{$x}/{$y}.png"
-    },
-    {
-      "name": "地理院タイル(白地図)",
-      "category": "asia-pacific-official",
-      "origin": "discover:github:kobiwa/QGIS_XYZTiles/地理院タイル.xml",
-      "ovital_url": "https://cyberjapandata.gsi.go.jp/xyz/blank/{$z}/{$x}/{$y}.png"
-    },
-    {
-      "name": "地理院タイル(空中写真:1936年～1942年|東京23区)",
-      "category": "asia-pacific-official",
-      "origin": "discover:github:kobiwa/QGIS_XYZTiles/地理院タイル.xml",
-      "ovital_url": "https://cyberjapandata.gsi.go.jp/xyz/ort_riku10/{$z}/{$x}/{$y}.png"
-    },
-    {
-      "name": "地理院タイル(空中写真:1945～1950年)",
-      "category": "asia-pacific-official",
-      "origin": "discover:github:kobiwa/QGIS_XYZTiles/地理院タイル.xml",
-      "ovital_url": "https://cyberjapandata.gsi.go.jp/xyz/ort_USA10/{$z}/{$x}/{$y}.png"
-    },
-    {
-      "name": "地理院タイル(空中写真:1961～1964年)",
-      "category": "asia-pacific-official",
-      "origin": "discover:github:kobiwa/QGIS_XYZTiles/地理院タイル.xml",
-      "ovital_url": "https://cyberjapandata.gsi.go.jp/xyz/ort_old10/{$z}/{$x}/{$y}.png"
-    },
-    {
-      "name": "地理院タイル(空中写真:1974～1978年)",
-      "category": "asia-pacific-official",
-      "origin": "discover:github:kobiwa/QGIS_XYZTiles/地理院タイル.xml",
-      "ovital_url": "https://cyberjapandata.gsi.go.jp/xyz/gazo1/{$z}/{$x}/{$y}.jpg"
-    },
-    {
-      "name": "地理院タイル(空中写真:1979～1983年)",
-      "category": "asia-pacific-official",
-      "origin": "discover:github:kobiwa/QGIS_XYZTiles/地理院タイル.xml",
-      "ovital_url": "https://cyberjapandata.gsi.go.jp/xyz/gazo2/{$z}/{$x}/{$y}.jpg"
-    },
-    {
-      "name": "地理院タイル(空中写真:1984～1986年)",
-      "category": "asia-pacific-official",
-      "origin": "discover:github:kobiwa/QGIS_XYZTiles/地理院タイル.xml",
-      "ovital_url": "https://cyberjapandata.gsi.go.jp/xyz/gazo3/{$z}/{$x}/{$y}.jpg"
-    },
-    {
-      "name": "地理院タイル(空中写真:1988～1990年)",
-      "category": "asia-pacific-official",
-      "origin": "discover:github:kobiwa/QGIS_XYZTiles/地理院タイル.xml",
-      "ovital_url": "https://cyberjapandata.gsi.go.jp/xyz/gazo4/{$z}/{$x}/{$y}.jpg"
-    },
-    {
-      "name": "地理院タイル(空中写真:電子国土基本図)",
-      "category": "asia-pacific-official",
-      "origin": "discover:github:kobiwa/QGIS_XYZTiles/地理院タイル.xml",
-      "ovital_url": "https://cyberjapandata.gsi.go.jp/xyz/ort/{$z}/{$x}/{$y}.jpg"
-    },
-    {
-      "name": "地理院タイル(色別標高図)",
-      "category": "asia-pacific-official",
-      "origin": "discover:github:kobiwa/QGIS_XYZTiles/地理院タイル.xml",
-      "ovital_url": "https://cyberjapandata.gsi.go.jp/xyz/relief/{$z}/{$x}/{$y}.png"
-    },
-    {
-      "name": "地理院タイル(都市圏活断層図)",
-      "category": "asia-pacific-official",
-      "origin": "discover:github:kobiwa/QGIS_XYZTiles/地理院タイル.xml",
-      "ovital_url": "https://cyberjapandata.gsi.go.jp/xyz/afm/{$z}/{$x}/{$y}.png"
     }
-  ],
-  "removed": []
+  ]
 }

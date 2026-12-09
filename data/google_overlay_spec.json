@@ -86,6 +86,14 @@
           "serverpart": "1-4",
           "use_https": true,
           "port": 443
+        },
+        {
+          "label": "tencent-road-fallback",
+          "host": "rt{$serverpart}.map.gtimg.com",
+          "url_path": "/tile?z={$z}&x={$x}&y={$y!}&type=vector&styleid=3&version=255",
+          "serverpart": "0-3",
+          "use_https": true,
+          "port": 443
         }
       ]
     },
@@ -179,7 +187,7 @@
         {
           "label": "bing-ecn-http",
           "host": "ecn.t{$serverpart}.tiles.virtualearth.net",
-          "url_path": "/tiles/a{$x}{$y}{$z}{4}.jpeg?g=14800",
+          "url_path": "/tiles/a{$x}{$y}{$z}{4}.jpeg?g=15000",
           "serverpart": "0-3",
           "use_https": false,
           "port": 80
@@ -187,7 +195,15 @@
         {
           "label": "bing-ecn-https",
           "host": "ecn.t{$serverpart}.tiles.virtualearth.net",
-          "url_path": "/tiles/a{$x}{$y}{$z}{4}.jpeg?g=14800",
+          "url_path": "/tiles/a{$x}{$y}{$z}{4}.jpeg?g=15000",
+          "serverpart": "0-3",
+          "use_https": true,
+          "port": 443
+        },
+        {
+          "label": "bing-dynamic-aerial",
+          "host": "t{$serverpart}.ssl.ak.dynamic.tiles.virtualearth.net",
+          "url_path": "/comp/ch/{$x}{$y}{$z}{4}?mkt=zh-CN&it=A&n=z",
           "serverpart": "0-3",
           "use_https": true,
           "port": 443
@@ -230,7 +246,7 @@
         {
           "label": "google-khms",
           "host": "khms{$serverpart}.google.com",
-          "url_path": "/kh/v=992&x={$x}&y={$y}&z={$z}",
+          "url_path": "/kh/v=1017&x={$x}&y={$y}&z={$z}",
           "serverpart": "0-3",
           "use_https": true,
           "port": 443
