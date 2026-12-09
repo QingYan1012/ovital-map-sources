@@ -1,19 +1,19 @@
-# 🗺️ 奥维互动地图最新图源订阅源（OvitalMap Live Map Sources）
+# 🗺️ 奥维互动地图最新图源订阅源（国内直连极速 + 国外源双线路）
 
-![Live Sources](https://img.shields.io/badge/Live%20Sources-155-brightgreen?style=flat-square) ![Updated](https://img.shields.io/badge/Updated-2026-12-09-blue?style=flat-square) ![Native .ovmap](https://img.shields.io/badge/Format-.ovmap%20%7C%20JSON%20%7C%20QGIS%20XML-orange?style=flat-square) ![License](https://img.shields.io/badge/License-MIT-lightgrey?style=flat-square)
+![Live Sources](https://img.shields.io/badge/Live%20Sources-155-brightgreen?style=flat-square) ![Updated](https://img.shields.io/badge/Updated-2026-12-09-blue?style=flat-square) ![Native QR](https://img.shields.io/badge/Import-ovobj%3Ft%3D37%20QR%20%7C%20JSON%20%7C%20QGIS-orange?style=flat-square) ![License](https://img.shields.io/badge/License-MIT-lightgrey?style=flat-square)
 
-全网自动收集已公开的奥维互动地图（OvitalMap）与标准 XYZ/WMTS/QuadKey 瓦片图源，经过**语义去重**与**真实瓦片图像魔数测活**（验证 HTTP 200 且返回有效 PNG/JPG/WebP 瓦片，自动剔除失效、过期 Token 与错误页面），生成**原生 `.ovmap` 图源包**、**JSON 订阅源**、**QGIS XYZ 配置**与**在线浏览门户**，并通过 GitHub Actions 定期自动更新测活。
+全网自动历寻已公开的奥维互动地图（OvitalMap）与标准 XYZ/WMTS/QuadKey 瓦片图源，经过**语义去重**与**真实瓦片图像魔数测活**，按 **🇨🇳 国内直连极速源（免代理秒开）** 与 **🌍 国外原生高清源（需代理/海外）** 分线路发布官方原生 `ovobj?t=37` 二维码、JSON 订阅源与 QGIS 配置，并通过 GitHub Actions 每日自动测活更新。
 
 ---
 
-## 📡 一键订阅与下载
+## 📡 一键订阅链接（分国内 / 国外线路）
 
-| 订阅 / 资源类型 | 国内加速（jsDelivr CDN） | GitHub Raw 直连 | 说明 |
+| 订阅 / 资源类型 | jsDelivr 国内加速 | GitHub Raw 直连 | 说明 |
 | :--- | :--- | :--- | :--- |
-| **谷歌卫星+路网叠加专属包（双组合）** | [下载 `google-road-overlay.ovmap`](https://cdn.jsdelivr.net/gh/QingYan1012/ovital-map-sources@main/dist/ovmap/google-road-overlay.ovmap) | [GitHub Raw](https://raw.githubusercontent.com/QingYan1012/ovital-map-sources/main/dist/ovmap/google-road-overlay.ovmap) | 含 **WGS84 无偏移(谷歌+谷歌路网)** 与 **GCJ-02 对齐(谷歌+高德路网)**，已绑定叠加 ID 并支持每日故障自愈切换（JSON: `https://cdn.jsdelivr.net/gh/QingYan1012/ovital-map-sources@main/dist/google-road-overlay.json`） |
-| **精选核心图源包（推荐）** | [下载 `curated-top.ovmap`](https://cdn.jsdelivr.net/gh/QingYan1012/ovital-map-sources@main/dist/ovmap/curated-top.ovmap) | [GitHub Raw](https://raw.githubusercontent.com/QingYan1012/ovital-map-sources/main/dist/ovmap/curated-top.ovmap) | 精选高德/腾讯/谷歌/必应/Esri/OSM/等高线/港澳台日等高频稳定图源 |
-| **全量测活可用图源包** | [下载 `all-live.ovmap`](https://cdn.jsdelivr.net/gh/QingYan1012/ovital-map-sources@main/dist/ovmap/all-live.ovmap) | [GitHub Raw](https://raw.githubusercontent.com/QingYan1012/ovital-map-sources/main/dist/ovmap/all-live.ovmap) | 包含全部 **155** 个实测可用图源，一键导入奥维 |
-| **JSON 订阅源（标准版）** | `https://cdn.jsdelivr.net/gh/QingYan1012/ovital-map-sources@main/dist/subscription.json` | `https://raw.githubusercontent.com/QingYan1012/ovital-map-sources/main/dist/subscription.json` | 含 Host、URL 模板、坐标系、级别、延迟与健康状态 |
+| **🇨🇳 国内直连极速 JSON 订阅** | `https://cdn.jsdelivr.net/gh/QingYan1012/ovital-map-sources@main/dist/subscription-china.json` | `https://raw.githubusercontent.com/QingYan1012/ovital-map-sources/main/dist/subscription-china.json` | 仅含国内免代理可直连的高德/腾讯/天地图/Esri/Bing 等图源 |
+| **🌍 国外高清源 JSON 订阅** | `https://cdn.jsdelivr.net/gh/QingYan1012/ovital-map-sources@main/dist/subscription-overseas.json` | `https://raw.githubusercontent.com/QingYan1012/ovital-map-sources/main/dist/subscription-overseas.json` | 仅含 Google/OSM/OpenTopo/SwissTopo/GSI 等海外源（需代理或海外网络） |
+| **📦 全量合集 JSON 订阅** | `https://cdn.jsdelivr.net/gh/QingYan1012/ovital-map-sources@main/dist/subscription.json` | `https://raw.githubusercontent.com/QingYan1012/ovital-map-sources/main/dist/subscription.json` | 含全部 **155** 个存活图源与 `ovobj_qr` 协议串 |
+| **🛰️ 卫星+路网叠加专属 JSON** | `https://cdn.jsdelivr.net/gh/QingYan1012/ovital-map-sources@main/dist/google-road-overlay.json` | `https://raw.githubusercontent.com/QingYan1012/ovital-map-sources/main/dist/google-road-overlay.json` | 含国内直连（800–804）与国外谷歌（810–822）双线路故障自愈状态 |
 | **QGIS XYZ 图源配置** | [下载 `qgis-xyz-tiles.xml`](https://cdn.jsdelivr.net/gh/QingYan1012/ovital-map-sources@main/dist/qgis-xyz-tiles.xml) | [GitHub Raw](https://raw.githubusercontent.com/QingYan1012/ovital-map-sources/main/dist/qgis-xyz-tiles.xml) | 可在 QGIS `XYZ Tiles -> Load Connections` 直接导入 |
 
 ### 📦 按分类下载原生 `.ovmap` 包
@@ -40,15 +40,23 @@
 - **PC 端操作**：打开奥维电脑端 → 顶部菜单 **「自定义地图」→「自定义地图管理」→ 左下角「扫描二维码」** → 选择本仓库 `dist/qr/google-road-overlay/*.png` 图片（或在 [在线门户](https://qingyan1012.github.io/ovital-map-sources/) 点击任意图源的 **「📱 扫码」** 按钮直接截屏/扫码导入）。
 - **手机端操作**：打开奥维 App → 右上角 **「扫一扫」** 扫描屏幕或相册中的二维码图片即可秒速添加。
 
-### 🛰️ 谷歌卫星 + 透明路网叠加专属二维码（直接扫码导入）
+### 🇨🇳 国内直连极速组二维码（免代理秒开，HTTP 低延迟优化）
 
-> 建议先导入透明叠加层（`811` / `821`），再导入对应卫星底图（`810` / `820`），底图已自动绑定透明路网叠加 ID。
+> 建议先扫叠加层（`801` / `803`），再扫对应底图（`800` / `802` / `804`）。
+
+| `[801]` 高德透明路网（GCJ-02 叠加） | `[800]` 高德卫星+路网（GCJ-02 · ~266ms） | `[803]` 天地图注记（WGS84 叠加） | `[802]` Esri卫星+注记（WGS84 无偏移） | `[804]` Bing卫星+注记（WGS84 无偏移） |
+| :---: | :---: | :---: | :---: | :---: |
+| ![801](dist/qr/google-road-overlay/801.png) | ![800](dist/qr/google-road-overlay/800.png) | ![803](dist/qr/google-road-overlay/803.png) | ![802](dist/qr/google-road-overlay/802.png) | ![804](dist/qr/google-road-overlay/804.png) |
+
+### 🌍 国外原生谷歌组二维码（需开启 TUN 透明代理 / 奥维代理设置 / 海外网络）
+
+> 建议先扫叠加层（`811` / `821`），再扫对应卫星底图（`810` / `820`）。如在奥维电脑端直连谷歌加载慢，请开启代理软件的 **TUN 模式** 或在奥维菜单「系统 → 代理设置」填入本机代理地址与端口。
 
 | `[811]` 谷歌透明路网（WGS84 叠加） | `[810]` 谷歌卫星+谷歌路网（WGS84 无偏移） | `[812]` 谷歌混合（WGS84 单层备用） |
 | :---: | :---: | :---: |
 | ![811](dist/qr/google-road-overlay/811.png) | ![810](dist/qr/google-road-overlay/810.png) | ![812](dist/qr/google-road-overlay/812.png) |
 
-| `[821]` 高德透明路网（GCJ-02 叠加） | `[820]` 谷歌卫星+高德路网（GCJ-02 对齐） | `[822]` 谷歌混合（GCJ-02 单层备用） |
+| `[821]` 高德透明路网（GCJ-02 极速叠加） | `[820]` 谷歌卫星+高德路网（GCJ-02 对齐） | `[822]` 谷歌混合（GCJ-02 单层备用） |
 | :---: | :---: | :---: |
 | ![821](dist/qr/google-road-overlay/821.png) | ![820](dist/qr/google-road-overlay/820.png) | ![822](dist/qr/google-road-overlay/822.png) |
 

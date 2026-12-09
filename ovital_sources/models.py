@@ -54,6 +54,7 @@ class MapSource:
     is_overlay: bool = False
     origin: str = "curated"
     region: str = "global"  # global | china | asia-pacific | europe | us | regional
+    network_route: str = "overseas"  # china-direct | overseas
     curated_rank: int = 999  # lower = higher priority in curated top pack
     requires_key: bool = False
     notes: str = ""
@@ -143,6 +144,7 @@ class MapSource:
             "group": self.group,
             "category": self.category,
             "region": self.region,
+            "network_route": self.network_route,
             "scheme": self.scheme,
             "host": self.host,
             "port": self.port,

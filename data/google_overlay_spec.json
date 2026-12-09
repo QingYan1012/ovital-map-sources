@@ -1,13 +1,205 @@
 {
   "pack_id": "google-road-overlay",
-  "title": "谷歌卫星 + 透明路网叠加专属包（WGS84 无偏移 + GCJ-02 高德对齐双组合）",
+  "title": "国内直连极速 + 国外谷歌卫星路网叠加双线路专属包",
   "filename": "google-road-overlay.ovmap",
   "slots": [
     {
-      "map_id": 810,
-      "name": "谷歌卫星+谷歌路网（无偏移 WGS84）",
-      "group": "谷歌路网叠加",
+      "map_id": 800,
+      "name": "【国内直连】高德高清卫星+高德路网（GCJ-02）",
+      "group": "国内直连极速",
+      "category": "china-mainstream",
+      "network_route": "china-direct",
+      "projection": 1,
+      "format": "jpg",
+      "min_zoom": 1,
+      "max_zoom": 18,
+      "is_satellite": true,
+      "is_overlay": false,
+      "overlay_id_1": 801,
+      "overlay_id_2": 801,
+      "region": "china",
+      "notes": "国内免代理秒开（HTTP 直连 ~260ms），自动绑定叠加 801 高德透明中文路网",
+      "mirrors": [
+        {
+          "label": "amap-sat-http",
+          "host": "webst0{$serverpart}.is.autonavi.com",
+          "url_path": "/appmaptile?style=6&x={$x}&y={$y}&z={$z}",
+          "serverpart": "1-4",
+          "use_https": false,
+          "port": 80
+        },
+        {
+          "label": "amap-sat-https",
+          "host": "webst0{$serverpart}.is.autonavi.com",
+          "url_path": "/appmaptile?style=6&x={$x}&y={$y}&z={$z}",
+          "serverpart": "1-4",
+          "use_https": true,
+          "port": 443
+        },
+        {
+          "label": "amap-wprd-sat-https",
+          "host": "wprd0{$serverpart}.is.autonavi.com",
+          "url_path": "/appmaptile?x={$x}&y={$y}&z={$z}&lang=zh_cn&size=1&scl=1&style=6",
+          "serverpart": "1-4",
+          "use_https": true,
+          "port": 443
+        }
+      ]
+    },
+    {
+      "map_id": 801,
+      "name": "【国内直连】高德透明路网注记（GCJ-02·叠加层）",
+      "group": "国内直连极速",
+      "category": "overlays-thematic",
+      "network_route": "china-direct",
+      "projection": 1,
+      "format": "png",
+      "min_zoom": 1,
+      "max_zoom": 18,
+      "is_satellite": false,
+      "is_overlay": true,
+      "overlay_id_1": 0,
+      "overlay_id_2": 0,
+      "region": "china",
+      "notes": "国内免代理毫秒级加载，高德透明 PNG 路网与中文地名，配合 800 使用",
+      "mirrors": [
+        {
+          "label": "amap-road-http",
+          "host": "webst0{$serverpart}.is.autonavi.com",
+          "url_path": "/appmaptile?style=8&x={$x}&y={$y}&z={$z}",
+          "serverpart": "1-4",
+          "use_https": false,
+          "port": 80
+        },
+        {
+          "label": "amap-road-https",
+          "host": "webst0{$serverpart}.is.autonavi.com",
+          "url_path": "/appmaptile?style=8&x={$x}&y={$y}&z={$z}",
+          "serverpart": "1-4",
+          "use_https": true,
+          "port": 443
+        },
+        {
+          "label": "amap-wprd-road-https",
+          "host": "wprd0{$serverpart}.is.autonavi.com",
+          "url_path": "/appmaptile?x={$x}&y={$y}&z={$z}&lang=zh_cn&size=1&scl=1&style=8",
+          "serverpart": "1-4",
+          "use_https": true,
+          "port": 443
+        }
+      ]
+    },
+    {
+      "map_id": 802,
+      "name": "【国内直连】Esri全球高清卫星+天地图注记（无偏移 WGS84）",
+      "group": "国内直连极速",
       "category": "satellite-imagery",
+      "network_route": "china-direct",
+      "projection": 0,
+      "format": "jpg",
+      "min_zoom": 1,
+      "max_zoom": 19,
+      "is_satellite": true,
+      "is_overlay": false,
+      "overlay_id_1": 803,
+      "overlay_id_2": 803,
+      "region": "global",
+      "notes": "国内免代理直连的无偏移 WGS84 全球高清卫星影像，自动绑定叠加 803 天地图中文注记",
+      "mirrors": [
+        {
+          "label": "esri-http",
+          "host": "server.arcgisonline.com",
+          "url_path": "/ArcGIS/rest/services/World_Imagery/MapServer/tile/{$z}/{$y}/{$x}",
+          "serverpart": "",
+          "use_https": false,
+          "port": 80
+        },
+        {
+          "label": "esri-https",
+          "host": "server.arcgisonline.com",
+          "url_path": "/ArcGIS/rest/services/World_Imagery/MapServer/tile/{$z}/{$y}/{$x}",
+          "serverpart": "",
+          "use_https": true,
+          "port": 443
+        }
+      ]
+    },
+    {
+      "map_id": 803,
+      "name": "【国内直连】天地图中文影像注记（无偏移 WGS84·叠加层）",
+      "group": "国内直连极速",
+      "category": "overlays-thematic",
+      "network_route": "china-direct",
+      "projection": 0,
+      "format": "png",
+      "min_zoom": 1,
+      "max_zoom": 18,
+      "is_satellite": false,
+      "is_overlay": true,
+      "overlay_id_1": 0,
+      "overlay_id_2": 0,
+      "region": "china",
+      "notes": "国内免代理直连（~400ms），无偏移 WGS84 透明中文地名注记，配合 802 / 804 使用",
+      "mirrors": [
+        {
+          "label": "tianditu-cia-http",
+          "host": "t{$serverpart}.tianditu.gov.cn",
+          "url_path": "/DataServer?T=cia_w&tk=915de993ea6873664830bf5d8217723c&x={$x}&y={$y}&l={$z}",
+          "serverpart": "0-7",
+          "use_https": false,
+          "port": 80
+        },
+        {
+          "label": "esri-ref-fallback",
+          "host": "server.arcgisonline.com",
+          "url_path": "/ArcGIS/rest/services/Reference/World_Boundaries_and_Places/MapServer/tile/{$z}/{$y}/{$x}",
+          "serverpart": "",
+          "use_https": true,
+          "port": 443
+        }
+      ]
+    },
+    {
+      "map_id": 804,
+      "name": "【国内直连】Bing必应高清卫星+天地图注记（无偏移 WGS84）",
+      "group": "国内直连极速",
+      "category": "satellite-imagery",
+      "network_route": "china-direct",
+      "projection": 0,
+      "format": "jpg",
+      "min_zoom": 1,
+      "max_zoom": 19,
+      "is_satellite": true,
+      "is_overlay": false,
+      "overlay_id_1": 803,
+      "overlay_id_2": 803,
+      "region": "global",
+      "notes": "微软必应全球高清卫星（国内可直连），自动绑定叠加 803 天地图中文注记",
+      "mirrors": [
+        {
+          "label": "bing-ecn-http",
+          "host": "ecn.t{$serverpart}.tiles.virtualearth.net",
+          "url_path": "/tiles/a{$x}{$y}{$z}{4}.jpeg?g=14800",
+          "serverpart": "0-3",
+          "use_https": false,
+          "port": 80
+        },
+        {
+          "label": "bing-ecn-https",
+          "host": "ecn.t{$serverpart}.tiles.virtualearth.net",
+          "url_path": "/tiles/a{$x}{$y}{$z}{4}.jpeg?g=14800",
+          "serverpart": "0-3",
+          "use_https": true,
+          "port": 443
+        }
+      ]
+    },
+    {
+      "map_id": 810,
+      "name": "【国外源】谷歌卫星+谷歌路网（无偏移 WGS84）",
+      "group": "国外谷歌源",
+      "category": "satellite-imagery",
+      "network_route": "overseas",
       "projection": 0,
       "format": "jpg",
       "min_zoom": 1,
@@ -17,7 +209,7 @@
       "overlay_id_1": 811,
       "overlay_id_2": 811,
       "region": "global",
-      "notes": "无偏移 WGS84 谷歌纯卫星底图，自动绑定叠加 811 号谷歌透明路网，适合户外/GPS 轨迹",
+      "notes": "需代理/海外网络：无偏移 WGS84 谷歌纯卫星底图，自动绑定叠加 811 谷歌透明路网",
       "mirrors": [
         {
           "label": "google-mt-zh",
@@ -47,9 +239,10 @@
     },
     {
       "map_id": 811,
-      "name": "谷歌透明路网注记（无偏移 WGS84·叠加层）",
-      "group": "谷歌路网叠加",
+      "name": "【国外源】谷歌透明路网注记（无偏移 WGS84·叠加层）",
+      "group": "国外谷歌源",
       "category": "overlays-thematic",
+      "network_route": "overseas",
       "projection": 0,
       "format": "png",
       "min_zoom": 1,
@@ -59,7 +252,7 @@
       "overlay_id_1": 0,
       "overlay_id_2": 0,
       "region": "global",
-      "notes": "无偏移 WGS84 透明 PNG 路网与中文地名标注层，配合 810 使用",
+      "notes": "需代理/海外网络：无偏移 WGS84 谷歌透明 PNG 路网与地名标注，配合 810 使用",
       "mirrors": [
         {
           "label": "google-h-zh",
@@ -81,9 +274,10 @@
     },
     {
       "map_id": 812,
-      "name": "谷歌卫星混合（无偏移 WGS84·单层备用）",
-      "group": "谷歌路网叠加",
+      "name": "【国外源】谷歌卫星混合（无偏移 WGS84·单层备用）",
+      "group": "国外谷歌源",
       "category": "satellite-imagery",
+      "network_route": "overseas",
       "projection": 0,
       "format": "jpg",
       "min_zoom": 1,
@@ -93,7 +287,7 @@
       "overlay_id_1": 0,
       "overlay_id_2": 0,
       "region": "global",
-      "notes": "单层直出无偏移卫星+路网混合影像，省流量备用",
+      "notes": "需代理/海外网络：单层直出无偏移谷歌卫星+路网混合影像",
       "mirrors": [
         {
           "label": "google-y-zh",
@@ -115,9 +309,10 @@
     },
     {
       "map_id": 820,
-      "name": "谷歌卫星+高德路网（GCJ-02 国内对齐）",
-      "group": "谷歌路网叠加",
+      "name": "【国外源】谷歌卫星+高德路网（GCJ-02 国内对齐）",
+      "group": "国外谷歌源",
       "category": "satellite-imagery",
+      "network_route": "overseas",
       "projection": 1,
       "format": "jpg",
       "min_zoom": 1,
@@ -127,7 +322,7 @@
       "overlay_id_1": 821,
       "overlay_id_2": 821,
       "region": "china",
-      "notes": "GCJ-02 火星坐标谷歌卫星底图，自动绑定叠加 821 号高德透明中文路网，国内道路最全且精准对齐",
+      "notes": "需代理/海外网络：GCJ-02 谷歌卫星底图，自动绑定叠加 821 高德国内极速透明路网",
       "mirrors": [
         {
           "label": "google-mt-cn",
@@ -149,9 +344,10 @@
     },
     {
       "map_id": 821,
-      "name": "高德透明路网注记（GCJ-02·叠加层）",
-      "group": "谷歌路网叠加",
+      "name": "【国内直连】高德透明路网注记（配合 820·GCJ-02）",
+      "group": "国外谷歌源",
       "category": "overlays-thematic",
+      "network_route": "china-direct",
       "projection": 1,
       "format": "png",
       "min_zoom": 1,
@@ -161,8 +357,16 @@
       "overlay_id_1": 0,
       "overlay_id_2": 0,
       "region": "china",
-      "notes": "高德透明 PNG 中文路网与地名注记层（支持自动故障切换备用节点），配合 820 使用",
+      "notes": "高德透明 PNG 中文路网（HTTP 极速优先，支持四级自动故障切换），配合 820 使用",
       "mirrors": [
+        {
+          "label": "amap-webst-http",
+          "host": "webst0{$serverpart}.is.autonavi.com",
+          "url_path": "/appmaptile?style=8&x={$x}&y={$y}&z={$z}",
+          "serverpart": "1-4",
+          "use_https": false,
+          "port": 80
+        },
         {
           "label": "amap-webst-https",
           "host": "webst0{$serverpart}.is.autonavi.com",
@@ -180,14 +384,6 @@
           "port": 443
         },
         {
-          "label": "amap-webst-http",
-          "host": "webst0{$serverpart}.is.autonavi.com",
-          "url_path": "/appmaptile?style=8&x={$x}&y={$y}&z={$z}",
-          "serverpart": "1-4",
-          "use_https": false,
-          "port": 80
-        },
-        {
           "label": "google-h-cn-fallback",
           "host": "mt{$serverpart}.google.com",
           "url_path": "/vt/lyrs=h&hl=zh-CN&gl=cn&x={$x}&y={$y}&z={$z}",
@@ -199,9 +395,10 @@
     },
     {
       "map_id": 822,
-      "name": "谷歌卫星混合（GCJ-02·单层备用）",
-      "group": "谷歌路网叠加",
+      "name": "【国外源】谷歌卫星混合（GCJ-02·单层备用）",
+      "group": "国外谷歌源",
       "category": "satellite-imagery",
+      "network_route": "overseas",
       "projection": 1,
       "format": "jpg",
       "min_zoom": 1,
@@ -211,7 +408,7 @@
       "overlay_id_1": 0,
       "overlay_id_2": 0,
       "region": "china",
-      "notes": "单层直出 GCJ-02 谷歌卫星+中文路网混合影像，省流量备用",
+      "notes": "需代理/海外网络：单层直出 GCJ-02 谷歌卫星+中文路网混合影像",
       "mirrors": [
         {
           "label": "google-y-cn",

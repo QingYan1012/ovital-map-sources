@@ -17,8 +17,8 @@ class TestComposites(unittest.TestCase):
         spec_path = Path(__file__).resolve().parent.parent / "data" / "google_overlay_spec.json"
 
         def fake_probe(src: MapSource, _timeout: float) -> ProbeResult:
-            # Simulate primary Amap webst0 HTTPS failing while secondary wprd0 HTTPS succeeds
-            if "webst0" in src.host and src.use_https:
+            # Simulate primary Amap webst0 (both HTTP & HTTPS) failing while wprd0 HTTPS succeeds
+            if "webst0" in src.host:
                 return ProbeResult(alive=False, http_status=504, error="timeout")
             return ProbeResult(
                 alive=True,
@@ -39,10 +39,10 @@ class TestComposites(unittest.TestCase):
                 probe_fn=fake_probe,
             )
 
-            self.assertEqual(feed["live_count"], 6)
-            self.assertEqual(feed["total_slots"], 6)
+            self.assertEqual(feed["live_count"], 11)
+            self.assertEqual(feed["total_slots"], 11)
 
-            # Verify slot 821 automatically failed over from amap-webst-https to amap-wprd-https
+            # Verify slot 821 automatically failed over from amap-webst-http/https to amap-wprd-https
             audit_by_id = {a["map_id"]: a for a in feed["slots_audit"]}
             self.assertEqual(audit_by_id[821]["active_mirror"], "amap-wprd-https")
             self.assertTrue(audit_by_id[821]["used_fallback"])
@@ -53,7 +53,15 @@ class TestComposites(unittest.TestCase):
             ovmap_path = root / "dist" / "ovmap" / "google-road-overlay.ovmap"
             self.assertTrue(ovmap_path.exists())
             decoded = {s.map_id: s for s in read_ovmap_file(ovmap_path)}
-            self.assertEqual(set(decoded.keys()), {810, 811, 812, 820, 821, 822})
+            self.assertEqual(
+                set(decoded.keys()),
+                {800, 801, 802, 803, 804, 810, 811, 812, 820, 821, 822},
+            )
+
+            # China-direct combos: 800 -> 801 (GCJ-02), 802 -> 803 (WGS84), 804 -> 803 (WGS84)
+            self.assertEqual(decoded[800].overlay_id_1, 801)
+            self.assertEqual(decoded[802].overlay_id_1, 803)
+            self.assertEqual(decoded[804].overlay_id_1, 803)
 
             # Combo 1: WGS84无偏移谷歌卫星 -> 绑定 811 谷歌透明路网
             self.assertEqual(decoded[810].projection, PROJ_WEBMERCATOR_GLOBAL)
@@ -71,11 +79,16 @@ class TestComposites(unittest.TestCase):
             self.assertTrue(decoded[821].is_overlay)
             self.assertEqual(decoded[821].image_format, FMT_PNG)
 
-            # Verify JSON feed written cleanly
+            # Verify JSON feed written cleanly with china-direct & overseas routes
             feed_json = json.loads((root / "dist" / "google-road-overlay.json").read_text(encoding="utf-8"))
-            self.assertEqual(len(feed_json["sources"]), 6)
-            self.assertEqual(len(feed_json["qr_codes"]), 6)
-            for mid in (810, 811, 812, 820, 821, 822):
+            self.assertEqual(len(feed_json["sources"]), 11)
+            self.assertEqual(len(feed_json["qr_codes"]), 11)
+            routes = {s["map_id"]: s["network_route"] for s in feed_json["sources"]}
+            self.assertEqual(routes[800], "china-direct")
+            self.assertEqual(routes[802], "china-direct")
+            self.assertEqual(routes[810], "overseas")
+            self.assertEqual(routes[820], "overseas")
+            for mid in (800, 801, 802, 803, 804, 810, 811, 812, 820, 821, 822):
                 qr_png = root / "dist" / "qr" / "google-road-overlay" / f"{mid}.png"
                 self.assertTrue(qr_png.exists())
                 self.assertTrue(qr_png.read_bytes().startswith(b"\x89PNG\r\n\x1a\n"))
