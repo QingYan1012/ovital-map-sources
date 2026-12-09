@@ -24,6 +24,16 @@
   },
   "ovmap_packs": [
     {
+      "id": "google-road-overlay",
+      "label": "谷歌卫星+路网叠加双组合（无偏移+高德对齐）",
+      "filename": "google-road-overlay.ovmap",
+      "rel_path": "dist/ovmap/google-road-overlay.ovmap",
+      "count": 6,
+      "bytes": 591,
+      "raw_url": "https://raw.githubusercontent.com/QingYan1012/ovital-map-sources/main/dist/ovmap/google-road-overlay.ovmap",
+      "cdn_url": "https://cdn.jsdelivr.net/gh/QingYan1012/ovital-map-sources@main/dist/ovmap/google-road-overlay.ovmap"
+    },
+    {
       "id": "all-live",
       "label": "全量测活可用合集",
       "filename": "all-live.ovmap",

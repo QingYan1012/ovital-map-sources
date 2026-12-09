@@ -1,0 +1,235 @@
+{
+  "pack_id": "google-road-overlay",
+  "title": "谷歌卫星 + 透明路网叠加专属包（WGS84 无偏移 + GCJ-02 高德对齐双组合）",
+  "filename": "google-road-overlay.ovmap",
+  "slots": [
+    {
+      "map_id": 810,
+      "name": "谷歌卫星+谷歌路网（无偏移 WGS84）",
+      "group": "谷歌路网叠加",
+      "category": "satellite-imagery",
+      "projection": 0,
+      "format": "jpg",
+      "min_zoom": 1,
+      "max_zoom": 21,
+      "is_satellite": true,
+      "is_overlay": false,
+      "overlay_id_1": 811,
+      "overlay_id_2": 811,
+      "region": "global",
+      "notes": "无偏移 WGS84 谷歌纯卫星底图，自动绑定叠加 811 号谷歌透明路网，适合户外/GPS 轨迹",
+      "mirrors": [
+        {
+          "label": "google-mt-zh",
+          "host": "mt{$serverpart}.google.com",
+          "url_path": "/vt/lyrs=s&hl=zh-CN&x={$x}&y={$y}&z={$z}",
+          "serverpart": "0-3",
+          "use_https": true,
+          "port": 443
+        },
+        {
+          "label": "google-mt-default",
+          "host": "mt{$serverpart}.google.com",
+          "url_path": "/vt/lyrs=s&x={$x}&y={$y}&z={$z}",
+          "serverpart": "0-3",
+          "use_https": true,
+          "port": 443
+        },
+        {
+          "label": "google-khms",
+          "host": "khms{$serverpart}.google.com",
+          "url_path": "/kh/v=992&x={$x}&y={$y}&z={$z}",
+          "serverpart": "0-3",
+          "use_https": true,
+          "port": 443
+        }
+      ]
+    },
+    {
+      "map_id": 811,
+      "name": "谷歌透明路网注记（无偏移 WGS84·叠加层）",
+      "group": "谷歌路网叠加",
+      "category": "overlays-thematic",
+      "projection": 0,
+      "format": "png",
+      "min_zoom": 1,
+      "max_zoom": 20,
+      "is_satellite": false,
+      "is_overlay": true,
+      "overlay_id_1": 0,
+      "overlay_id_2": 0,
+      "region": "global",
+      "notes": "无偏移 WGS84 透明 PNG 路网与中文地名标注层，配合 810 使用",
+      "mirrors": [
+        {
+          "label": "google-h-zh",
+          "host": "mt{$serverpart}.google.com",
+          "url_path": "/vt/lyrs=h&hl=zh-CN&x={$x}&y={$y}&z={$z}",
+          "serverpart": "0-3",
+          "use_https": true,
+          "port": 443
+        },
+        {
+          "label": "google-h-default",
+          "host": "mt{$serverpart}.google.com",
+          "url_path": "/vt/lyrs=h&x={$x}&y={$y}&z={$z}",
+          "serverpart": "0-3",
+          "use_https": true,
+          "port": 443
+        }
+      ]
+    },
+    {
+      "map_id": 812,
+      "name": "谷歌卫星混合（无偏移 WGS84·单层备用）",
+      "group": "谷歌路网叠加",
+      "category": "satellite-imagery",
+      "projection": 0,
+      "format": "jpg",
+      "min_zoom": 1,
+      "max_zoom": 21,
+      "is_satellite": true,
+      "is_overlay": false,
+      "overlay_id_1": 0,
+      "overlay_id_2": 0,
+      "region": "global",
+      "notes": "单层直出无偏移卫星+路网混合影像，省流量备用",
+      "mirrors": [
+        {
+          "label": "google-y-zh",
+          "host": "mt{$serverpart}.google.com",
+          "url_path": "/vt/lyrs=y&hl=zh-CN&x={$x}&y={$y}&z={$z}",
+          "serverpart": "0-3",
+          "use_https": true,
+          "port": 443
+        },
+        {
+          "label": "google-y-default",
+          "host": "mt{$serverpart}.google.com",
+          "url_path": "/vt/lyrs=y&x={$x}&y={$y}&z={$z}",
+          "serverpart": "0-3",
+          "use_https": true,
+          "port": 443
+        }
+      ]
+    },
+    {
+      "map_id": 820,
+      "name": "谷歌卫星+高德路网（GCJ-02 国内对齐）",
+      "group": "谷歌路网叠加",
+      "category": "satellite-imagery",
+      "projection": 1,
+      "format": "jpg",
+      "min_zoom": 1,
+      "max_zoom": 21,
+      "is_satellite": true,
+      "is_overlay": false,
+      "overlay_id_1": 821,
+      "overlay_id_2": 821,
+      "region": "china",
+      "notes": "GCJ-02 火星坐标谷歌卫星底图，自动绑定叠加 821 号高德透明中文路网，国内道路最全且精准对齐",
+      "mirrors": [
+        {
+          "label": "google-mt-cn",
+          "host": "mt{$serverpart}.google.com",
+          "url_path": "/vt/lyrs=s&hl=zh-CN&gl=cn&x={$x}&y={$y}&z={$z}",
+          "serverpart": "0-3",
+          "use_https": true,
+          "port": 443
+        },
+        {
+          "label": "google-cn-vt",
+          "host": "www.google.cn",
+          "url_path": "/maps/vt?lyrs=s@189&gl=cn&x={$x}&y={$y}&z={$z}",
+          "serverpart": "",
+          "use_https": true,
+          "port": 443
+        }
+      ]
+    },
+    {
+      "map_id": 821,
+      "name": "高德透明路网注记（GCJ-02·叠加层）",
+      "group": "谷歌路网叠加",
+      "category": "overlays-thematic",
+      "projection": 1,
+      "format": "png",
+      "min_zoom": 1,
+      "max_zoom": 18,
+      "is_satellite": false,
+      "is_overlay": true,
+      "overlay_id_1": 0,
+      "overlay_id_2": 0,
+      "region": "china",
+      "notes": "高德透明 PNG 中文路网与地名注记层（支持自动故障切换备用节点），配合 820 使用",
+      "mirrors": [
+        {
+          "label": "amap-webst-https",
+          "host": "webst0{$serverpart}.is.autonavi.com",
+          "url_path": "/appmaptile?style=8&x={$x}&y={$y}&z={$z}",
+          "serverpart": "1-4",
+          "use_https": true,
+          "port": 443
+        },
+        {
+          "label": "amap-wprd-https",
+          "host": "wprd0{$serverpart}.is.autonavi.com",
+          "url_path": "/appmaptile?x={$x}&y={$y}&z={$z}&lang=zh_cn&size=1&scl=1&style=8",
+          "serverpart": "1-4",
+          "use_https": true,
+          "port": 443
+        },
+        {
+          "label": "amap-webst-http",
+          "host": "webst0{$serverpart}.is.autonavi.com",
+          "url_path": "/appmaptile?style=8&x={$x}&y={$y}&z={$z}",
+          "serverpart": "1-4",
+          "use_https": false,
+          "port": 80
+        },
+        {
+          "label": "google-h-cn-fallback",
+          "host": "mt{$serverpart}.google.com",
+          "url_path": "/vt/lyrs=h&hl=zh-CN&gl=cn&x={$x}&y={$y}&z={$z}",
+          "serverpart": "0-3",
+          "use_https": true,
+          "port": 443
+        }
+      ]
+    },
+    {
+      "map_id": 822,
+      "name": "谷歌卫星混合（GCJ-02·单层备用）",
+      "group": "谷歌路网叠加",
+      "category": "satellite-imagery",
+      "projection": 1,
+      "format": "jpg",
+      "min_zoom": 1,
+      "max_zoom": 21,
+      "is_satellite": true,
+      "is_overlay": false,
+      "overlay_id_1": 0,
+      "overlay_id_2": 0,
+      "region": "china",
+      "notes": "单层直出 GCJ-02 谷歌卫星+中文路网混合影像，省流量备用",
+      "mirrors": [
+        {
+          "label": "google-y-cn",
+          "host": "mt{$serverpart}.google.com",
+          "url_path": "/vt/lyrs=y&hl=zh-CN&gl=cn&x={$x}&y={$y}&z={$z}",
+          "serverpart": "0-3",
+          "use_https": true,
+          "port": 443
+        },
+        {
+          "label": "google-cn-vt-y",
+          "host": "www.google.cn",
+          "url_path": "/maps/vt?lyrs=y@189&gl=cn&x={$x}&y={$y}&z={$z}",
+          "serverpart": "",
+          "use_https": true,
+          "port": 443
+        }
+      ]
+    }
+  ]
+}
