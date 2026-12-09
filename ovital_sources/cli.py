@@ -10,6 +10,7 @@ from pathlib import Path
 from .collector import collect_all
 from .composites import build_and_write_composite_pack, write_proxy_qr_bundle
 from .deduplicator import assign_map_ids, deduplicate_sources
+from .health_tracker import load_health_ledger, reconcile_health, save_health_ledger
 from .live_versions import apply_live_versions, refresh_live_versions, save_live_versions
 from .overlay_binder import bind_default_road_overlays
 from .ovmap_codec import read_ovmap_file
@@ -29,6 +30,7 @@ def cmd_build(args: argparse.Namespace) -> int:
     registry_path = root / "data" / "discovered_upstreams.json"
     prev_sub_path = root / "dist" / "subscription.json"
     versions_path = root / "dist" / "live-versions.json"
+    health_path = root / "data" / "source_health.json"
     extra_dir = Path(args.extra_ovmap_dir).resolve() if args.extra_ovmap_dir else None
 
     print("[0/4] Refreshing live upstream versions (Google kh/v, Bing g=, Sentinel-2)...", flush=True)
@@ -81,9 +83,13 @@ def cmd_build(args: argparse.Namespace) -> int:
             max_per_host=args.max_per_host,
             on_progress=_progress,
         )
-        live = [s for s in unique if s.alive]
-        dead = [s for s in unique if not s.alive]
-        print(f"      Probe complete: {len(live)} live, {len(dead)} dead")
+        ledger = load_health_ledger(health_path)
+        live, dead, hstats = reconcile_health(unique, ledger)
+        save_health_ledger(health_path, ledger)
+        print(
+            f"      Probe complete: {len(live)} live ({hstats['grace_preserved']} grace-preserved), "
+            f"{len(dead)} dead (health ledger: {hstats['tracked_total']} tracked)"
+        )
 
     assign_map_ids(live)
     ov_stats = bind_default_road_overlays(live)

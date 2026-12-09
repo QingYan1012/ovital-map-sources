@@ -12,6 +12,7 @@ from typing import Any
 
 from .deduplicator import CATEGORIES, CATEGORY_FILENAMES, CATEGORY_LABELS, canonical_key
 from .models import FORMAT_NAMES, PROJECTION_NAMES, MapSource
+from .overlay_binder import build_multi_imagery_groups
 from .ovmap_codec import write_ovmap_file
 
 DEFAULT_REPO_SLUG = "QingYan1012/ovital-map-sources"
@@ -70,10 +71,41 @@ def build_portal_html(
     repo_slug: str = DEFAULT_REPO_SLUG,
     branch: str = DEFAULT_BRANCH,
 ) -> str:
-    """Render a sleek, zero-dependency static HTML subscription portal for GitHub Pages."""
-    sources_json = json.dumps(subscription["sources"], ensure_ascii=False).replace("</", "<\\/")
-    keyed_json = json.dumps(keyed_templates, ensure_ascii=False).replace("</", "<\\/")
-    packs_json = json.dumps(subscription["ovmap_packs"], ensure_ascii=False).replace("</", "<\\/")
+    """Render a compact, zero-dependency static HTML portal for GitHub Pages."""
+    # Slim client-side JSON projection (~50% smaller HTML & faster parsing in China)
+    compact_sources = [
+        {
+            "map_id": s["map_id"],
+            "name": s["name"],
+            "group": s["group"],
+            "category": s["category"],
+            "network_route": s.get("network_route", "overseas"),
+            "host": s["host"],
+            "url_path": s["url_path"],
+            "ovital_url": s["ovital_url"],
+            "ovobj_qr": s["ovobj_qr"],
+            "serverpart": s.get("serverpart", ""),
+            "projection": s["projection"],
+            "projection_code": s["projection_code"],
+            "min_zoom": s["min_zoom"],
+            "max_zoom": s["max_zoom"],
+            "overlay_id_1": s.get("overlay_id_1", 0),
+            "overlay_id_2": s.get("overlay_id_2", 0),
+            "overlay_name": s.get("overlay_name", ""),
+            "is_satellite": bool(s.get("is_satellite")),
+            "is_overlay": bool(s.get("is_overlay")),
+            "is_road_overlay": bool(s.get("is_road_overlay")),
+            "origin": s.get("origin", ""),
+            "notes": s.get("notes", ""),
+            "health": {"latency_ms": (s.get("health") or {}).get("latency_ms")},
+        }
+        for s in subscription["sources"]
+    ]
+    sources_json = json.dumps(compact_sources, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
+    keyed_json = json.dumps(keyed_templates, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
+    multi_groups_json = json.dumps(
+        subscription.get("multi_imagery_groups", []), ensure_ascii=False, separators=(",", ":")
+    ).replace("</", "<\\/")
     meta = subscription["meta"]
 
     sub_raw = _raw_url(repo_slug, branch, "dist/subscription.json")
@@ -238,6 +270,28 @@ def build_portal_html(
     .repo-card .rt {{ font-size: 13px; font-weight: 700; display: flex; align-items: center; justify-content: space-between; gap: 6px; }}
     .repo-card .rd {{ font-size: 11.5px; color: var(--dim); }}
     mark {{ background: rgba(250,204,21,.28); color: #fef08a; border-radius: 3px; padding: 0 2px; }}
+    .font-bar {{ display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }}
+    .font-btn {{
+      background: var(--bg); border: 1px solid var(--border); color: var(--dim);
+      border-radius: 8px; padding: 4px 9px; font-size: 11.5px; font-weight: 600; cursor: pointer; transition: .15s;
+    }}
+    .font-btn:hover, .font-btn.active {{ border-color: var(--accent); color: #fff; background: rgba(2,132,199,.38); }}
+    .font-hint {{ font-size: 11px; color: #94a3b8; margin-top: 4px; }}
+    .batch-bar {{
+      position: sticky; bottom: 14px; z-index: 50; display: none; align-items: center; justify-content: space-between;
+      gap: 10px; flex-wrap: wrap; background: rgba(15,23,42,.96); border: 1px solid var(--accent);
+      border-radius: 12px; padding: 10px 14px; margin-top: 12px; box-shadow: 0 12px 32px rgba(0,0,0,.5);
+    }}
+    .batch-bar.show {{ display: flex; }}
+    .mi-grid {{ display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 10px; margin-top: 8px; }}
+    .mi-card {{
+      background: var(--surface-2); border: 1px solid var(--border); border-radius: 10px; padding: 12px 14px;
+      display: flex; flex-direction: column; justify-content: space-between; gap: 8px;
+    }}
+    .mi-card .mt {{ font-size: 13.5px; font-weight: 700; }}
+    .mi-card .md {{ font-size: 11.5px; color: var(--dim); }}
+    .mi-tags {{ display: flex; flex-wrap: wrap; gap: 5px; }}
+    .mi-tag {{ font-size: 11px; padding: 1px 6px; border-radius: 6px; background: rgba(15,23,42,.7); color: #cbd5e1; }}
     .toast {{
       position: fixed; right: 20px; bottom: 20px; background: #0ea5e9; color: #fff;
       padding: 10px 16px; border-radius: 10px; font-size: 13px; font-weight: 600;
@@ -342,10 +396,25 @@ def build_portal_html(
     </p>
     <div class="controls" style="margin-bottom:10px;">
       <input id="cfHost" type="text" placeholder="你的 Worker 自定义域名，如 tiles.yourdomain.com" />
-      <input id="cfKey" type="text" placeholder="可选 ACCESS_KEY 密钥（未设留空）" style="max-width:260px;" />
+      <input id="cfKey" type="text" placeholder="可选 ACCESS_KEY 密钥（未设留空）" style="max-width:240px;" />
+      <select id="cfFontSize" title="路网字体大小">
+        <option value="normal">🔤 路网字号：标准</option>
+        <option value="small">🔤 路网字号：小字精细</option>
+        <option value="large">🔤 路网字号：大字高清 (2x)</option>
+        <option value="xlarge">🔤 路网字号：超大字 (4x/纯字)</option>
+        <option value="nolabel">🔤 路网字号：纯路网无字</option>
+      </select>
       <button class="btn primary" type="button" onclick="genWorkerQrs()">⚡ 一键生成 6 张专属二维码</button>
     </div>
     <div class="qr-grid" id="cfQrGrid"></div>
+  </section>
+
+  <section class="panel" id="multi-imagery">
+    <h2>🛰️ 多重影像源互备与对比组（一键生成多卫星 + 统一路网叠加二维码包）</h2>
+    <p style="font-size:12.5px;color:#94a3b8;margin-bottom:8px;">
+      支持同一地区在奥维内无缝切换多套高清卫星源（Google / Bing / Esri / 高德 / 腾讯 / Wayback 历史影像），且自动共享精准对齐的路网叠加层；也可在下方全库表格勾选任意多个影像自定义组合。
+    </p>
+    <div class="mi-grid" id="miGrid"></div>
   </section>
 
   <section class="panel">
@@ -406,11 +475,18 @@ def build_portal_html(
       <table>
         <thead>
           <tr>
-            <th>ID</th><th>名称 / 分组</th><th>线路</th><th>分类</th><th>坐标系</th><th>级别</th><th>延迟</th><th>奥维 Host + URL 模板</th><th>操作</th>
+            <th>多选</th><th>ID</th><th>名称 / 分组</th><th>线路</th><th>分类</th><th>坐标系</th><th>级别</th><th>延迟</th><th>奥维 Host + URL 模板</th><th>操作</th>
           </tr>
         </thead>
         <tbody id="tbody"></tbody>
       </table>
+    </div>
+    <div class="batch-bar" id="batchBar">
+      <div><strong>🛰️ 多重影像组合：</strong>已勾选 <span id="batchCount">0</span> 个影像源（将自动合并去重共享路网叠加层）</div>
+      <div class="btn-row">
+        <button type="button" class="btn primary" onclick="openMultiImageryModal(Array.from(selectedImagery))">一键生成多重影像二维码包</button>
+        <button type="button" class="btn" onclick="clearBatchSelection()">清空勾选</button>
+      </div>
     </div>
   </section>
 
@@ -443,6 +519,17 @@ def build_portal_html(
       <select id="qrOverlaySelect"></select>
       <div class="modal-ov-warn" id="qrOvWarn"></div>
     </div>
+    <div class="modal-ov-row" id="qrFontBox">
+      <label>🔤 路网字体大小调节（实时改写 Google scale=1/2/4 · 高德 scl=1/2 &amp; ltype · 腾讯 styleid）</label>
+      <div class="font-bar" id="qrFontBar">
+        <button type="button" class="font-btn" data-fs="small">小字精细</button>
+        <button type="button" class="font-btn active" data-fs="normal">标准默认</button>
+        <button type="button" class="font-btn" data-fs="large">大字高清 (2x)</button>
+        <button type="button" class="font-btn" data-fs="xlarge">超大字 (4x/纯字)</button>
+        <button type="button" class="font-btn" data-fs="nolabel">纯路网无字</button>
+      </div>
+      <div class="font-hint" id="qrFontHint"></div>
+    </div>
     <div class="modal-qr-pair" id="qrPair"></div>
     <div class="btn-row" style="justify-content:center;">
       <button class="btn" onclick="document.getElementById('qrModal').classList.remove('show')">关闭</button>
@@ -453,10 +540,14 @@ def build_portal_html(
 <script>
 const SOURCES = {sources_json};
 const KEYED = {keyed_json};
-const CAT_LABELS = {json.dumps(CATEGORY_LABELS, ensure_ascii=False)};
+const MULTI_GROUPS = {multi_groups_json};
+const CAT_LABELS = {json.dumps(CATEGORY_LABELS, ensure_ascii=False, separators=(",", ":"))};
 const SOURCE_BY_ID = Object.fromEntries(SOURCES.map(s => [s.map_id, s]));
 const ROAD_OVERLAYS = SOURCES.filter(s => s.is_road_overlay);
+const selectedImagery = new Set();
 let currentModalSource = null;
+let currentModalMultiIds = null;
+let currentFontSize = 'normal';
 
 function showToast(msg) {{
   const t = document.getElementById('toast');
@@ -468,6 +559,63 @@ function showToast(msg) {{
 
 function copyText(text) {{
   navigator.clipboard.writeText(text).then(() => showToast('已复制：' + text.slice(0, 48)));
+}}
+
+function ovB64Dec(tok) {{
+  let s = tok.replace(/_/g, '+').replace(/-/g, '/');
+  while (s.length % 4) s += '=';
+  const bin = atob(s);
+  const bytes = new Uint8Array(bin.length);
+  for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+  return new TextDecoder().decode(bytes);
+}}
+
+function setRawParam(path, key, val) {{
+  let base = path, qs = '', sep = '?';
+  const qIdx = path.indexOf('?');
+  if (qIdx >= 0) {{ base = path.slice(0, qIdx); qs = path.slice(qIdx + 1); sep = '?'; }}
+  else if (path.includes('/vt/') && path.includes('=')) {{
+    const vi = path.indexOf('/vt/') + 4;
+    base = path.slice(0, vi); qs = path.slice(vi); sep = '';
+  }}
+  const re = new RegExp('^' + key + '=', 'i');
+  const kept = (qs ? qs.split('&') : []).filter(p => p && !re.test(p));
+  if (val !== null) kept.push(key + '=' + val);
+  return kept.length ? base + sep + kept.join('&') : base;
+}}
+
+function tuneRoadOverlay(ov, fontSize) {{
+  const labels = {{ small: ' [小字]', normal: '', large: ' [大字]', xlarge: ' [超大字]', nolabel: ' [纯路网无字]' }};
+  const h = (ov.host || '').toLowerCase();
+  let path = ov.url_path || '/';
+  let hint = '通用路网层：已按所选档位生成叠加二维码';
+  if (h.includes('google.') || path.startsWith('/vt')) {{
+    if (fontSize === 'small') {{ path = setRawParam(path, 'scale', '1'); hint = 'Google 原生参数：scale=1（256px 紧凑小字）'; }}
+    else if (fontSize === 'large') {{ path = setRawParam(path, 'scale', '2'); hint = 'Google 原生参数：scale=2（512px 2x 高清大字）'; }}
+    else if (fontSize === 'xlarge') {{ path = setRawParam(path, 'scale', '4'); hint = 'Google 原生参数：scale=4（1024px 4x 超大字）'; }}
+    else if (fontSize === 'nolabel') {{ path = setRawParam(path, 'scale', '1'); hint = 'Google 紧凑路网：scale=1'; }}
+    else {{ path = setRawParam(path, 'scale', null); hint = 'Google 默认标准字号（256px）'; }}
+  }} else if (h.includes('autonavi.com')) {{
+    path = setRawParam(path, 'ltype', null);
+    if (fontSize === 'small') {{ path = setRawParam(path, 'scl', '2'); hint = '高德原生参数：scl=2（512px 高清小字不遮挡影像）'; }}
+    else if (fontSize === 'large') {{ path = setRawParam(path, 'scl', '1'); path = setRawParam(path, 'size', '1'); hint = '高德原生参数：scl=1&size=1（256px 标准大字）'; }}
+    else if (fontSize === 'xlarge') {{ path = setRawParam(path, 'scl', '1'); path = setRawParam(path, 'ltype', '4'); hint = '高德原生参数：ltype=4（纯地名大字标注）'; }}
+    else if (fontSize === 'nolabel') {{ path = setRawParam(path, 'scl', '1'); path = setRawParam(path, 'ltype', '11'); hint = '高德原生参数：ltype=11（纯道路网无文字）'; }}
+    else {{ path = setRawParam(path, 'scl', '1'); hint = '高德默认标准字号（scl=1）'; }}
+  }} else if (h.includes('gtimg.com')) {{
+    if (fontSize === 'small' || fontSize === 'nolabel') {{ path = setRawParam(path, 'styleid', '2'); hint = '腾讯原生参数：styleid=2（小字细路网）'; }}
+    else {{ path = setRawParam(path, 'styleid', '3'); hint = '腾讯原生参数：styleid=3（大字完整路网注记）'; }}
+  }}
+  const qs = (ov.ovobj_qr || '').replace(/^ovobj\\?/, '');
+  const parts = qs.split('&').map(kv => {{
+    if (kv.startsWith('ul=')) return 'ul=' + ovB64(path);
+    if (kv.startsWith('na=')) {{
+      const cleanName = ov.name.replace(/\\s*\\[(?:小字|大字|超大字|纯路网无字)\\]$/, '');
+      return 'na=' + ovB64(cleanName + (labels[fontSize] || ''));
+    }}
+    return kv;
+  }});
+  return {{ payload: 'ovobj?' + parts.join('&'), name: ov.name + (labels[fontSize] || ''), hint }};
 }}
 
 function withOverlayOnOvobj(ovobj, overlayId) {{
@@ -487,6 +635,31 @@ function qrApiUrl(payload) {{
 }}
 
 function renderModalQr() {{
+  const pair = document.getElementById('qrPair');
+  const hintEl = document.getElementById('qrFontHint');
+  const fontBox = document.getElementById('qrFontBox');
+  if (currentModalMultiIds && currentModalMultiIds.length) {{
+    fontBox.style.display = 'flex';
+    const items = currentModalMultiIds.map(id => SOURCE_BY_ID[id]).filter(Boolean);
+    const neededOvIds = [...new Set(items.map(s => s.overlay_id_2 || s.overlay_id_1).filter(id => id > 0 && SOURCE_BY_ID[id]))];
+    const cards = [];
+    let lastHint = '所有共享路网已同步应用当前字号档位';
+    neededOvIds.forEach(ovId => {{
+      const ov = SOURCE_BY_ID[ovId];
+      const tuned = tuneRoadOverlay(ov, currentFontSize);
+      lastHint = tuned.hint;
+      cards.push(`<div class="modal-qr-box"><div class="step">① 先扫共享路网 [${{ov.map_id}}]</div><div class="qname">${{esc(tuned.name)}}</div><img src="${{qrApiUrl(tuned.payload)}}" alt="ov" /><button class="btn copy-mini" onclick='copyText(${{JSON.stringify(tuned.payload)}})'>复制路网协议串</button></div>`);
+    }});
+    items.forEach((s, idx) => {{
+      const ovId = s.overlay_id_2 || s.overlay_id_1 || 0;
+      const bp = withOverlayOnOvobj(s.ovobj_qr, ovId);
+      cards.push(`<div class="modal-qr-box"><div class="step">② 影像 #${{idx + 1}} [${{s.map_id}}]${{ovId ? ' → 绑 ' + ovId : ''}}</div><div class="qname">${{esc(s.name)}}</div><img src="${{qrApiUrl(bp)}}" alt="sat" /><button class="btn primary copy-mini" onclick='copyText(${{JSON.stringify(bp)}})'>复制影像协议串</button></div>`);
+    }});
+    hintEl.textContent = lastHint;
+    pair.innerHTML = cards.join('');
+    return;
+  }}
+
   const src = currentModalSource;
   if (!src) return;
   const sel = document.getElementById('qrOverlaySelect');
@@ -500,14 +673,16 @@ function renderModalQr() {{
     warn.style.display = 'none';
   }}
   const boundPayload = withOverlayOnOvobj(src.ovobj_qr, ov ? ov.map_id : 0);
-  const pair = document.getElementById('qrPair');
   if (ov) {{
+    fontBox.style.display = 'flex';
+    const tuned = tuneRoadOverlay(ov, currentFontSize);
+    hintEl.textContent = tuned.hint;
     pair.innerHTML = `
       <div class="modal-qr-box">
         <div class="step">① 先扫：路网叠加层</div>
-        <div class="qname">[${{ov.map_id}}] ${{esc(ov.name)}}</div>
-        <img src="${{qrApiUrl(ov.ovobj_qr)}}" alt="overlay qr" />
-        <button class="btn copy-mini" onclick='copyText(${{JSON.stringify(ov.ovobj_qr)}})'>复制路网协议串</button>
+        <div class="qname">[${{ov.map_id}}] ${{esc(tuned.name)}}</div>
+        <img src="${{qrApiUrl(tuned.payload)}}" alt="overlay qr" />
+        <button class="btn copy-mini" onclick='copyText(${{JSON.stringify(tuned.payload)}})'>复制路网协议串</button>
       </div>
       <div class="modal-qr-box">
         <div class="step">② 再扫：影像底图（已绑定 ${{ov.map_id}}）</div>
@@ -515,7 +690,19 @@ function renderModalQr() {{
         <img src="${{qrApiUrl(boundPayload)}}" alt="base qr" />
         <button class="btn primary copy-mini" onclick='copyText(${{JSON.stringify(boundPayload)}})'>复制带叠加底图协议串</button>
       </div>`;
+  }} else if (src.is_road_overlay) {{
+    fontBox.style.display = 'flex';
+    const tuned = tuneRoadOverlay(src, currentFontSize);
+    hintEl.textContent = tuned.hint;
+    pair.innerHTML = `
+      <div class="modal-qr-box">
+        <div class="step">透明路网叠加层（支持调节字号）</div>
+        <div class="qname">[${{src.map_id}}] ${{esc(tuned.name)}}</div>
+        <img src="${{qrApiUrl(tuned.payload)}}" alt="road qr" />
+        <button class="btn primary copy-mini" onclick='copyText(${{JSON.stringify(tuned.payload)}})'>复制路网协议串</button>
+      </div>`;
   }} else {{
+    fontBox.style.display = 'none';
     pair.innerHTML = `
       <div class="modal-qr-box">
         <div class="step">${{src.is_overlay ? '透明叠加图层' : '纯底图（无叠加）'}}</div>
@@ -529,6 +716,7 @@ function renderModalQr() {{
 function openSourceQr(mapId) {{
   const src = SOURCE_BY_ID[mapId];
   if (!src) return;
+  currentModalMultiIds = null;
   currentModalSource = src;
   document.getElementById('qrTitle').textContent = `[${{src.map_id}}] ${{src.name}}`;
   const ovBox = document.getElementById('qrOvBox');
@@ -557,7 +745,49 @@ function openSourceQr(mapId) {{
   document.getElementById('qrModal').classList.add('show');
 }}
 
+function openMultiImageryModal(ids, title) {{
+  if (!ids || !ids.length) {{ showToast('请先勾选至少 1 个影像源'); return; }}
+  currentModalSource = null;
+  currentModalMultiIds = ids.slice(0, 8);
+  document.getElementById('qrTitle').textContent = title || `🛰️ 多重影像组合包（${{currentModalMultiIds.length}} 套影像 + 共享路网）`;
+  document.getElementById('qrOvBox').style.display = 'none';
+  renderModalQr();
+  document.getElementById('qrModal').classList.add('show');
+}}
+
 document.getElementById('qrOverlaySelect').addEventListener('change', renderModalQr);
+document.querySelectorAll('#qrFontBar .font-btn').forEach(btn => {{
+  btn.addEventListener('click', () => {{
+    currentFontSize = btn.dataset.fs || 'normal';
+    document.querySelectorAll('#qrFontBar .font-btn').forEach(b => b.classList.toggle('active', b === btn));
+    renderModalQr();
+  }});
+}});
+
+function toggleImagerySelect(mapId, checked) {{
+  if (checked) selectedImagery.add(mapId);
+  else selectedImagery.delete(mapId);
+  const bar = document.getElementById('batchBar');
+  document.getElementById('batchCount').textContent = selectedImagery.size;
+  bar.classList.toggle('show', selectedImagery.size > 0);
+}}
+
+function clearBatchSelection() {{
+  selectedImagery.clear();
+  document.getElementById('batchBar').classList.remove('show');
+  render();
+}}
+
+document.getElementById('miGrid').innerHTML = MULTI_GROUPS.map(g => `<div class="mi-card">
+  <div>
+    <div class="mt">${{esc(g.title)}}</div>
+    <div class="md">${{esc(g.description)}}</div>
+    <div class="mi-tags" style="margin-top:6px;">${{g.members.slice(0, 5).map(m => `<span class="mi-tag">[${{m.map_id}}] ${{esc(m.name.slice(0, 14))}}</span>`).join('')}}</div>
+  </div>
+  <div class="btn-row">
+    <button type="button" class="btn primary copy-mini" onclick='openMultiImageryModal(${{JSON.stringify(g.imagery_ids)}}, ${{JSON.stringify(g.title)}})'>🛰️ 一键生成组合二维码 (${{g.count}})</button>
+  </div>
+</div>`).join('');
 
 function ovB64(str) {{
   const bytes = new TextEncoder().encode(str);
@@ -583,15 +813,25 @@ function makeOvobj(o) {{
 function genWorkerQrs() {{
   const rawHost = document.getElementById('cfHost').value.trim().replace(/^https?:\\/\\//i, '').replace(/\\/+$/, '');
   const key = document.getElementById('cfKey').value.trim();
+  const fs = (document.getElementById('cfFontSize') || {{ value: 'normal' }}).value;
   if (!rawHost || rawHost.indexOf('.') < 0) {{ showToast('请输入有效的自定义域名（如 tiles.yourdomain.com）'); return; }}
   const ks = key ? '&k=' + encodeURIComponent(key) : '';
+  const gScale = fs === 'small' ? '&scale=1' : (fs === 'large' ? '&scale=2' : (fs === 'xlarge' ? '&scale=4' : ''));
+  const amapPath = fs === 'small'
+    ? '/appmaptile?style=8&scl=2&x={{$x}}&y={{$y}}&z={{$z}}'
+    : (fs === 'xlarge'
+      ? '/appmaptile?style=8&scl=1&ltype=4&x={{$x}}&y={{$y}}&z={{$z}}'
+      : (fs === 'nolabel'
+        ? '/appmaptile?style=8&scl=1&ltype=11&x={{$x}}&y={{$y}}&z={{$z}}'
+        : '/appmaptile?style=8&scl=1&x={{$x}}&y={{$y}}&z={{$z}}'));
+  const fsTag = {{ small: '[小字]', normal: '', large: '[大字]', xlarge: '[超大字]', nolabel: '[无字]' }}[fs] || '';
   const specs = [
-    {{ id: 831, name: '【自建直连】谷歌透明路网(WGS84)', sub: '先扫 · WGS84 叠加层', host: rawHost, path: '/vt?lyrs=h&hl=zh-CN&x={{$x}}&y={{$y}}&z={{$z}}' + ks, https: true, pn: 0, ml: 20, overlay: true, jpg: false }},
+    {{ id: 831, name: '【自建直连】谷歌透明路网(WGS84)' + fsTag, sub: '先扫 · WGS84 叠加层', host: rawHost, path: '/vt?lyrs=h&hl=zh-CN' + gScale + '&x={{$x}}&y={{$y}}&z={{$z}}' + ks, https: true, pn: 0, ml: 20, overlay: true, jpg: false }},
     {{ id: 830, name: '【自建直连】谷歌卫星+路网(WGS84)', sub: '再扫 · 无偏移 绑定831', host: rawHost, path: '/vt?lyrs=s&hl=zh-CN&x={{$x}}&y={{$y}}&z={{$z}}' + ks, https: true, pn: 0, ml: 21, overlay: false, jpg: true, ov: 831 }},
-    {{ id: 832, name: '【自建直连】谷歌卫星混合(WGS84)', sub: 'WGS84 单层省额度', host: rawHost, path: '/vt?lyrs=y&hl=zh-CN&x={{$x}}&y={{$y}}&z={{$z}}' + ks, https: true, pn: 0, ml: 21, overlay: false, jpg: true }},
-    {{ id: 841, name: '【国内直连】高德透明路网(配合840)', sub: '先扫 · 直连高德省额度', host: 'webst0{{$serverpart}}.is.autonavi.com', path: '/appmaptile?style=8&x={{$x}}&y={{$y}}&z={{$z}}', https: false, pn: 1, ml: 18, overlay: true, jpg: false, hs: 1, he: 4 }},
+    {{ id: 832, name: '【自建直连】谷歌卫星混合(WGS84)', sub: 'WGS84 单层省额度', host: rawHost, path: '/vt?lyrs=y&hl=zh-CN' + gScale + '&x={{$x}}&y={{$y}}&z={{$z}}' + ks, https: true, pn: 0, ml: 21, overlay: false, jpg: true }},
+    {{ id: 841, name: '【国内直连】高德透明路网(配合840)' + fsTag, sub: '先扫 · 直连高德省额度', host: 'webst0{{$serverpart}}.is.autonavi.com', path: amapPath, https: false, pn: 1, ml: 18, overlay: true, jpg: false, hs: 1, he: 4 }},
     {{ id: 840, name: '【自建直连】谷歌卫星+高德路网(GCJ02)', sub: '再扫 · 国内对齐 绑定841', host: rawHost, path: '/vt?lyrs=s&hl=zh-CN&gl=cn&x={{$x}}&y={{$y}}&z={{$z}}' + ks, https: true, pn: 1, ml: 21, overlay: false, jpg: true, ov: 841 }},
-    {{ id: 842, name: '【自建直连】谷歌卫星混合(GCJ02)', sub: 'GCJ-02 单层省额度', host: rawHost, path: '/vt?lyrs=y&hl=zh-CN&gl=cn&x={{$x}}&y={{$y}}&z={{$z}}' + ks, https: true, pn: 1, ml: 21, overlay: false, jpg: true }},
+    {{ id: 842, name: '【自建直连】谷歌卫星混合(GCJ02)', sub: 'GCJ-02 单层省额度', host: rawHost, path: '/vt?lyrs=y&hl=zh-CN&gl=cn' + gScale + '&x={{$x}}&y={{$y}}&z={{$z}}' + ks, https: true, pn: 1, ml: 21, overlay: false, jpg: true }},
   ];
   const grid = document.getElementById('cfQrGrid');
   grid.innerHTML = specs.map(s => {{
@@ -821,8 +1061,12 @@ function render() {{
     const ovPill = s.overlay_name
       ? `<div class="ov-pill">🛣️ 默认叠加 [${{s.overlay_id_2}}] ${{esc(s.overlay_name)}}</div>`
       : (s.is_satellite ? `<div class="ov-pill">🛣️ 支持自选叠加路网</div>` : '');
-    const qrBtnLabel = s.is_satellite ? '🛣️ 叠加扫码' : '📱 扫码';
+    const qrBtnLabel = s.is_satellite ? '🛣️ 叠加扫码' : (s.is_road_overlay ? '🔤 调字扫码' : '📱 扫码');
+    const chkCell = s.is_satellite
+      ? `<input type="checkbox" aria-label="多选影像" ${{selectedImagery.has(s.map_id) ? 'checked' : ''}} onchange="toggleImagerySelect(${{s.map_id}}, this.checked)" />`
+      : '';
     return `<tr>
+      <td style="text-align:center;">${{chkCell}}</td>
       <td><code>${{s.map_id}}</code></td>
       <td><strong>${{highlightText(s.name, q)}}</strong><div style="font-size:11.5px;color:#94a3b8">${{highlightText(s.group + (s.notes ? ' · ' + s.notes : ''), q)}}</div>${{ovPill}}</td>
       <td>${{routeBadge}}</td>
@@ -849,16 +1093,22 @@ document.getElementById('keyedBody').innerHTML = KEYED.map(k => `<tr>
   <td><button class="btn copy-mini" onclick='copyText(${{JSON.stringify("https://" + k.host + k.url_path)}})'>复制模板</button></td>
 </tr>`).join('');
 
+let __deb = null;
+function renderDebounced() {{
+  clearTimeout(__deb);
+  __deb = setTimeout(render, 80);
+}}
+
 document.getElementById('heroQ').addEventListener('input', e => {{
   document.getElementById('q').value = e.target.value;
-  render();
+  renderDebounced();
 }});
 document.getElementById('heroQ').addEventListener('keydown', e => {{
   if (e.key === 'Enter') jumpToCatalog();
 }});
 document.getElementById('q').addEventListener('input', e => {{
   document.getElementById('heroQ').value = e.target.value;
-  render();
+  renderDebounced();
 }});
 document.getElementById('routeFilter').addEventListener('change', render);
 catSel.addEventListener('change', render);
@@ -1266,6 +1516,30 @@ def publish_all(
             }
         )
 
+    # Build multi-imagery failover/comparison groups and self-contained multi-imagery .ovmap pack
+    multi_groups = build_multi_imagery_groups(live_sources)
+    multi_ids: list[int] = []
+    for g in multi_groups:
+        for mid in g["imagery_ids"]:
+            if mid not in multi_ids and mid in by_id:
+                multi_ids.append(mid)
+    if multi_ids:
+        multi_pack_sources = _with_required_overlays([by_id[mid] for mid in multi_ids])
+        mi_path = ovmap_dir / "multi-imagery.ovmap"
+        mi_bytes = write_ovmap_file(mi_path, multi_pack_sources)
+        ovmap_packs.append(
+            {
+                "id": "multi-imagery",
+                "label": "多重影像互备与对比合集（含对齐路网）",
+                "filename": "multi-imagery.ovmap",
+                "rel_path": "dist/ovmap/multi-imagery.ovmap",
+                "count": len(multi_pack_sources),
+                "bytes": mi_bytes,
+                "raw_url": _raw_url(repo_slug, branch, "dist/ovmap/multi-imagery.ovmap"),
+                "cdn_url": _cdn_url(repo_slug, branch, "dist/ovmap/multi-imagery.ovmap"),
+            }
+        )
+
     # 2. Build subscription JSON
     serialized_sources: list[dict[str, Any]] = []
     for s in live_sources:
@@ -1289,6 +1563,7 @@ def publish_all(
             "origin_stats": origin_stats,
             "live_versions": live_versions or {},
         },
+        "multi_imagery_groups": multi_groups,
         "ovmap_packs": ovmap_packs,
         "sources": serialized_sources,
     }
@@ -1301,8 +1576,16 @@ def publish_all(
         json.dumps(subscription, ensure_ascii=False, separators=(",", ":")),
         encoding="utf-8",
     )
+    (dist_dir / "multi-imagery.json").write_text(
+        json.dumps(
+            {"schema_version": "1.0", "generated_at": generated_at, "groups": multi_groups},
+            ensure_ascii=False,
+            separators=(",", ":"),
+        ),
+        encoding="utf-8",
+    )
 
-    # Write dedicated China-Direct and Overseas route subscription feeds
+    # Write dedicated China-Direct and Overseas route subscription feeds (compact JSON for lower disk & faster CDN)
     for route_id, fname, title_suffix in (
         ("china-direct", "subscription-china.json", "国内直连极速版"),
         ("overseas", "subscription-overseas.json", "国外高清源版"),
@@ -1319,7 +1602,7 @@ def publish_all(
             "sources": route_items,
         }
         (dist_dir / fname).write_text(
-            json.dumps(route_payload, ensure_ascii=False, indent=2) + "\n",
+            json.dumps(route_payload, ensure_ascii=False, separators=(",", ":")),
             encoding="utf-8",
         )
 
@@ -1334,7 +1617,7 @@ def publish_all(
         encoding="utf-8",
     )
 
-    # 4. Write full diagnostic report (live + dead with reasons, tokens redacted)
+    # 4. Write compact diagnostic report (tokens redacted, omit duplicate tested_url)
     report = {
         "meta": subscription["meta"],
         "dead_sources": [
@@ -1343,7 +1626,7 @@ def publish_all(
                 "group": s.group,
                 "origin": s.origin,
                 "ovital_url": redact_url_secrets(s.full_ovital_url),
-                "tested_url": redact_url_secrets(s.tested_url),
+                **({"tested_url": redact_url_secrets(s.tested_url)} if s.tested_url and s.tested_url != s.full_ovital_url else {}),
                 "http_status": s.http_status,
                 "error": s.probe_error,
                 "verified_at": s.verified_at,
@@ -1352,11 +1635,11 @@ def publish_all(
         ],
     }
     (dist_dir / "report.json").write_text(
-        json.dumps(report, ensure_ascii=False, indent=2) + "\n",
+        json.dumps(report, ensure_ascii=False, separators=(",", ":")),
         encoding="utf-8",
     )
     (dist_dir / "changelog.json").write_text(
-        json.dumps(changelog, ensure_ascii=False, indent=2) + "\n",
+        json.dumps(changelog, ensure_ascii=False, separators=(",", ":")),
         encoding="utf-8",
     )
 

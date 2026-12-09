@@ -497,27 +497,43 @@ def _png_chunk(tag: bytes, data: bytes) -> bytes:
 
 
 def render_qr_png(text: str, scale: int = 8, border: int = 4) -> bytes:
-    """Render an ISO/IEC 18004 QR code as a crisp black-on-white grayscale PNG."""
+    """Render an ISO/IEC 18004 QR code as a compact 1-bit monochrome PNG (~6x smaller than 8-bit)."""
     mat = make_qr_matrix(text)
     n = len(mat)
     dim = (n + border * 2) * scale
+    row_bytes_len = (dim + 7) // 8
 
-    white_row = b"\x00" + (b"\xff" * dim)
+    # 1-bit grayscale PNG: 1=white, 0=black (MSB first)
+    white_row = b"\x00" + (b"\xff" * row_bytes_len)
     rows: list[bytes] = [white_row] * (border * scale)
-    margin = b"\xff" * (border * scale)
-    for r in range(n):
-        line = bytearray(b"\x00")
-        line.extend(margin)
-        for dark in mat[r]:
-            line.extend((b"\x00" if dark else b"\xff") * scale)
-        line.extend(margin)
-        row_bytes = bytes(line)
-        rows.extend([row_bytes] * scale)
+
+    if scale == 8:
+        # Fast path: each QR module maps to 1 exact byte (0x00 dark, 0xFF white)
+        margin = b"\xff" * border
+        for r in range(n):
+            line = bytearray(b"\x00")
+            line.extend(margin)
+            line.extend(0x00 if dark else 0xFF for dark in mat[r])
+            line.extend(margin)
+            row_b = bytes(line)
+            rows.extend([row_b] * 8)
+    else:
+        for r in range(n):
+            buf = bytearray(b"\x00" + (b"\xff" * row_bytes_len))
+            for c, dark in enumerate(mat[r]):
+                if not dark:
+                    continue
+                x0 = (border + c) * scale
+                for x in range(x0, x0 + scale):
+                    buf[1 + (x >> 3)] &= ~(0x80 >> (x & 7))
+            row_b = bytes(buf)
+            rows.extend([row_b] * scale)
+
     rows.extend([white_row] * (border * scale))
 
     raw_img = b"".join(rows)
-    ihdr = struct.pack(">IIBBBBB", dim, dim, 8, 0, 0, 0, 0)  # 8-bit grayscale
-    idat = zlib.compress(raw_img, level=6)
+    ihdr = struct.pack(">IIBBBBB", dim, dim, 1, 0, 0, 0, 0)  # 1-bit monochrome grayscale
+    idat = zlib.compress(raw_img, level=9)
     return (
         b"\x89PNG\r\n\x1a\n"
         + _png_chunk(b"IHDR", ihdr)

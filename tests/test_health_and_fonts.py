@@ -1,0 +1,138 @@
+"""Unit tests for long-term health tracker, road font-size adjuster, multi-imagery packs, and 1-bit QR PNG."""
+
+from __future__ import annotations
+
+import struct
+import tempfile
+import unittest
+from pathlib import Path
+
+from ovital_sources.health_tracker import (
+    is_hard_failure,
+    load_health_ledger,
+    reconcile_health,
+    save_health_ledger,
+)
+from ovital_sources.models import (
+    FMT_JPG,
+    FMT_PNG,
+    PROJ_WEBMERCATOR_CHINA,
+    PROJ_WEBMERCATOR_GLOBAL,
+    MapSource,
+)
+from ovital_sources.overlay_binder import (
+    apply_road_font_size,
+    bind_default_road_overlays,
+    build_multi_imagery_groups,
+)
+from ovital_sources.qr_codec import render_qr_png
+
+
+class TestHealthAndFonts(unittest.TestCase):
+    def test_health_tracker_anti_flap_grace_and_hard_eviction(self) -> None:
+        s_stable = MapSource(name="StableSat", host="stable.example.org", url_path="/{$z}/{$x}/{$y}.jpg", alive=True, latency_ms=120)
+        s_hard = MapSource(name="BrokenSat", host="broken.example.org", url_path="/{$z}/{$x}/{$y}.jpg", alive=True, latency_ms=100)
+        ledger: dict = {}
+
+        # 2 consecutive healthy runs establish streak_ok=2
+        for _ in range(2):
+            s_stable.alive = True
+            s_hard.alive = True
+            live, dead, _ = reconcile_health([s_stable, s_hard], ledger)
+            self.assertEqual(len(live), 2)
+            self.assertEqual(len(dead), 0)
+
+        # Cycle 3: transient timeout on stable -> grace-preserved; hard 404 on broken -> dropped immediately
+        s_stable.alive = False
+        s_stable.probe_error = "timeout"
+        s_hard.alive = False
+        s_hard.probe_error = "http_404"
+        live, dead, stats = reconcile_health([s_stable, s_hard], ledger)
+        self.assertEqual(stats["grace_preserved"], 1)
+        self.assertEqual([s.name for s in live], ["StableSat"])
+        self.assertEqual([s.name for s in dead], ["BrokenSat"])
+        self.assertTrue(is_hard_failure("http_404"))
+        self.assertFalse(is_hard_failure("timeout"))
+
+        # Cycle 4: second consecutive transient timeout -> now cleanly evicted
+        s_stable.alive = False
+        s_stable.probe_error = "timeout"
+        live2, dead2, stats2 = reconcile_health([s_stable], ledger)
+        self.assertEqual(stats2["grace_preserved"], 0)
+        self.assertEqual(len(live2), 0)
+        self.assertEqual([s.name for s in dead2], ["StableSat"])
+
+        # Persistence round-trip
+        with tempfile.TemporaryDirectory() as tmp:
+            p = Path(tmp) / "health.json"
+            save_health_ledger(p, ledger)
+            reloaded = load_health_ledger(p)
+            self.assertEqual(len(reloaded), len(ledger))
+
+    def test_road_font_size_adjuster_preserves_placeholders_across_providers(self) -> None:
+        g_road = MapSource(
+            name="Google 纯路网地名注记",
+            host="mt{$serverpart}.google.com",
+            url_path="/vt/lyrs=h&hl=zh-CN&x={$x}&y={$y}&z={$z}",
+            is_overlay=True,
+            image_format=FMT_PNG,
+        )
+        g_large = apply_road_font_size(g_road, "large")
+        self.assertIn("scale=2", g_large.url_path)
+        self.assertIn("x={$x}&y={$y}&z={$z}", g_large.url_path)
+        self.assertEqual(g_large.tile_size, 512)
+        self.assertTrue(g_large.name.endswith("[大字]"))
+        self.assertNotIn("scale=", g_road.url_path)  # original not mutated
+
+        g_xl = apply_road_font_size(g_road, "xlarge")
+        self.assertIn("scale=4", g_xl.url_path)
+
+        a_road = MapSource(
+            name="高德路网标注",
+            host="webst0{$serverpart}.is.autonavi.com",
+            url_path="/appmaptile?style=8&x={$x}&y={$y}&z={$z}",
+            is_overlay=True,
+            projection=PROJ_WEBMERCATOR_CHINA,
+        )
+        self.assertIn("scl=2", apply_road_font_size(a_road, "small").url_path)
+        self.assertIn("ltype=11", apply_road_font_size(a_road, "nolabel").url_path)
+        self.assertIn("ltype=4", apply_road_font_size(a_road, "xlarge").url_path)
+
+        t_road = MapSource(
+            name="腾讯路网标注",
+            host="rt{$serverpart}.map.gtimg.com",
+            url_path="/tile?z={$z}&x={$x}&y={$y!}&type=vector&styleid=3&version=255",
+            is_overlay=True,
+            projection=PROJ_WEBMERCATOR_CHINA,
+        )
+        self.assertIn("styleid=2", apply_road_font_size(t_road, "small").url_path)
+        self.assertIn("styleid=3", apply_road_font_size(t_road, "large").url_path)
+
+        with self.assertRaises(ValueError):
+            apply_road_font_size(g_road, "giant")
+
+    def test_multi_imagery_groups_and_one_bit_qr_png_compactness(self) -> None:
+        sources = [
+            MapSource(name="Google 卫星影像", host="mt{$serverpart}.google.com", url_path="/vt/lyrs=s&x={$x}&y={$y}&z={$z}", map_id=208, projection=PROJ_WEBMERCATOR_GLOBAL, image_format=FMT_JPG, is_satellite=True, origin="curated"),
+            MapSource(name="Bing 必应卫星", host="ecn.t{$serverpart}.tiles.virtualearth.net", url_path="/tiles/a{$x}{$y}{$z}{4}.jpeg?g=15664", map_id=216, projection=PROJ_WEBMERCATOR_GLOBAL, image_format=FMT_JPG, is_satellite=True, origin="curated"),
+            MapSource(name="高德卫星影像图", host="webst0{$serverpart}.is.autonavi.com", url_path="/appmaptile?style=6&x={$x}&y={$y}&z={$z}", map_id=200, projection=PROJ_WEBMERCATOR_CHINA, image_format=FMT_JPG, is_satellite=True, origin="curated"),
+            MapSource(name="高德路网标注", host="webst0{$serverpart}.is.autonavi.com", url_path="/appmaptile?style=8&x={$x}&y={$y}&z={$z}", map_id=283, category="overlays-thematic", projection=PROJ_WEBMERCATOR_CHINA, image_format=FMT_PNG, is_overlay=True, origin="curated"),
+            MapSource(name="天地图影像中文注记", host="t{$serverpart}.tianditu.gov.cn", url_path="/DataServer?T=cia_w&tk=demo&x={$x}&y={$y}&l={$z}", map_id=285, category="overlays-thematic", projection=PROJ_WEBMERCATOR_GLOBAL, image_format=FMT_PNG, is_overlay=True, origin="curated"),
+        ]
+        bind_default_road_overlays(sources)
+        groups = build_multi_imagery_groups(sources)
+        ids = {g["id"] for g in groups}
+        self.assertIn("global-wgs84-hd", ids)
+        self.assertIn("china-gcj02-aligned", ids)
+
+        # Verify 1-bit monochrome PNG QR compactness and valid PNG IHDR bit_depth=1
+        png = render_qr_png("ovobj?t=37&id=810&na=dGVzdA&po=1&pt=443&hn=bXQwLmdvb2dsZS5jb20&ul=Lw", scale=8, border=4)
+        self.assertTrue(png.startswith(b"\x89PNG\r\n\x1a\n"))
+        _w, _h, bit_depth, color_type = struct.unpack(">IIBB", png[16:26])
+        self.assertEqual(bit_depth, 1)
+        self.assertEqual(color_type, 0)
+        self.assertLess(len(png), 2500)
+
+
+if __name__ == "__main__":
+    unittest.main()

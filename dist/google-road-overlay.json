@@ -2,7 +2,7 @@
   "schema_version": "1.0",
   "pack_id": "google-road-overlay",
   "title": "国内直连极速 + 国外谷歌卫星路网叠加双线路专属包",
-  "generated_at": "2026-12-09T12:04:41Z",
+  "generated_at": "2026-12-09T12:30:02Z",
   "live_count": 11,
   "total_slots": 11,
   "ovmap": {
@@ -131,7 +131,7 @@
       "alive": true,
       "active_mirror": "amap-sat-http",
       "used_fallback": false,
-      "latency_ms": 3697,
+      "latency_ms": null,
       "overlay_id": 801,
       "ovital_url": "http://webst0{$serverpart}.is.autonavi.com/appmaptile?style=6&x={$x}&y={$y}&z={$z}",
       "serverpart": "1-4",
@@ -139,9 +139,7 @@
         {
           "label": "amap-sat-http",
           "alive": true,
-          "latency_ms": 3697,
-          "http_status": 200,
-          "error": ""
+          "skipped": true
         }
       ]
     },
@@ -151,7 +149,7 @@
       "alive": true,
       "active_mirror": "amap-road-http",
       "used_fallback": false,
-      "latency_ms": 592,
+      "latency_ms": null,
       "overlay_id": 0,
       "ovital_url": "http://webst0{$serverpart}.is.autonavi.com/appmaptile?style=8&x={$x}&y={$y}&z={$z}",
       "serverpart": "1-4",
@@ -159,9 +157,7 @@
         {
           "label": "amap-road-http",
           "alive": true,
-          "latency_ms": 592,
-          "http_status": 200,
-          "error": ""
+          "skipped": true
         }
       ]
     },
@@ -171,7 +167,7 @@
       "alive": true,
       "active_mirror": "esri-http",
       "used_fallback": false,
-      "latency_ms": 2909,
+      "latency_ms": null,
       "overlay_id": 803,
       "ovital_url": "http://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{$z}/{$y}/{$x}",
       "serverpart": "",
@@ -179,9 +175,7 @@
         {
           "label": "esri-http",
           "alive": true,
-          "latency_ms": 2909,
-          "http_status": 200,
-          "error": ""
+          "skipped": true
         }
       ]
     },
@@ -191,7 +185,7 @@
       "alive": true,
       "active_mirror": "tianditu-cia-http",
       "used_fallback": false,
-      "latency_ms": 1906,
+      "latency_ms": null,
       "overlay_id": 0,
       "ovital_url": "http://t{$serverpart}.tianditu.gov.cn/DataServer?T=cia_w&tk=915de993ea6873664830bf5d8217723c&x={$x}&y={$y}&l={$z}",
       "serverpart": "0-7",
@@ -199,9 +193,7 @@
         {
           "label": "tianditu-cia-http",
           "alive": true,
-          "latency_ms": 1906,
-          "http_status": 200,
-          "error": ""
+          "skipped": true
         }
       ]
     },
@@ -211,7 +203,7 @@
       "alive": true,
       "active_mirror": "bing-ecn-http",
       "used_fallback": false,
-      "latency_ms": 1711,
+      "latency_ms": null,
       "overlay_id": 803,
       "ovital_url": "http://ecn.t{$serverpart}.tiles.virtualearth.net/tiles/a{$x}{$y}{$z}{4}.jpeg?g=15664",
       "serverpart": "0-3",
@@ -219,9 +211,7 @@
         {
           "label": "bing-ecn-http",
           "alive": true,
-          "latency_ms": 1711,
-          "http_status": 200,
-          "error": ""
+          "skipped": true
         }
       ]
     },
@@ -231,7 +221,7 @@
       "alive": true,
       "active_mirror": "google-mt-zh",
       "used_fallback": false,
-      "latency_ms": 1908,
+      "latency_ms": null,
       "overlay_id": 811,
       "ovital_url": "https://mt{$serverpart}.google.com/vt/lyrs=s&hl=zh-CN&x={$x}&y={$y}&z={$z}",
       "serverpart": "0-3",
@@ -239,9 +229,7 @@
         {
           "label": "google-mt-zh",
           "alive": true,
-          "latency_ms": 1908,
-          "http_status": 200,
-          "error": ""
+          "skipped": true
         }
       ]
     },
@@ -251,7 +239,7 @@
       "alive": true,
       "active_mirror": "google-h-zh",
       "used_fallback": false,
-      "latency_ms": 1710,
+      "latency_ms": null,
       "overlay_id": 0,
       "ovital_url": "https://mt{$serverpart}.google.com/vt/lyrs=h&hl=zh-CN&x={$x}&y={$y}&z={$z}",
       "serverpart": "0-3",
@@ -259,9 +247,7 @@
         {
           "label": "google-h-zh",
           "alive": true,
-          "latency_ms": 1710,
-          "http_status": 200,
-          "error": ""
+          "skipped": true
         }
       ]
     },
@@ -271,7 +257,7 @@
       "alive": true,
       "active_mirror": "google-y-zh",
       "used_fallback": false,
-      "latency_ms": 1919,
+      "latency_ms": null,
       "overlay_id": 0,
       "ovital_url": "https://mt{$serverpart}.google.com/vt/lyrs=y&hl=zh-CN&x={$x}&y={$y}&z={$z}",
       "serverpart": "0-3",
@@ -279,9 +265,7 @@
         {
           "label": "google-y-zh",
           "alive": true,
-          "latency_ms": 1919,
-          "http_status": 200,
-          "error": ""
+          "skipped": true
         }
       ]
     },
@@ -291,7 +275,7 @@
       "alive": true,
       "active_mirror": "google-mt-cn",
       "used_fallback": false,
-      "latency_ms": 1696,
+      "latency_ms": null,
       "overlay_id": 821,
       "ovital_url": "https://mt{$serverpart}.google.com/vt/lyrs=s&hl=zh-CN&gl=cn&x={$x}&y={$y}&z={$z}",
       "serverpart": "0-3",
@@ -299,9 +283,7 @@
         {
           "label": "google-mt-cn",
           "alive": true,
-          "latency_ms": 1696,
-          "http_status": 200,
-          "error": ""
+          "skipped": true
         }
       ]
     },
@@ -311,7 +293,7 @@
       "alive": true,
       "active_mirror": "amap-webst-http",
       "used_fallback": false,
-      "latency_ms": 2343,
+      "latency_ms": null,
       "overlay_id": 0,
       "ovital_url": "http://webst0{$serverpart}.is.autonavi.com/appmaptile?style=8&x={$x}&y={$y}&z={$z}",
       "serverpart": "1-4",
@@ -319,9 +301,7 @@
         {
           "label": "amap-webst-http",
           "alive": true,
-          "latency_ms": 2343,
-          "http_status": 200,
-          "error": ""
+          "skipped": true
         }
       ]
     },
@@ -331,7 +311,7 @@
       "alive": true,
       "active_mirror": "google-y-cn",
       "used_fallback": false,
-      "latency_ms": 1715,
+      "latency_ms": null,
       "overlay_id": 0,
       "ovital_url": "https://mt{$serverpart}.google.com/vt/lyrs=y&hl=zh-CN&gl=cn&x={$x}&y={$y}&z={$z}",
       "serverpart": "0-3",
@@ -339,9 +319,7 @@
         {
           "label": "google-y-cn",
           "alive": true,
-          "latency_ms": 1715,
-          "http_status": 200,
-          "error": ""
+          "skipped": true
         }
       ]
     }
@@ -378,11 +356,11 @@
       "notes": "国内免代理秒开（HTTP 直连 ~260ms），自动绑定叠加 801 高德透明中文路网",
       "health": {
         "alive": true,
-        "latency_ms": 3697,
-        "http_status": 200,
-        "mime": "image/jpeg",
-        "tile_bytes": 33753,
-        "verified_at": "2026-12-09T12:04:18Z"
+        "latency_ms": null,
+        "http_status": null,
+        "mime": "",
+        "tile_bytes": 0,
+        "verified_at": "2026-12-09T12:30:02Z"
       },
       "qr_png_cdn_url": "https://cdn.jsdelivr.net/gh/QingYan1012/ovital-map-sources@main/dist/qr/google-road-overlay/800.png",
       "qr_png_raw_url": "https://raw.githubusercontent.com/QingYan1012/ovital-map-sources/main/dist/qr/google-road-overlay/800.png"
@@ -418,11 +396,11 @@
       "notes": "国内免代理毫秒级加载，高德透明 PNG 路网与中文地名，配合 800 使用",
       "health": {
         "alive": true,
-        "latency_ms": 592,
-        "http_status": 200,
-        "mime": "image/png",
-        "tile_bytes": 79551,
-        "verified_at": "2026-12-09T12:04:22Z"
+        "latency_ms": null,
+        "http_status": null,
+        "mime": "",
+        "tile_bytes": 0,
+        "verified_at": "2026-12-09T12:30:02Z"
       },
       "qr_png_cdn_url": "https://cdn.jsdelivr.net/gh/QingYan1012/ovital-map-sources@main/dist/qr/google-road-overlay/801.png",
       "qr_png_raw_url": "https://raw.githubusercontent.com/QingYan1012/ovital-map-sources/main/dist/qr/google-road-overlay/801.png"
@@ -458,11 +436,11 @@
       "notes": "国内免代理直连的无偏移 WGS84 全球高清卫星影像，自动绑定叠加 803 天地图中文注记",
       "health": {
         "alive": true,
-        "latency_ms": 2909,
-        "http_status": 200,
-        "mime": "image/jpeg",
-        "tile_bytes": 25173,
-        "verified_at": "2026-12-09T12:04:23Z"
+        "latency_ms": null,
+        "http_status": null,
+        "mime": "",
+        "tile_bytes": 0,
+        "verified_at": "2026-12-09T12:30:02Z"
       },
       "qr_png_cdn_url": "https://cdn.jsdelivr.net/gh/QingYan1012/ovital-map-sources@main/dist/qr/google-road-overlay/802.png",
       "qr_png_raw_url": "https://raw.githubusercontent.com/QingYan1012/ovital-map-sources/main/dist/qr/google-road-overlay/802.png"
@@ -498,11 +476,11 @@
       "notes": "国内免代理直连（~400ms），无偏移 WGS84 透明中文地名注记，配合 802 / 804 使用",
       "health": {
         "alive": true,
-        "latency_ms": 1906,
-        "http_status": 200,
-        "mime": "image/png",
-        "tile_bytes": 15129,
-        "verified_at": "2026-12-09T12:04:26Z"
+        "latency_ms": null,
+        "http_status": null,
+        "mime": "",
+        "tile_bytes": 0,
+        "verified_at": "2026-12-09T12:30:02Z"
       },
       "qr_png_cdn_url": "https://cdn.jsdelivr.net/gh/QingYan1012/ovital-map-sources@main/dist/qr/google-road-overlay/803.png",
       "qr_png_raw_url": "https://raw.githubusercontent.com/QingYan1012/ovital-map-sources/main/dist/qr/google-road-overlay/803.png"
@@ -538,11 +516,11 @@
       "notes": "微软必应全球高清卫星（国内可直连），自动绑定叠加 803 天地图中文注记",
       "health": {
         "alive": true,
-        "latency_ms": 1711,
-        "http_status": 200,
-        "mime": "image/jpeg",
-        "tile_bytes": 33106,
-        "verified_at": "2026-12-09T12:04:28Z"
+        "latency_ms": null,
+        "http_status": null,
+        "mime": "",
+        "tile_bytes": 0,
+        "verified_at": "2026-12-09T12:30:02Z"
       },
       "qr_png_cdn_url": "https://cdn.jsdelivr.net/gh/QingYan1012/ovital-map-sources@main/dist/qr/google-road-overlay/804.png",
       "qr_png_raw_url": "https://raw.githubusercontent.com/QingYan1012/ovital-map-sources/main/dist/qr/google-road-overlay/804.png"
@@ -578,11 +556,11 @@
       "notes": "需代理/海外网络：无偏移 WGS84 谷歌纯卫星底图，自动绑定叠加 811 谷歌透明路网",
       "health": {
         "alive": true,
-        "latency_ms": 1908,
-        "http_status": 200,
-        "mime": "image/jpeg",
-        "tile_bytes": 20434,
-        "verified_at": "2026-12-09T12:04:29Z"
+        "latency_ms": null,
+        "http_status": null,
+        "mime": "",
+        "tile_bytes": 0,
+        "verified_at": "2026-12-09T12:30:02Z"
       },
       "qr_png_cdn_url": "https://cdn.jsdelivr.net/gh/QingYan1012/ovital-map-sources@main/dist/qr/google-road-overlay/810.png",
       "qr_png_raw_url": "https://raw.githubusercontent.com/QingYan1012/ovital-map-sources/main/dist/qr/google-road-overlay/810.png"
@@ -618,11 +596,11 @@
       "notes": "需代理/海外网络：无偏移 WGS84 谷歌透明 PNG 路网与地名标注，配合 810 使用",
       "health": {
         "alive": true,
-        "latency_ms": 1710,
-        "http_status": 200,
-        "mime": "image/png",
-        "tile_bytes": 20194,
-        "verified_at": "2026-12-09T12:04:31Z"
+        "latency_ms": null,
+        "http_status": null,
+        "mime": "",
+        "tile_bytes": 0,
+        "verified_at": "2026-12-09T12:30:02Z"
       },
       "qr_png_cdn_url": "https://cdn.jsdelivr.net/gh/QingYan1012/ovital-map-sources@main/dist/qr/google-road-overlay/811.png",
       "qr_png_raw_url": "https://raw.githubusercontent.com/QingYan1012/ovital-map-sources/main/dist/qr/google-road-overlay/811.png"
@@ -658,11 +636,11 @@
       "notes": "需代理/海外网络：单层直出无偏移谷歌卫星+路网混合影像",
       "health": {
         "alive": true,
-        "latency_ms": 1919,
-        "http_status": 200,
-        "mime": "image/jpeg",
-        "tile_bytes": 28781,
-        "verified_at": "2026-12-09T12:04:33Z"
+        "latency_ms": null,
+        "http_status": null,
+        "mime": "",
+        "tile_bytes": 0,
+        "verified_at": "2026-12-09T12:30:02Z"
       },
       "qr_png_cdn_url": "https://cdn.jsdelivr.net/gh/QingYan1012/ovital-map-sources@main/dist/qr/google-road-overlay/812.png",
       "qr_png_raw_url": "https://raw.githubusercontent.com/QingYan1012/ovital-map-sources/main/dist/qr/google-road-overlay/812.png"
@@ -698,11 +676,11 @@
       "notes": "需代理/海外网络：GCJ-02 谷歌卫星底图，自动绑定叠加 821 高德国内极速透明路网",
       "health": {
         "alive": true,
-        "latency_ms": 1696,
-        "http_status": 200,
-        "mime": "image/jpeg",
-        "tile_bytes": 20434,
-        "verified_at": "2026-12-09T12:04:35Z"
+        "latency_ms": null,
+        "http_status": null,
+        "mime": "",
+        "tile_bytes": 0,
+        "verified_at": "2026-12-09T12:30:02Z"
       },
       "qr_png_cdn_url": "https://cdn.jsdelivr.net/gh/QingYan1012/ovital-map-sources@main/dist/qr/google-road-overlay/820.png",
       "qr_png_raw_url": "https://raw.githubusercontent.com/QingYan1012/ovital-map-sources/main/dist/qr/google-road-overlay/820.png"
@@ -738,11 +716,11 @@
       "notes": "高德透明 PNG 中文路网（HTTP 极速优先，支持四级自动故障切换），配合 820 使用",
       "health": {
         "alive": true,
-        "latency_ms": 2343,
-        "http_status": 200,
-        "mime": "image/png",
-        "tile_bytes": 79551,
-        "verified_at": "2026-12-09T12:04:37Z"
+        "latency_ms": null,
+        "http_status": null,
+        "mime": "",
+        "tile_bytes": 0,
+        "verified_at": "2026-12-09T12:30:02Z"
       },
       "qr_png_cdn_url": "https://cdn.jsdelivr.net/gh/QingYan1012/ovital-map-sources@main/dist/qr/google-road-overlay/821.png",
       "qr_png_raw_url": "https://raw.githubusercontent.com/QingYan1012/ovital-map-sources/main/dist/qr/google-road-overlay/821.png"
@@ -778,11 +756,11 @@
       "notes": "需代理/海外网络：单层直出 GCJ-02 谷歌卫星+中文路网混合影像",
       "health": {
         "alive": true,
-        "latency_ms": 1715,
-        "http_status": 200,
-        "mime": "image/jpeg",
-        "tile_bytes": 28781,
-        "verified_at": "2026-12-09T12:04:39Z"
+        "latency_ms": null,
+        "http_status": null,
+        "mime": "",
+        "tile_bytes": 0,
+        "verified_at": "2026-12-09T12:30:02Z"
       },
       "qr_png_cdn_url": "https://cdn.jsdelivr.net/gh/QingYan1012/ovital-map-sources@main/dist/qr/google-road-overlay/822.png",
       "qr_png_raw_url": "https://raw.githubusercontent.com/QingYan1012/ovital-map-sources/main/dist/qr/google-road-overlay/822.png"
