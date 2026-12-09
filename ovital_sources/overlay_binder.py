@@ -11,6 +11,7 @@ duplicate labels, while the web portal still lets users interactively attach any
 
 from __future__ import annotations
 
+import re
 from dataclasses import replace
 from typing import Any
 
@@ -272,3 +273,178 @@ def pair_imagery_with_overlay(base: MapSource, overlay: MapSource) -> tuple[MapS
         is_satellite=True,
     )
     return overlay, bound_base
+
+
+ROAD_FONT_SIZES = ("small", "normal", "large", "xlarge", "nolabel")
+_FONT_SUFFIXES = {
+    "small": " [小字]",
+    "normal": "",
+    "large": " [大字]",
+    "xlarge": " [超大字]",
+    "nolabel": " [纯路网无字]",
+}
+
+
+def _set_raw_query_param(url_path: str, key: str, value: str | None) -> str:
+    """Add, replace, or remove a query parameter while preserving raw Ovital `{$x}` placeholders."""
+    if "?" in url_path:
+        base, qs = url_path.split("?", 1)
+        sep = "?"
+    elif "/vt/" in url_path and "=" in url_path:
+        # Google `/vt/lyrs=h&hl=zh-CN&x={$x}...` path-style query
+        base, qs = url_path.split("/vt/", 1)
+        base = base + "/vt/"
+        sep = ""
+    else:
+        base, qs, sep = url_path, "", "?"
+
+    parts = [p for p in qs.split("&") if p] if qs else []
+    pat = re.compile(rf"^{re.escape(key)}=", re.IGNORECASE)
+    kept = [p for p in parts if not pat.match(p)]
+    if value is not None:
+        kept.append(f"{key}={value}")
+    if not kept:
+        return base.rstrip("?")
+    return f"{base}{sep}{'&'.join(kept)}"
+
+
+def apply_road_font_size(overlay: MapSource, font_size: str = "normal") -> MapSource:
+    """Return a non-mutated road overlay MapSource tuned for the requested font size.
+
+    Verified native server parameters:
+      - Google (`mt0..3` / Worker `/vt`): `scale=1` (256px small), `scale=2` (512px large), `scale=4` (1024px xlarge)
+      - Amap (`autonavi.com` `style=8`): `scl=2` (512px crisp small), `scl=1` (256px standard/large),
+        `ltype=4` (labels-only xlarge), `ltype=11` (roads-only nolabel)
+      - Tencent (`gtimg.com`): `styleid=2` (small/thin roads), `styleid=3` (large labeled roads)
+      - Other providers: adjusts `tile_size` (256 vs 512) cleanly.
+    """
+    mode = font_size.strip().lower()
+    if mode not in ROAD_FONT_SIZES:
+        raise ValueError(f"Unsupported font_size {font_size!r}; expected one of {ROAD_FONT_SIZES}")
+
+    host_low = overlay.host.lower()
+    path = overlay.url_path
+    tile_size = overlay.tile_size
+
+    if "google." in host_low or path.startswith("/vt"):
+        if mode == "small":
+            path = _set_raw_query_param(path, "scale", "1")
+            tile_size = 256
+        elif mode == "normal":
+            path = _set_raw_query_param(path, "scale", None)
+            tile_size = 256
+        elif mode == "large":
+            path = _set_raw_query_param(path, "scale", "2")
+            tile_size = 512
+        elif mode == "xlarge":
+            path = _set_raw_query_param(path, "scale", "4")
+            tile_size = 512
+        elif mode == "nolabel":
+            path = _set_raw_query_param(path, "scale", "1")
+            tile_size = 256
+    elif "autonavi.com" in host_low:
+        path = _set_raw_query_param(path, "ltype", None)
+        if mode == "small":
+            path = _set_raw_query_param(path, "scl", "2")
+            tile_size = 512
+        elif mode == "normal":
+            path = _set_raw_query_param(path, "scl", "1")
+            tile_size = 256
+        elif mode == "large":
+            path = _set_raw_query_param(path, "scl", "1")
+            path = _set_raw_query_param(path, "size", "1")
+            tile_size = 256
+        elif mode == "xlarge":
+            path = _set_raw_query_param(path, "scl", "1")
+            path = _set_raw_query_param(path, "ltype", "4")
+            tile_size = 256
+        elif mode == "nolabel":
+            path = _set_raw_query_param(path, "scl", "1")
+            path = _set_raw_query_param(path, "ltype", "11")
+            tile_size = 256
+    elif "gtimg.com" in host_low:
+        if mode in ("small", "nolabel"):
+            path = _set_raw_query_param(path, "styleid", "2")
+            tile_size = 256
+        else:
+            path = _set_raw_query_param(path, "styleid", "3")
+            tile_size = 512 if mode in ("large", "xlarge") else 256
+    else:
+        tile_size = 512 if mode in ("large", "xlarge") else 256
+
+    clean_name = re.sub(r"\s*\[(?:小字|大字|超大字|纯路网无字)\]$", "", overlay.name)
+    return replace(
+        overlay,
+        name=clean_name + _FONT_SUFFIXES[mode],
+        url_path=path,
+        tile_size=tile_size,
+    )
+
+
+def build_multi_imagery_groups(live_sources: list[MapSource]) -> list[dict[str, Any]]:
+    """Build curated multi-imagery failover & comparison packs from live verified imagery."""
+    imagery = [s for s in live_sources if s.is_satellite and not s.is_overlay]
+    by_id = {s.map_id: s for s in live_sources if s.map_id > 0}
+
+    def _pick(predicate, limit: int = 8) -> list[MapSource]:
+        picked = [s for s in imagery if predicate(s)]
+        picked.sort(key=lambda s: (0 if s.origin == "curated" else 1, s.curated_rank, s.latency_ms or 99999))
+        return picked[:limit]
+
+    specs = [
+        (
+            "global-wgs84-hd",
+            "🌍 全球超清多重卫星组（WGS84 无偏移 · 多源互备）",
+            "汇集 Google / Google Earth khms / Bing 动态 / Esri / Sentinel-2，任一源波动秒切备用",
+            lambda s: s.projection == PROJ_WEBMERCATOR_GLOBAL
+            and not is_hybrid_imagery(s)
+            and any(k in (s.host + s.name).lower() for k in ("google", "virtualearth", "arcgisonline", "clarity", "eox.at", "nasa")),
+        ),
+        (
+            "china-gcj02-aligned",
+            "🇨🇳 国内精准对齐多重卫星组（GCJ-02 · 免偏移）",
+            "高德 HTTP 秒开 + 腾讯高清卫星 + Google 火星卫星三源互备，完美对齐国内路网",
+            lambda s: s.projection == PROJ_WEBMERCATOR_CHINA and not is_hybrid_imagery(s),
+        ),
+        (
+            "multi-epoch-wayback",
+            "⏳ 时序历史对比多重影像组（多时期变迁对比）",
+            "Esri Wayback 最新多期归档 + 日本历史航拍 + 江苏历年影像，适合地形变迁核查",
+            lambda s: any(k in (s.name + s.host + s.url_path).lower() for k in ("wayback", "2016", "2018", "1984", "1974", "1961", "1936", "s2cloudless")),
+        ),
+        (
+            "regional-official-ortho",
+            "🏛️ 亚太/欧美官方超高分航拍多源组",
+            "香港地政 / 台湾 NLSC / 日本国土地理院 / 瑞士 10cm 航拍 / 奥地利 / USGS 官方正射影像",
+            lambda s: s.category == "asia-pacific-official" or any(k in s.host.lower() for k in ("geodata.gov.hk", "nlsc.gov.tw", "gsi.go.jp", "geo.admin.ch", "basemap.at", "nationalmap.gov")),
+        ),
+    ]
+
+    groups: list[dict[str, Any]] = []
+    for gid, title, desc, pred in specs:
+        members = _pick(pred, limit=8)
+        if not members:
+            continue
+        ov_ids = sorted({m.overlay_id_2 for m in members if m.overlay_id_2 > 0 and m.overlay_id_2 in by_id})
+        groups.append(
+            {
+                "id": gid,
+                "title": title,
+                "description": desc,
+                "count": len(members),
+                "imagery_ids": [m.map_id for m in members],
+                "overlay_ids": ov_ids,
+                "members": [
+                    {
+                        "map_id": m.map_id,
+                        "name": m.name,
+                        "network_route": m.network_route,
+                        "projection_code": m.projection,
+                        "overlay_id": m.overlay_id_2,
+                        "latency_ms": m.latency_ms,
+                    }
+                    for m in members
+                ],
+            }
+        )
+    return groups

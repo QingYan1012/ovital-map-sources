@@ -14,6 +14,7 @@ from __future__ import annotations
 
 import math
 import re
+import socket
 import ssl
 import threading
 import time
@@ -29,6 +30,15 @@ DEFAULT_USER_AGENT = (
     "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 "
     "(KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36"
 )
+# Only read first 4 KB per probe (64x less RAM/bandwidth vs 256 KB; magic bytes live in first 12 B)
+_PROBE_READ_BYTES = 4096
+_HOST_TIMEOUT_BREAKER = 2
+
+# Module-level cached SSLContext singletons (avoids reloading OS root CA store per request)
+_SSL_STRICT = ssl.create_default_context()
+_SSL_RELAXED = ssl.create_default_context()
+_SSL_RELAXED.check_hostname = False
+_SSL_RELAXED.verify_mode = ssl.CERT_NONE
 
 # Regional test coordinates: (lat, lon, candidate zooms)
 REGIONAL_PROBES: list[tuple[tuple[str, ...], tuple[float, float, tuple[int, ...]]]] = [
@@ -183,12 +193,21 @@ def choose_probe_targets(src: MapSource) -> list[tuple[float, float, int]]:
 
 
 def _build_ssl_context(verify_ssl: bool = True) -> ssl.SSLContext:
-    if verify_ssl:
-        return ssl.create_default_context()
-    ctx = ssl.create_default_context()
-    ctx.check_hostname = False
-    ctx.verify_mode = ssl.CERT_NONE
-    return ctx
+    return _SSL_STRICT if verify_ssl else _SSL_RELAXED
+
+
+def _read_probe_tile(
+    req: urllib.request.Request,
+    timeout: float,
+    context: ssl.SSLContext,
+) -> tuple[int, bytes, int]:
+    """Fetch tile status + first 4 KB bytes + reported/measured byte size."""
+    with urllib.request.urlopen(req, timeout=timeout, context=context) as resp:
+        status = resp.status
+        body = resp.read(_PROBE_READ_BYTES)
+        cl = resp.headers.get("Content-Length", "")
+        reported = int(cl) if cl.isdigit() else len(body)
+        return status, body, max(len(body), reported)
 
 
 def probe_source(
@@ -226,8 +245,8 @@ def probe_source(
                 sem = threading.Semaphore(max_per_host)
                 host_semaphores[host_key] = sem
 
-    ssl_strict = _build_ssl_context(True)
-    ssl_relaxed = _build_ssl_context(False)
+    ssl_strict = _SSL_STRICT
+    ssl_relaxed = _SSL_RELAXED
 
     for lat, lon, z in targets:
         x, y = latlon_to_xyz(lat, lon, z, src.projection)
@@ -260,16 +279,27 @@ def probe_source(
 
             t0 = time.perf_counter()
             try:
-                with urllib.request.urlopen(req, timeout=timeout, context=ssl_strict) as resp:
-                    status = resp.status
-                    body = resp.read(256 * 1024)
+                status, body, tile_len = _read_probe_tile(req, timeout, ssl_strict)
             except urllib.error.URLError as exc:
                 # Some Chinese provincial government tile servers have legacy certs; retry once without strict verify
                 if isinstance(exc.reason, ssl.SSLError):
                     t0 = time.perf_counter()
-                    with urllib.request.urlopen(req, timeout=timeout, context=ssl_relaxed) as resp:
-                        status = resp.status
-                        body = resp.read(256 * 1024)
+                    try:
+                        status, body, tile_len = _read_probe_tile(req, timeout, ssl_relaxed)
+                    except Exception:
+                        # Protocol self-heal: legacy TLS-broken host may still serve clean HTTP on port 80
+                        if src.use_https and src.port == 443 and url.startswith("https://"):
+                            alt_url = "http://" + url[8:]
+                            alt_req = urllib.request.Request(alt_url, headers=headers, method="GET")
+                            t0 = time.perf_counter()
+                            status, body, tile_len = _read_probe_tile(alt_req, timeout, ssl_strict)
+                            if status == 200 and detect_image_mime(body):
+                                src.use_https = False
+                                src.port = 80
+                                url = alt_url
+                                last_url = alt_url
+                        else:
+                            raise
                 else:
                     raise
             latency = int((time.perf_counter() - t0) * 1000)
@@ -286,8 +316,8 @@ def probe_source(
                 continue
 
             min_bytes = 67 if src.is_overlay else 120
-            if len(body) < min_bytes:
-                last_err = f"tiny_tile_{len(body)}b"
+            if tile_len < min_bytes:
+                last_err = f"tiny_tile_{tile_len}b"
                 continue
 
             return ProbeResult(
@@ -295,7 +325,7 @@ def probe_source(
                 latency_ms=latency,
                 http_status=status,
                 detected_mime=mime,
-                tile_bytes=len(body),
+                tile_bytes=tile_len,
                 error="",
                 tested_url=url,
                 verified_at=now_iso,
@@ -306,12 +336,12 @@ def probe_source(
             # 401/403/410 won't succeed at another zoom/coordinate — fail fast
             if exc.code in (401, 403, 410):
                 break
-        except TimeoutError:
+        except (TimeoutError, socket.timeout):
             last_err = "timeout"
             if dead_hosts is not None and host_timeouts is not None and sem_lock is not None:
                 with sem_lock:
                     host_timeouts[host_key] = host_timeouts.get(host_key, 0) + 1
-                    if host_timeouts[host_key] >= 3:
+                    if host_timeouts[host_key] >= _HOST_TIMEOUT_BREAKER:
                         dead_hosts[host_key] = "timeout"
             break
         except Exception as exc:
@@ -339,7 +369,7 @@ def probe_source(
                 if dead_hosts is not None and host_timeouts is not None and sem_lock is not None:
                     with sem_lock:
                         host_timeouts[host_key] = host_timeouts.get(host_key, 0) + 1
-                        if host_timeouts[host_key] >= 3:
+                        if host_timeouts[host_key] >= _HOST_TIMEOUT_BREAKER:
                             dead_hosts[host_key] = "timeout"
                 break
         finally:
