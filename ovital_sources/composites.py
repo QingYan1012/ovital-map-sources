@@ -46,6 +46,7 @@ def _build_candidate_source(slot: dict[str, Any], mirror: dict[str, Any]) -> Map
         is_overlay=bool(slot.get("is_overlay", False)),
         origin=f"composite:{mirror.get('label', 'primary')}",
         region=str(slot.get("region", "global")),
+        network_route=str(slot.get("network_route", "overseas")),
         curated_rank=1,
         notes=str(slot.get("notes", "")),
     )

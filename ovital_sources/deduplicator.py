@@ -150,6 +150,30 @@ def _source_quality_score(src: MapSource) -> tuple[int, int, int, int, int]:
     )
 
 
+CHINA_DIRECT_HOST_MARKERS: tuple[str, ...] = (
+    "autonavi.com",
+    "gtimg.com",
+    "map.qq.com",
+    "tianditu.gov.cn",
+    "arcgisonline.com",
+    "arcgis.com",
+    "virtualearth.net",
+    "geoq.cn",
+    "geodata.gov.hk",
+    "218.2.231.245",
+    "ynmap.cn",
+    "bdimg.com",
+)
+
+
+def classify_network_route(src: MapSource) -> str:
+    """Classify whether a tile source is directly reachable from mainland China or requires overseas access."""
+    host_low = src.host.lower()
+    if any(marker in host_low for marker in CHINA_DIRECT_HOST_MARKERS):
+        return "china-direct"
+    return "overseas"
+
+
 def deduplicate_sources(sources: Iterable[MapSource]) -> tuple[list[MapSource], int]:
     """Deduplicate sources by canonical endpoint key, keeping best metadata.
 
@@ -182,6 +206,7 @@ def deduplicate_sources(sources: Iterable[MapSource]) -> tuple[list[MapSource], 
     unique = list(best_by_key.values())
     for s in unique:
         s.category = classify_category(s)
+        s.network_route = classify_network_route(s)
 
     # Sort deterministically: curated rank -> category order -> name
     cat_order = {cid: idx for idx, (cid, _, _) in enumerate(CATEGORIES)}
