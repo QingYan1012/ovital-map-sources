@@ -1,0 +1,36 @@
+name: Update & Verify Map Sources
+
+on:
+  schedule:
+    # Run every Sunday at 02:00 UTC (10:00 Beijing Time)
+    - cron: "0 2 * * 0"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Collect, deduplicate, live-probe, and publish
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: python -m ovital_sources build --repo "${{ github.repository }}" --workers 24 --timeout 10
+      - name: Run unit tests
+        run: python -m unittest discover -s tests -v
+      - name: Commit updated subscription outputs
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add dist/ docs/ README.md
+          if git diff --cached --quiet; then
+            echo "No changes to commit."
+          else
+            git commit -m "chore(sources): auto-update verified live OvitalMap sources"
+            git push
+          fi

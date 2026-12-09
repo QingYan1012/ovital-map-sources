@@ -1,0 +1,133 @@
+"""Command-line interface for collecting, deduplicating, probing, and publishing OvitalMap sources."""
+
+from __future__ import annotations
+
+import argparse
+import json
+import sys
+from pathlib import Path
+
+from .collector import collect_all
+from .deduplicator import assign_map_ids, deduplicate_sources
+from .ovmap_codec import read_ovmap_file
+from .prober import probe_all
+from .publisher import DEFAULT_BRANCH, DEFAULT_REPO_SLUG, publish_all
+
+
+def _default_root() -> Path:
+    return Path(__file__).resolve().parent.parent
+
+
+def cmd_build(args: argparse.Namespace) -> int:
+    root = Path(args.root).resolve()
+    curated_path = root / "data" / "curated_sources.json"
+    keyed_path = root / "data" / "keyed_templates.json"
+    extra_dir = Path(args.extra_ovmap_dir).resolve() if args.extra_ovmap_dir else None
+
+    print("[1/4] Collecting public map sources...", flush=True)
+    collected, origin_stats = collect_all(
+        curated_path=curated_path,
+        include_remote=not args.no_remote,
+        extra_ovmap_dir=extra_dir,
+    )
+    print(f"      Collected {len(collected)} raw sources: {origin_stats}", flush=True)
+
+    print("[2/4] Deduplicating and normalizing endpoints...", flush=True)
+    unique, removed = deduplicate_sources(collected)
+    print(f"      Unique candidates: {len(unique)} (removed {removed} duplicates)", flush=True)
+
+    if args.skip_probe:
+        print("[3/4] Skipping live probing (--skip-probe)...", flush=True)
+        for s in unique:
+            s.alive = True
+        live, dead = unique, []
+    else:
+        print(f"[3/4] Live-probing {len(unique)} tile servers (workers={args.workers}, timeout={args.timeout}s)...", flush=True)
+
+        def _progress(done: int, total: int, src) -> None:
+            if done % 25 == 0 or done == total:
+                status = f"OK {src.latency_ms}ms" if src.alive else f"DEAD ({src.probe_error})"
+                print(f"      [{done:3d}/{total}] {src.name[:32]:<32} -> {status}", flush=True)
+
+        probe_all(
+            unique,
+            max_workers=args.workers,
+            timeout=args.timeout,
+            max_per_host=args.max_per_host,
+            on_progress=_progress,
+        )
+        live = [s for s in unique if s.alive]
+        dead = [s for s in unique if not s.alive]
+        print(f"      Probe complete: {len(live)} live, {len(dead)} dead")
+
+    assign_map_ids(live)
+
+    print("[4/4] Publishing .ovmap packs, JSON subscription feeds, QGIS XML, portal & README...")
+    sub = publish_all(
+        root_dir=root,
+        live_sources=live,
+        dead_sources=dead,
+        origin_stats=origin_stats,
+        collected_count=len(collected),
+        dedup_removed_count=removed,
+        keyed_templates_path=keyed_path,
+        repo_slug=args.repo,
+        branch=args.branch,
+    )
+    print(
+        f"Done! Published {sub['meta']['live_count']} live sources across "
+        f"{len(sub['ovmap_packs'])} .ovmap packs in {root / 'dist'}"
+    )
+    return 0
+
+
+def cmd_decode(args: argparse.Namespace) -> int:
+    path = Path(args.file)
+    sources = read_ovmap_file(path)
+    if args.json:
+        print(json.dumps([s.to_subscription_dict() for s in sources], ensure_ascii=False, indent=2))
+    else:
+        print(f"{path.name}: {len(sources)} custom maps")
+        for s in sources:
+            print(
+                f"  [{s.map_id:3d}] {s.name} ({s.group}) | Z{s.min_zoom}-{s.max_zoom} | "
+                f"proj={s.projection} | sp={s.serverpart_spec or '-'} | {s.full_ovital_url}"
+            )
+    return 0
+
+
+def build_parser() -> argparse.ArgumentParser:
+    parser = argparse.ArgumentParser(
+        prog="ovital-sources",
+        description="OvitalMap (奥维互动地图) public map source aggregator, deduplicator, live prober & publisher",
+    )
+    sub = parser.add_subparsers(dest="command", required=True)
+
+    p_build = sub.add_parser("build", help="Collect, deduplicate, probe, and publish subscription outputs")
+    p_build.add_argument("--root", default=str(_default_root()), help="Project root directory")
+    p_build.add_argument("--repo", default=DEFAULT_REPO_SLUG, help="GitHub repo slug (owner/name)")
+    p_build.add_argument("--branch", default=DEFAULT_BRANCH, help="Git branch for raw/CDN links")
+    p_build.add_argument("--no-remote", action="store_true", help="Only load local curated sources")
+    p_build.add_argument("--extra-ovmap-dir", default="", help="Optional directory of extra .ovmap files")
+    p_build.add_argument("--skip-probe", action="store_true", help="Skip live HTTP tile probing")
+    p_build.add_argument("--workers", type=int, default=24, help="Concurrent probe worker threads")
+    p_build.add_argument("--max-per-host", type=int, default=2, help="Max concurrent probes per host")
+    p_build.add_argument("--timeout", type=float, default=8.0, help="Per-request HTTP timeout in seconds")
+    p_build.set_defaults(func=cmd_build)
+
+    p_dec = sub.add_parser("decode", help="Decode and inspect a native .ovmap binary file")
+    p_dec.add_argument("file", help="Path to .ovmap file")
+    p_dec.add_argument("--json", action="store_true", help="Output JSON format")
+    p_dec.set_defaults(func=cmd_decode)
+
+    return parser
+
+
+def main(argv: list[str] | None = None) -> int:
+    parser = build_parser()
+    args = parser.parse_args(argv)
+    return args.func(args)
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
