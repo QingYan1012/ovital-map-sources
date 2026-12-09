@@ -74,6 +74,11 @@ class TestComposites(unittest.TestCase):
             # Verify JSON feed written cleanly
             feed_json = json.loads((root / "dist" / "google-road-overlay.json").read_text(encoding="utf-8"))
             self.assertEqual(len(feed_json["sources"]), 6)
+            self.assertEqual(len(feed_json["qr_codes"]), 6)
+            for mid in (810, 811, 812, 820, 821, 822):
+                qr_png = root / "dist" / "qr" / "google-road-overlay" / f"{mid}.png"
+                self.assertTrue(qr_png.exists())
+                self.assertTrue(qr_png.read_bytes().startswith(b"\x89PNG\r\n\x1a\n"))
 
     def test_all_mirrors_dead_marks_slot_dead_without_crash(self) -> None:
         spec_path = Path(__file__).resolve().parent.parent / "data" / "google_overlay_spec.json"

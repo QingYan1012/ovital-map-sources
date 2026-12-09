@@ -135,6 +135,8 @@ class MapSource:
 
     def to_subscription_dict(self) -> dict[str, Any]:
         """Serialize to clean public subscription JSON entry."""
+        from .qr_codec import encode_ovobj_qr
+
         return {
             "map_id": self.map_id,
             "name": self.name,
@@ -146,6 +148,7 @@ class MapSource:
             "port": self.port,
             "url_path": self.url_path,
             "ovital_url": self.full_ovital_url,
+            "ovobj_qr": encode_ovobj_qr(self),
             "xyz_url": self.standard_xyz_url,
             "serverpart": self.serverpart_spec,
             "projection": PROJECTION_NAMES[self.projection],

@@ -16,6 +16,7 @@ from typing import Any, Callable
 from .models import FMT_JPG, FMT_PNG, MapSource, ProbeResult, parse_serverpart_range
 from .ovmap_codec import write_ovmap_file
 from .prober import probe_source
+from .qr_codec import encode_ovobj_qr, write_ovobj_qr_png
 
 
 def _build_candidate_source(slot: dict[str, Any], mirror: dict[str, Any]) -> MapSource:
@@ -170,6 +171,29 @@ def build_and_write_composite_pack(
     raw_url = f"https://raw.githubusercontent.com/{repo_slug}/{branch}/{rel_ovmap}"
     cdn_url = f"https://cdn.jsdelivr.net/gh/{repo_slug}@{branch}/{rel_ovmap}"
 
+    # Generate official OvitalMap `ovobj?t=37` scannable QR PNG for every resolved layer
+    qr_dir = root_dir / "dist" / "qr" / pack_id
+    qr_dir.mkdir(parents=True, exist_ok=True)
+    qr_entries: list[dict[str, Any]] = []
+    for s in resolved:
+        qr_fname = f"{s.map_id}.png"
+        qr_rel = f"dist/qr/{pack_id}/{qr_fname}"
+        payload = write_ovobj_qr_png(root_dir / qr_rel, s, scale=8, border=4)
+        qr_entries.append(
+            {
+                "map_id": s.map_id,
+                "name": s.name,
+                "overlay_id": s.overlay_id_2,
+                "ovobj_qr": payload,
+                "filename": qr_fname,
+                "rel_path": qr_rel,
+                "raw_url": f"https://raw.githubusercontent.com/{repo_slug}/{branch}/{qr_rel}",
+                "cdn_url": f"https://cdn.jsdelivr.net/gh/{repo_slug}@{branch}/{qr_rel}",
+            }
+        )
+
+    qr_by_id = {q["map_id"]: q for q in qr_entries}
+
     feed = {
         "schema_version": "1.0",
         "pack_id": pack_id,
@@ -184,12 +208,15 @@ def build_and_write_composite_pack(
             "raw_url": raw_url,
             "cdn_url": cdn_url,
         },
+        "qr_codes": qr_entries,
         "slots_audit": audits,
         "sources": [
             {
                 **s.to_subscription_dict(),
                 "overlay_id_1": s.overlay_id_1,
                 "overlay_id_2": s.overlay_id_2,
+                "qr_png_cdn_url": qr_by_id[s.map_id]["cdn_url"],
+                "qr_png_raw_url": qr_by_id[s.map_id]["raw_url"],
             }
             for s in resolved
         ],
