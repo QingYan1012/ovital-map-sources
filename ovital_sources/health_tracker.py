@@ -14,6 +14,7 @@ from typing import Any
 
 from .deduplicator import canonical_key
 from .models import MapSource
+from .publisher import redact_url_secrets
 
 _HARD_ERROR_PREFIXES = (
     "http_401",
@@ -39,7 +40,13 @@ def load_health_ledger(path: Path | None) -> dict[str, dict[str, Any]]:
         return {}
     try:
         data = json.loads(path.read_text(encoding="utf-8"))
-        return data if isinstance(data, dict) else {}
+        if not isinstance(data, dict):
+            return {}
+        return {
+            redact_url_secrets(str(k)): v
+            for k, v in data.items()
+            if isinstance(v, dict)
+        }
     except Exception:
         return {}
 
@@ -87,7 +94,7 @@ def reconcile_health(
     grace_preserved = 0
 
     for src in sources:
-        key = canonical_key(src)
+        key = redact_url_secrets(canonical_key(src))
         rec = dict(ledger.get(key) or {})
         ok_cnt = int(rec.get("ok", 0))
         fail_cnt = int(rec.get("fail", 0))

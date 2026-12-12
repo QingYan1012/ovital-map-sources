@@ -35,15 +35,35 @@ jobs:
             --timeout 10
       - name: Run unit tests
         run: python -m unittest discover -s tests -v
+      - name: Verify zero leaked private tokens in publishable outputs
+        run: |
+          python - <<'PY'
+          import pathlib, re, sys
+          pat = re.compile(r"(?:(?:sk|pk)\.eyJ[A-Za-z0-9._-]+|AIza[0-9A-Za-z_-]{35}|gh[pousr]_[A-Za-z0-9]{36}|github_pat_[A-Za-z0-9_]{22,}|AKIA[0-9A-Z]{16})")
+          hits = []
+          for root in ("data", "dist", "docs", "README.md"):
+              p = pathlib.Path(root)
+              files = [p] if p.is_file() else [f for f in p.rglob("*") if f.is_file() and f.suffix.lower() in {".json", ".html", ".xml", ".md", ".txt"}]
+              for f in files:
+                  text = f.read_text(encoding="utf-8", errors="ignore")
+                  m = pat.search(text)
+                  if m:
+                      hits.append(f"{f}: {m.group(0)[:16]}...")
+          if hits:
+              print("ERROR: Private secret pattern detected before commit:", *hits, sep="\n  ", file=sys.stderr)
+              sys.exit(1)
+          print("Secret hygiene check passed: 0 matches.")
+          PY
       - name: Commit updated subscription outputs and discovered upstream registry
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/discovered_upstreams.json data/source_health.json dist/ docs/ README.md
+          git add data/discovered_upstreams.json data/live_versions.json data/source_health.json dist/ docs/ README.md
           if git diff --cached --quiet; then
             echo "No changes to commit."
           else
             SUMMARY=$(python -c "import json; print(json.load(open('dist/changelog.json', encoding='utf-8'))['summary'])")
             git commit -m "chore(sources): auto-discover & verify live sources [${SUMMARY}]"
-            git push
+            git pull --rebase -X theirs --autostash origin main
+            git push origin HEAD:main
           fi
