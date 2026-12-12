@@ -19,15 +19,22 @@ DEFAULT_REPO_SLUG = "QingYan1012/ovital-map-sources"
 DEFAULT_BRANCH = "main"
 
 _SECRET_QUERY_RE = re.compile(
-    r"(?i)([?&](?:access_token|token|apikey|api_key|key|app_code|connectId|tk)=)([^&#\s]+)"
+    r"(?i)([?&](?:access_token|token|apikey|api_key|key|app_code|connectId|tk|secret|auth|signature)=)([^&#\s]+)"
 )
-_MAPBOX_TOKEN_RE = re.compile(r"\b(?:sk|pk)\.eyJ[A-Za-z0-9._-]+\b")
+_PRIVATE_TOKEN_RE = re.compile(
+    r"\b(?:(?:sk|pk)\.eyJ[A-Za-z0-9._-]+|AIza[0-9A-Za-z_-]{35}|gh[pousr]_[A-Za-z0-9]{36}|github_pat_[A-Za-z0-9_]{22,}|AKIA[0-9A-Z]{16})\b"
+)
+
+
+def contains_private_secret(text: str) -> bool:
+    """Return True if `text` contains a known secret token pattern (Mapbox sk/pk, Google AIza, GitHub, AWS)."""
+    return bool(text and _PRIVATE_TOKEN_RE.search(text))
 
 
 def redact_url_secrets(url: str) -> str:
     """Redact API keys and tokens from diagnostic report URLs so secret scanners never trigger."""
     masked = _SECRET_QUERY_RE.sub(r"\1<REDACTED>", url)
-    return _MAPBOX_TOKEN_RE.sub("<REDACTED_MAPBOX_TOKEN>", masked)
+    return _PRIVATE_TOKEN_RE.sub("<REDACTED_TOKEN>", masked)
 
 
 def build_qgis_xyz_xml(sources: list[MapSource]) -> str:
@@ -1636,7 +1643,7 @@ def publish_all(
                 "ovital_url": redact_url_secrets(s.full_ovital_url),
                 **({"tested_url": redact_url_secrets(s.tested_url)} if s.tested_url and s.tested_url != s.full_ovital_url else {}),
                 "http_status": s.http_status,
-                "error": s.probe_error,
+                "error": redact_url_secrets(s.probe_error),
                 "verified_at": s.verified_at,
             }
             for s in dead_sources

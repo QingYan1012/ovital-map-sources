@@ -93,7 +93,7 @@ def normalize_path_signature(url_path: str) -> str:
             .replace("{$serverpart}", "{s}"),
         )
         for k, v in q_pairs
-        if k.lower() not in _VOLATILE_QUERY_KEYS
+        if not (k.lower() in _VOLATILE_QUERY_KEYS and k != "T")
     )
     norm_query = urllib.parse.urlencode(filtered, safe="{}$/-!:")
     return f"{path}?{norm_query}" if norm_query else path
@@ -177,13 +177,21 @@ def classify_network_route(src: MapSource) -> str:
 def deduplicate_sources(sources: Iterable[MapSource]) -> tuple[list[MapSource], int]:
     """Deduplicate sources by canonical endpoint key, keeping best metadata.
 
+    Also strips any upstream source carrying leaked third-party private secrets (e.g. Mapbox sk.eyJ)
+    so they are never probed, tracked in source_health.json, or blocked by GitHub Push Protection.
+
     Returns (unique_sources, removed_duplicate_count).
     """
+    from .publisher import contains_private_secret
+
     best_by_key: dict[str, MapSource] = {}
     removed = 0
 
     for src in sources:
         if not src.host or not src.url_path:
+            continue
+        if contains_private_secret(src.url_path) or contains_private_secret(src.host):
+            removed += 1
             continue
         key = canonical_key(src)
         existing = best_by_key.get(key)

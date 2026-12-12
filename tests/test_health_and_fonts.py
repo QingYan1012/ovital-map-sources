@@ -7,6 +7,7 @@ import tempfile
 import unittest
 from pathlib import Path
 
+from ovital_sources.deduplicator import canonical_key, deduplicate_sources
 from ovital_sources.health_tracker import (
     is_hard_failure,
     load_health_ledger,
@@ -25,6 +26,7 @@ from ovital_sources.overlay_binder import (
     bind_default_road_overlays,
     build_multi_imagery_groups,
 )
+from ovital_sources.publisher import contains_private_secret, publish_all, redact_url_secrets
 from ovital_sources.qr_codec import render_qr_png
 
 
@@ -132,6 +134,93 @@ class TestHealthAndFonts(unittest.TestCase):
         self.assertEqual(bit_depth, 1)
         self.assertEqual(color_type, 0)
         self.assertLess(len(png), 2500)
+
+    def test_secret_filtering_and_health_ledger_redaction(self) -> None:
+        # Assemble synthetic tokens dynamically so the test file itself never carries literal secrets
+        fake_mapbox = "sk." + "eyJ1IjoidGVzdCIsImEiOiJja2FiYzEyMzQ1NiJ9." + "AbCdEfGhIjKlMnOpQrStUvWx"
+        fake_google = "AIza" + "SyDummyKeyForUnitTestOnly0123456789"
+        fake_gh = "ghp_" + "a1B2c3D4e5F6g7H8i9J0k1L2m3N4o5P6q7R8"
+        fake_aws = "AKIA" + "IOSFODNN7EXAMPLE"
+
+        for tok in (fake_mapbox, fake_google, fake_gh, fake_aws):
+            self.assertTrue(contains_private_secret(tok))
+            redacted = redact_url_secrets(f"https://example.org/tile?token={tok}&secret=xyz&ok=1")
+            self.assertNotIn(tok, redacted)
+            self.assertNotIn("xyz", redacted)
+            self.assertIn("ok=1", redacted)
+
+        # deduplicate_sources must strip upstream sources carrying leaked private tokens
+        leaked_mb = MapSource(
+            name="LeakedMapbox",
+            host="api.mapbox.com",
+            url_path=f"/styles/v1/mapbox/satellite-v9/tiles/{{$z}}/{{$x}}/{{$y}}?access_token={fake_mapbox}",
+        )
+        leaked_g = MapSource(
+            name="LeakedGoogle",
+            host="tile.googleapis.com",
+            url_path=f"/v1/2dtiles/{{$z}}/{{$x}}/{{$y}}?key={fake_google}",
+        )
+        clean_src = MapSource(
+            name="CleanOSM",
+            host="tile.openstreetmap.org",
+            url_path="/{$z}/{$x}/{$y}.png",
+        )
+        unique, removed = deduplicate_sources([leaked_mb, leaked_g, clean_src])
+        self.assertEqual([s.name for s in unique], ["CleanOSM"])
+        self.assertEqual(removed, 2)
+
+        # reconcile_health and load_health_ledger must redact tokens even if called directly
+        ledger: dict = {}
+        leaked_mb.alive = False
+        leaked_mb.probe_error = f"http_401:{fake_mapbox}"
+        reconcile_health([leaked_mb], ledger)
+        for k in ledger:
+            self.assertNotIn(fake_mapbox, k)
+            self.assertIn("<REDACTED>", k)
+
+        with tempfile.TemporaryDirectory() as tmp:
+            p = Path(tmp) / "legacy_health.json"
+            p.write_text(
+                f'{{"api.mapbox.com/tiles/{{z}}/{{x}}/{{y}}?access_token={fake_mapbox}":{{"ok":1}}}}',
+                encoding="utf-8",
+            )
+            reloaded = load_health_ledger(p)
+            self.assertTrue(reloaded)
+            for k in reloaded:
+                self.assertNotIn(fake_mapbox, k)
+
+            # publish_all must also redact tokens echoed inside dead_sources probe_error
+            out = Path(tmp) / "out"
+            keyed_path = Path(tmp) / "keyed.json"
+            keyed_path.write_text("[]", encoding="utf-8")
+            publish_all(
+                root_dir=out,
+                live_sources=[clean_src],
+                dead_sources=[leaked_mb],
+                origin_stats={"curated": 1},
+                collected_count=2,
+                dedup_removed_count=0,
+                keyed_templates_path=keyed_path,
+            )
+            report_text = (out / "dist" / "report.json").read_text(encoding="utf-8")
+            self.assertNotIn(fake_mapbox, report_text)
+
+    def test_tianditu_uppercase_layer_param_preserved_in_canonical_key(self) -> None:
+        img = MapSource(
+            name="天地图影像",
+            host="t{$serverpart}.tianditu.gov.cn",
+            url_path="/DataServer?T=img_w&x={$x}&y={$y}&l={$z}&tk=demo1",
+        )
+        cia = MapSource(
+            name="天地图注记",
+            host="t{$serverpart}.tianditu.gov.cn",
+            url_path="/DataServer?T=cia_w&x={$x}&y={$y}&l={$z}&tk=demo1",
+        )
+        self.assertNotEqual(canonical_key(img), canonical_key(cia))
+        self.assertNotEqual(
+            redact_url_secrets(canonical_key(img)),
+            redact_url_secrets(canonical_key(cia)),
+        )
 
 
 if __name__ == "__main__":
