@@ -175,7 +175,7 @@
   <header>
     <div>
       <h1>🗺️ 奥维互动地图最新图源订阅中心</h1>
-      <div class="subtitle">🇨🇳 国内直连极速 + 🌍 国外原生双线路 · 每 12 小时自动历寻测活与版本追踪 · 官方 <code>ovobj?t=37</code> 扫码导入 · 更新：2026-12-12T11:48:16Z · 自动追踪版本: Google kh/v=1018 / Bing g=15664 / Sentinel-2 2025</div>
+      <div class="subtitle">🇨🇳 国内直连极速 + 🌍 国外原生双线路 · 每日 09:17 / 21:43 自动历寻测活与版本追踪 · 官方 <code>ovobj?t=37</code> 扫码导入 · <span id="updBadge" data-utc="2026-12-12T11:48:16Z" title="UTC: 2026-12-12T11:48:16Z">更新：2026-12-12 19:48 (北京时间)</span> · 自动追踪版本: Google kh/v=1018 / Bing g=15664 / Sentinel-2 2025</div>
     </div>
     <div class="btn-row">
       <a class="btn cn" href="#qr-china">🇨🇳 国内直连极速二维码</a>
@@ -1011,6 +1011,15 @@ try {
   if (initP.get('origin')) originSel.value = initP.get('origin');
 } catch (_e) {}
 render();
+(function updateRelativeTime() {
+  const el = document.getElementById("updBadge");
+  if (!el) return;
+  const t = Date.parse(el.dataset.utc || "");
+  if (!Number.isFinite(t)) return;
+  const mins = Math.max(0, Math.floor((Date.now() - t) / 60000));
+  const rel = mins < 2 ? "刚刚" : mins < 60 ? `${mins} 分钟前` : mins < 1440 ? `${Math.floor(mins / 60)} 小时前` : `${Math.floor(mins / 1440)} 天前`;
+  el.textContent += ` · ${rel}`;
+})();
 </script>
 </body>
 </html>
