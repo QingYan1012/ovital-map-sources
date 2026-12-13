@@ -10,7 +10,7 @@ from pathlib import Path
 
 from ovital_sources.models import MapSource
 from ovital_sources.ovmap_codec import read_ovmap_file
-from ovital_sources.publisher import build_qgis_xyz_xml, publish_all, redact_url_secrets
+from ovital_sources.publisher import build_qgis_xyz_xml, format_beijing_time, publish_all, redact_url_secrets
 
 
 class TestPublisher(unittest.TestCase):
@@ -122,6 +122,11 @@ class TestPublisher(unittest.TestCase):
         self.assertNotIn(fake_tok, redacted)
         self.assertIn("access_token=<REDACTED>", redacted)
         self.assertIn("foo=1", redacted)
+
+    def test_format_beijing_time_handles_rollover_and_fallback(self) -> None:
+        self.assertEqual(format_beijing_time("2026-12-12T18:30:00Z"), "2026-12-13 02:30 (北京时间)")
+        self.assertEqual(format_beijing_time("2026-12-13T01:17:00Z"), "2026-12-13 09:17 (北京时间)")
+        self.assertEqual(format_beijing_time("invalid-ts"), "invalid-ts")
 
 
 if __name__ == "__main__":

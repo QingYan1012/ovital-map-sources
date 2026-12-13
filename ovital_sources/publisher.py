@@ -6,7 +6,7 @@ import html
 import json
 import re
 import xml.etree.ElementTree as ET
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from typing import Any
 
@@ -29,6 +29,16 @@ _PRIVATE_TOKEN_RE = re.compile(
 def contains_private_secret(text: str) -> bool:
     """Return True if `text` contains a known secret token pattern (Mapbox sk/pk, Google AIza, GitHub, AWS)."""
     return bool(text and _PRIVATE_TOKEN_RE.search(text))
+
+
+def format_beijing_time(iso_utc: str) -> str:
+    """Convert an ISO-8601 UTC timestamp string into human-friendly Beijing Time (UTC+8)."""
+    try:
+        dt = datetime.strptime(iso_utc.strip(), "%Y-%m-%dT%H:%M:%SZ").replace(tzinfo=timezone.utc)
+        cst = dt.astimezone(timezone(timedelta(hours=8)))
+        return cst.strftime("%Y-%m-%d %H:%M (北京时间)")
+    except Exception:
+        return iso_utc
 
 
 def redact_url_secrets(url: str) -> str:
@@ -312,7 +322,7 @@ def build_portal_html(
   <header>
     <div>
       <h1>🗺️ 奥维互动地图最新图源订阅中心</h1>
-      <div class="subtitle">🇨🇳 国内直连极速 + 🌍 国外原生双线路 · 每 12 小时自动历寻测活与版本追踪 · 官方 <code>ovobj?t=37</code> 扫码导入 · 更新：{html.escape(meta["generated_at"])}{lv_badge}</div>
+      <div class="subtitle">🇨🇳 国内直连极速 + 🌍 国外原生双线路 · 每日 09:17 / 21:43 自动历寻测活与版本追踪 · 官方 <code>ovobj?t=37</code> 扫码导入 · <span id="updBadge" data-utc="{html.escape(meta["generated_at"])}" title="UTC: {html.escape(meta["generated_at"])}">更新：{html.escape(format_beijing_time(meta["generated_at"]))}</span>{lv_badge}</div>
     </div>
     <div class="btn-row">
       <a class="btn cn" href="#qr-china">🇨🇳 国内直连极速二维码</a>
@@ -1148,6 +1158,15 @@ try {{
   if (initP.get('origin')) originSel.value = initP.get('origin');
 }} catch (_e) {{}}
 render();
+(function updateRelativeTime() {{
+  const el = document.getElementById("updBadge");
+  if (!el) return;
+  const t = Date.parse(el.dataset.utc || "");
+  if (!Number.isFinite(t)) return;
+  const mins = Math.max(0, Math.floor((Date.now() - t) / 60000));
+  const rel = mins < 2 ? "刚刚" : mins < 60 ? `${{mins}} 分钟前` : mins < 1440 ? `${{Math.floor(mins / 60)}} 小时前` : `${{Math.floor(mins / 1440)}} 天前`;
+  el.textContent += ` · ${{rel}}`;
+}})();
 </script>
 </body>
 </html>
@@ -1260,7 +1279,7 @@ def build_readme(
         "",
         "## 📊 最新采集与测活统计",
         "",
-        f"- **更新时间（UTC）**：`{meta['generated_at']}`",
+        f"- **更新时间**：`{format_beijing_time(meta['generated_at'])}`（UTC `{meta['generated_at']}`）",
         f"- **原始采集总数**：`{meta['collected_count']}`（来源分布："
         + "，".join(f"`{k}`: {v}" for k, v in sorted(origin_stats.items()))
         + "）",

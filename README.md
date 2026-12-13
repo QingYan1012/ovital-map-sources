@@ -78,7 +78,7 @@ curl -sL https://cdn.jsdelivr.net/gh/QingYan1012/ovital-map-sources@main/dist/su
 
 ## 📊 最新采集与测活统计
 
-- **更新时间（UTC）**：`2026-12-12T11:48:16Z`
+- **更新时间**：`2026-12-12 19:48 (北京时间)`（UTC `2026-12-12T11:48:16Z`）
 - **原始采集总数**：`848`（来源分布：`curated_2026`: 68，`discover:esri-wayback-latest`: 3，`discover:github-search`: 109，`discover:leaflet-extras-providers`: 18，`discover:nextgis-quickmapservices`: 35，`discover:opengeos-leafmap-basemaps`: 4，`discover:osm-wiki-raster-tiles`: 52，`discover:osmlab-editor-layer-index`: 80，`discover:qgis-china-xyz-gist`: 1，`github:geopandas/xyzservices`: 29，`github:htoooth/Leaflet.ChineseTmsProviders`: 13，`github:soneverdance/ovital`: 269，`previous_live_pool`: 167）
 - **语义去重剔除**：`281`（自动合并 HTTP/HTTPS、多子域与等价参数重复项）
 - **待测活去重总数**：`240`

@@ -2,9 +2,10 @@ name: Auto-Discover & Verify Map Sources
 
 on:
   schedule:
-    # Run every 12 hours at 02:00 & 14:00 UTC (10:00 & 22:00 Beijing Time)
-    # Keeps all road overlays, Google kh/v, Bing g=, Sentinel-2, and Esri Wayback continuously up to date
-    - cron: "0 2,14 * * *"
+    # Off-peak prime minutes avoid GitHub Actions :00 cron storm delays & silent drops
+    # Runs twice daily at 01:17 UTC (09:17 Beijing) and 13:43 UTC (21:43 Beijing)
+    - cron: "17 1 * * *"
+    - cron: "43 13 * * *"
   workflow_dispatch:
     inputs:
       discover_max_repos:
@@ -15,9 +16,14 @@ on:
 permissions:
   contents: write
 
+concurrency:
+  group: update-map-sources
+  cancel-in-progress: false
+
 jobs:
   update:
     runs-on: ubuntu-latest
+    timeout-minutes: 25
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -31,8 +37,9 @@ jobs:
           python -m ovital_sources build \
             --repo "${{ github.repository }}" \
             --discover-max-repos "$MAX_REPOS" \
-            --workers 24 \
-            --timeout 10
+            --workers 40 \
+            --max-per-host 3 \
+            --timeout 7
       - name: Run unit tests
         run: python -m unittest discover -s tests -v
       - name: Verify zero leaked private tokens in publishable outputs
