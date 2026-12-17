@@ -185,7 +185,6 @@
   <xyztiles name="[港澳台与亚太] 台湾通用电子地图（NLSC 官方）" url="https://wmts.nlsc.gov.tw/wmts/EMAP/default/GoogleMapsCompatible/{z}/{y}/{x}" zmin="1" zmax="20" tilePixelRatio="1" authcfg="" password="" referer="" username="" />
   <xyztiles name="[港澳台与亚太] 台湾正射影像卫星图（NLSC 官方）" url="https://wmts.nlsc.gov.tw/wmts/PHOTO2/default/GoogleMapsCompatible/{z}/{y}/{x}" zmin="1" zmax="20" tilePixelRatio="1" authcfg="" password="" referer="" username="" />
   <xyztiles name="[港澳台与亚太] 香港地政总署矢量底图（LandsD）" url="https://mapapi.geodata.gov.hk/gs/api/v1.0.0/xyz/basemap/wgs84/{z}/{x}/{y}.png" zmin="1" zmax="20" tilePixelRatio="1" authcfg="" password="" referer="" username="" />
-  <xyztiles name="[港澳台与亚太] 香港地政总署航拍影像（LandsD）" url="https://mapapi.geodata.gov.hk/gs/api/v1.0.0/xyz/imagery/wgs84/{z}/{x}/{y}.png" zmin="1" zmax="19" tilePixelRatio="1" authcfg="" password="" referer="" username="" />
   <xyztiles name="[港澳台与亚太] 香港地政总署中文标注（透明叠加）" url="https://mapapi.geodata.gov.hk/gs/api/v1.0.0/xyz/label/hk/tc/wgs84/{z}/{x}/{y}.png" zmin="1" zmax="20" tilePixelRatio="1" authcfg="" password="" referer="" username="" />
   <xyztiles name="[港澳台与亚太] 日本国土地理院标准地图（GSI）" url="https://cyberjapandata.gsi.go.jp/xyz/std/{z}/{x}/{y}.png" zmin="2" zmax="18" tilePixelRatio="1" authcfg="" password="" referer="" username="" />
   <xyztiles name="[港澳台与亚太] 日本国土地理院航拍影像（GSI SeamlessPhoto）" url="https://cyberjapandata.gsi.go.jp/xyz/seamlessphoto/{z}/{x}/{y}.jpg" zmin="2" zmax="18" tilePixelRatio="1" authcfg="" password="" referer="" username="" />
