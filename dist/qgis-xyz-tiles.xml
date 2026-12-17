@@ -133,6 +133,7 @@
   <xyztiles name="[NextGIS-QMS] OSM Veloroad" url="https://tile.osmz.ru/veloroad/{z}/{x}/{y}.png" zmin="6" zmax="15" tilePixelRatio="1" authcfg="" password="" referer="" username="" />
   <xyztiles name="[NextGIS-QMS] Pioneer map" url="https://a.tile.thunderforest.com/pioneer/{z}/{x}/{y}.png?apikey=6a53e8b25d114a5e9216df5bf9b5e9c8" zmin="0" zmax="19" tilePixelRatio="1" authcfg="" password="" referer="" username="" />
   <xyztiles name="[自动发现·TILE] tile.memomaps.de / tilegen" url="https://tile.memomaps.de/tilegen/{z}/{x}/{y}.png" zmin="1" zmax="18" tilePixelRatio="1" authcfg="" password="" referer="" username="" />
+  <xyztiles name="[自动发现·TILE] tile.mtbmap.cz / mtbmap_tiles" url="http://tile.mtbmap.cz/mtbmap_tiles/{z}/{x}/{y}.png" zmin="1" zmax="18" tilePixelRatio="1" authcfg="" password="" referer="" username="" />
   <xyztiles name="[自动发现·TILE] tile.openstreetmap.be / osmbe" url="https://tile.openstreetmap.be/osmbe/{z}/{x}/{y}.png" zmin="1" zmax="18" tilePixelRatio="1" authcfg="" password="" referer="" username="" />
   <xyztiles name="[自动发现·TILE] tile.openstreetmap.bzh / br" url="https://tile.openstreetmap.bzh/br/{z}/{x}/{y}.png" zmin="1" zmax="18" tilePixelRatio="1" authcfg="" password="" referer="" username="" />
   <xyztiles name="[自动发现·TILE] tile.openstreetmap.bzh / ca" url="https://tile.openstreetmap.bzh/ca/{z}/{x}/{y}.png" zmin="1" zmax="18" tilePixelRatio="1" authcfg="" password="" referer="" username="" />
@@ -185,6 +186,7 @@
   <xyztiles name="[港澳台与亚太] 台湾通用电子地图（NLSC 官方）" url="https://wmts.nlsc.gov.tw/wmts/EMAP/default/GoogleMapsCompatible/{z}/{y}/{x}" zmin="1" zmax="20" tilePixelRatio="1" authcfg="" password="" referer="" username="" />
   <xyztiles name="[港澳台与亚太] 台湾正射影像卫星图（NLSC 官方）" url="https://wmts.nlsc.gov.tw/wmts/PHOTO2/default/GoogleMapsCompatible/{z}/{y}/{x}" zmin="1" zmax="20" tilePixelRatio="1" authcfg="" password="" referer="" username="" />
   <xyztiles name="[港澳台与亚太] 香港地政总署矢量底图（LandsD）" url="https://mapapi.geodata.gov.hk/gs/api/v1.0.0/xyz/basemap/wgs84/{z}/{x}/{y}.png" zmin="1" zmax="20" tilePixelRatio="1" authcfg="" password="" referer="" username="" />
+  <xyztiles name="[港澳台与亚太] 香港地政总署航拍影像（LandsD）" url="https://mapapi.geodata.gov.hk/gs/api/v1.0.0/xyz/imagery/wgs84/{z}/{x}/{y}.png" zmin="1" zmax="19" tilePixelRatio="1" authcfg="" password="" referer="" username="" />
   <xyztiles name="[港澳台与亚太] 香港地政总署中文标注（透明叠加）" url="https://mapapi.geodata.gov.hk/gs/api/v1.0.0/xyz/label/hk/tc/wgs84/{z}/{x}/{y}.png" zmin="1" zmax="20" tilePixelRatio="1" authcfg="" password="" referer="" username="" />
   <xyztiles name="[港澳台与亚太] 日本国土地理院标准地图（GSI）" url="https://cyberjapandata.gsi.go.jp/xyz/std/{z}/{x}/{y}.png" zmin="2" zmax="18" tilePixelRatio="1" authcfg="" password="" referer="" username="" />
   <xyztiles name="[港澳台与亚太] 日本国土地理院航拍影像（GSI SeamlessPhoto）" url="https://cyberjapandata.gsi.go.jp/xyz/seamlessphoto/{z}/{x}/{y}.jpg" zmin="2" zmax="18" tilePixelRatio="1" authcfg="" password="" referer="" username="" />
