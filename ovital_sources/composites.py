@@ -15,6 +15,28 @@ from typing import Any, Callable
 
 from .discoverer import is_safe_public_host
 from .live_versions import LiveVersions, apply_live_versions_to_url
+
+def _fallback_display_name(slot_name: str, mirror_label: str, host: str) -> str:
+    """When a composite slot falls back, reflect the active provider in the published name."""
+    label = (mirror_label or "").lower()
+    host_l = (host or "").lower()
+    if "esri" in label or "arcgisonline" in host_l:
+        provider = "Esri境界地名注记"
+    elif "tencent" in label or "gtimg" in host_l:
+        provider = "腾讯路网注记"
+    elif "amap" in label or "autonavi" in host_l:
+        provider = "高德路网注记"
+    else:
+        provider = mirror_label or host
+    # Keep the 【国内直连】 prefix when present; replace the primary-provider claim.
+    prefix = ""
+    rest = slot_name
+    if slot_name.startswith("【") and "】" in slot_name:
+        prefix, rest = slot_name.split("】", 1)
+        prefix = prefix + "】"
+    # Drop misleading Tianditu/Bing-specific claims when mirror changed
+    return f"{prefix}{provider}（主源回退·{mirror_label}）"
+
 from .models import FMT_JPG, FMT_PNG, PROJ_WEBMERCATOR_CHINA, PROJ_WEBMERCATOR_GLOBAL, MapSource, ProbeResult, parse_serverpart_range
 from .ovmap_codec import write_ovmap_file
 from .prober import probe_source
@@ -138,6 +160,11 @@ def resolve_composite_pack(
             )
             continue
 
+        used_fallback = chosen_label != str(mirrors[0].get("label", "mirror-0"))
+        if used_fallback:
+            chosen.name = _fallback_display_name(str(slot.get("name", chosen.name)), chosen_label, chosen.host)
+            # Keep notes honest about the active mirror
+            chosen.notes = (chosen.notes + " | " if chosen.notes else "") + f"active_mirror={chosen_label}"
         resolved.append(chosen)
         audits.append(
             {
@@ -145,7 +172,7 @@ def resolve_composite_pack(
                 "name": chosen.name,
                 "alive": True,
                 "active_mirror": chosen_label,
-                "used_fallback": chosen_label != str(mirrors[0].get("label", "mirror-0")),
+                "used_fallback": used_fallback,
                 "latency_ms": chosen.latency_ms,
                 "overlay_id": chosen.overlay_id_2,
                 "ovital_url": chosen.full_ovital_url,

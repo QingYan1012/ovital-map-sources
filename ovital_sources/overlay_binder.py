@@ -397,7 +397,7 @@ def build_multi_imagery_groups(live_sources: list[MapSource]) -> list[dict[str, 
 
     def _pick(predicate, limit: int = 8) -> list[MapSource]:
         picked = [s for s in imagery if predicate(s)]
-        picked.sort(key=lambda s: (0 if s.origin == "curated" else 1, s.curated_rank, s.latency_ms or 99999))
+        picked.sort(key=lambda s: (0 if s.origin == "curated" else 1, s.curated_rank, s.name.lower(), s.map_id))
         return picked[:limit]
 
     specs = [
@@ -450,7 +450,7 @@ def build_multi_imagery_groups(live_sources: list[MapSource]) -> list[dict[str, 
                         "network_route": m.network_route,
                         "projection_code": m.projection,
                         "overlay_id": m.overlay_id_2,
-                        "latency_ms": m.latency_ms,
+                        "latency_ms": (None if m.latency_ms is None else int(round(m.latency_ms / 50.0) * 50)),
                     }
                     for m in members
                 ],

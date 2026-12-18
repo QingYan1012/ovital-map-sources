@@ -679,8 +679,23 @@ def discover_web_sources(
     for r in fresh_repos:
         repo_targets[r["full_name"]] = r
 
-    # Bound total repos crawled per run
-    crawl_list = list(repo_targets.values())[:max_repos]
+    # Bound total repos crawled per run.
+    # Reserve at least half the slots for freshly searched repos so registered
+    # high-yield repos cannot permanently starve newly updated candidates.
+    registered = [meta for fn, meta in registry.items() if fn not in blocked and meta.get("yield_count", 0) > 0 and fn in repo_targets]
+    fresh = [r for r in fresh_repos if r["full_name"] in repo_targets]
+    fresh_slots = max(1, max_repos // 2) if fresh_repos else 0
+    registered_slots = max_repos - min(fresh_slots, len(fresh))
+    crawl_list = registered[:registered_slots] + fresh[: max_repos - min(registered_slots, len(registered))]
+    # De-dupe while preserving order
+    seen_crawl: set[str] = set()
+    ordered: list[dict[str, Any]] = []
+    for item in crawl_list:
+        fn = item.get("full_name", "")
+        if fn and fn not in seen_crawl:
+            seen_crawl.add(fn)
+            ordered.append(item)
+    crawl_list = ordered[:max_repos]
     gh_total = 0
     if crawl_list:
         with ThreadPoolExecutor(max_workers=4) as pool:

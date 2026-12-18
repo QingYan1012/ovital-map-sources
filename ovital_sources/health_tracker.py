@@ -1,8 +1,8 @@
 """Persistent long-term health ledger with anti-flap hysteresis for discovered map sources.
 
 Prevents reliable discovered sources from vanishing on single transient CI/proxy timeouts
-while immediately evicting permanently broken endpoints (401/403/404/410/non-image) and
-pruning sources that fail 2 consecutive probe cycles.
+while immediately evicting permanently broken endpoints (401/410/non-image) and
+pruning sources that fail 2 consecutive probe cycles (403/404 get one grace if previously stable).
 """
 
 from __future__ import annotations
@@ -14,16 +14,21 @@ from typing import Any
 
 from .deduplicator import canonical_key
 from .models import MapSource
-from .publisher import redact_url_secrets
+from .secrets import redact_url_secrets
 
+# Permanent failures that never receive grace (auth / gone / non-image / DNS refused).
 _HARD_ERROR_PREFIXES = (
     "http_401",
-    "http_403",
-    "http_404",
     "http_410",
     "non_image_payload",
     "requires_api_key",
     "host_unreachable:dns_or_refused",
+)
+
+# Soft-hard: usually permanent, but a single miss on a stable source may be CI/CDN flap.
+_GRACEABLE_HARD_PREFIXES = (
+    "http_403",
+    "http_404",
 )
 
 
@@ -32,7 +37,15 @@ def is_hard_failure(error: str) -> bool:
     low = (error or "").strip().lower()
     if not low:
         return False
-    return any(low.startswith(p) for p in _HARD_ERROR_PREFIXES)
+    return any(low.startswith(p) for p in _HARD_ERROR_PREFIXES) or any(
+        low.startswith(p) for p in _GRACEABLE_HARD_PREFIXES
+    )
+
+
+def is_graceable_hard_failure(error: str) -> bool:
+    """403/404 can receive one grace cycle on proven-stable sources."""
+    low = (error or "").strip().lower()
+    return any(low.startswith(p) for p in _GRACEABLE_HARD_PREFIXES)
 
 
 def load_health_ledger(path: Path | None) -> dict[str, dict[str, Any]]:
@@ -83,8 +96,8 @@ def reconcile_health(
 
     Anti-flap invariant:
       - Any live probe immediately resets `streak_fail = 0`, increments `streak_ok`, updates EMA latency.
-      - Any hard failure (401/403/404/410/non-image/DNS refused) drops immediately.
-      - A single transient failure on a proven healthy source (`streak_ok >= grace_min_streak`)
+      - Hard failures 401/410/non-image/DNS refused drop immediately.
+      - A single transient or graceable-hard (403/404) failure on a proven healthy source (`streak_ok >= grace_min_streak`)
         is grace-preserved for 1 cycle (`streak_fail == 1`), then dropped on 2 consecutive failures.
     """
     now = datetime.now(timezone.utc)
@@ -132,7 +145,12 @@ def reconcile_health(
         fail_cnt += 1
         streak_fail += 1
         hard = is_hard_failure(src.probe_error)
-        can_grace = (not hard) and (streak_ok >= grace_min_streak) and (streak_fail == 1)
+        graceable_hard = is_graceable_hard_failure(src.probe_error)
+        can_grace = (
+            streak_ok >= grace_min_streak
+            and streak_fail == 1
+            and ((not hard) or graceable_hard)
+        )
 
         if can_grace:
             # Preserve proven-stable source across 1 transient network/CI hiccup
@@ -163,6 +181,7 @@ def reconcile_health(
                     "avg_ms": avg_ms,
                     "last_seen": iso,
                     "grace": False,
+                    "last_error": src.probe_error or "",
                 }
             )
             ledger[key] = rec
@@ -182,3 +201,38 @@ def reconcile_health(
         "pruned_stale": len(stale_keys),
     }
     return live, dead, stats
+
+def should_defer_probe(entry: dict[str, Any], *, fail_threshold: int = 3, probe_every: int = 4) -> bool:
+    """Defer probing chronic hard-failing sources most builds; re-check every N failures.
+
+    Keeps CI fast and avoids treating long-dead endpoints as flapping live sources.
+    """
+    if not entry:
+        return False
+    streak_ok = int(entry.get("streak_ok", 0))
+    streak_fail = int(entry.get("streak_fail", 0))
+    fail = int(entry.get("fail", 0))
+    if streak_ok > 0 or streak_fail < fail_threshold or fail < fail_threshold:
+        return False
+    # Re-probe periodically so recoveries are still detected.
+    return (fail % probe_every) != 0
+
+
+def partition_probe_targets(
+    sources: list[MapSource],
+    ledger: dict[str, dict[str, Any]],
+) -> tuple[list[MapSource], list[MapSource]]:
+    """Split sources into (to_probe, deferred_dead_without_probe)."""
+    to_probe: list[MapSource] = []
+    deferred: list[MapSource] = []
+    for src in sources:
+        key = redact_url_secrets(canonical_key(src))
+        entry = ledger.get(key) or {}
+        if should_defer_probe(entry):
+            src.alive = False
+            src.probe_error = str(entry.get("last_error") or "deferred_chronic_failure")
+            deferred.append(src)
+        else:
+            to_probe.append(src)
+    return to_probe, deferred
+

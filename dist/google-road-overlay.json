@@ -8,7 +8,7 @@
   "ovmap": {
     "filename": "google-road-overlay.ovmap",
     "rel_path": "dist/ovmap/google-road-overlay.ovmap",
-    "bytes": 1059,
+    "bytes": 1078,
     "raw_url": "https://raw.githubusercontent.com/QingYan1012/ovital-map-sources/main/dist/ovmap/google-road-overlay.ovmap",
     "cdn_url": "https://cdn.jsdelivr.net/gh/QingYan1012/ovital-map-sources@main/dist/ovmap/google-road-overlay.ovmap"
   },
@@ -45,9 +45,9 @@
     },
     {
       "map_id": 803,
-      "name": "【国内直连】天地图中文影像注记（无偏移 WGS84·叠加层）",
+      "name": "【国内直连】Esri境界地名注记（主源回退·esri-ref-fallback）",
       "overlay_id": 0,
-      "ovobj_qr": "ovobj?t=37&id=803&na=44CQ5Zu95YaF55u06L_e44CR5aSp5Zyw5Zu_5Lit5paH5b2x5YOP5rOo6K6w77yI5peg5YGP56e7IFdHUzg0wrflj6DliqDlsYLvvIk&po=1&pt=443&hn=c2VydmVyLmFyY2dpc29ubGluZS5jb20&ul=L0FyY0dJUy9yZXN0L3NlcnZpY2VzL1JlZmVyZW5jZS9Xb3JsZF9Cb3VuZGFyaWVzX2FuZF9QbGFjZXMvTWFwU2VydmVyL3RpbGUveyR6fS97JHl9L3skeH0",
+      "ovobj_qr": "ovobj?t=37&id=803&na=44CQ5Zu95YaF55u06L_e44CRRXNyaeWig_eVjOWcsOWQjeazqOiusO_8iOS4u_a6kOWbnumAgMK3ZXNyaS1yZWYtZmFsbGJhY2vvvIk&po=1&pt=443&hn=c2VydmVyLmFyY2dpc29ubGluZS5jb20&ul=L0FyY0dJUy9yZXN0L3NlcnZpY2VzL1JlZmVyZW5jZS9Xb3JsZF9Cb3VuZGFyaWVzX2FuZF9QbGFjZXMvTWFwU2VydmVyL3RpbGUveyR6fS97JHl9L3skeH0",
       "filename": "803.png",
       "rel_path": "dist/qr/google-road-overlay/803.png",
       "raw_url": "https://raw.githubusercontent.com/QingYan1012/ovital-map-sources/main/dist/qr/google-road-overlay/803.png",
@@ -187,7 +187,7 @@
     },
     {
       "map_id": 803,
-      "name": "【国内直连】天地图中文影像注记（无偏移 WGS84·叠加层）",
+      "name": "【国内直连】Esri境界地名注记（主源回退·esri-ref-fallback）",
       "alive": true,
       "active_mirror": "esri-ref-fallback",
       "used_fallback": true,
@@ -476,7 +476,7 @@
     },
     {
       "map_id": 803,
-      "name": "【国内直连】天地图中文影像注记（无偏移 WGS84·叠加层）",
+      "name": "【国内直连】Esri境界地名注记（主源回退·esri-ref-fallback）",
       "group": "国内直连极速",
       "category": "overlays-thematic",
       "region": "china",
@@ -486,7 +486,7 @@
       "port": 443,
       "url_path": "/ArcGIS/rest/services/Reference/World_Boundaries_and_Places/MapServer/tile/{$z}/{$y}/{$x}",
       "ovital_url": "https://server.arcgisonline.com/ArcGIS/rest/services/Reference/World_Boundaries_and_Places/MapServer/tile/{$z}/{$y}/{$x}",
-      "ovobj_qr": "ovobj?t=37&id=803&na=44CQ5Zu95YaF55u06L_e44CR5aSp5Zyw5Zu_5Lit5paH5b2x5YOP5rOo6K6w77yI5peg5YGP56e7IFdHUzg0wrflj6DliqDlsYLvvIk&po=1&pt=443&hn=c2VydmVyLmFyY2dpc29ubGluZS5jb20&ul=L0FyY0dJUy9yZXN0L3NlcnZpY2VzL1JlZmVyZW5jZS9Xb3JsZF9Cb3VuZGFyaWVzX2FuZF9QbGFjZXMvTWFwU2VydmVyL3RpbGUveyR6fS97JHl9L3skeH0",
+      "ovobj_qr": "ovobj?t=37&id=803&na=44CQ5Zu95YaF55u06L_e44CRRXNyaeWig_eVjOWcsOWQjeazqOiusO_8iOS4u_a6kOWbnumAgMK3ZXNyaS1yZWYtZmFsbGJhY2vvvIk&po=1&pt=443&hn=c2VydmVyLmFyY2dpc29ubGluZS5jb20&ul=L0FyY0dJUy9yZXN0L3NlcnZpY2VzL1JlZmVyZW5jZS9Xb3JsZF9Cb3VuZGFyaWVzX2FuZF9QbGFjZXMvTWFwU2VydmVyL3RpbGUveyR6fS97JHl9L3skeH0",
       "xyz_url": "https://server.arcgisonline.com/ArcGIS/rest/services/Reference/World_Boundaries_and_Places/MapServer/tile/{z}/{y}/{x}",
       "serverpart": "",
       "projection": "WGS84 (WebMercator)",
@@ -502,7 +502,7 @@
       "is_road_overlay": true,
       "requires_key": false,
       "origin": "composite:esri-ref-fallback",
-      "notes": "国内免代理直连（~400ms），无偏移 WGS84 透明中文地名注记，配合 802 / 804 使用",
+      "notes": "国内免代理直连（~400ms），无偏移 WGS84 透明中文地名注记，配合 802 / 804 使用 | active_mirror=esri-ref-fallback",
       "health": {
         "alive": true,
         "latency_ms": 9,

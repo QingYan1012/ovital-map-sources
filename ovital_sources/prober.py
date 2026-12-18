@@ -26,6 +26,38 @@ from typing import Callable
 
 from .models import PROJ_LATLON, MapSource, ProbeResult
 
+def normalize_probe_error(error: str) -> str:
+    """Collapse equivalent probe failure strings into stable taxonomy labels."""
+    raw = (error or "").strip()
+    if not raw:
+        return ""
+    low = raw.lower()
+    if low.startswith("http_"):
+        return low.split(":", 1)[0]
+    if low.startswith("host_unreachable:"):
+        return low
+    if "timed out" in low or low == "timeout" or "timeout" in low and "handshake" not in low:
+        return "timeout"
+    if "handshake operation timed out" in low:
+        return "timeout"
+    if "name or service not known" in low or "getaddrinfo failed" in low or "no address associated" in low:
+        return "host_unreachable:dns_or_refused"
+    if "network is unreachable" in low:
+        return "host_unreachable:network"
+    if "connection refused" in low or "actively refused" in low:
+        return "host_unreachable:dns_or_refused"
+    if low.startswith("non_image_payload"):
+        return "non_image_payload"
+    if low.startswith("tiny_tile_"):
+        return low
+    if low.startswith("<urlopen error"):
+        inner = low[len("<urlopen error"):].strip(" >")
+        return normalize_probe_error(inner)
+    if "remote end closed connection" in low:
+        return "connection_closed"
+    return raw[:80]
+
+
 DEFAULT_USER_AGENT = (
     "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 "
     "(KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36"
@@ -382,7 +414,7 @@ def probe_source(
         alive=False,
         latency_ms=None,
         http_status=last_status,
-        error=last_err,
+        error=normalize_probe_error(last_err),
         tested_url=last_url,
         verified_at=now_iso,
     )
@@ -425,7 +457,7 @@ def probe_all(
             src.http_status = res.http_status
             src.detected_mime = res.detected_mime
             src.tile_bytes = res.tile_bytes
-            src.probe_error = res.error
+            src.probe_error = normalize_probe_error(res.error)
             src.tested_url = res.tested_url
             src.verified_at = res.verified_at
             completed += 1

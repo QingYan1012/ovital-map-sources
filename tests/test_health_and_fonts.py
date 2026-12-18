@@ -9,6 +9,7 @@ from pathlib import Path
 
 from ovital_sources.deduplicator import canonical_key, deduplicate_sources
 from ovital_sources.health_tracker import (
+    is_graceable_hard_failure,
     is_hard_failure,
     load_health_ledger,
     reconcile_health,
@@ -44,16 +45,17 @@ class TestHealthAndFonts(unittest.TestCase):
             self.assertEqual(len(live), 2)
             self.assertEqual(len(dead), 0)
 
-        # Cycle 3: transient timeout on stable -> grace-preserved; hard 404 on broken -> dropped immediately
+        # Cycle 3: transient timeout on stable -> grace; permanent 401 on broken -> drop immediately
         s_stable.alive = False
         s_stable.probe_error = "timeout"
         s_hard.alive = False
-        s_hard.probe_error = "http_404"
+        s_hard.probe_error = "http_401"
         live, dead, stats = reconcile_health([s_stable, s_hard], ledger)
         self.assertEqual(stats["grace_preserved"], 1)
         self.assertEqual([s.name for s in live], ["StableSat"])
         self.assertEqual([s.name for s in dead], ["BrokenSat"])
-        self.assertTrue(is_hard_failure("http_404"))
+        self.assertTrue(is_hard_failure("http_401"))
+        self.assertFalse(is_graceable_hard_failure("http_401"))
         self.assertFalse(is_hard_failure("timeout"))
 
         # Cycle 4: second consecutive transient timeout -> now cleanly evicted
@@ -70,6 +72,25 @@ class TestHealthAndFonts(unittest.TestCase):
             save_health_ledger(p, ledger)
             reloaded = load_health_ledger(p)
             self.assertEqual(len(reloaded), len(ledger))
+
+    def test_stable_source_gets_one_grace_for_single_404(self) -> None:
+        src = MapSource(name="HK LandsD", host="hk.example.org", url_path="/{$z}/{$x}/{$y}.png", alive=True, latency_ms=90)
+        ledger: dict = {}
+        for _ in range(5):
+            src.alive = True
+            reconcile_health([src], ledger)
+        src.alive = False
+        src.probe_error = "http_404"
+        live, dead, stats = reconcile_health([src], ledger)
+        self.assertEqual(stats["grace_preserved"], 1)
+        self.assertEqual(len(live), 1)
+        self.assertTrue(is_hard_failure("http_404"))
+        self.assertTrue(is_graceable_hard_failure("http_404"))
+        src.alive = False
+        src.probe_error = "http_404"
+        live2, dead2, stats2 = reconcile_health([src], ledger)
+        self.assertEqual(stats2["grace_preserved"], 0)
+        self.assertEqual(len(dead2), 1)
 
     def test_road_font_size_adjuster_preserves_placeholders_across_providers(self) -> None:
         g_road = MapSource(

@@ -170,7 +170,7 @@ class MapSource:
             "notes": self.notes,
             "health": {
                 "alive": self.alive,
-                "latency_ms": self.latency_ms,
+                "latency_ms": (None if self.latency_ms is None else int(round(self.latency_ms / 50.0) * 50)),
                 "http_status": self.http_status,
                 "mime": self.detected_mime,
                 "tile_bytes": self.tile_bytes,

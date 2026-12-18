@@ -96,9 +96,9 @@ class TestDeduplicator(unittest.TestCase):
         self.assertEqual(classify_category(topo), "outdoor-topo")
 
     def test_assign_map_ids_uniqueness_and_preservation(self) -> None:
-        s1 = MapSource(name="A", host="a.com", url_path="/{$z}/{$x}/{$y}.png", map_id=461)
-        s2 = MapSource(name="B", host="b.com", url_path="/{$z}/{$x}/{$y}.png", map_id=461)  # collision
-        s3 = MapSource(name="C", host="c.com", url_path="/{$z}/{$x}/{$y}.png", map_id=0)
+        s1 = MapSource(name="A", host="tile-a.example.org", url_path="/{$z}/{$x}/{$y}.png", map_id=461)
+        s2 = MapSource(name="B", host="tile-b.example.org", url_path="/{$z}/{$x}/{$y}.png", map_id=461)  # collision
+        s3 = MapSource(name="C", host="tile-c.example.org", url_path="/{$z}/{$x}/{$y}.png", map_id=0)
         assign_map_ids([s1, s2, s3])
         ids = [s1.map_id, s2.map_id, s3.map_id]
         self.assertEqual(len(set(ids)), 3)

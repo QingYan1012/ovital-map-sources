@@ -37,7 +37,7 @@
 ## 第三步：一键生成你的专属奥维二维码（两种方式任选）
 
 ### 方式 A：在线网页直接生成（无需命令行）
-打开在线门户 https://qingyan1012.github.io/ovital-map-sources/ → 找到 **「⚡ 自建 Cloudflare Workers 国内直连谷歌专属二维码生成器」** → 填入你的域名（如 `tiles.yourdomain.com`）和可选密钥 → 立即生成全部 6 张奥维扫码二维码，用 PC/手机奥维「扫描二维码」即可秒速导入！
+打开在线门户 https://qingyan1012.github.io/ovital-map-sources/ → 找到 **「⚡ 自建 Cloudflare Workers 国内直连谷歌专属二维码生成器」** → 填入你的域名（如 `tiles.yourdomain.com`）和 ACCESS_KEY（必填，与 Worker Secret 一致） → 立即生成全部 6 张奥维扫码二维码，用 PC/手机奥维「扫描二维码」即可秒速导入！
 
 ### 方式 B：本地命令行一键生成 6 张 PNG 二维码（输出目录已加入 `.gitignore`，绝不会被推送到公开仓库）
 ```bash
@@ -51,6 +51,14 @@ python -m ovital_sources build-proxy-qr --host tiles.yourdomain.com --key 你的
 - **`842`**：【自建直连】谷歌 GCJ-02 卫星混合（单层省额度备用）
 
 ---
+
+## 支持的瓦片路径
+
+- `/vt`：Google `lyrs=s|y|h|m|p|t` 矢量/卫星瓦片（坐标为纯数字）
+- `/kh`：Google Earth khms 卫星瓦片
+- `/bing`：Bing 动态/ecn 卫星与混合瓦片（`?q=<quadkey>&it=A|A,G,L|G,L`）
+- `/esri`：Esri World Imagery / Clarity / Transportation（`?layer=imagery|clarity|transport&z=&y=&x=`）
+- `/health`：健康检查（无需密钥）
 
 ## 🔒 安全特性
 - **严格路径白名单**：仅允许 `/vt`（`lyrs` 限制为 `s/y/h/m/p/t`，坐标必须纯数字）和 `/kh`，拒绝一切其他路径，杜绝被滥用为开放代理。

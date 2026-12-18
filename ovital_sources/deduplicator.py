@@ -2,15 +2,18 @@
 
 from __future__ import annotations
 
+import json
 import re
 import urllib.parse
-from typing import Iterable
+from pathlib import Path
+from typing import Any, Iterable
 
 from .models import (
     MAX_CUSTOM_MAP_ID,
     MIN_CUSTOM_MAP_ID,
     MapSource,
 )
+from .secrets import contains_private_secret, redact_url_secrets, should_exclude_from_live_publish
 
 # Canonical category definitions (ordered for display and .ovmap pack generation)
 CATEGORIES: list[tuple[str, str, str]] = [
@@ -174,6 +177,15 @@ def classify_network_route(src: MapSource) -> str:
     return "overseas"
 
 
+def _merge_preserve_map_id(winner: MapSource, loser: MapSource) -> None:
+    """Keep curated_rank/notes and never drop a previously assigned map_id."""
+    winner.curated_rank = min(winner.curated_rank, loser.curated_rank)
+    if not winner.notes and loser.notes:
+        winner.notes = loser.notes
+    if winner.map_id <= 0 and loser.map_id > 0:
+        winner.map_id = loser.map_id
+
+
 def deduplicate_sources(sources: Iterable[MapSource]) -> tuple[list[MapSource], int]:
     """Deduplicate sources by canonical endpoint key, keeping best metadata.
 
@@ -182,8 +194,6 @@ def deduplicate_sources(sources: Iterable[MapSource]) -> tuple[list[MapSource], 
 
     Returns (unique_sources, removed_duplicate_count).
     """
-    from .publisher import contains_private_secret
-
     best_by_key: dict[str, MapSource] = {}
     removed = 0
 
@@ -191,6 +201,9 @@ def deduplicate_sources(sources: Iterable[MapSource]) -> tuple[list[MapSource], 
         if not src.host or not src.url_path:
             continue
         if contains_private_secret(src.url_path) or contains_private_secret(src.host):
+            removed += 1
+            continue
+        if should_exclude_from_live_publish(src.host, src.url_path, origin=src.origin):
             removed += 1
             continue
         key = canonical_key(src)
@@ -201,15 +214,10 @@ def deduplicate_sources(sources: Iterable[MapSource]) -> tuple[list[MapSource], 
 
         removed += 1
         if _source_quality_score(src) > _source_quality_score(existing):
-            # Preserve best curated_rank & notes if existing had one
-            src.curated_rank = min(src.curated_rank, existing.curated_rank)
-            if not src.notes and existing.notes:
-                src.notes = existing.notes
+            _merge_preserve_map_id(src, existing)
             best_by_key[key] = src
         else:
-            existing.curated_rank = min(existing.curated_rank, src.curated_rank)
-            if not existing.notes and src.notes:
-                existing.notes = src.notes
+            _merge_preserve_map_id(existing, src)
 
     unique = list(best_by_key.values())
     for s in unique:
@@ -222,23 +230,98 @@ def deduplicate_sources(sources: Iterable[MapSource]) -> tuple[list[MapSource], 
     return unique, removed
 
 
-def assign_map_ids(sources: list[MapSource], start_id: int = MIN_CUSTOM_MAP_ID) -> list[MapSource]:
-    """Deterministically assign unique OvitalMap custom map IDs within 200..999."""
-    used: set[int] = set()
-    next_id = max(MIN_CUSTOM_MAP_ID, start_id)
+def identity_key(src: MapSource) -> str:
+    """Stable identity key for map_id persistence (secrets redacted so key rotation does not churn)."""
+    return redact_url_secrets(canonical_key(src))
+
+
+def load_map_id_registry(path: Path | None) -> dict[str, Any]:
+    """Load persistent canonical_key -> map_id registry."""
+    if not path or not path.exists():
+        return {"schema_version": "1.0", "next_id_hint": MIN_CUSTOM_MAP_ID, "ids": {}}
+    try:
+        data = json.loads(path.read_text(encoding="utf-8"))
+    except Exception:
+        return {"schema_version": "1.0", "next_id_hint": MIN_CUSTOM_MAP_ID, "ids": {}}
+    if not isinstance(data, dict):
+        return {"schema_version": "1.0", "next_id_hint": MIN_CUSTOM_MAP_ID, "ids": {}}
+    ids_raw = data.get("ids") or {}
+    ids: dict[str, int] = {}
+    if isinstance(ids_raw, dict):
+        for k, v in ids_raw.items():
+            try:
+                mid = int(v)
+            except Exception:
+                continue
+            if mid > 0:
+                ids[redact_url_secrets(str(k))] = mid
+    next_hint = int(data.get("next_id_hint") or MIN_CUSTOM_MAP_ID)
+    return {"schema_version": "1.0", "next_id_hint": next_hint, "ids": ids}
+
+
+def save_map_id_registry(path: Path, registry: dict[str, Any]) -> None:
+    """Persist map_id registry. Retired IDs remain in the file and are never reused."""
+    path.parent.mkdir(parents=True, exist_ok=True)
+    ids = registry.get("ids") or {}
+    payload = {
+        "schema_version": "1.0",
+        "next_id_hint": int(registry.get("next_id_hint") or MIN_CUSTOM_MAP_ID),
+        "ids": {str(k): int(v) for k, v in sorted(ids.items(), key=lambda kv: (int(kv[1]), str(kv[0])))},
+    }
+    path.write_text(json.dumps(payload, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+
+
+def assign_map_ids(
+    sources: list[MapSource],
+    start_id: int = MIN_CUSTOM_MAP_ID,
+    registry: dict[str, Any] | None = None,
+    registry_path: Path | None = None,
+) -> list[MapSource]:
+    """Assign unique OvitalMap custom map IDs with cross-build stability.
+
+    When registry / registry_path is provided, existing canonical keys keep their historical
+    IDs forever; new keys receive never-used IDs; retired IDs are not recycled.
+    """
+    reg = registry if registry is not None else load_map_id_registry(registry_path)
+    ids: dict[str, int] = dict(reg.get("ids") or {})
+    used: set[int] = set(int(v) for v in ids.values())
+    next_id = max(MIN_CUSTOM_MAP_ID, int(start_id), int(reg.get("next_id_hint") or MIN_CUSTOM_MAP_ID))
+
+    def _alloc() -> int:
+        nonlocal next_id
+        # Prefer 200-799 so composite pack IDs 800-899 stay reserved.
+        candidates = list(range(max(MIN_CUSTOM_MAP_ID, next_id), 800))
+        candidates.extend(range(900, MAX_CUSTOM_MAP_ID + 1))
+        for cand in candidates:
+            if cand not in used:
+                used.add(cand)
+                next_id = cand + 1
+                return cand
+        allocated = max(used, default=MAX_CUSTOM_MAP_ID) + 1
+        used.add(allocated)
+        next_id = allocated + 1
+        return allocated
 
     for src in sources:
+        key = identity_key(src)
+        if key in ids:
+            src.map_id = int(ids[key])
+            used.add(src.map_id)
+            continue
         preferred = src.map_id
         if MIN_CUSTOM_MAP_ID <= preferred <= MAX_CUSTOM_MAP_ID and preferred not in used:
+            src.map_id = preferred
             used.add(preferred)
+            ids[key] = preferred
             continue
-        while next_id in used and next_id <= MAX_CUSTOM_MAP_ID:
-            next_id += 1
-        if next_id > MAX_CUSTOM_MAP_ID:
-            # Overflow safety: allocate sequentially above 1000 only if >800 live sources
-            next_id = max(used, default=MAX_CUSTOM_MAP_ID) + 1
-        src.map_id = next_id
-        used.add(next_id)
-        next_id += 1
+        src.map_id = _alloc()
+        ids[key] = src.map_id
 
+    reg["ids"] = ids
+    reg["next_id_hint"] = max(int(reg.get("next_id_hint") or MIN_CUSTOM_MAP_ID), next_id)
+    if registry_path is not None:
+        save_map_id_registry(registry_path, reg)
+    elif registry is not None:
+        registry.clear()
+        registry.update(reg)
     return sources

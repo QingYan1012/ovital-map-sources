@@ -131,7 +131,6 @@
   <xyztiles name="[自动发现·MAP] map.atownsend.org.uk / hot" url="https://map.atownsend.org.uk/hot/{z}/{x}/{y}.png" zmin="1" zmax="18" tilePixelRatio="1" authcfg="" password="" referer="" username="" />
   <xyztiles name="[NextGIS-QMS] OpenPlanetary Mars Basemap v0.2" url="https://cartocdn-gusc.global.ssl.fastly.net/opmbuilder/api/v1/map/named/opm-mars-basemap-v0-2/all/{z}/{x}/{y}.png" zmin="0" zmax="19" tilePixelRatio="1" authcfg="" password="" referer="" username="" />
   <xyztiles name="[NextGIS-QMS] OSM Veloroad" url="https://tile.osmz.ru/veloroad/{z}/{x}/{y}.png" zmin="6" zmax="15" tilePixelRatio="1" authcfg="" password="" referer="" username="" />
-  <xyztiles name="[NextGIS-QMS] Pioneer map" url="https://a.tile.thunderforest.com/pioneer/{z}/{x}/{y}.png?apikey=6a53e8b25d114a5e9216df5bf9b5e9c8" zmin="0" zmax="19" tilePixelRatio="1" authcfg="" password="" referer="" username="" />
   <xyztiles name="[自动发现·TILE] tile.memomaps.de / tilegen" url="https://tile.memomaps.de/tilegen/{z}/{x}/{y}.png" zmin="1" zmax="18" tilePixelRatio="1" authcfg="" password="" referer="" username="" />
   <xyztiles name="[自动发现·TILE] tile.mtbmap.cz / mtbmap_tiles" url="http://tile.mtbmap.cz/mtbmap_tiles/{z}/{x}/{y}.png" zmin="1" zmax="18" tilePixelRatio="1" authcfg="" password="" referer="" username="" />
   <xyztiles name="[自动发现·TILE] tile.openstreetmap.be / osmbe" url="https://tile.openstreetmap.be/osmbe/{z}/{x}/{y}.png" zmin="1" zmax="18" tilePixelRatio="1" authcfg="" password="" referer="" username="" />

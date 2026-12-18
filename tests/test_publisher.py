@@ -86,7 +86,8 @@ class TestPublisher(unittest.TestCase):
             # Verify JSON feeds
             sub_json = json.loads((root / "dist" / "subscription.json").read_text(encoding="utf-8"))
             self.assertEqual(len(sub_json["sources"]), 2)
-            self.assertTrue((root / "dist" / "subscription.min.json").exists())
+            self.assertFalse((root / "dist" / "subscription.min.json").exists())
+            self.assertFalse((root / "dist" / "multi-imagery.json").exists())
 
             # Verify native .ovmap packs decode back cleanly
             decoded_all = read_ovmap_file(root / "dist" / "ovmap" / "all-live.ovmap")

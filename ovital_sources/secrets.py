@@ -1,0 +1,68 @@
+"""Shared URL secret detection and redaction helpers.
+
+Kept outside publisher so health_tracker / deduplicator do not import upward.
+"""
+
+from __future__ import annotations
+
+import re
+
+_SECRET_QUERY_RE = re.compile(
+    r"(?i)([?&](?:access_token|token|apikey|api_key|key|app_code|connectId|tk|secret|auth|signature)=)([^&#\s]+)"
+)
+_PRIVATE_TOKEN_RE = re.compile(
+    r"\b(?:(?:sk|pk)\.eyJ[A-Za-z0-9._-]+|AIza[0-9A-Za-z_-]{35}|gh[pousr]_[A-Za-z0-9]{36}|github_pat_[A-Za-z0-9_]{22,}|AKIA[0-9A-Z]{16})\b"
+)
+
+# Third-party commercial tile hosts that require a personal API key.
+# Discovered live URLs that embed these keys should not be republished as free live sources.
+_KEYED_THIRD_PARTY_HOST_MARKERS: tuple[str, ...] = (
+    "tile.thunderforest.com",
+    "api.mapbox.com",
+    "tiles.mapbox.com",
+    "api.tiles.openaip.net",
+    "tile.jawg.io",
+    "tile.stadiamaps.com",
+)
+
+
+def contains_private_secret(text: str) -> bool:
+    """Return True if text contains a known secret token pattern (Mapbox sk/pk, Google AIza, GitHub, AWS)."""
+    return bool(text and _PRIVATE_TOKEN_RE.search(text))
+
+
+def redact_url_secrets(url: str) -> str:
+    """Redact API keys and tokens from diagnostic / ledger URLs so secret scanners never trigger."""
+    masked = _SECRET_QUERY_RE.sub(r"\1<REDACTED>", url)
+    return _PRIVATE_TOKEN_RE.sub("<REDACTED_TOKEN>", masked)
+
+
+def has_embedded_api_key_query(url_or_path: str) -> bool:
+    """Return True if a URL/path carries a query parameter that looks like an API key."""
+    return bool(url_or_path and _SECRET_QUERY_RE.search(url_or_path))
+
+
+def is_keyed_third_party_host(host: str) -> bool:
+    """Return True for commercial hosts that belong in keyed_templates, not free live feeds."""
+    low = (host or "").lower()
+    return any(marker in low for marker in _KEYED_THIRD_PARTY_HOST_MARKERS)
+
+
+def should_exclude_from_live_publish(host: str, url_path: str, *, origin: str = "") -> bool:
+    """Exclude discovered third-party keyed tile URLs from the public live subscription.
+
+    Curated Tianditu sources (origin startswith curated / empty with tianditu host) keep their
+    intentional tk; commercial Thunderforest/Mapbox/etc. with embedded apikey are templates.
+    """
+    if not has_embedded_api_key_query(url_path) and not has_embedded_api_key_query(host):
+        return False
+    if is_keyed_third_party_host(host):
+        return True
+    # Non-curated discoveries that somehow carry apikey/token query params
+    origin_low = (origin or "").lower()
+    if origin_low.startswith("curated"):
+        return False
+    if "tianditu" in (host or "").lower():
+        # Allow curated-style tianditu; drop random discovered copies with embedded tk
+        return not origin_low.startswith("curated") and origin_low not in {"", "previous-live"}
+    return bool(has_embedded_api_key_query(url_path))

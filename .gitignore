@@ -14,3 +14,5 @@ Thumbs.db
 dist/qr/custom-proxy/
 *.local.json
 
+
+.material_change

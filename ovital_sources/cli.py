@@ -10,7 +10,7 @@ from pathlib import Path
 from .collector import collect_all
 from .composites import build_and_write_composite_pack, write_proxy_qr_bundle
 from .deduplicator import assign_map_ids, deduplicate_sources
-from .health_tracker import load_health_ledger, reconcile_health, save_health_ledger
+from .health_tracker import load_health_ledger, partition_probe_targets, reconcile_health, save_health_ledger
 from .live_versions import apply_live_versions, refresh_live_versions, save_live_versions
 from .overlay_binder import bind_default_road_overlays
 from .ovmap_codec import read_ovmap_file
@@ -69,29 +69,36 @@ def cmd_build(args: argparse.Namespace) -> int:
             s.alive = True
         live, dead = unique, []
     else:
-        print(f"[3/4] Live-probing {len(unique)} tile servers (workers={args.workers}, timeout={args.timeout}s)...", flush=True)
+        ledger = load_health_ledger(health_path)
+        to_probe, deferred = partition_probe_targets(unique, ledger)
+        print(
+            f"[3/4] Live-probing {len(to_probe)}/{len(unique)} tile servers "
+            f"(deferred {len(deferred)} chronic failures; workers={args.workers}, timeout={args.timeout}s)...",
+            flush=True,
+        )
 
         def _progress(done: int, total: int, src) -> None:
             if done % 25 == 0 or done == total:
                 status = f"OK {src.latency_ms}ms" if src.alive else f"DEAD ({src.probe_error})"
                 print(f"      [{done:3d}/{total}] {src.name[:32]:<32} -> {status}", flush=True)
 
-        probe_all(
-            unique,
-            max_workers=args.workers,
-            timeout=args.timeout,
-            max_per_host=args.max_per_host,
-            on_progress=_progress,
-        )
-        ledger = load_health_ledger(health_path)
-        live, dead, hstats = reconcile_health(unique, ledger)
+        if to_probe:
+            probe_all(
+                to_probe,
+                max_workers=args.workers,
+                timeout=args.timeout,
+                max_per_host=args.max_per_host,
+                on_progress=_progress,
+            )
+        live, dead, hstats = reconcile_health(to_probe + deferred, ledger)
         save_health_ledger(health_path, ledger)
         print(
             f"      Probe complete: {len(live)} live ({hstats['grace_preserved']} grace-preserved), "
             f"{len(dead)} dead (health ledger: {hstats['tracked_total']} tracked)"
         )
 
-    assign_map_ids(live)
+    map_ids_path = root / "data" / "map_ids.json"
+    assign_map_ids(live, registry_path=map_ids_path)
     ov_stats = bind_default_road_overlays(live)
     print(
         f"      Auto-bound road overlays for {ov_stats['bound_count']}/{ov_stats['imagery_count']} imagery sources "
@@ -283,7 +290,7 @@ def build_parser() -> argparse.ArgumentParser:
         help="Generate 6 native OvitalMap QR PNGs for your self-hosted Cloudflare Workers Google tile proxy",
     )
     p_pq.add_argument("--host", required=True, help="Your custom Cloudflare Workers domain (e.g. tiles.example.org)")
-    p_pq.add_argument("--key", default="", help="Optional ACCESS_KEY configured in Cloudflare Worker secret")
+    p_pq.add_argument("--key", default="", help="ACCESS_KEY configured in Cloudflare Worker secret (required by fail-closed Worker)")
     p_pq.add_argument("--http", action="store_true", help="Use HTTP instead of HTTPS (default: HTTPS)")
     p_pq.add_argument("--port", type=int, default=None, help="Optional custom port")
     p_pq.add_argument("--out-dir", default="", help="Output directory for QR PNGs (default: dist/qr/custom-proxy)")
