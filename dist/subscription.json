@@ -3,18 +3,18 @@
   "meta": {
     "title": "奥维互动地图最新图源订阅源 (OvitalMap Live Sources)",
     "repo": "QingYan1012/ovital-map-sources",
-    "generated_at": "2026-12-18T06:35:44Z",
+    "generated_at": "2026-12-18T18:23:58Z",
     "generated_date": "2026-12-18",
-    "collected_count": 906,
-    "dedup_removed_count": 417,
+    "collected_count": 907,
+    "dedup_removed_count": 418,
     "unique_count": 489,
-    "live_count": 226,
-    "dead_count": 263,
+    "live_count": 222,
+    "dead_count": 267,
     "origin_stats": {
       "curated_2026": 68,
-      "previous_live_pool": 225,
-      "github:htoooth/Leaflet.ChineseTmsProviders": 13,
+      "previous_live_pool": 226,
       "github:geopandas/xyzservices": 29,
+      "github:htoooth/Leaflet.ChineseTmsProviders": 13,
       "github:soneverdance/ovital": 269,
       "discover:leaflet-extras-providers": 18,
       "discover:opengeos-leafmap-basemaps": 4,
@@ -29,7 +29,7 @@
       "google_kh_version": 1018,
       "bing_generation": 15674,
       "sentinel2_year": 2025,
-      "checked_at": "2026-12-18T06:33:29Z",
+      "checked_at": "2026-12-18T18:21:39Z",
       "probed": true
     }
   },
@@ -60,7 +60,7 @@
           "network_route": "overseas",
           "projection_code": 0,
           "overlay_id": 346,
-          "latency_ms": 50
+          "latency_ms": 100
         },
         {
           "map_id": 213,
@@ -68,7 +68,7 @@
           "network_route": "overseas",
           "projection_code": 0,
           "overlay_id": 346,
-          "latency_ms": 0
+          "latency_ms": 100
         },
         {
           "map_id": 215,
@@ -76,7 +76,7 @@
           "network_route": "china-direct",
           "projection_code": 0,
           "overlay_id": 350,
-          "latency_ms": 150
+          "latency_ms": 300
         },
         {
           "map_id": 216,
@@ -84,7 +84,7 @@
           "network_route": "china-direct",
           "projection_code": 0,
           "overlay_id": 350,
-          "latency_ms": 400
+          "latency_ms": 350
         },
         {
           "map_id": 217,
@@ -92,7 +92,7 @@
           "network_route": "china-direct",
           "projection_code": 0,
           "overlay_id": 350,
-          "latency_ms": 50
+          "latency_ms": 150
         },
         {
           "map_id": 219,
@@ -100,7 +100,7 @@
           "network_route": "china-direct",
           "projection_code": 0,
           "overlay_id": 350,
-          "latency_ms": 50
+          "latency_ms": 300
         },
         {
           "map_id": 221,
@@ -108,7 +108,7 @@
           "network_route": "overseas",
           "projection_code": 0,
           "overlay_id": 350,
-          "latency_ms": 400
+          "latency_ms": 500
         },
         {
           "map_id": 468,
@@ -116,7 +116,7 @@
           "network_route": "china-direct",
           "projection_code": 0,
           "overlay_id": 350,
-          "latency_ms": 550
+          "latency_ms": 350
         }
       ]
     },
@@ -124,51 +124,33 @@
       "id": "china-gcj02-aligned",
       "title": "🇨🇳 国内精准对齐多重卫星组（GCJ-02 · 免偏移）",
       "description": "高德 HTTP 秒开 + 腾讯高清卫星 + Google 火星卫星三源互备，完美对齐国内路网",
-      "count": 7,
+      "count": 5,
       "imagery_ids": [
-        200,
         203,
         212,
-        206,
         368,
         276,
         208
       ],
       "overlay_ids": [
-        331
+        342
       ],
       "members": [
-        {
-          "map_id": 200,
-          "name": "高德卫星影像图",
-          "network_route": "china-direct",
-          "projection_code": 1,
-          "overlay_id": 331,
-          "latency_ms": 800
-        },
         {
           "map_id": 203,
           "name": "腾讯卫星影像图",
           "network_route": "china-direct",
           "projection_code": 1,
-          "overlay_id": 331,
-          "latency_ms": 800
+          "overlay_id": 342,
+          "latency_ms": 750
         },
         {
           "map_id": 212,
           "name": "Google 卫星影像（火星坐标 GCJ-02）",
           "network_route": "overseas",
           "projection_code": 1,
-          "overlay_id": 331,
-          "latency_ms": 50
-        },
-        {
-          "map_id": 206,
-          "name": "Chian Satellite images",
-          "network_route": "china-direct",
-          "projection_code": 1,
-          "overlay_id": 331,
-          "latency_ms": 1200
+          "overlay_id": 342,
+          "latency_ms": 100
         },
         {
           "map_id": 368,
@@ -176,7 +158,7 @@
           "network_route": "china-direct",
           "projection_code": 1,
           "overlay_id": 0,
-          "latency_ms": 950
+          "latency_ms": 900
         },
         {
           "map_id": 276,
@@ -184,15 +166,15 @@
           "network_route": "china-direct",
           "projection_code": 1,
           "overlay_id": 0,
-          "latency_ms": 1000
+          "latency_ms": 900
         },
         {
           "map_id": 208,
           "name": "腾讯卫星地图",
           "network_route": "china-direct",
           "projection_code": 1,
-          "overlay_id": 331,
-          "latency_ms": 800
+          "overlay_id": 342,
+          "latency_ms": 700
         }
       ]
     },
@@ -221,7 +203,7 @@
           "network_route": "overseas",
           "projection_code": 0,
           "overlay_id": 350,
-          "latency_ms": 400
+          "latency_ms": 500
         },
         {
           "map_id": 532,
@@ -229,7 +211,7 @@
           "network_route": "china-direct",
           "projection_code": 0,
           "overlay_id": 350,
-          "latency_ms": 600
+          "latency_ms": 450
         },
         {
           "map_id": 227,
@@ -237,7 +219,7 @@
           "network_route": "china-direct",
           "projection_code": 0,
           "overlay_id": 350,
-          "latency_ms": 600
+          "latency_ms": 450
         },
         {
           "map_id": 226,
@@ -245,7 +227,7 @@
           "network_route": "china-direct",
           "projection_code": 0,
           "overlay_id": 350,
-          "latency_ms": 600
+          "latency_ms": 450
         },
         {
           "map_id": 228,
@@ -253,7 +235,7 @@
           "network_route": "overseas",
           "projection_code": 0,
           "overlay_id": 350,
-          "latency_ms": 600
+          "latency_ms": 850
         },
         {
           "map_id": 229,
@@ -261,7 +243,7 @@
           "network_route": "overseas",
           "projection_code": 0,
           "overlay_id": 350,
-          "latency_ms": 800
+          "latency_ms": 1150
         },
         {
           "map_id": 237,
@@ -269,7 +251,7 @@
           "network_route": "overseas",
           "projection_code": 0,
           "overlay_id": 350,
-          "latency_ms": 300
+          "latency_ms": 850
         },
         {
           "map_id": 246,
@@ -277,7 +259,7 @@
           "network_route": "overseas",
           "projection_code": 0,
           "overlay_id": 350,
-          "latency_ms": 550
+          "latency_ms": 750
         }
       ]
     },
@@ -307,7 +289,7 @@
           "network_route": "overseas",
           "projection_code": 0,
           "overlay_id": 350,
-          "latency_ms": 1550
+          "latency_ms": 1250
         },
         {
           "map_id": 376,
@@ -315,7 +297,7 @@
           "network_route": "china-direct",
           "projection_code": 0,
           "overlay_id": 377,
-          "latency_ms": 900
+          "latency_ms": 850
         },
         {
           "map_id": 379,
@@ -323,7 +305,7 @@
           "network_route": "overseas",
           "projection_code": 0,
           "overlay_id": 350,
-          "latency_ms": 550
+          "latency_ms": 250
         },
         {
           "map_id": 222,
@@ -339,7 +321,7 @@
           "network_route": "overseas",
           "projection_code": 0,
           "overlay_id": 350,
-          "latency_ms": 950
+          "latency_ms": 250
         },
         {
           "map_id": 386,
@@ -347,7 +329,7 @@
           "network_route": "overseas",
           "projection_code": 0,
           "overlay_id": 350,
-          "latency_ms": 500
+          "latency_ms": 750
         },
         {
           "map_id": 392,
@@ -363,7 +345,7 @@
           "network_route": "overseas",
           "projection_code": 0,
           "overlay_id": 350,
-          "latency_ms": 250
+          "latency_ms": 200
         }
       ]
     }
@@ -384,8 +366,8 @@
       "label": "全量测活可用合集",
       "filename": "all-live.ovmap",
       "rel_path": "dist/ovmap/all-live.ovmap",
-      "count": 226,
-      "bytes": 14866,
+      "count": 222,
+      "bytes": 14632,
       "raw_url": "https://raw.githubusercontent.com/QingYan1012/ovital-map-sources/main/dist/ovmap/all-live.ovmap",
       "cdn_url": "https://cdn.jsdelivr.net/gh/QingYan1012/ovital-map-sources@main/dist/ovmap/all-live.ovmap"
     },
@@ -394,8 +376,8 @@
       "label": "精选核心高频图源",
       "filename": "curated-top.ovmap",
       "rel_path": "dist/ovmap/curated-top.ovmap",
-      "count": 68,
-      "bytes": 5100,
+      "count": 66,
+      "bytes": 4965,
       "raw_url": "https://raw.githubusercontent.com/QingYan1012/ovital-map-sources/main/dist/ovmap/curated-top.ovmap",
       "cdn_url": "https://cdn.jsdelivr.net/gh/QingYan1012/ovital-map-sources@main/dist/ovmap/curated-top.ovmap"
     },
@@ -404,8 +386,8 @@
       "label": "国内主流（高德 / 腾讯 / 百度）",
       "filename": "01-china-mainstream.ovmap",
       "rel_path": "dist/ovmap/by-category/01-china-mainstream.ovmap",
-      "count": 12,
-      "bytes": 989,
+      "count": 9,
+      "bytes": 812,
       "raw_url": "https://raw.githubusercontent.com/QingYan1012/ovital-map-sources/main/dist/ovmap/by-category/01-china-mainstream.ovmap",
       "cdn_url": "https://cdn.jsdelivr.net/gh/QingYan1012/ovital-map-sources@main/dist/ovmap/by-category/01-china-mainstream.ovmap"
     },
@@ -415,7 +397,7 @@
       "filename": "02-satellite-imagery.ovmap",
       "rel_path": "dist/ovmap/by-category/02-satellite-imagery.ovmap",
       "count": 73,
-      "bytes": 4778,
+      "bytes": 4799,
       "raw_url": "https://raw.githubusercontent.com/QingYan1012/ovital-map-sources/main/dist/ovmap/by-category/02-satellite-imagery.ovmap",
       "cdn_url": "https://cdn.jsdelivr.net/gh/QingYan1012/ovital-map-sources@main/dist/ovmap/by-category/02-satellite-imagery.ovmap"
     },
@@ -444,8 +426,8 @@
       "label": "透明叠加图层（路网 / 铁路 / 海图 / 境界）",
       "filename": "05-overlays-thematic.ovmap",
       "rel_path": "dist/ovmap/by-category/05-overlays-thematic.ovmap",
-      "count": 38,
-      "bytes": 2819,
+      "count": 37,
+      "bytes": 2771,
       "raw_url": "https://raw.githubusercontent.com/QingYan1012/ovital-map-sources/main/dist/ovmap/by-category/05-overlays-thematic.ovmap",
       "cdn_url": "https://cdn.jsdelivr.net/gh/QingYan1012/ovital-map-sources@main/dist/ovmap/by-category/05-overlays-thematic.ovmap"
     },
@@ -464,52 +446,13 @@
       "label": "多重影像互备与对比合集（含对齐路网）",
       "filename": "multi-imagery.ovmap",
       "rel_path": "dist/ovmap/multi-imagery.ovmap",
-      "count": 34,
-      "bytes": 3085,
+      "count": 32,
+      "bytes": 2966,
       "raw_url": "https://raw.githubusercontent.com/QingYan1012/ovital-map-sources/main/dist/ovmap/multi-imagery.ovmap",
       "cdn_url": "https://cdn.jsdelivr.net/gh/QingYan1012/ovital-map-sources@main/dist/ovmap/multi-imagery.ovmap"
     }
   ],
   "sources": [
-    {
-      "map_id": 200,
-      "name": "高德卫星影像图",
-      "group": "国内主流",
-      "category": "china-mainstream",
-      "region": "china",
-      "network_route": "china-direct",
-      "scheme": "http",
-      "host": "webst0{$serverpart}.is.autonavi.com",
-      "port": 80,
-      "url_path": "/appmaptile?style=6&x={$x}&y={$y}&z={$z}",
-      "ovital_url": "http://webst0{$serverpart}.is.autonavi.com/appmaptile?style=6&x={$x}&y={$y}&z={$z}",
-      "ovobj_qr": "ovobj?t=37&id=200&na=6auY5b635Y2r5pif5b2x5YOP5Zu_&po=0&pn=1&mt=1&mf=3&hs=1&he=4&oy=1&df=331,16777215,331,16777215&hn=d2Vic3QweyRzZXJ2ZXJwYXJ0fS5pcy5hdXRvbmF2aS5jb20&ul=L2FwcG1hcHRpbGU-c3R5bGU9NiZ4PXskeH0meT17JHl9Jno9eyR6fQ",
-      "xyz_url": "http://webst01.is.autonavi.com/appmaptile?style=6&x={x}&y={y}&z={z}",
-      "serverpart": "1-4",
-      "projection": "GCJ-02 (火星墨卡托)",
-      "projection_code": 1,
-      "format": "jpg",
-      "tile_size": 256,
-      "min_zoom": 1,
-      "max_zoom": 18,
-      "overlay_id_1": 331,
-      "overlay_id_2": 331,
-      "is_satellite": true,
-      "is_overlay": false,
-      "is_road_overlay": false,
-      "requires_key": false,
-      "origin": "curated",
-      "notes": "国内高清卫星影像，HTTP 直连极速秒开（GCJ-02）",
-      "health": {
-        "alive": true,
-        "latency_ms": 800,
-        "http_status": null,
-        "mime": "",
-        "tile_bytes": 0,
-        "verified_at": "2026-12-18T06:33:41Z"
-      },
-      "overlay_name": "高德路网标注（透明叠加）"
-    },
     {
       "map_id": 201,
       "name": "高德矢量电子地图",
@@ -541,11 +484,11 @@
       "notes": "国内最新路网与POI，HTTP 直连极速秒开（GCJ-02）",
       "health": {
         "alive": true,
-        "latency_ms": 200,
+        "latency_ms": 250,
         "http_status": 200,
         "mime": "image/png",
         "tile_bytes": 19801,
-        "verified_at": "2026-12-18T06:33:41Z"
+        "verified_at": "2026-12-18T18:21:54Z"
       },
       "overlay_name": ""
     },
@@ -580,11 +523,11 @@
       "notes": "高德标准矢量底图，HTTP 极速直连",
       "health": {
         "alive": true,
-        "latency_ms": 900,
+        "latency_ms": 550,
         "http_status": 200,
         "mime": "image/png",
         "tile_bytes": 20103,
-        "verified_at": "2026-12-18T06:33:41Z"
+        "verified_at": "2026-12-18T18:21:54Z"
       },
       "overlay_name": ""
     },
@@ -600,7 +543,7 @@
       "port": 443,
       "url_path": "/sateTiles/{$z}/{$x/16}/{$y!/16}/{$x}_{$y!}.jpg",
       "ovital_url": "https://p{$serverpart}.map.gtimg.com/sateTiles/{$z}/{$x/16}/{$y!/16}/{$x}_{$y!}.jpg",
-      "ovobj_qr": "ovobj?t=37&id=203&na=6IW_6K6v5Y2r5pif5b2x5YOP5Zu_&po=1&pn=1&mt=1&mf=3&pt=443&he=3&oy=1&df=331,16777215,331,16777215&hn=cHskc2VydmVycGFydH0ubWFwLmd0aW1nLmNvbQ&ul=L3NhdGVUaWxlcy97JHp9L3skeC8xNn0veyR5IS8xNn0veyR4fV97JHkhfS5qcGc",
+      "ovobj_qr": "ovobj?t=37&id=203&na=6IW_6K6v5Y2r5pif5b2x5YOP5Zu_&po=1&pn=1&mt=1&mf=3&pt=443&he=3&oy=1&df=342,16777215,342,16777215&hn=cHskc2VydmVycGFydH0ubWFwLmd0aW1nLmNvbQ&ul=L3NhdGVUaWxlcy97JHp9L3skeC8xNn0veyR5IS8xNn0veyR4fV97JHkhfS5qcGc",
       "xyz_url": "https://p0.map.gtimg.com/sateTiles/{z}/{$x/16}/{$y!/16}/{x}_{-y}.jpg",
       "serverpart": "0-3",
       "projection": "GCJ-02 (火星墨卡托)",
@@ -609,8 +552,8 @@
       "tile_size": 256,
       "min_zoom": 1,
       "max_zoom": 18,
-      "overlay_id_1": 331,
-      "overlay_id_2": 331,
+      "overlay_id_1": 342,
+      "overlay_id_2": 342,
       "is_satellite": true,
       "is_overlay": false,
       "is_road_overlay": false,
@@ -619,13 +562,13 @@
       "notes": "腾讯高清卫星影像（GCJ-02 坐标系）",
       "health": {
         "alive": true,
-        "latency_ms": 800,
+        "latency_ms": 750,
         "http_status": 200,
         "mime": "image/jpeg",
         "tile_bytes": 13394,
-        "verified_at": "2026-12-18T06:33:41Z"
+        "verified_at": "2026-12-18T18:21:54Z"
       },
-      "overlay_name": "高德路网标注（透明叠加）"
+      "overlay_name": "高德纯路网无文字（透明叠加）"
     },
     {
       "map_id": 204,
@@ -658,11 +601,11 @@
       "notes": "腾讯标准矢量地图",
       "health": {
         "alive": true,
-        "latency_ms": 800,
+        "latency_ms": 450,
         "http_status": 200,
         "mime": "image/jpeg",
         "tile_bytes": 13649,
-        "verified_at": "2026-12-18T06:33:41Z"
+        "verified_at": "2026-12-18T18:21:54Z"
       },
       "overlay_name": ""
     },
@@ -697,52 +640,13 @@
       "notes": "腾讯深色主题矢量地图",
       "health": {
         "alive": true,
-        "latency_ms": 800,
+        "latency_ms": 450,
         "http_status": 200,
         "mime": "image/jpeg",
         "tile_bytes": 7454,
-        "verified_at": "2026-12-18T06:33:41Z"
+        "verified_at": "2026-12-18T18:21:54Z"
       },
       "overlay_name": ""
-    },
-    {
-      "map_id": 206,
-      "name": "Chian Satellite images",
-      "group": "NextGIS-QMS",
-      "category": "china-mainstream",
-      "region": "global",
-      "network_route": "china-direct",
-      "scheme": "https",
-      "host": "webst01.is.autonavi.com",
-      "port": 443,
-      "url_path": "/appmaptile?lang=zh_cn&size=1&scale=1&style=6&x={$x}&y={$y}&z={$z}",
-      "ovital_url": "https://webst01.is.autonavi.com/appmaptile?lang=zh_cn&size=1&scale=1&style=6&x={$x}&y={$y}&z={$z}",
-      "ovobj_qr": "ovobj?t=37&id=206&na=Q2hpYW4gU2F0ZWxsaXRlIGltYWdlcw&po=1&pn=1&ml=19&mt=1&mf=3&pt=443&oy=1&df=331,16777215,331,16777215&hn=d2Vic3QwMS5pcy5hdXRvbmF2aS5jb20&ul=L2FwcG1hcHRpbGU-bGFuZz16aF9jbiZzaXplPTEmc2NhbGU9MSZzdHlsZT02Jng9eyR4fSZ5PXskeX0mej17JHp9",
-      "xyz_url": "https://webst01.is.autonavi.com/appmaptile?lang=zh_cn&size=1&scale=1&style=6&x={x}&y={y}&z={z}",
-      "serverpart": "",
-      "projection": "GCJ-02 (火星墨卡托)",
-      "projection_code": 1,
-      "format": "jpg",
-      "tile_size": 256,
-      "min_zoom": 0,
-      "max_zoom": 19,
-      "overlay_id_1": 331,
-      "overlay_id_2": 331,
-      "is_satellite": true,
-      "is_overlay": false,
-      "is_road_overlay": false,
-      "requires_key": false,
-      "origin": "discover:nextgis-qms",
-      "notes": "",
-      "health": {
-        "alive": true,
-        "latency_ms": 1200,
-        "http_status": null,
-        "mime": "",
-        "tile_bytes": 0,
-        "verified_at": "2026-12-18T06:33:41Z"
-      },
-      "overlay_name": "高德路网标注（透明叠加）"
     },
     {
       "map_id": 207,
@@ -775,11 +679,11 @@
       "notes": "",
       "health": {
         "alive": true,
-        "latency_ms": 200,
+        "latency_ms": 250,
         "http_status": 200,
         "mime": "image/png",
         "tile_bytes": 22833,
-        "verified_at": "2026-12-18T06:33:41Z"
+        "verified_at": "2026-12-18T18:21:54Z"
       },
       "overlay_name": ""
     },
@@ -795,7 +699,7 @@
       "port": 80,
       "url_path": "/sateTiles/{$z}/{$x/16}/{$y/16}/{$x}_{$y}.jpg",
       "ovital_url": "http://p{$serverpart}.map.gtimg.com/sateTiles/{$z}/{$x/16}/{$y/16}/{$x}_{$y}.jpg",
-      "ovobj_qr": "ovobj?t=37&id=208&na=6IW_6K6v5Y2r5pif5Zyw5Zu_&po=0&pn=1&mt=1&mf=3&he=3&oy=1&df=331,16777215,331,16777215&hn=cHskc2VydmVycGFydH0ubWFwLmd0aW1nLmNvbQ&ul=L3NhdGVUaWxlcy97JHp9L3skeC8xNn0veyR5LzE2fS97JHh9X3skeX0uanBn",
+      "ovobj_qr": "ovobj?t=37&id=208&na=6IW_6K6v5Y2r5pif5Zyw5Zu_&po=0&pn=1&mt=1&mf=3&he=3&oy=1&df=342,16777215,342,16777215&hn=cHskc2VydmVycGFydH0ubWFwLmd0aW1nLmNvbQ&ul=L3NhdGVUaWxlcy97JHp9L3skeC8xNn0veyR5LzE2fS97JHh9X3skeX0uanBn",
       "xyz_url": "http://p0.map.gtimg.com/sateTiles/{z}/{$x/16}/{$y/16}/{x}_{y}.jpg",
       "serverpart": "0-3",
       "projection": "GCJ-02 (火星墨卡托)",
@@ -804,8 +708,8 @@
       "tile_size": 256,
       "min_zoom": 1,
       "max_zoom": 18,
-      "overlay_id_1": 331,
-      "overlay_id_2": 331,
+      "overlay_id_1": 342,
+      "overlay_id_2": 342,
       "is_satellite": true,
       "is_overlay": false,
       "is_road_overlay": false,
@@ -814,13 +718,13 @@
       "notes": "",
       "health": {
         "alive": true,
-        "latency_ms": 800,
+        "latency_ms": 700,
         "http_status": 200,
         "mime": "image/jpeg",
         "tile_bytes": 671,
-        "verified_at": "2026-12-18T06:33:41Z"
+        "verified_at": "2026-12-18T18:21:54Z"
       },
-      "overlay_name": "高德路网标注（透明叠加）"
+      "overlay_name": "高德纯路网无文字（透明叠加）"
     },
     {
       "map_id": 209,
@@ -853,50 +757,11 @@
       "notes": "",
       "health": {
         "alive": true,
-        "latency_ms": 1150,
+        "latency_ms": 650,
         "http_status": 200,
         "mime": "image/jpeg",
         "tile_bytes": 1714,
-        "verified_at": "2026-12-18T06:33:41Z"
-      },
-      "overlay_name": ""
-    },
-    {
-      "map_id": 531,
-      "name": "高德地图大字体（老版）",
-      "group": "高德系列",
-      "category": "china-mainstream",
-      "region": "global",
-      "network_route": "china-direct",
-      "scheme": "http",
-      "host": "webst0{$serverpart}.is.autonavi.com",
-      "port": 80,
-      "url_path": "/appmaptile?style=7&x={$x}&y={$y}&z={$z}",
-      "ovital_url": "http://webst0{$serverpart}.is.autonavi.com/appmaptile?style=7&x={$x}&y={$y}&z={$z}",
-      "ovobj_qr": "ovobj?t=37&id=531&na=6auY5b635Zyw5Zu_5aSn5a2X5L2T77yI6ICB54mI77yJ&po=0&pn=1&mt=1&hs=1&he=4&hn=d2Vic3QweyRzZXJ2ZXJwYXJ0fS5pcy5hdXRvbmF2aS5jb20&ul=L2FwcG1hcHRpbGU-c3R5bGU9NyZ4PXskeH0meT17JHl9Jno9eyR6fQ",
-      "xyz_url": "http://webst01.is.autonavi.com/appmaptile?style=7&x={x}&y={y}&z={z}",
-      "serverpart": "1-4",
-      "projection": "GCJ-02 (火星墨卡托)",
-      "projection_code": 1,
-      "format": "png",
-      "tile_size": 256,
-      "min_zoom": 1,
-      "max_zoom": 18,
-      "overlay_id_1": 0,
-      "overlay_id_2": 0,
-      "is_satellite": false,
-      "is_overlay": false,
-      "is_road_overlay": false,
-      "requires_key": false,
-      "origin": "github:soneverdance/ovital/高德地图3种.ovmap",
-      "notes": "",
-      "health": {
-        "alive": true,
-        "latency_ms": 800,
-        "http_status": null,
-        "mime": "",
-        "tile_bytes": 0,
-        "verified_at": "2026-12-18T06:33:41Z"
+        "verified_at": "2026-12-18T18:21:54Z"
       },
       "overlay_name": ""
     },
@@ -931,11 +796,11 @@
       "notes": "全球高清谷歌卫星影像（纯影像，WGS84 无偏移）",
       "health": {
         "alive": true,
-        "latency_ms": 50,
+        "latency_ms": 100,
         "http_status": 200,
         "mime": "image/jpeg",
         "tile_bytes": 20434,
-        "verified_at": "2026-12-18T06:33:41Z"
+        "verified_at": "2026-12-18T18:21:54Z"
       },
       "overlay_name": "Google 纯路网地名注记（透明叠加·WGS84）"
     },
@@ -970,11 +835,11 @@
       "notes": "谷歌卫星影像 + 中文路网标注",
       "health": {
         "alive": true,
-        "latency_ms": 50,
+        "latency_ms": 100,
         "http_status": 200,
         "mime": "image/jpeg",
         "tile_bytes": 28781,
-        "verified_at": "2026-12-18T06:33:41Z"
+        "verified_at": "2026-12-18T18:21:54Z"
       },
       "overlay_name": ""
     },
@@ -990,7 +855,7 @@
       "port": 443,
       "url_path": "/vt/lyrs=s&hl=zh-CN&gl=cn&x={$x}&y={$y}&z={$z}",
       "ovital_url": "https://mt{$serverpart}.google.com/vt/lyrs=s&hl=zh-CN&gl=cn&x={$x}&y={$y}&z={$z}",
-      "ovobj_qr": "ovobj?t=37&id=212&na=R29vZ2xlIOWNq_aYn_W9seWDj__8iOeBq_aYn_WdkOaghyBHQ0otMDLvvIk&po=1&pn=1&ml=21&mt=1&mf=3&pt=443&he=3&oy=1&df=331,16777215,331,16777215&hn=bXR7JHNlcnZlcnBhcnR9Lmdvb2dsZS5jb20&ul=L3Z0L2x5cnM9cyZobD16aC1DTiZnbD1jbiZ4PXskeH0meT17JHl9Jno9eyR6fQ",
+      "ovobj_qr": "ovobj?t=37&id=212&na=R29vZ2xlIOWNq_aYn_W9seWDj__8iOeBq_aYn_WdkOaghyBHQ0otMDLvvIk&po=1&pn=1&ml=21&mt=1&mf=3&pt=443&he=3&oy=1&df=342,16777215,342,16777215&hn=bXR7JHNlcnZlcnBhcnR9Lmdvb2dsZS5jb20&ul=L3Z0L2x5cnM9cyZobD16aC1DTiZnbD1jbiZ4PXskeH0meT17JHl9Jno9eyR6fQ",
       "xyz_url": "https://mt0.google.com/vt/lyrs=s&hl=zh-CN&gl=cn&x={x}&y={y}&z={z}",
       "serverpart": "0-3",
       "projection": "GCJ-02 (火星墨卡托)",
@@ -999,8 +864,8 @@
       "tile_size": 256,
       "min_zoom": 1,
       "max_zoom": 21,
-      "overlay_id_1": 331,
-      "overlay_id_2": 331,
+      "overlay_id_1": 342,
+      "overlay_id_2": 342,
       "is_satellite": true,
       "is_overlay": false,
       "is_road_overlay": false,
@@ -1009,13 +874,13 @@
       "notes": "带 gl=cn 参数，与国内 GCJ-02 路网精准对齐",
       "health": {
         "alive": true,
-        "latency_ms": 50,
+        "latency_ms": 100,
         "http_status": 200,
         "mime": "image/jpeg",
         "tile_bytes": 20434,
-        "verified_at": "2026-12-18T06:33:41Z"
+        "verified_at": "2026-12-18T18:21:54Z"
       },
-      "overlay_name": "高德路网标注（透明叠加）"
+      "overlay_name": "高德纯路网无文字（透明叠加）"
     },
     {
       "map_id": 213,
@@ -1048,11 +913,11 @@
       "notes": "Google Earth khms 原始影像通道，CI 每 12 小时自动追踪最新 v= 版本号防止 404 失效",
       "health": {
         "alive": true,
-        "latency_ms": 0,
+        "latency_ms": 100,
         "http_status": 200,
         "mime": "image/jpeg",
         "tile_bytes": 20434,
-        "verified_at": "2026-12-18T06:33:41Z"
+        "verified_at": "2026-12-18T18:21:54Z"
       },
       "overlay_name": "Google 纯路网地名注记（透明叠加·WGS84）"
     },
@@ -1087,11 +952,11 @@
       "notes": "谷歌火星坐标卫星影像+中文路网混合（与国内坐标对齐）",
       "health": {
         "alive": true,
-        "latency_ms": 50,
+        "latency_ms": 100,
         "http_status": 200,
         "mime": "image/jpeg",
         "tile_bytes": 28781,
-        "verified_at": "2026-12-18T06:33:41Z"
+        "verified_at": "2026-12-18T18:21:54Z"
       },
       "overlay_name": ""
     },
@@ -1126,11 +991,11 @@
       "notes": "Esri 官方全球无缝高清卫星影像，国内直连稳定",
       "health": {
         "alive": true,
-        "latency_ms": 150,
+        "latency_ms": 300,
         "http_status": 200,
         "mime": "image/jpeg",
         "tile_bytes": 25173,
-        "verified_at": "2026-12-18T06:33:41Z"
+        "verified_at": "2026-12-18T18:21:54Z"
       },
       "overlay_name": "Esri 全球透明交通路网（透明叠加）"
     },
@@ -1165,11 +1030,11 @@
       "notes": "Esri 优先清晰度历史高质量存档影像",
       "health": {
         "alive": true,
-        "latency_ms": 400,
+        "latency_ms": 350,
         "http_status": 200,
         "mime": "image/jpeg",
         "tile_bytes": 27473,
-        "verified_at": "2026-12-18T06:33:41Z"
+        "verified_at": "2026-12-18T18:21:54Z"
       },
       "overlay_name": "Esri 全球透明交通路网（透明叠加）"
     },
@@ -1204,11 +1069,11 @@
       "notes": "微软必应全球卫星影像（QuadKey，CI 自动探测最新 g= 代号）",
       "health": {
         "alive": true,
-        "latency_ms": 50,
+        "latency_ms": 150,
         "http_status": 200,
         "mime": "image/jpeg",
         "tile_bytes": 33106,
-        "verified_at": "2026-12-18T06:33:41Z"
+        "verified_at": "2026-12-18T18:21:54Z"
       },
       "overlay_name": "Esri 全球透明交通路网（透明叠加）"
     },
@@ -1243,11 +1108,11 @@
       "notes": "微软必应卫星影像 + 中文路网标注（自动更新 g= 版本）",
       "health": {
         "alive": true,
-        "latency_ms": 50,
+        "latency_ms": 200,
         "http_status": 200,
         "mime": "image/jpeg",
         "tile_bytes": 26195,
-        "verified_at": "2026-12-18T06:33:41Z"
+        "verified_at": "2026-12-18T18:21:54Z"
       },
       "overlay_name": ""
     },
@@ -1282,11 +1147,11 @@
       "notes": "微软 Bing Maps 最新动态合成卫星节点，服务端实时下发最新影像",
       "health": {
         "alive": true,
-        "latency_ms": 50,
+        "latency_ms": 300,
         "http_status": 200,
         "mime": "image/jpeg",
         "tile_bytes": 33106,
-        "verified_at": "2026-12-18T06:33:41Z"
+        "verified_at": "2026-12-18T18:21:54Z"
       },
       "overlay_name": "Esri 全球透明交通路网（透明叠加）"
     },
@@ -1321,11 +1186,11 @@
       "notes": "微软 Bing Maps 最新动态卫星 + 实时中文道路/地名合成图",
       "health": {
         "alive": true,
-        "latency_ms": 100,
+        "latency_ms": 300,
         "http_status": 200,
         "mime": "image/jpeg",
         "tile_bytes": 26695,
-        "verified_at": "2026-12-18T06:33:41Z"
+        "verified_at": "2026-12-18T18:21:54Z"
       },
       "overlay_name": ""
     },
@@ -1360,11 +1225,11 @@
       "notes": "欧空局哨兵二号全球年度无云遥感影像（CI 自动探测最新年份）",
       "health": {
         "alive": true,
-        "latency_ms": 400,
+        "latency_ms": 500,
         "http_status": 200,
         "mime": "image/jpeg",
         "tile_bytes": 25182,
-        "verified_at": "2026-12-18T06:33:41Z"
+        "verified_at": "2026-12-18T18:21:54Z"
       },
       "overlay_name": "Esri 全球透明交通路网（透明叠加）"
     },
@@ -1403,7 +1268,7 @@
         "http_status": 200,
         "mime": "image/jpeg",
         "tile_bytes": 25025,
-        "verified_at": "2026-12-18T06:33:41Z"
+        "verified_at": "2026-12-18T18:21:54Z"
       },
       "overlay_name": "Esri 全球透明交通路网（透明叠加）"
     },
@@ -1438,11 +1303,11 @@
       "notes": "Esri 官方自动发现最新 Wayback 存档影像（发布日期 2026-12-17）",
       "health": {
         "alive": true,
-        "latency_ms": 600,
+        "latency_ms": 450,
         "http_status": 200,
         "mime": "image/jpeg",
         "tile_bytes": 25173,
-        "verified_at": "2026-12-18T06:33:41Z"
+        "verified_at": "2026-12-18T18:21:54Z"
       },
       "overlay_name": "Esri 全球透明交通路网（透明叠加）"
     },
@@ -1477,11 +1342,11 @@
       "notes": "Esri 官方自动发现最新 Wayback 存档影像（发布日期 2026-11-18）",
       "health": {
         "alive": true,
-        "latency_ms": 600,
+        "latency_ms": 450,
         "http_status": 200,
         "mime": "image/jpeg",
         "tile_bytes": 25173,
-        "verified_at": "2026-12-18T06:33:41Z"
+        "verified_at": "2026-12-18T18:21:54Z"
       },
       "overlay_name": "Esri 全球透明交通路网（透明叠加）"
     },
@@ -1516,11 +1381,11 @@
       "notes": "Esri 官方自动发现最新 Wayback 存档影像（发布日期 2026-10-29）",
       "health": {
         "alive": true,
-        "latency_ms": 600,
+        "latency_ms": 450,
         "http_status": 200,
         "mime": "image/jpeg",
         "tile_bytes": 25173,
-        "verified_at": "2026-12-18T06:33:41Z"
+        "verified_at": "2026-12-18T18:21:54Z"
       },
       "overlay_name": "Esri 全球透明交通路网（透明叠加）"
     },
@@ -1555,11 +1420,11 @@
       "notes": "Autumn colors in the eastern Alps - Austria, Germany, Italy and Slovenia (true color)",
       "health": {
         "alive": true,
-        "latency_ms": 800,
+        "latency_ms": 1150,
         "http_status": 200,
         "mime": "image/png",
         "tile_bytes": 3272,
-        "verified_at": "2026-12-18T06:33:41Z"
+        "verified_at": "2026-12-18T18:21:54Z"
       },
       "overlay_name": "Esri 全球透明交通路网（透明叠加）"
     },
@@ -1594,11 +1459,11 @@
       "notes": "",
       "health": {
         "alive": true,
-        "latency_ms": 650,
+        "latency_ms": 800,
         "http_status": 200,
         "mime": "image/jpeg",
         "tile_bytes": 10013,
-        "verified_at": "2026-12-18T06:33:41Z"
+        "verified_at": "2026-12-18T18:21:54Z"
       },
       "overlay_name": "Esri 全球透明交通路网（透明叠加）"
     },
@@ -1633,11 +1498,11 @@
       "notes": "This imagery is provided via a proxy operated by https://sosm.ch/",
       "health": {
         "alive": true,
-        "latency_ms": 600,
+        "latency_ms": 850,
         "http_status": 200,
         "mime": "image/png",
         "tile_bytes": 854,
-        "verified_at": "2026-12-18T06:33:41Z"
+        "verified_at": "2026-12-18T18:21:54Z"
       },
       "overlay_name": "Esri 全球透明交通路网（透明叠加）"
     },
@@ -1672,11 +1537,11 @@
       "notes": "For glacier mapping - beware of some fresh snow at higher altitudes (true color)",
       "health": {
         "alive": true,
-        "latency_ms": 800,
+        "latency_ms": 1150,
         "http_status": 200,
         "mime": "image/png",
         "tile_bytes": 3272,
-        "verified_at": "2026-12-18T06:33:41Z"
+        "verified_at": "2026-12-18T18:21:54Z"
       },
       "overlay_name": "Esri 全球透明交通路网（透明叠加）"
     },
@@ -1711,11 +1576,11 @@
       "notes": "Autumn colors in the Alps, Jura and southwestern Germany  (true color)",
       "health": {
         "alive": true,
-        "latency_ms": 1200,
-        "http_status": null,
-        "mime": "",
-        "tile_bytes": 0,
-        "verified_at": "2026-12-18T06:33:41Z"
+        "latency_ms": 1150,
+        "http_status": 200,
+        "mime": "image/png",
+        "tile_bytes": 3272,
+        "verified_at": "2026-12-18T18:21:54Z"
       },
       "overlay_name": "Esri 全球透明交通路网（透明叠加）"
     },
@@ -1750,11 +1615,11 @@
       "notes": "This imagery is provided via a proxy operated by https://sosm.ch/",
       "health": {
         "alive": true,
-        "latency_ms": 600,
+        "latency_ms": 850,
         "http_status": 200,
         "mime": "image/png",
         "tile_bytes": 854,
-        "verified_at": "2026-12-18T06:33:41Z"
+        "verified_at": "2026-12-18T18:21:54Z"
       },
       "overlay_name": "Esri 全球透明交通路网（透明叠加）"
     },
@@ -1789,11 +1654,11 @@
       "notes": "This imagery is provided via a proxy operated by https://sosm.ch/, it was recorded early i",
       "health": {
         "alive": true,
-        "latency_ms": 600,
+        "latency_ms": 900,
         "http_status": 200,
         "mime": "image/png",
         "tile_bytes": 854,
-        "verified_at": "2026-12-18T06:33:41Z"
+        "verified_at": "2026-12-18T18:21:54Z"
       },
       "overlay_name": "Esri 全球透明交通路网（透明叠加）"
     },
@@ -1828,11 +1693,11 @@
       "notes": "This imagery is provided via a proxy operated by https://sosm.ch/",
       "health": {
         "alive": true,
-        "latency_ms": 300,
+        "latency_ms": 400,
         "http_status": 200,
         "mime": "image/png",
         "tile_bytes": 854,
-        "verified_at": "2026-12-18T06:33:41Z"
+        "verified_at": "2026-12-18T18:21:54Z"
       },
       "overlay_name": "Esri 全球透明交通路网（透明叠加）"
     },
@@ -1867,11 +1732,11 @@
       "notes": "This imagery is provided via a proxy operated by https://sosm.ch/",
       "health": {
         "alive": true,
-        "latency_ms": 300,
+        "latency_ms": 400,
         "http_status": 200,
         "mime": "image/png",
         "tile_bytes": 854,
-        "verified_at": "2026-12-18T06:33:41Z"
+        "verified_at": "2026-12-18T18:21:54Z"
       },
       "overlay_name": "Esri 全球透明交通路网（透明叠加）"
     },
@@ -1906,11 +1771,11 @@
       "notes": "This imagery is provided via a proxy operated by https://sosm.ch/, it is more current than",
       "health": {
         "alive": true,
-        "latency_ms": 300,
+        "latency_ms": 400,
         "http_status": 200,
         "mime": "image/png",
         "tile_bytes": 854,
-        "verified_at": "2026-12-18T06:33:41Z"
+        "verified_at": "2026-12-18T18:21:54Z"
       },
       "overlay_name": "Esri 全球透明交通路网（透明叠加）"
     },
@@ -1945,11 +1810,11 @@
       "notes": "This imagery is provided via a proxy operated by https://sosm.ch/",
       "health": {
         "alive": true,
-        "latency_ms": 300,
+        "latency_ms": 900,
         "http_status": 200,
         "mime": "image/png",
         "tile_bytes": 854,
-        "verified_at": "2026-12-18T06:33:41Z"
+        "verified_at": "2026-12-18T18:21:54Z"
       },
       "overlay_name": "Esri 全球透明交通路网（透明叠加）"
     },
@@ -1984,11 +1849,11 @@
       "notes": "This imagery is provided via a proxy operated by https://sosm.ch/",
       "health": {
         "alive": true,
-        "latency_ms": 300,
+        "latency_ms": 850,
         "http_status": 200,
         "mime": "image/png",
         "tile_bytes": 854,
-        "verified_at": "2026-12-18T06:33:41Z"
+        "verified_at": "2026-12-18T18:21:54Z"
       },
       "overlay_name": "Esri 全球透明交通路网（透明叠加）"
     },
@@ -2023,11 +1888,11 @@
       "notes": "This imagery is provided via a proxy operated by https://sosm.ch/",
       "health": {
         "alive": true,
-        "latency_ms": 300,
+        "latency_ms": 400,
         "http_status": 200,
         "mime": "image/png",
         "tile_bytes": 854,
-        "verified_at": "2026-12-18T06:33:41Z"
+        "verified_at": "2026-12-18T18:21:54Z"
       },
       "overlay_name": "Esri 全球透明交通路网（透明叠加）"
     },
@@ -2062,11 +1927,11 @@
       "notes": "This imagery is provided via a proxy operated by https://sosm.ch/",
       "health": {
         "alive": true,
-        "latency_ms": 300,
+        "latency_ms": 400,
         "http_status": 200,
         "mime": "image/png",
         "tile_bytes": 854,
-        "verified_at": "2026-12-18T06:33:41Z"
+        "verified_at": "2026-12-18T18:21:54Z"
       },
       "overlay_name": "Esri 全球透明交通路网（透明叠加）"
     },
@@ -2101,11 +1966,11 @@
       "notes": "This imagery is provided via a proxy operated by https://sosm.ch/",
       "health": {
         "alive": true,
-        "latency_ms": 300,
+        "latency_ms": 400,
         "http_status": 200,
         "mime": "image/png",
         "tile_bytes": 854,
-        "verified_at": "2026-12-18T06:33:41Z"
+        "verified_at": "2026-12-18T18:21:54Z"
       },
       "overlay_name": "Esri 全球透明交通路网（透明叠加）"
     },
@@ -2140,11 +2005,11 @@
       "notes": "This imagery is provided via a proxy operated by https://sosm.ch/",
       "health": {
         "alive": true,
-        "latency_ms": 300,
+        "latency_ms": 400,
         "http_status": 200,
         "mime": "image/png",
         "tile_bytes": 854,
-        "verified_at": "2026-12-18T06:33:41Z"
+        "verified_at": "2026-12-18T18:21:54Z"
       },
       "overlay_name": "Esri 全球透明交通路网（透明叠加）"
     },
@@ -2179,11 +2044,11 @@
       "notes": "This imagery is provided via a proxy operated by https://sosm.ch/",
       "health": {
         "alive": true,
-        "latency_ms": 300,
+        "latency_ms": 400,
         "http_status": 200,
         "mime": "image/png",
         "tile_bytes": 854,
-        "verified_at": "2026-12-18T06:33:41Z"
+        "verified_at": "2026-12-18T18:21:54Z"
       },
       "overlay_name": "Esri 全球透明交通路网（透明叠加）"
     },
@@ -2218,11 +2083,11 @@
       "notes": "This imagery is provided via a proxy operated by https://sosm.ch/",
       "health": {
         "alive": true,
-        "latency_ms": 300,
+        "latency_ms": 400,
         "http_status": 200,
         "mime": "image/png",
         "tile_bytes": 854,
-        "verified_at": "2026-12-18T06:33:41Z"
+        "verified_at": "2026-12-18T18:21:54Z"
       },
       "overlay_name": "Esri 全球透明交通路网（透明叠加）"
     },
@@ -2257,11 +2122,11 @@
       "notes": "This imagery is provided via a proxy operated by https://sosm.ch/",
       "health": {
         "alive": true,
-        "latency_ms": 300,
+        "latency_ms": 400,
         "http_status": 200,
         "mime": "image/png",
         "tile_bytes": 854,
-        "verified_at": "2026-12-18T06:33:41Z"
+        "verified_at": "2026-12-18T18:21:54Z"
       },
       "overlay_name": "Esri 全球透明交通路网（透明叠加）"
     },
@@ -2296,11 +2161,11 @@
       "notes": "",
       "health": {
         "alive": true,
-        "latency_ms": 600,
+        "latency_ms": 750,
         "http_status": 200,
         "mime": "image/png",
         "tile_bytes": 334,
-        "verified_at": "2026-12-18T06:33:41Z"
+        "verified_at": "2026-12-18T18:21:54Z"
       },
       "overlay_name": "Esri 全球透明交通路网（透明叠加）"
     },
@@ -2335,11 +2200,11 @@
       "notes": "",
       "health": {
         "alive": true,
-        "latency_ms": 550,
+        "latency_ms": 750,
         "http_status": 200,
         "mime": "image/png",
         "tile_bytes": 334,
-        "verified_at": "2026-12-18T06:33:41Z"
+        "verified_at": "2026-12-18T18:21:54Z"
       },
       "overlay_name": "Esri 全球透明交通路网（透明叠加）"
     },
@@ -2374,11 +2239,11 @@
       "notes": "",
       "health": {
         "alive": true,
-        "latency_ms": 550,
+        "latency_ms": 700,
         "http_status": 200,
         "mime": "image/png",
         "tile_bytes": 334,
-        "verified_at": "2026-12-18T06:33:41Z"
+        "verified_at": "2026-12-18T18:21:54Z"
       },
       "overlay_name": "Esri 全球透明交通路网（透明叠加）"
     },
@@ -2413,11 +2278,11 @@
       "notes": "",
       "health": {
         "alive": true,
-        "latency_ms": 450,
+        "latency_ms": 550,
         "http_status": 200,
         "mime": "image/png",
         "tile_bytes": 334,
-        "verified_at": "2026-12-18T06:33:41Z"
+        "verified_at": "2026-12-18T18:21:54Z"
       },
       "overlay_name": "Esri 全球透明交通路网（透明叠加）"
     },
@@ -2452,11 +2317,11 @@
       "notes": "",
       "health": {
         "alive": true,
-        "latency_ms": 450,
+        "latency_ms": 500,
         "http_status": 200,
         "mime": "image/png",
         "tile_bytes": 334,
-        "verified_at": "2026-12-18T06:33:41Z"
+        "verified_at": "2026-12-18T18:21:54Z"
       },
       "overlay_name": "Esri 全球透明交通路网（透明叠加）"
     },
@@ -2491,11 +2356,11 @@
       "notes": "",
       "health": {
         "alive": true,
-        "latency_ms": 450,
+        "latency_ms": 500,
         "http_status": 200,
         "mime": "image/png",
         "tile_bytes": 334,
-        "verified_at": "2026-12-18T06:33:41Z"
+        "verified_at": "2026-12-18T18:21:54Z"
       },
       "overlay_name": "Esri 全球透明交通路网（透明叠加）"
     },
@@ -2530,11 +2395,11 @@
       "notes": "",
       "health": {
         "alive": true,
-        "latency_ms": 400,
+        "latency_ms": 550,
         "http_status": 200,
         "mime": "image/png",
         "tile_bytes": 334,
-        "verified_at": "2026-12-18T06:33:41Z"
+        "verified_at": "2026-12-18T18:21:54Z"
       },
       "overlay_name": "Esri 全球透明交通路网（透明叠加）"
     },
@@ -2569,11 +2434,11 @@
       "notes": "",
       "health": {
         "alive": true,
-        "latency_ms": 400,
+        "latency_ms": 550,
         "http_status": 200,
         "mime": "image/png",
         "tile_bytes": 334,
-        "verified_at": "2026-12-18T06:33:41Z"
+        "verified_at": "2026-12-18T18:21:54Z"
       },
       "overlay_name": "Esri 全球透明交通路网（透明叠加）"
     },
@@ -2608,11 +2473,11 @@
       "notes": "",
       "health": {
         "alive": true,
-        "latency_ms": 400,
+        "latency_ms": 500,
         "http_status": 200,
         "mime": "image/png",
         "tile_bytes": 334,
-        "verified_at": "2026-12-18T06:33:41Z"
+        "verified_at": "2026-12-18T18:21:55Z"
       },
       "overlay_name": "Esri 全球透明交通路网（透明叠加）"
     },
@@ -2647,11 +2512,11 @@
       "notes": "",
       "health": {
         "alive": true,
-        "latency_ms": 400,
+        "latency_ms": 500,
         "http_status": 200,
         "mime": "image/png",
         "tile_bytes": 334,
-        "verified_at": "2026-12-18T06:33:41Z"
+        "verified_at": "2026-12-18T18:21:55Z"
       },
       "overlay_name": "Esri 全球透明交通路网（透明叠加）"
     },
@@ -2686,11 +2551,11 @@
       "notes": "",
       "health": {
         "alive": true,
-        "latency_ms": 400,
+        "latency_ms": 500,
         "http_status": 200,
         "mime": "image/png",
         "tile_bytes": 334,
-        "verified_at": "2026-12-18T06:33:41Z"
+        "verified_at": "2026-12-18T18:21:55Z"
       },
       "overlay_name": "Esri 全球透明交通路网（透明叠加）"
     },
@@ -2725,11 +2590,11 @@
       "notes": "",
       "health": {
         "alive": true,
-        "latency_ms": 400,
+        "latency_ms": 500,
         "http_status": 200,
         "mime": "image/png",
         "tile_bytes": 334,
-        "verified_at": "2026-12-18T06:33:41Z"
+        "verified_at": "2026-12-18T18:21:55Z"
       },
       "overlay_name": "Esri 全球透明交通路网（透明叠加）"
     },
@@ -2764,11 +2629,11 @@
       "notes": "",
       "health": {
         "alive": true,
-        "latency_ms": 550,
+        "latency_ms": 350,
         "http_status": 200,
         "mime": "image/jpeg",
         "tile_bytes": 27473,
-        "verified_at": "2026-12-18T06:33:41Z"
+        "verified_at": "2026-12-18T18:21:55Z"
       },
       "overlay_name": "Esri 全球透明交通路网（透明叠加）"
     },
@@ -2807,7 +2672,7 @@
         "http_status": 200,
         "mime": "image/jpeg",
         "tile_bytes": 19254,
-        "verified_at": "2026-12-18T06:33:41Z"
+        "verified_at": "2026-12-18T18:21:55Z"
       },
       "overlay_name": "Esri 全球透明交通路网（透明叠加）"
     },
@@ -2842,11 +2707,11 @@
       "notes": "",
       "health": {
         "alive": true,
-        "latency_ms": 50,
+        "latency_ms": 150,
         "http_status": 200,
         "mime": "image/jpeg",
         "tile_bytes": 33106,
-        "verified_at": "2026-12-18T06:33:41Z"
+        "verified_at": "2026-12-18T18:21:55Z"
       },
       "overlay_name": "Esri 全球透明交通路网（透明叠加）"
     },
@@ -2881,11 +2746,11 @@
       "notes": "",
       "health": {
         "alive": true,
-        "latency_ms": 50,
+        "latency_ms": 300,
         "http_status": 200,
         "mime": "image/jpeg",
         "tile_bytes": 25232,
-        "verified_at": "2026-12-18T06:33:41Z"
+        "verified_at": "2026-12-18T18:21:55Z"
       },
       "overlay_name": ""
     },
@@ -2920,11 +2785,11 @@
       "notes": "",
       "health": {
         "alive": true,
-        "latency_ms": 50,
+        "latency_ms": 100,
         "http_status": 200,
         "mime": "image/jpeg",
         "tile_bytes": 33106,
-        "verified_at": "2026-12-18T06:33:41Z"
+        "verified_at": "2026-12-18T18:21:55Z"
       },
       "overlay_name": "Esri 全球透明交通路网（透明叠加）"
     },
@@ -2959,11 +2824,11 @@
       "notes": "",
       "health": {
         "alive": true,
-        "latency_ms": 50,
+        "latency_ms": 100,
         "http_status": 200,
         "mime": "image/jpeg",
         "tile_bytes": 25290,
-        "verified_at": "2026-12-18T06:33:41Z"
+        "verified_at": "2026-12-18T18:21:55Z"
       },
       "overlay_name": ""
     },
@@ -2998,11 +2863,11 @@
       "notes": "",
       "health": {
         "alive": true,
-        "latency_ms": 100,
+        "latency_ms": 50,
         "http_status": 200,
         "mime": "image/jpeg",
         "tile_bytes": 26715,
-        "verified_at": "2026-12-18T06:33:41Z"
+        "verified_at": "2026-12-18T18:21:55Z"
       },
       "overlay_name": ""
     },
@@ -3037,11 +2902,11 @@
       "notes": "Esri 官方自动发现最新 Wayback 存档影像（发布日期 2026-09-24）",
       "health": {
         "alive": true,
-        "latency_ms": 550,
+        "latency_ms": 400,
         "http_status": 200,
         "mime": "image/jpeg",
         "tile_bytes": 25173,
-        "verified_at": "2026-12-18T06:33:41Z"
+        "verified_at": "2026-12-18T18:21:55Z"
       },
       "overlay_name": "Esri 全球透明交通路网（透明叠加）"
     },
@@ -3080,7 +2945,7 @@
         "http_status": 200,
         "mime": "image/jpeg",
         "tile_bytes": 2521,
-        "verified_at": "2026-12-18T06:33:41Z"
+        "verified_at": "2026-12-18T18:21:55Z"
       },
       "overlay_name": "Esri 全球透明交通路网（透明叠加）"
     },
@@ -3115,11 +2980,11 @@
       "notes": "",
       "health": {
         "alive": true,
-        "latency_ms": 250,
+        "latency_ms": 300,
         "http_status": 200,
         "mime": "image/jpeg",
         "tile_bytes": 2419,
-        "verified_at": "2026-12-18T06:33:41Z"
+        "verified_at": "2026-12-18T18:21:55Z"
       },
       "overlay_name": "Esri 全球透明交通路网（透明叠加）"
     },
@@ -3154,11 +3019,11 @@
       "notes": "",
       "health": {
         "alive": true,
-        "latency_ms": 50,
+        "latency_ms": 100,
         "http_status": 200,
         "mime": "image/jpeg",
         "tile_bytes": 20434,
-        "verified_at": "2026-12-18T06:33:41Z"
+        "verified_at": "2026-12-18T18:21:55Z"
       },
       "overlay_name": "Google 纯路网地名注记（透明叠加·WGS84）"
     },
@@ -3193,11 +3058,11 @@
       "notes": "",
       "health": {
         "alive": true,
-        "latency_ms": 50,
+        "latency_ms": 100,
         "http_status": 200,
         "mime": "image/jpeg",
         "tile_bytes": 29906,
-        "verified_at": "2026-12-18T06:33:41Z"
+        "verified_at": "2026-12-18T18:21:55Z"
       },
       "overlay_name": ""
     },
@@ -3232,11 +3097,11 @@
       "notes": "",
       "health": {
         "alive": true,
-        "latency_ms": 50,
+        "latency_ms": 150,
         "http_status": 200,
         "mime": "image/jpeg",
         "tile_bytes": 20434,
-        "verified_at": "2026-12-18T06:33:41Z"
+        "verified_at": "2026-12-18T18:21:55Z"
       },
       "overlay_name": "Google 纯路网地名注记（透明叠加·WGS84）"
     },
@@ -3271,11 +3136,11 @@
       "notes": "",
       "health": {
         "alive": true,
-        "latency_ms": 100,
+        "latency_ms": 200,
         "http_status": 200,
         "mime": "image/jpeg",
         "tile_bytes": 29906,
-        "verified_at": "2026-12-18T06:33:41Z"
+        "verified_at": "2026-12-18T18:21:55Z"
       },
       "overlay_name": ""
     },
@@ -3314,7 +3179,7 @@
         "http_status": 200,
         "mime": "image/jpeg",
         "tile_bytes": 12257,
-        "verified_at": "2026-12-18T06:33:41Z"
+        "verified_at": "2026-12-18T18:21:55Z"
       },
       "overlay_name": "Esri 全球透明交通路网（透明叠加）"
     },
@@ -3353,7 +3218,7 @@
         "http_status": 200,
         "mime": "image/png",
         "tile_bytes": 1382,
-        "verified_at": "2026-12-18T06:33:41Z"
+        "verified_at": "2026-12-18T18:21:55Z"
       },
       "overlay_name": "Esri 全球透明交通路网（透明叠加）"
     },
@@ -3392,7 +3257,7 @@
         "http_status": 200,
         "mime": "image/png",
         "tile_bytes": 1966,
-        "verified_at": "2026-12-18T06:33:41Z"
+        "verified_at": "2026-12-18T18:21:55Z"
       },
       "overlay_name": "Esri 全球透明交通路网（透明叠加）"
     },
@@ -3427,11 +3292,11 @@
       "notes": "",
       "health": {
         "alive": true,
-        "latency_ms": 150,
+        "latency_ms": 250,
         "http_status": 200,
         "mime": "image/jpeg",
-        "tile_bytes": 1665,
-        "verified_at": "2026-12-18T06:33:41Z"
+        "tile_bytes": 6578,
+        "verified_at": "2026-12-18T18:21:55Z"
       },
       "overlay_name": "Esri 全球透明交通路网（透明叠加）"
     },
@@ -3466,11 +3331,11 @@
       "notes": "",
       "health": {
         "alive": true,
-        "latency_ms": 150,
+        "latency_ms": 200,
         "http_status": 200,
         "mime": "image/jpeg",
-        "tile_bytes": 1665,
-        "verified_at": "2026-12-18T06:33:41Z"
+        "tile_bytes": 6841,
+        "verified_at": "2026-12-18T18:21:55Z"
       },
       "overlay_name": "Esri 全球透明交通路网（透明叠加）"
     },
@@ -3505,11 +3370,11 @@
       "notes": "",
       "health": {
         "alive": true,
-        "latency_ms": 100,
+        "latency_ms": 200,
         "http_status": 200,
         "mime": "image/jpeg",
         "tile_bytes": 1665,
-        "verified_at": "2026-12-18T06:33:41Z"
+        "verified_at": "2026-12-18T18:21:55Z"
       },
       "overlay_name": "Esri 全球透明交通路网（透明叠加）"
     },
@@ -3544,11 +3409,11 @@
       "notes": "",
       "health": {
         "alive": true,
-        "latency_ms": 350,
+        "latency_ms": 400,
         "http_status": 200,
         "mime": "image/jpeg",
         "tile_bytes": 9966,
-        "verified_at": "2026-12-18T06:33:41Z"
+        "verified_at": "2026-12-18T18:21:55Z"
       },
       "overlay_name": "Esri 全球透明交通路网（透明叠加）"
     },
@@ -3583,11 +3448,11 @@
       "notes": "",
       "health": {
         "alive": true,
-        "latency_ms": 300,
+        "latency_ms": 750,
         "http_status": 200,
         "mime": "image/jpeg",
         "tile_bytes": 33509,
-        "verified_at": "2026-12-18T06:33:41Z"
+        "verified_at": "2026-12-18T18:21:55Z"
       },
       "overlay_name": "Esri 全球透明交通路网（透明叠加）"
     },
@@ -3622,11 +3487,11 @@
       "notes": "",
       "health": {
         "alive": true,
-        "latency_ms": 1000,
+        "latency_ms": 900,
         "http_status": 200,
         "mime": "image/jpeg",
         "tile_bytes": 19945,
-        "verified_at": "2026-12-18T06:33:41Z"
+        "verified_at": "2026-12-18T18:21:55Z"
       },
       "overlay_name": ""
     },
@@ -3661,11 +3526,11 @@
       "notes": "腾讯地形渲染底图",
       "health": {
         "alive": true,
-        "latency_ms": 650,
+        "latency_ms": 2200,
         "http_status": 200,
         "mime": "image/jpeg",
         "tile_bytes": 4569,
-        "verified_at": "2026-12-18T06:33:42Z"
+        "verified_at": "2026-12-18T18:21:55Z"
       },
       "overlay_name": ""
     },
@@ -3700,11 +3565,11 @@
       "notes": "谷歌地形图含山体阴影与等高线",
       "health": {
         "alive": true,
-        "latency_ms": 50,
+        "latency_ms": 100,
         "http_status": 200,
         "mime": "image/jpeg",
         "tile_bytes": 24045,
-        "verified_at": "2026-12-18T06:33:42Z"
+        "verified_at": "2026-12-18T18:21:55Z"
       },
       "overlay_name": ""
     },
@@ -3739,11 +3604,11 @@
       "notes": "经典户外徒步等高线与地貌地形图",
       "health": {
         "alive": true,
-        "latency_ms": 750,
+        "latency_ms": 600,
         "http_status": 200,
         "mime": "image/png",
         "tile_bytes": 45521,
-        "verified_at": "2026-12-18T06:33:42Z"
+        "verified_at": "2026-12-18T18:21:55Z"
       },
       "overlay_name": ""
     },
@@ -3778,11 +3643,11 @@
       "notes": "面向骑行/徒步的高清开源地图，含坡度与小径",
       "health": {
         "alive": true,
-        "latency_ms": 550,
+        "latency_ms": 700,
         "http_status": 200,
         "mime": "image/png",
-        "tile_bytes": 49298,
-        "verified_at": "2026-12-18T06:33:42Z"
+        "tile_bytes": 49334,
+        "verified_at": "2026-12-18T18:21:55Z"
       },
       "overlay_name": ""
     },
@@ -3817,11 +3682,11 @@
       "notes": "Esri 全球综合地形与地名图",
       "health": {
         "alive": true,
-        "latency_ms": 100,
+        "latency_ms": 50,
         "http_status": 200,
         "mime": "image/jpeg",
         "tile_bytes": 19355,
-        "verified_at": "2026-12-18T06:33:42Z"
+        "verified_at": "2026-12-18T18:21:55Z"
       },
       "overlay_name": ""
     },
@@ -3856,11 +3721,11 @@
       "notes": "美国国家地理学会风格制图",
       "health": {
         "alive": true,
-        "latency_ms": 200,
+        "latency_ms": 250,
         "http_status": 200,
         "mime": "image/jpeg",
         "tile_bytes": 26018,
-        "verified_at": "2026-12-18T06:33:42Z"
+        "verified_at": "2026-12-18T18:21:55Z"
       },
       "overlay_name": ""
     },
@@ -3895,11 +3760,11 @@
       "notes": "高精度全球地形阴影渲染",
       "health": {
         "alive": true,
-        "latency_ms": 100,
+        "latency_ms": 150,
         "http_status": 200,
         "mime": "image/jpeg",
         "tile_bytes": 3752,
-        "verified_at": "2026-12-18T06:33:42Z"
+        "verified_at": "2026-12-18T18:21:55Z"
       },
       "overlay_name": ""
     },
@@ -3934,11 +3799,11 @@
       "notes": "美国地质调查局官方地形等高线图",
       "health": {
         "alive": true,
-        "latency_ms": 0,
+        "latency_ms": 50,
         "http_status": 200,
         "mime": "image/jpeg",
         "tile_bytes": 43463,
-        "verified_at": "2026-12-18T06:33:42Z"
+        "verified_at": "2026-12-18T18:21:55Z"
       },
       "overlay_name": ""
     },
@@ -3973,11 +3838,11 @@
       "notes": "This imagery is provided via a proxy operated by https://sosm.ch/",
       "health": {
         "alive": true,
-        "latency_ms": 300,
+        "latency_ms": 400,
         "http_status": 200,
         "mime": "image/png",
         "tile_bytes": 854,
-        "verified_at": "2026-12-18T06:33:42Z"
+        "verified_at": "2026-12-18T18:21:55Z"
       },
       "overlay_name": "Esri 全球透明交通路网（透明叠加）"
     },
@@ -4012,11 +3877,11 @@
       "notes": "",
       "health": {
         "alive": true,
-        "latency_ms": 650,
+        "latency_ms": 800,
         "http_status": 200,
         "mime": "image/png",
-        "tile_bytes": 38866,
-        "verified_at": "2026-12-18T06:33:42Z"
+        "tile_bytes": 38864,
+        "verified_at": "2026-12-18T18:21:55Z"
       },
       "overlay_name": ""
     },
@@ -4051,11 +3916,11 @@
       "notes": "",
       "health": {
         "alive": true,
-        "latency_ms": 650,
+        "latency_ms": 800,
         "http_status": 200,
         "mime": "image/png",
         "tile_bytes": 39528,
-        "verified_at": "2026-12-18T06:33:42Z"
+        "verified_at": "2026-12-18T18:21:55Z"
       },
       "overlay_name": ""
     },
@@ -4090,11 +3955,11 @@
       "notes": "",
       "health": {
         "alive": true,
-        "latency_ms": 200,
+        "latency_ms": 250,
         "http_status": 200,
         "mime": "image/jpeg",
         "tile_bytes": 17438,
-        "verified_at": "2026-12-18T06:33:42Z"
+        "verified_at": "2026-12-18T18:21:55Z"
       },
       "overlay_name": "Esri 全球透明交通路网（透明叠加）"
     },
@@ -4129,11 +3994,11 @@
       "notes": "",
       "health": {
         "alive": true,
-        "latency_ms": 250,
+        "latency_ms": 200,
         "http_status": 200,
         "mime": "image/jpeg",
         "tile_bytes": 5259,
-        "verified_at": "2026-12-18T06:33:42Z"
+        "verified_at": "2026-12-18T18:21:55Z"
       },
       "overlay_name": "Esri 全球透明交通路网（透明叠加）"
     },
@@ -4172,7 +4037,7 @@
         "http_status": 200,
         "mime": "image/jpeg",
         "tile_bytes": 2521,
-        "verified_at": "2026-12-18T06:33:42Z"
+        "verified_at": "2026-12-18T18:21:55Z"
       },
       "overlay_name": "Esri 全球透明交通路网（透明叠加）"
     },
@@ -4207,11 +4072,11 @@
       "notes": "",
       "health": {
         "alive": true,
-        "latency_ms": 1300,
+        "latency_ms": 1500,
         "http_status": 200,
         "mime": "image/png",
         "tile_bytes": 1818,
-        "verified_at": "2026-12-18T06:33:42Z"
+        "verified_at": "2026-12-18T18:21:55Z"
       },
       "overlay_name": ""
     },
@@ -4246,11 +4111,11 @@
       "notes": "",
       "health": {
         "alive": true,
-        "latency_ms": 1750,
+        "latency_ms": 2000,
         "http_status": 200,
         "mime": "image/png",
         "tile_bytes": 549,
-        "verified_at": "2026-12-18T06:33:42Z"
+        "verified_at": "2026-12-18T18:21:55Z"
       },
       "overlay_name": ""
     },
@@ -4289,7 +4154,7 @@
         "http_status": 200,
         "mime": "image/webp",
         "tile_bytes": 19710,
-        "verified_at": "2026-12-18T06:33:42Z"
+        "verified_at": "2026-12-18T18:21:55Z"
       },
       "overlay_name": ""
     },
@@ -4328,7 +4193,7 @@
         "http_status": 200,
         "mime": "image/jpeg",
         "tile_bytes": 2521,
-        "verified_at": "2026-12-18T06:33:42Z"
+        "verified_at": "2026-12-18T18:21:55Z"
       },
       "overlay_name": ""
     },
@@ -4363,11 +4228,11 @@
       "notes": "",
       "health": {
         "alive": true,
-        "latency_ms": 400,
+        "latency_ms": 550,
         "http_status": 200,
         "mime": "image/jpeg",
         "tile_bytes": 7795,
-        "verified_at": "2026-12-18T06:33:42Z"
+        "verified_at": "2026-12-18T18:21:55Z"
       },
       "overlay_name": ""
     },
@@ -4402,11 +4267,11 @@
       "notes": "",
       "health": {
         "alive": true,
-        "latency_ms": 500,
+        "latency_ms": 800,
         "http_status": 200,
         "mime": "image/jpeg",
         "tile_bytes": 15739,
-        "verified_at": "2026-12-18T06:33:42Z"
+        "verified_at": "2026-12-18T18:21:55Z"
       },
       "overlay_name": ""
     },
@@ -4441,11 +4306,11 @@
       "notes": "",
       "health": {
         "alive": true,
-        "latency_ms": 1550,
+        "latency_ms": 1300,
         "http_status": 200,
         "mime": "image/png",
         "tile_bytes": 192,
-        "verified_at": "2026-12-18T06:33:42Z"
+        "verified_at": "2026-12-18T18:21:55Z"
       },
       "overlay_name": ""
     },
@@ -4484,7 +4349,7 @@
         "http_status": 200,
         "mime": "image/png",
         "tile_bytes": 84839,
-        "verified_at": "2026-12-18T06:33:42Z"
+        "verified_at": "2026-12-18T18:21:56Z"
       },
       "overlay_name": ""
     },
@@ -4519,11 +4384,11 @@
       "notes": "",
       "health": {
         "alive": true,
-        "latency_ms": 600,
+        "latency_ms": 2600,
         "http_status": 200,
         "mime": "image/jpeg",
         "tile_bytes": 1653,
-        "verified_at": "2026-12-18T06:33:42Z"
+        "verified_at": "2026-12-18T18:21:56Z"
       },
       "overlay_name": ""
     },
@@ -4558,11 +4423,11 @@
       "notes": "谷歌标准矢量街道图",
       "health": {
         "alive": true,
-        "latency_ms": 50,
+        "latency_ms": 100,
         "http_status": 200,
         "mime": "image/png",
         "tile_bytes": 27265,
-        "verified_at": "2026-12-18T06:33:42Z"
+        "verified_at": "2026-12-18T18:21:56Z"
       },
       "overlay_name": ""
     },
@@ -4601,7 +4466,7 @@
         "http_status": 200,
         "mime": "image/png",
         "tile_bytes": 27265,
-        "verified_at": "2026-12-18T06:33:42Z"
+        "verified_at": "2026-12-18T18:21:56Z"
       },
       "overlay_name": ""
     },
@@ -4636,11 +4501,11 @@
       "notes": "必应最新中文路网+山体阴影地形，国内可直连",
       "health": {
         "alive": true,
-        "latency_ms": 100,
+        "latency_ms": 150,
         "http_status": 200,
         "mime": "image/jpeg",
         "tile_bytes": 20798,
-        "verified_at": "2026-12-18T06:33:42Z"
+        "verified_at": "2026-12-18T18:21:56Z"
       },
       "overlay_name": ""
     },
@@ -4679,7 +4544,7 @@
         "http_status": 200,
         "mime": "image/png",
         "tile_bytes": 28769,
-        "verified_at": "2026-12-18T06:33:42Z"
+        "verified_at": "2026-12-18T18:21:56Z"
       },
       "overlay_name": ""
     },
@@ -4714,11 +4579,11 @@
       "notes": "必应浅灰极简矢量路网，适合叠加轨迹",
       "health": {
         "alive": true,
-        "latency_ms": 100,
+        "latency_ms": 200,
         "http_status": 200,
         "mime": "image/png",
         "tile_bytes": 26434,
-        "verified_at": "2026-12-18T06:33:42Z"
+        "verified_at": "2026-12-18T18:21:56Z"
       },
       "overlay_name": ""
     },
@@ -4753,11 +4618,11 @@
       "notes": "微软必应标准中文路网街道图（自动更新 g= 版本）",
       "health": {
         "alive": true,
-        "latency_ms": 50,
+        "latency_ms": 100,
         "http_status": 200,
         "mime": "image/png",
         "tile_bytes": 26913,
-        "verified_at": "2026-12-18T06:33:42Z"
+        "verified_at": "2026-12-18T18:21:56Z"
       },
       "overlay_name": ""
     },
@@ -4792,11 +4657,11 @@
       "notes": "全球开源众包标准矢量地图",
       "health": {
         "alive": true,
-        "latency_ms": 0,
+        "latency_ms": 50,
         "http_status": 200,
         "mime": "image/png",
         "tile_bytes": 6725,
-        "verified_at": "2026-12-18T06:33:42Z"
+        "verified_at": "2026-12-18T18:21:56Z"
       },
       "overlay_name": ""
     },
@@ -4831,11 +4696,11 @@
       "notes": "高对比度建筑物与道路样式，适合野外应急",
       "health": {
         "alive": true,
-        "latency_ms": 650,
+        "latency_ms": 700,
         "http_status": 200,
         "mime": "image/png",
         "tile_bytes": 43650,
-        "verified_at": "2026-12-18T06:33:42Z"
+        "verified_at": "2026-12-18T18:21:56Z"
       },
       "overlay_name": ""
     },
@@ -4874,7 +4739,7 @@
         "http_status": 200,
         "mime": "image/png",
         "tile_bytes": 2049,
-        "verified_at": "2026-12-18T06:33:42Z"
+        "verified_at": "2026-12-18T18:21:56Z"
       },
       "overlay_name": ""
     },
@@ -4913,7 +4778,7 @@
         "http_status": 200,
         "mime": "image/png",
         "tile_bytes": 2049,
-        "verified_at": "2026-12-18T06:33:42Z"
+        "verified_at": "2026-12-18T18:21:56Z"
       },
       "overlay_name": ""
     },
@@ -4952,7 +4817,7 @@
         "http_status": 200,
         "mime": "image/png",
         "tile_bytes": 2513,
-        "verified_at": "2026-12-18T06:33:42Z"
+        "verified_at": "2026-12-18T18:21:56Z"
       },
       "overlay_name": ""
     },
@@ -4987,11 +4852,11 @@
       "notes": "",
       "health": {
         "alive": true,
-        "latency_ms": 500,
+        "latency_ms": 650,
         "http_status": 200,
         "mime": "image/jpeg",
         "tile_bytes": 2419,
-        "verified_at": "2026-12-18T06:33:42Z"
+        "verified_at": "2026-12-18T18:21:56Z"
       },
       "overlay_name": ""
     },
@@ -5026,11 +4891,11 @@
       "notes": "This imagery is provided via a proxy operated by https://sosm.ch/",
       "health": {
         "alive": true,
-        "latency_ms": 300,
+        "latency_ms": 400,
         "http_status": 200,
         "mime": "image/png",
         "tile_bytes": 854,
-        "verified_at": "2026-12-18T06:33:42Z"
+        "verified_at": "2026-12-18T18:21:56Z"
       },
       "overlay_name": ""
     },
@@ -5065,11 +4930,11 @@
       "notes": "",
       "health": {
         "alive": true,
-        "latency_ms": 550,
+        "latency_ms": 650,
         "http_status": 200,
         "mime": "image/png",
         "tile_bytes": 921,
-        "verified_at": "2026-12-18T06:33:42Z"
+        "verified_at": "2026-12-18T18:21:56Z"
       },
       "overlay_name": ""
     },
@@ -5104,11 +4969,11 @@
       "notes": "",
       "health": {
         "alive": true,
-        "latency_ms": 550,
+        "latency_ms": 650,
         "http_status": 200,
         "mime": "image/png",
         "tile_bytes": 921,
-        "verified_at": "2026-12-18T06:33:42Z"
+        "verified_at": "2026-12-18T18:21:56Z"
       },
       "overlay_name": ""
     },
@@ -5143,11 +5008,11 @@
       "notes": "",
       "health": {
         "alive": true,
-        "latency_ms": 550,
+        "latency_ms": 650,
         "http_status": 200,
         "mime": "image/png",
         "tile_bytes": 921,
-        "verified_at": "2026-12-18T06:33:42Z"
+        "verified_at": "2026-12-18T18:21:56Z"
       },
       "overlay_name": ""
     },
@@ -5182,11 +5047,11 @@
       "notes": "",
       "health": {
         "alive": true,
-        "latency_ms": 550,
+        "latency_ms": 750,
         "http_status": 200,
         "mime": "image/png",
         "tile_bytes": 854,
-        "verified_at": "2026-12-18T06:33:42Z"
+        "verified_at": "2026-12-18T18:21:56Z"
       },
       "overlay_name": ""
     },
@@ -5221,11 +5086,11 @@
       "notes": "",
       "health": {
         "alive": true,
-        "latency_ms": 700,
+        "latency_ms": 650,
         "http_status": 200,
         "mime": "image/png",
         "tile_bytes": 41935,
-        "verified_at": "2026-12-18T06:33:42Z"
+        "verified_at": "2026-12-18T18:21:56Z"
       },
       "overlay_name": ""
     },
@@ -5260,11 +5125,11 @@
       "notes": "",
       "health": {
         "alive": true,
-        "latency_ms": 500,
+        "latency_ms": 550,
         "http_status": 200,
         "mime": "image/png",
-        "tile_bytes": 36550,
-        "verified_at": "2026-12-18T06:33:42Z"
+        "tile_bytes": 36807,
+        "verified_at": "2026-12-18T18:21:56Z"
       },
       "overlay_name": ""
     },
@@ -5299,11 +5164,11 @@
       "notes": "",
       "health": {
         "alive": true,
-        "latency_ms": 100,
+        "latency_ms": 150,
         "http_status": 200,
         "mime": "image/jpeg",
         "tile_bytes": 12947,
-        "verified_at": "2026-12-18T06:33:42Z"
+        "verified_at": "2026-12-18T18:21:56Z"
       },
       "overlay_name": "Esri 全球透明交通路网（透明叠加）"
     },
@@ -5342,7 +5207,7 @@
         "http_status": 200,
         "mime": "image/jpeg",
         "tile_bytes": 26467,
-        "verified_at": "2026-12-18T06:33:42Z"
+        "verified_at": "2026-12-18T18:21:56Z"
       },
       "overlay_name": ""
     },
@@ -5377,11 +5242,11 @@
       "notes": "",
       "health": {
         "alive": true,
-        "latency_ms": 150,
+        "latency_ms": 50,
         "http_status": 200,
         "mime": "image/jpeg",
         "tile_bytes": 20880,
-        "verified_at": "2026-12-18T06:33:42Z"
+        "verified_at": "2026-12-18T18:21:56Z"
       },
       "overlay_name": ""
     },
@@ -5420,7 +5285,7 @@
         "http_status": 200,
         "mime": "image/png",
         "tile_bytes": 29225,
-        "verified_at": "2026-12-18T06:33:42Z"
+        "verified_at": "2026-12-18T18:21:56Z"
       },
       "overlay_name": ""
     },
@@ -5455,11 +5320,11 @@
       "notes": "",
       "health": {
         "alive": true,
-        "latency_ms": 100,
+        "latency_ms": 250,
         "http_status": 200,
         "mime": "image/jpeg",
         "tile_bytes": 5509,
-        "verified_at": "2026-12-18T06:33:42Z"
+        "verified_at": "2026-12-18T18:21:56Z"
       },
       "overlay_name": ""
     },
@@ -5494,11 +5359,11 @@
       "notes": "",
       "health": {
         "alive": true,
-        "latency_ms": 100,
+        "latency_ms": 150,
         "http_status": 200,
         "mime": "image/jpeg",
         "tile_bytes": 5609,
-        "verified_at": "2026-12-18T06:33:42Z"
+        "verified_at": "2026-12-18T18:21:56Z"
       },
       "overlay_name": ""
     },
@@ -5533,11 +5398,11 @@
       "notes": "",
       "health": {
         "alive": true,
-        "latency_ms": 100,
+        "latency_ms": 150,
         "http_status": 200,
         "mime": "image/jpeg",
         "tile_bytes": 14226,
-        "verified_at": "2026-12-18T06:33:42Z"
+        "verified_at": "2026-12-18T18:21:56Z"
       },
       "overlay_name": ""
     },
@@ -5572,11 +5437,11 @@
       "notes": "",
       "health": {
         "alive": true,
-        "latency_ms": 400,
+        "latency_ms": 550,
         "http_status": 200,
         "mime": "image/png",
         "tile_bytes": 1843,
-        "verified_at": "2026-12-18T06:33:42Z"
+        "verified_at": "2026-12-18T18:21:56Z"
       },
       "overlay_name": ""
     },
@@ -5611,11 +5476,11 @@
       "notes": "",
       "health": {
         "alive": true,
-        "latency_ms": 100,
+        "latency_ms": 200,
         "http_status": 200,
         "mime": "image/png",
         "tile_bytes": 29991,
-        "verified_at": "2026-12-18T06:33:42Z"
+        "verified_at": "2026-12-18T18:21:56Z"
       },
       "overlay_name": ""
     },
@@ -5650,11 +5515,11 @@
       "notes": "",
       "health": {
         "alive": true,
-        "latency_ms": 600,
+        "latency_ms": 1000,
         "http_status": 200,
         "mime": "image/png",
         "tile_bytes": 3774,
-        "verified_at": "2026-12-18T06:33:42Z"
+        "verified_at": "2026-12-18T18:21:56Z"
       },
       "overlay_name": ""
     },
@@ -5689,11 +5554,11 @@
       "notes": "",
       "health": {
         "alive": true,
-        "latency_ms": 300,
+        "latency_ms": 350,
         "http_status": 200,
         "mime": "image/png",
         "tile_bytes": 518,
-        "verified_at": "2026-12-18T06:33:42Z"
+        "verified_at": "2026-12-18T18:21:56Z"
       },
       "overlay_name": ""
     },
@@ -5728,11 +5593,11 @@
       "notes": "",
       "health": {
         "alive": true,
-        "latency_ms": 50,
+        "latency_ms": 100,
         "http_status": 200,
         "mime": "image/png",
         "tile_bytes": 2098,
-        "verified_at": "2026-12-18T06:33:42Z"
+        "verified_at": "2026-12-18T18:21:56Z"
       },
       "overlay_name": ""
     },
@@ -5767,11 +5632,11 @@
       "notes": "",
       "health": {
         "alive": true,
-        "latency_ms": 450,
+        "latency_ms": 550,
         "http_status": 200,
         "mime": "image/png",
         "tile_bytes": 567,
-        "verified_at": "2026-12-18T06:33:42Z"
+        "verified_at": "2026-12-18T18:21:56Z"
       },
       "overlay_name": ""
     },
@@ -5806,11 +5671,11 @@
       "notes": "",
       "health": {
         "alive": true,
-        "latency_ms": 400,
+        "latency_ms": 500,
         "http_status": 200,
         "mime": "image/png",
         "tile_bytes": 43098,
-        "verified_at": "2026-12-18T06:33:42Z"
+        "verified_at": "2026-12-18T18:21:56Z"
       },
       "overlay_name": ""
     },
@@ -5845,11 +5710,11 @@
       "notes": "",
       "health": {
         "alive": true,
-        "latency_ms": 800,
+        "latency_ms": 500,
         "http_status": 200,
         "mime": "image/png",
         "tile_bytes": 446,
-        "verified_at": "2026-12-18T06:33:42Z"
+        "verified_at": "2026-12-18T18:21:56Z"
       },
       "overlay_name": ""
     },
@@ -5884,11 +5749,11 @@
       "notes": "",
       "health": {
         "alive": true,
-        "latency_ms": 350,
+        "latency_ms": 550,
         "http_status": 200,
         "mime": "image/png",
         "tile_bytes": 566,
-        "verified_at": "2026-12-18T06:33:42Z"
+        "verified_at": "2026-12-18T18:21:56Z"
       },
       "overlay_name": ""
     },
@@ -5927,7 +5792,7 @@
         "http_status": 200,
         "mime": "image/png",
         "tile_bytes": 39712,
-        "verified_at": "2026-12-18T06:33:42Z"
+        "verified_at": "2026-12-18T18:21:56Z"
       },
       "overlay_name": ""
     },
@@ -5966,7 +5831,7 @@
         "http_status": 200,
         "mime": "image/png",
         "tile_bytes": 39689,
-        "verified_at": "2026-12-18T06:33:42Z"
+        "verified_at": "2026-12-18T18:21:56Z"
       },
       "overlay_name": ""
     },
@@ -6001,11 +5866,11 @@
       "notes": "",
       "health": {
         "alive": true,
-        "latency_ms": 550,
+        "latency_ms": 750,
         "http_status": 200,
         "mime": "image/png",
-        "tile_bytes": 42745,
-        "verified_at": "2026-12-18T06:33:42Z"
+        "tile_bytes": 42727,
+        "verified_at": "2026-12-18T18:21:56Z"
       },
       "overlay_name": ""
     },
@@ -6040,11 +5905,11 @@
       "notes": "",
       "health": {
         "alive": true,
-        "latency_ms": 550,
-        "http_status": null,
-        "mime": "",
-        "tile_bytes": 0,
-        "verified_at": "2026-12-18T06:33:42Z"
+        "latency_ms": 500,
+        "http_status": 200,
+        "mime": "image/png",
+        "tile_bytes": 40922,
+        "verified_at": "2026-12-18T18:21:56Z"
       },
       "overlay_name": ""
     },
@@ -6079,11 +5944,11 @@
       "notes": "",
       "health": {
         "alive": true,
-        "latency_ms": 500,
+        "latency_ms": 600,
         "http_status": 200,
         "mime": "image/png",
         "tile_bytes": 40209,
-        "verified_at": "2026-12-18T06:33:42Z"
+        "verified_at": "2026-12-18T18:21:56Z"
       },
       "overlay_name": ""
     },
@@ -6118,11 +5983,11 @@
       "notes": "",
       "health": {
         "alive": true,
-        "latency_ms": 450,
+        "latency_ms": 600,
         "http_status": 200,
         "mime": "image/png",
         "tile_bytes": 46748,
-        "verified_at": "2026-12-18T06:33:42Z"
+        "verified_at": "2026-12-18T18:21:56Z"
       },
       "overlay_name": ""
     },
@@ -6157,11 +6022,11 @@
       "notes": "",
       "health": {
         "alive": true,
-        "latency_ms": 300,
+        "latency_ms": 400,
         "http_status": 200,
         "mime": "image/png",
         "tile_bytes": 43098,
-        "verified_at": "2026-12-18T06:33:42Z"
+        "verified_at": "2026-12-18T18:21:56Z"
       },
       "overlay_name": ""
     },
@@ -6196,11 +6061,11 @@
       "notes": "",
       "health": {
         "alive": true,
-        "latency_ms": 1250,
+        "latency_ms": 1400,
         "http_status": 200,
         "mime": "image/png",
         "tile_bytes": 6270,
-        "verified_at": "2026-12-18T06:33:42Z"
+        "verified_at": "2026-12-18T18:21:56Z"
       },
       "overlay_name": ""
     },
@@ -6235,11 +6100,11 @@
       "notes": "",
       "health": {
         "alive": true,
-        "latency_ms": 850,
+        "latency_ms": 900,
         "http_status": 200,
         "mime": "image/jpeg",
         "tile_bytes": 1225,
-        "verified_at": "2026-12-18T06:33:42Z"
+        "verified_at": "2026-12-18T18:21:56Z"
       },
       "overlay_name": ""
     },
@@ -6274,50 +6139,11 @@
       "notes": "",
       "health": {
         "alive": true,
-        "latency_ms": 800,
+        "latency_ms": 700,
         "http_status": 200,
         "mime": "image/jpeg",
         "tile_bytes": 1225,
-        "verified_at": "2026-12-18T06:33:42Z"
-      },
-      "overlay_name": ""
-    },
-    {
-      "map_id": 331,
-      "name": "高德路网标注（透明叠加）",
-      "group": "透明叠加",
-      "category": "overlays-thematic",
-      "region": "china",
-      "network_route": "china-direct",
-      "scheme": "http",
-      "host": "webst0{$serverpart}.is.autonavi.com",
-      "port": 80,
-      "url_path": "/appmaptile?style=8&x={$x}&y={$y}&z={$z}",
-      "ovital_url": "http://webst0{$serverpart}.is.autonavi.com/appmaptile?style=8&x={$x}&y={$y}&z={$z}",
-      "ovobj_qr": "ovobj?t=37&id=331&na=6auY5b636Lev572R5qCH5rOo77yI6YCP5piO5Y_g5Yqg77yJ&po=0&pn=1&hs=1&he=4&hn=d2Vic3QweyRzZXJ2ZXJwYXJ0fS5pcy5hdXRvbmF2aS5jb20&ul=L2FwcG1hcHRpbGU-c3R5bGU9OCZ4PXskeH0meT17JHl9Jno9eyR6fQ",
-      "xyz_url": "http://webst01.is.autonavi.com/appmaptile?style=8&x={x}&y={y}&z={z}",
-      "serverpart": "1-4",
-      "projection": "GCJ-02 (火星墨卡托)",
-      "projection_code": 1,
-      "format": "png",
-      "tile_size": 256,
-      "min_zoom": 1,
-      "max_zoom": 18,
-      "overlay_id_1": 0,
-      "overlay_id_2": 0,
-      "is_satellite": false,
-      "is_overlay": true,
-      "is_road_overlay": true,
-      "requires_key": false,
-      "origin": "curated",
-      "notes": "透明路网与中文地名注记，HTTP 直连秒开，可叠加卫星底图",
-      "health": {
-        "alive": true,
-        "latency_ms": 650,
-        "http_status": null,
-        "mime": "",
-        "tile_bytes": 0,
-        "verified_at": "2026-12-18T06:33:42Z"
+        "verified_at": "2026-12-18T18:21:56Z"
       },
       "overlay_name": ""
     },
@@ -6356,7 +6182,7 @@
         "http_status": 200,
         "mime": "image/png",
         "tile_bytes": 166977,
-        "verified_at": "2026-12-18T06:33:42Z"
+        "verified_at": "2026-12-18T18:21:56Z"
       },
       "overlay_name": ""
     },
@@ -6391,11 +6217,11 @@
       "notes": "腾讯透明纯道路骨架层，国内直连（GCJ-02）",
       "health": {
         "alive": true,
-        "latency_ms": 50,
+        "latency_ms": 100,
         "http_status": 200,
         "mime": "image/png",
         "tile_bytes": 6938,
-        "verified_at": "2026-12-18T06:33:42Z"
+        "verified_at": "2026-12-18T18:21:56Z"
       },
       "overlay_name": ""
     },
@@ -6430,11 +6256,11 @@
       "notes": "腾讯透明中文路网与地名注记，国内直连可叠加卫星底图（GCJ-02）",
       "health": {
         "alive": true,
-        "latency_ms": 50,
+        "latency_ms": 250,
         "http_status": 200,
         "mime": "image/png",
         "tile_bytes": 16987,
-        "verified_at": "2026-12-18T06:33:42Z"
+        "verified_at": "2026-12-18T18:21:57Z"
       },
       "overlay_name": ""
     },
@@ -6473,7 +6299,7 @@
         "http_status": 200,
         "mime": "image/png",
         "tile_bytes": 20194,
-        "verified_at": "2026-12-18T06:33:42Z"
+        "verified_at": "2026-12-18T18:21:57Z"
       },
       "overlay_name": ""
     },
@@ -6508,11 +6334,11 @@
       "notes": "透明中文路网与地名标注，适合叠加无偏移卫星图（持续更新）",
       "health": {
         "alive": true,
-        "latency_ms": 50,
+        "latency_ms": 100,
         "http_status": 200,
         "mime": "image/png",
         "tile_bytes": 20194,
-        "verified_at": "2026-12-18T06:33:42Z"
+        "verified_at": "2026-12-18T18:21:57Z"
       },
       "overlay_name": ""
     },
@@ -6547,11 +6373,11 @@
       "notes": "高对比度白字透明标注层，极适合叠加深色卫星影像（WGS84）",
       "health": {
         "alive": true,
-        "latency_ms": 0,
+        "latency_ms": 50,
         "http_status": 200,
         "mime": "image/png",
         "tile_bytes": 2005,
-        "verified_at": "2026-12-18T06:33:42Z"
+        "verified_at": "2026-12-18T18:21:57Z"
       },
       "overlay_name": ""
     },
@@ -6586,11 +6412,11 @@
       "notes": "清爽现代风格透明地名标注叠加层（WGS84）",
       "health": {
         "alive": true,
-        "latency_ms": 0,
+        "latency_ms": 50,
         "http_status": 200,
         "mime": "image/png",
         "tile_bytes": 2398,
-        "verified_at": "2026-12-18T06:33:42Z"
+        "verified_at": "2026-12-18T18:21:57Z"
       },
       "overlay_name": ""
     },
@@ -6629,7 +6455,7 @@
         "http_status": 200,
         "mime": "image/png",
         "tile_bytes": 1849,
-        "verified_at": "2026-12-18T06:33:43Z"
+        "verified_at": "2026-12-18T18:21:57Z"
       },
       "overlay_name": ""
     },
@@ -6668,7 +6494,7 @@
         "http_status": 200,
         "mime": "image/png",
         "tile_bytes": 26968,
-        "verified_at": "2026-12-18T06:33:43Z"
+        "verified_at": "2026-12-18T18:21:57Z"
       },
       "overlay_name": ""
     },
@@ -6703,11 +6529,11 @@
       "notes": "航标、灯塔、航道与港口航海专题透明层",
       "health": {
         "alive": true,
-        "latency_ms": 550,
+        "latency_ms": 700,
         "http_status": 200,
         "mime": "image/png",
         "tile_bytes": 334,
-        "verified_at": "2026-12-18T06:33:43Z"
+        "verified_at": "2026-12-18T18:21:57Z"
       },
       "overlay_name": ""
     },
@@ -6742,11 +6568,11 @@
       "notes": "全球官方标记徒步步道叠加层",
       "health": {
         "alive": true,
-        "latency_ms": 700,
+        "latency_ms": 550,
         "http_status": 200,
         "mime": "image/png",
         "tile_bytes": 116,
-        "verified_at": "2026-12-18T06:33:43Z"
+        "verified_at": "2026-12-18T18:21:57Z"
       },
       "overlay_name": ""
     },
@@ -6781,11 +6607,11 @@
       "notes": "全球森林观察生态退化与林木覆盖变化透明监测层（持续自动更新）",
       "health": {
         "alive": true,
-        "latency_ms": 700,
+        "latency_ms": 650,
         "http_status": 200,
         "mime": "image/png",
         "tile_bytes": 71530,
-        "verified_at": "2026-12-18T06:33:43Z"
+        "verified_at": "2026-12-18T18:21:57Z"
       },
       "overlay_name": ""
     },
@@ -6824,7 +6650,7 @@
         "http_status": 200,
         "mime": "image/png",
         "tile_bytes": 93520,
-        "verified_at": "2026-12-18T06:33:43Z"
+        "verified_at": "2026-12-18T18:21:57Z"
       },
       "overlay_name": ""
     },
@@ -6859,11 +6685,11 @@
       "notes": "全球标记骑行绿道与公路路线叠加层",
       "health": {
         "alive": true,
-        "latency_ms": 700,
+        "latency_ms": 500,
         "http_status": 200,
         "mime": "image/png",
         "tile_bytes": 116,
-        "verified_at": "2026-12-18T06:33:43Z"
+        "verified_at": "2026-12-18T18:21:57Z"
       },
       "overlay_name": ""
     },
@@ -6898,11 +6724,11 @@
       "notes": "联合国环境规划署官方自然保护区/国家公园/湿地保护边界（含中国国家级保护区，免 Key 透明叠加）",
       "health": {
         "alive": true,
-        "latency_ms": 400,
+        "latency_ms": 350,
         "http_status": 200,
         "mime": "image/png",
         "tile_bytes": 1222,
-        "verified_at": "2026-12-18T06:33:43Z"
+        "verified_at": "2026-12-18T18:21:57Z"
       },
       "overlay_name": ""
     },
@@ -6937,11 +6763,11 @@
       "notes": "",
       "health": {
         "alive": true,
-        "latency_ms": 600,
+        "latency_ms": 650,
         "http_status": 200,
         "mime": "image/png",
         "tile_bytes": 7169,
-        "verified_at": "2026-12-18T06:33:43Z"
+        "verified_at": "2026-12-18T18:21:57Z"
       },
       "overlay_name": ""
     },
@@ -6976,11 +6802,11 @@
       "notes": "Gebäudegrundrisse aus MOPUBE: Amtliche Vermessung vereinfacht des Kantons Bern",
       "health": {
         "alive": true,
-        "latency_ms": 300,
+        "latency_ms": 400,
         "http_status": 200,
         "mime": "image/png",
         "tile_bytes": 116,
-        "verified_at": "2026-12-18T06:33:43Z"
+        "verified_at": "2026-12-18T18:21:57Z"
       },
       "overlay_name": ""
     },
@@ -7015,11 +6841,11 @@
       "notes": "",
       "health": {
         "alive": true,
-        "latency_ms": 350,
+        "latency_ms": 450,
         "http_status": 200,
         "mime": "image/jpeg",
         "tile_bytes": 24534,
-        "verified_at": "2026-12-18T06:33:43Z"
+        "verified_at": "2026-12-18T18:21:57Z"
       },
       "overlay_name": ""
     },
@@ -7054,11 +6880,11 @@
       "notes": "",
       "health": {
         "alive": true,
-        "latency_ms": 200,
+        "latency_ms": 250,
         "http_status": 200,
         "mime": "image/png",
         "tile_bytes": 2152,
-        "verified_at": "2026-12-18T06:33:43Z"
+        "verified_at": "2026-12-18T18:21:57Z"
       },
       "overlay_name": ""
     },
@@ -7093,11 +6919,11 @@
       "notes": "",
       "health": {
         "alive": true,
-        "latency_ms": 100,
+        "latency_ms": 150,
         "http_status": 200,
         "mime": "image/png",
         "tile_bytes": 2308,
-        "verified_at": "2026-12-18T06:33:43Z"
+        "verified_at": "2026-12-18T18:21:57Z"
       },
       "overlay_name": ""
     },
@@ -7132,11 +6958,11 @@
       "notes": "",
       "health": {
         "alive": true,
-        "latency_ms": 100,
+        "latency_ms": 150,
         "http_status": 200,
         "mime": "image/png",
         "tile_bytes": 2269,
-        "verified_at": "2026-12-18T06:33:43Z"
+        "verified_at": "2026-12-18T18:21:57Z"
       },
       "overlay_name": ""
     },
@@ -7175,7 +7001,7 @@
         "http_status": 200,
         "mime": "image/png",
         "tile_bytes": 2049,
-        "verified_at": "2026-12-18T06:33:43Z"
+        "verified_at": "2026-12-18T18:21:57Z"
       },
       "overlay_name": ""
     },
@@ -7214,7 +7040,7 @@
         "http_status": 200,
         "mime": "image/png",
         "tile_bytes": 875,
-        "verified_at": "2026-12-18T06:33:43Z"
+        "verified_at": "2026-12-18T18:21:57Z"
       },
       "overlay_name": ""
     },
@@ -7253,7 +7079,7 @@
         "http_status": 200,
         "mime": "image/png",
         "tile_bytes": 875,
-        "verified_at": "2026-12-18T06:33:43Z"
+        "verified_at": "2026-12-18T18:21:57Z"
       },
       "overlay_name": ""
     },
@@ -7288,11 +7114,11 @@
       "notes": "",
       "health": {
         "alive": true,
-        "latency_ms": 50,
+        "latency_ms": 100,
         "http_status": 200,
         "mime": "image/png",
         "tile_bytes": 22053,
-        "verified_at": "2026-12-18T06:33:43Z"
+        "verified_at": "2026-12-18T18:21:57Z"
       },
       "overlay_name": ""
     },
@@ -7327,11 +7153,11 @@
       "notes": "",
       "health": {
         "alive": true,
-        "latency_ms": 250,
+        "latency_ms": 550,
         "http_status": 200,
         "mime": "image/png",
         "tile_bytes": 107574,
-        "verified_at": "2026-12-18T06:33:43Z"
+        "verified_at": "2026-12-18T18:21:57Z"
       },
       "overlay_name": ""
     },
@@ -7366,11 +7192,11 @@
       "notes": "",
       "health": {
         "alive": true,
-        "latency_ms": 100,
+        "latency_ms": 200,
         "http_status": 200,
         "mime": "image/png",
         "tile_bytes": 97412,
-        "verified_at": "2026-12-18T06:33:43Z"
+        "verified_at": "2026-12-18T18:21:57Z"
       },
       "overlay_name": ""
     },
@@ -7405,11 +7231,11 @@
       "notes": "",
       "health": {
         "alive": true,
-        "latency_ms": 100,
+        "latency_ms": 150,
         "http_status": 200,
         "mime": "image/png",
         "tile_bytes": 46197,
-        "verified_at": "2026-12-18T06:33:43Z"
+        "verified_at": "2026-12-18T18:21:57Z"
       },
       "overlay_name": ""
     },
@@ -7444,11 +7270,11 @@
       "notes": "",
       "health": {
         "alive": true,
-        "latency_ms": 0,
+        "latency_ms": 50,
         "http_status": 200,
         "mime": "image/png",
         "tile_bytes": 1672,
-        "verified_at": "2026-12-18T06:33:43Z"
+        "verified_at": "2026-12-18T18:21:57Z"
       },
       "overlay_name": ""
     },
@@ -7483,11 +7309,11 @@
       "notes": "",
       "health": {
         "alive": true,
-        "latency_ms": 0,
+        "latency_ms": 50,
         "http_status": 200,
         "mime": "image/png",
         "tile_bytes": 1764,
-        "verified_at": "2026-12-18T06:33:43Z"
+        "verified_at": "2026-12-18T18:21:57Z"
       },
       "overlay_name": ""
     },
@@ -7522,11 +7348,11 @@
       "notes": "",
       "health": {
         "alive": true,
-        "latency_ms": 450,
+        "latency_ms": 500,
         "http_status": 200,
         "mime": "image/png",
         "tile_bytes": 163,
-        "verified_at": "2026-12-18T06:33:43Z"
+        "verified_at": "2026-12-18T18:21:57Z"
       },
       "overlay_name": ""
     },
@@ -7561,11 +7387,11 @@
       "notes": "",
       "health": {
         "alive": true,
-        "latency_ms": 950,
+        "latency_ms": 900,
         "http_status": 200,
         "mime": "image/png",
         "tile_bytes": 5639,
-        "verified_at": "2026-12-18T06:33:43Z"
+        "verified_at": "2026-12-18T18:21:57Z"
       },
       "overlay_name": ""
     },
@@ -7604,7 +7430,7 @@
         "http_status": 200,
         "mime": "image/png",
         "tile_bytes": 2697,
-        "verified_at": "2026-12-18T06:33:43Z"
+        "verified_at": "2026-12-18T18:21:57Z"
       },
       "overlay_name": ""
     },
@@ -7639,11 +7465,11 @@
       "notes": "",
       "health": {
         "alive": true,
-        "latency_ms": 800,
+        "latency_ms": 1150,
         "http_status": 200,
         "mime": "image/png",
         "tile_bytes": 2713,
-        "verified_at": "2026-12-18T06:33:43Z"
+        "verified_at": "2026-12-18T18:21:57Z"
       },
       "overlay_name": ""
     },
@@ -7678,11 +7504,11 @@
       "notes": "",
       "health": {
         "alive": true,
-        "latency_ms": 700,
+        "latency_ms": 1050,
         "http_status": 200,
         "mime": "image/png",
         "tile_bytes": 177,
-        "verified_at": "2026-12-18T06:33:43Z"
+        "verified_at": "2026-12-18T18:21:57Z"
       },
       "overlay_name": ""
     },
@@ -7717,11 +7543,11 @@
       "notes": "",
       "health": {
         "alive": true,
-        "latency_ms": 650,
+        "latency_ms": 1050,
         "http_status": 200,
         "mime": "image/png",
         "tile_bytes": 10122,
-        "verified_at": "2026-12-18T06:33:43Z"
+        "verified_at": "2026-12-18T18:21:57Z"
       },
       "overlay_name": ""
     },
@@ -7756,11 +7582,11 @@
       "notes": "",
       "health": {
         "alive": true,
-        "latency_ms": 0,
+        "latency_ms": 300,
         "http_status": 200,
         "mime": "image/png",
         "tile_bytes": 169,
-        "verified_at": "2026-12-18T06:33:43Z"
+        "verified_at": "2026-12-18T18:21:57Z"
       },
       "overlay_name": ""
     },
@@ -7795,11 +7621,11 @@
       "notes": "台湾国土测绘中心官方高精度电子地图",
       "health": {
         "alive": true,
-        "latency_ms": 1550,
+        "latency_ms": 1250,
         "http_status": 200,
         "mime": "image/jpeg",
         "tile_bytes": 4096,
-        "verified_at": "2026-12-18T06:33:43Z"
+        "verified_at": "2026-12-18T18:21:57Z"
       },
       "overlay_name": ""
     },
@@ -7834,11 +7660,11 @@
       "notes": "台湾正射航拍影像",
       "health": {
         "alive": true,
-        "latency_ms": 1550,
+        "latency_ms": 1250,
         "http_status": 200,
         "mime": "image/jpeg",
         "tile_bytes": 4096,
-        "verified_at": "2026-12-18T06:33:43Z"
+        "verified_at": "2026-12-18T18:21:57Z"
       },
       "overlay_name": "Esri 全球透明交通路网（透明叠加）"
     },
@@ -7873,11 +7699,11 @@
       "notes": "香港特别行政区地政总署官方底图",
       "health": {
         "alive": true,
-        "latency_ms": 900,
+        "latency_ms": 850,
         "http_status": 200,
         "mime": "image/png",
         "tile_bytes": 46563,
-        "verified_at": "2026-12-18T06:33:43Z"
+        "verified_at": "2026-12-18T18:21:57Z"
       },
       "overlay_name": ""
     },
@@ -7912,11 +7738,11 @@
       "notes": "香港地政总署超清航拍影像",
       "health": {
         "alive": true,
-        "latency_ms": 900,
+        "latency_ms": 850,
         "http_status": 200,
         "mime": "image/png",
         "tile_bytes": 180577,
-        "verified_at": "2026-12-18T06:33:43Z"
+        "verified_at": "2026-12-18T18:21:57Z"
       },
       "overlay_name": "香港地政总署中文标注（透明叠加）"
     },
@@ -7951,11 +7777,11 @@
       "notes": "香港地政总署繁体中文地名叠加层",
       "health": {
         "alive": true,
-        "latency_ms": 700,
+        "latency_ms": 650,
         "http_status": 200,
         "mime": "image/png",
         "tile_bytes": 3352,
-        "verified_at": "2026-12-18T06:33:43Z"
+        "verified_at": "2026-12-18T18:21:57Z"
       },
       "overlay_name": ""
     },
@@ -7990,11 +7816,11 @@
       "notes": "日本官方地形与标准地图（含精细等高线）",
       "health": {
         "alive": true,
-        "latency_ms": 550,
+        "latency_ms": 250,
         "http_status": 200,
         "mime": "image/png",
         "tile_bytes": 102475,
-        "verified_at": "2026-12-18T06:33:43Z"
+        "verified_at": "2026-12-18T18:21:57Z"
       },
       "overlay_name": ""
     },
@@ -8029,11 +7855,11 @@
       "notes": "日本全国最新无缝航拍正射影像",
       "health": {
         "alive": true,
-        "latency_ms": 550,
+        "latency_ms": 250,
         "http_status": 200,
         "mime": "image/jpeg",
         "tile_bytes": 95219,
-        "verified_at": "2026-12-18T06:33:43Z"
+        "verified_at": "2026-12-18T18:21:57Z"
       },
       "overlay_name": "Esri 全球透明交通路网（透明叠加）"
     },
@@ -8068,11 +7894,11 @@
       "notes": "日本高精度地形起伏阴影图",
       "health": {
         "alive": true,
-        "latency_ms": 550,
+        "latency_ms": 650,
         "http_status": 200,
         "mime": "image/png",
         "tile_bytes": 80088,
-        "verified_at": "2026-12-18T06:33:43Z"
+        "verified_at": "2026-12-18T18:21:57Z"
       },
       "overlay_name": ""
     },
@@ -8107,11 +7933,11 @@
       "notes": "新加坡土地管理局官方高清底图",
       "health": {
         "alive": true,
-        "latency_ms": 800,
+        "latency_ms": 850,
         "http_status": 200,
         "mime": "image/png",
         "tile_bytes": 17332,
-        "verified_at": "2026-12-18T06:33:43Z"
+        "verified_at": "2026-12-18T18:21:57Z"
       },
       "overlay_name": ""
     },
@@ -8146,11 +7972,11 @@
       "notes": "世界公认制图标杆：瑞士联邦测绘局官方彩色地形图",
       "health": {
         "alive": true,
-        "latency_ms": 950,
+        "latency_ms": 200,
         "http_status": 200,
         "mime": "image/jpeg",
         "tile_bytes": 35378,
-        "verified_at": "2026-12-18T06:33:43Z"
+        "verified_at": "2026-12-18T18:21:57Z"
       },
       "overlay_name": ""
     },
@@ -8185,11 +8011,11 @@
       "notes": "瑞士全国 10cm 级超清航拍影像",
       "health": {
         "alive": true,
-        "latency_ms": 950,
+        "latency_ms": 250,
         "http_status": 200,
         "mime": "image/jpeg",
         "tile_bytes": 26596,
-        "verified_at": "2026-12-18T06:33:43Z"
+        "verified_at": "2026-12-18T18:21:57Z"
       },
       "overlay_name": "Esri 全球透明交通路网（透明叠加）"
     },
@@ -8224,11 +8050,11 @@
       "notes": "Basemap of Austria, based on government data.",
       "health": {
         "alive": true,
-        "latency_ms": 500,
+        "latency_ms": 750,
         "http_status": 200,
         "mime": "image/png",
         "tile_bytes": 119740,
-        "verified_at": "2026-12-18T06:33:43Z"
+        "verified_at": "2026-12-18T18:21:57Z"
       },
       "overlay_name": ""
     },
@@ -8263,11 +8089,11 @@
       "notes": "Orthofoto layer provided by basemap.at. \"Successor\" of geoimage.at imagery.",
       "health": {
         "alive": true,
-        "latency_ms": 500,
+        "latency_ms": 750,
         "http_status": 200,
         "mime": "image/jpeg",
         "tile_bytes": 15673,
-        "verified_at": "2026-12-18T06:33:43Z"
+        "verified_at": "2026-12-18T18:21:57Z"
       },
       "overlay_name": "Esri 全球透明交通路网（透明叠加）"
     },
@@ -8302,11 +8128,11 @@
       "notes": "Annotation overlay provided by basemap.at.",
       "health": {
         "alive": true,
-        "latency_ms": 500,
+        "latency_ms": 550,
         "http_status": 200,
         "mime": "image/png",
         "tile_bytes": 89966,
-        "verified_at": "2026-12-18T06:33:43Z"
+        "verified_at": "2026-12-18T18:21:57Z"
       },
       "overlay_name": ""
     },
@@ -8341,11 +8167,11 @@
       "notes": "Surface layer provided by basemap.at.",
       "health": {
         "alive": true,
-        "latency_ms": 500,
+        "latency_ms": 650,
         "http_status": 200,
         "mime": "image/jpeg",
         "tile_bytes": 20431,
-        "verified_at": "2026-12-18T06:33:43Z"
+        "verified_at": "2026-12-18T18:21:57Z"
       },
       "overlay_name": ""
     },
@@ -8380,11 +8206,11 @@
       "notes": "Terrain layer provided by basemap.at.",
       "health": {
         "alive": true,
-        "latency_ms": 500,
+        "latency_ms": 600,
         "http_status": 200,
         "mime": "image/jpeg",
         "tile_bytes": 8350,
-        "verified_at": "2026-12-18T06:33:43Z"
+        "verified_at": "2026-12-18T18:21:57Z"
       },
       "overlay_name": ""
     },
@@ -8419,11 +8245,11 @@
       "notes": "Die Reliefschattierung ist ein Derivat aus dem digitalen Höhenmodell swissALTI3D. Es erlau",
       "health": {
         "alive": true,
-        "latency_ms": 750,
+        "latency_ms": 300,
         "http_status": 200,
         "mime": "image/png",
         "tile_bytes": 72782,
-        "verified_at": "2026-12-18T06:33:43Z"
+        "verified_at": "2026-12-18T18:21:57Z"
       },
       "overlay_name": ""
     },
@@ -8462,7 +8288,7 @@
         "http_status": 200,
         "mime": "image/png",
         "tile_bytes": 84172,
-        "verified_at": "2026-12-18T06:33:43Z"
+        "verified_at": "2026-12-18T18:21:57Z"
       },
       "overlay_name": ""
     },
@@ -8501,7 +8327,7 @@
         "http_status": 200,
         "mime": "image/png",
         "tile_bytes": 176703,
-        "verified_at": "2026-12-18T06:33:43Z"
+        "verified_at": "2026-12-18T18:21:57Z"
       },
       "overlay_name": "Esri 全球透明交通路网（透明叠加）"
     },
@@ -8536,11 +8362,11 @@
       "notes": "Updated imagery of Japan GSI airphoto, 2019.",
       "health": {
         "alive": true,
-        "latency_ms": 250,
+        "latency_ms": 200,
         "http_status": 200,
         "mime": "image/png",
         "tile_bytes": 191895,
-        "verified_at": "2026-12-18T06:33:43Z"
+        "verified_at": "2026-12-18T18:21:57Z"
       },
       "overlay_name": "Esri 全球透明交通路网（透明叠加）"
     },
@@ -8575,11 +8401,11 @@
       "notes": "",
       "health": {
         "alive": true,
-        "latency_ms": 750,
+        "latency_ms": 650,
         "http_status": 200,
         "mime": "image/jpeg",
         "tile_bytes": 12092,
-        "verified_at": "2026-12-18T06:33:43Z"
+        "verified_at": "2026-12-18T18:21:57Z"
       },
       "overlay_name": "Esri 全球透明交通路网（透明叠加）"
     },
@@ -8614,11 +8440,11 @@
       "notes": "The emap from Taiwan National Land Surveying and Mapping Center",
       "health": {
         "alive": true,
-        "latency_ms": 1250,
+        "latency_ms": 1000,
         "http_status": 200,
         "mime": "image/jpeg",
         "tile_bytes": 4096,
-        "verified_at": "2026-12-18T06:33:43Z"
+        "verified_at": "2026-12-18T18:21:57Z"
       },
       "overlay_name": ""
     },
@@ -8653,11 +8479,11 @@
       "notes": "",
       "health": {
         "alive": true,
-        "latency_ms": 950,
+        "latency_ms": 800,
         "http_status": 200,
         "mime": "image/jpeg",
         "tile_bytes": 4096,
-        "verified_at": "2026-12-18T06:33:43Z"
+        "verified_at": "2026-12-18T18:21:57Z"
       },
       "overlay_name": ""
     },
@@ -8696,7 +8522,7 @@
         "http_status": 200,
         "mime": "image/png",
         "tile_bytes": 89005,
-        "verified_at": "2026-12-18T06:33:43Z"
+        "verified_at": "2026-12-18T18:21:57Z"
       },
       "overlay_name": ""
     },
@@ -8731,11 +8557,11 @@
       "notes": "",
       "health": {
         "alive": true,
-        "latency_ms": 150,
+        "latency_ms": 200,
         "http_status": 200,
         "mime": "image/jpeg",
         "tile_bytes": 29878,
-        "verified_at": "2026-12-18T06:33:43Z"
+        "verified_at": "2026-12-18T18:21:57Z"
       },
       "overlay_name": ""
     },
@@ -8770,11 +8596,11 @@
       "notes": "",
       "health": {
         "alive": true,
-        "latency_ms": 0,
+        "latency_ms": 500,
         "http_status": 200,
         "mime": "image/png",
         "tile_bytes": 107377,
-        "verified_at": "2026-12-18T06:33:43Z"
+        "verified_at": "2026-12-18T18:21:57Z"
       },
       "overlay_name": ""
     },
@@ -8813,7 +8639,7 @@
         "http_status": 200,
         "mime": "image/png",
         "tile_bytes": 184187,
-        "verified_at": "2026-12-18T06:33:44Z"
+        "verified_at": "2026-12-18T18:21:57Z"
       },
       "overlay_name": ""
     },
@@ -8848,11 +8674,11 @@
       "notes": "",
       "health": {
         "alive": true,
-        "latency_ms": 0,
+        "latency_ms": 50,
         "http_status": 200,
         "mime": "image/png",
         "tile_bytes": 89779,
-        "verified_at": "2026-12-18T06:33:44Z"
+        "verified_at": "2026-12-18T18:21:57Z"
       },
       "overlay_name": ""
     },
@@ -8887,11 +8713,11 @@
       "notes": "",
       "health": {
         "alive": true,
-        "latency_ms": 200,
+        "latency_ms": 450,
         "http_status": 200,
         "mime": "image/png",
         "tile_bytes": 25369,
-        "verified_at": "2026-12-18T06:33:44Z"
+        "verified_at": "2026-12-18T18:21:57Z"
       },
       "overlay_name": ""
     },
@@ -8926,11 +8752,11 @@
       "notes": "",
       "health": {
         "alive": true,
-        "latency_ms": 300,
+        "latency_ms": 600,
         "http_status": 200,
         "mime": "image/png",
         "tile_bytes": 92424,
-        "verified_at": "2026-12-18T06:33:44Z"
+        "verified_at": "2026-12-18T18:21:57Z"
       },
       "overlay_name": "Esri 全球透明交通路网（透明叠加）"
     },
@@ -8965,11 +8791,11 @@
       "notes": "",
       "health": {
         "alive": true,
-        "latency_ms": 250,
+        "latency_ms": 200,
         "http_status": 200,
         "mime": "image/png",
         "tile_bytes": 91846,
-        "verified_at": "2026-12-18T06:33:44Z"
+        "verified_at": "2026-12-18T18:21:57Z"
       },
       "overlay_name": "Esri 全球透明交通路网（透明叠加）"
     },
@@ -9004,11 +8830,11 @@
       "notes": "",
       "health": {
         "alive": true,
-        "latency_ms": 250,
+        "latency_ms": 500,
         "http_status": 200,
         "mime": "image/png",
         "tile_bytes": 91373,
-        "verified_at": "2026-12-18T06:33:44Z"
+        "verified_at": "2026-12-18T18:21:58Z"
       },
       "overlay_name": "Esri 全球透明交通路网（透明叠加）"
     },
@@ -9043,11 +8869,11 @@
       "notes": "",
       "health": {
         "alive": true,
-        "latency_ms": 250,
+        "latency_ms": 200,
         "http_status": 200,
         "mime": "image/jpeg",
         "tile_bytes": 28284,
-        "verified_at": "2026-12-18T06:33:44Z"
+        "verified_at": "2026-12-18T18:21:58Z"
       },
       "overlay_name": "Esri 全球透明交通路网（透明叠加）"
     },
@@ -9082,11 +8908,11 @@
       "notes": "",
       "health": {
         "alive": true,
-        "latency_ms": 200,
+        "latency_ms": 250,
         "http_status": 200,
         "mime": "image/jpeg",
         "tile_bytes": 28128,
-        "verified_at": "2026-12-18T06:33:44Z"
+        "verified_at": "2026-12-18T18:21:58Z"
       },
       "overlay_name": "Esri 全球透明交通路网（透明叠加）"
     },
@@ -9125,7 +8951,7 @@
         "http_status": 200,
         "mime": "image/jpeg",
         "tile_bytes": 28816,
-        "verified_at": "2026-12-18T06:33:44Z"
+        "verified_at": "2026-12-18T18:21:58Z"
       },
       "overlay_name": "Esri 全球透明交通路网（透明叠加）"
     },
@@ -9160,11 +8986,11 @@
       "notes": "",
       "health": {
         "alive": true,
-        "latency_ms": 250,
+        "latency_ms": 200,
         "http_status": 200,
         "mime": "image/jpeg",
         "tile_bytes": 28682,
-        "verified_at": "2026-12-18T06:33:44Z"
+        "verified_at": "2026-12-18T18:21:58Z"
       },
       "overlay_name": "Esri 全球透明交通路网（透明叠加）"
     },
@@ -9203,7 +9029,7 @@
         "http_status": 200,
         "mime": "image/jpeg",
         "tile_bytes": 41121,
-        "verified_at": "2026-12-18T06:33:44Z"
+        "verified_at": "2026-12-18T18:21:58Z"
       },
       "overlay_name": "Esri 全球透明交通路网（透明叠加）"
     },
@@ -9238,11 +9064,11 @@
       "notes": "",
       "health": {
         "alive": true,
-        "latency_ms": 0,
+        "latency_ms": 50,
         "http_status": 200,
         "mime": "image/png",
         "tile_bytes": 76751,
-        "verified_at": "2026-12-18T06:33:44Z"
+        "verified_at": "2026-12-18T18:21:58Z"
       },
       "overlay_name": ""
     },
@@ -9281,7 +9107,7 @@
         "http_status": 200,
         "mime": "image/png",
         "tile_bytes": 122775,
-        "verified_at": "2026-12-18T06:33:44Z"
+        "verified_at": "2026-12-18T18:21:58Z"
       },
       "overlay_name": ""
     }

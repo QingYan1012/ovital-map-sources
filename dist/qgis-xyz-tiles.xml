@@ -1,14 +1,11 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <qgsXYZTilesConnections version="1.0">
-  <xyztiles name="[国内主流] 高德卫星影像图" url="http://webst01.is.autonavi.com/appmaptile?style=6&amp;x={x}&amp;y={y}&amp;z={z}" zmin="1" zmax="18" tilePixelRatio="1" authcfg="" password="" referer="" username="" />
   <xyztiles name="[国内主流] 高德矢量电子地图" url="http://webrd01.is.autonavi.com/appmaptile?lang=zh_cn&amp;size=1&amp;scale=1&amp;style=8&amp;x={x}&amp;y={y}&amp;z={z}" zmin="1" zmax="18" tilePixelRatio="1" authcfg="" password="" referer="" username="" />
   <xyztiles name="[国内主流] 高德标准电子地图（wprd）" url="http://wprd01.is.autonavi.com/appmaptile?x={x}&amp;y={y}&amp;z={z}&amp;lang=zh_cn&amp;size=1&amp;scl=1&amp;style=7" zmin="1" zmax="18" tilePixelRatio="1" authcfg="" password="" referer="" username="" />
   <xyztiles name="[国内主流] 腾讯标准电子地图" url="https://rt0.map.gtimg.com/tile?z={z}&amp;x={x}&amp;y={-y}&amp;type=vector&amp;styleid=0" zmin="1" zmax="18" tilePixelRatio="1" authcfg="" password="" referer="" username="" />
   <xyztiles name="[国内主流] 腾讯暗黑电子地图" url="https://rt0.map.gtimg.com/tile?z={z}&amp;x={x}&amp;y={-y}&amp;styleid=4&amp;scene=0" zmin="1" zmax="18" tilePixelRatio="1" authcfg="" password="" referer="" username="" />
-  <xyztiles name="[NextGIS-QMS] Chian Satellite images" url="https://webst01.is.autonavi.com/appmaptile?lang=zh_cn&amp;size=1&amp;scale=1&amp;style=6&amp;x={x}&amp;y={y}&amp;z={z}" zmin="0" zmax="19" tilePixelRatio="1" authcfg="" password="" referer="" username="" />
   <xyztiles name="[Gaode] Gaode.Normal" url="http://webrd01.is.autonavi.com/appmaptile?lang=zh_cn&amp;size=1&amp;scale=1&amp;style=7&amp;x={x}&amp;y={y}&amp;z={z}" zmin="1" zmax="19" tilePixelRatio="1" authcfg="" password="" referer="" username="" />
   <xyztiles name="[腾讯系列] 腾讯地图" url="http://rt0.map.gtimg.com/realtimerender?z={z}&amp;x={x}&amp;y={y}&amp;type=vector&amp;style=0" zmin="1" zmax="18" tilePixelRatio="1" authcfg="" password="" referer="" username="" />
-  <xyztiles name="[高德系列] 高德地图大字体（老版）" url="http://webst01.is.autonavi.com/appmaptile?style=7&amp;x={x}&amp;y={y}&amp;z={z}" zmin="1" zmax="18" tilePixelRatio="1" authcfg="" password="" referer="" username="" />
   <xyztiles name="[高清卫星] Google 卫星影像（无偏移 WGS84）" url="https://mt0.google.com/vt/lyrs=s&amp;hl=zh-CN&amp;x={x}&amp;y={y}&amp;z={z}" zmin="1" zmax="21" tilePixelRatio="1" authcfg="" password="" referer="" username="" />
   <xyztiles name="[高清卫星] Google 卫星混合图（中文标注）" url="https://mt0.google.com/vt/lyrs=y&amp;hl=zh-CN&amp;x={x}&amp;y={y}&amp;z={z}" zmin="1" zmax="21" tilePixelRatio="1" authcfg="" password="" referer="" username="" />
   <xyztiles name="[高清卫星] Google 卫星影像（火星坐标 GCJ-02）" url="https://mt0.google.com/vt/lyrs=s&amp;hl=zh-CN&amp;gl=cn&amp;x={x}&amp;y={y}&amp;z={z}" zmin="1" zmax="21" tilePixelRatio="1" authcfg="" password="" referer="" username="" />
@@ -145,7 +142,6 @@
   <xyztiles name="[智图GeoQ] 智图GeoQ_TMS_17" url="https://thematic.geoq.cn/arcgis/rest/services/ThematicMaps/WorldHydroMap/MapServer/tile/{z}/{y}/{x}" zmin="1" zmax="18" tilePixelRatio="1" authcfg="" password="" referer="" username="" />
   <xyztiles name="[自动发现·BOILEDORANGE73] 東京図測量原図(農林機構)" url="https://boiledorange73.sakura.ne.jp/ws/tile/Tokyo5000-900913/{z}/{x}/{y}.jpg" zmin="0" zmax="17" tilePixelRatio="1" authcfg="" password="" referer="" username="" />
   <xyztiles name="[自动发现·BOILEDORANGE73] 迅速測図(農林機構)" url="https://boiledorange73.sakura.ne.jp/ws/tile/Kanto_Rapid-900913/{z}/{x}/{y}.jpg" zmin="0" zmax="17" tilePixelRatio="1" authcfg="" password="" referer="" username="" />
-  <xyztiles name="[透明叠加] 高德路网标注（透明叠加）" url="http://webst01.is.autonavi.com/appmaptile?style=8&amp;x={x}&amp;y={y}&amp;z={z}" zmin="1" zmax="18" tilePixelRatio="1" authcfg="" password="" referer="" username="" />
   <xyztiles name="[透明叠加] 高德纯路网无文字（透明叠加）" url="http://wprd01.is.autonavi.com/appmaptile?x={x}&amp;y={y}&amp;z={z}&amp;lang=zh_cn&amp;size=1&amp;scl=2&amp;style=8" zmin="1" zmax="18" tilePixelRatio="1" authcfg="" password="" referer="" username="" />
   <xyztiles name="[透明叠加] 腾讯纯道路骨架（透明叠加）" url="https://rt0.map.gtimg.com/tile?z={z}&amp;x={x}&amp;y={-y}&amp;type=vector&amp;styleid=2&amp;version=255" zmin="1" zmax="18" tilePixelRatio="1" authcfg="" password="" referer="" username="" />
   <xyztiles name="[透明叠加] 腾讯路网地名标注（透明叠加）" url="https://rt0.map.gtimg.com/tile?z={z}&amp;x={x}&amp;y={-y}&amp;type=vector&amp;styleid=3&amp;version=255" zmin="1" zmax="18" tilePixelRatio="1" authcfg="" password="" referer="" username="" />
