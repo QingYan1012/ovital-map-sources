@@ -70,7 +70,7 @@ jobs:
             echo "No changes to commit."
           else
             SUMMARY=$(python -c "import json; print(json.load(open('dist/changelog.json', encoding='utf-8'))['summary'])")
-            git commit -m "chore(sources): auto-discover & verify live sources [${SUMMARY}]"
+            git commit -m "chore(sources): auto-discover & verify live sources [${SUMMARY}]" -m "Co-authored-by: chuxinbengui-hue <358106527+chuxinbengui-hue@users.noreply.github.com>"
             git pull --rebase -X theirs --autostash origin main
             git push origin HEAD:main
           fi
