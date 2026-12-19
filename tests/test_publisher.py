@@ -106,6 +106,9 @@ class TestPublisher(unittest.TestCase):
             readme_text = (root / "README.md").read_text(encoding="utf-8")
             self.assertIn("curated-top.ovmap", readme_text)
             self.assertIn("OpenTopoMap", readme_text)
+            self.assertIn("ubuntu-latest", readme_text)
+            self.assertIn("不代表中国大陆访问速度", readme_text)
+            self.assertIn("不代表中国大陆访问速度", html_text)
 
     def test_qgis_xml_skips_quadkey_and_expressions(self) -> None:
         bing = MapSource(

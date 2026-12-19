@@ -206,6 +206,8 @@ def build_readme(
         "",
         "## ✅ 已测活可用图源清单",
         "",
+        "> 表中「延迟」为 GitHub 海外节点（`ubuntu-latest`）测活耗时，不代表中国大陆访问速度。",
+        "",
     ]
 
     # Group live sources by category for readability

@@ -30,6 +30,7 @@ from .models import (
     MapSource,
     parse_serverpart_range,
 )
+from .normalize import infer_known_projection, normalize_sources
 from .ovmap_codec import decode_ovmap
 
 UA_HEADERS = {
@@ -338,7 +339,7 @@ def collect_xyzservices(url: str = XYZSERVICES_RAW_URL, timeout: float = 20.0) -
                     group=prefix.split(".")[0] if prefix else "XYZServices",
                     min_zoom=int(merged.get("min_zoom", 1)),
                     max_zoom=int(merged.get("max_zoom", 18)),
-                    projection=PROJ_WEBMERCATOR_GLOBAL,
+                    projection=infer_known_projection(host, path, PROJ_WEBMERCATOR_GLOBAL),
                     image_format=FMT_JPG if is_jpg else FMT_PNG,
                     port=port,
                     use_https=use_https,
@@ -381,7 +382,8 @@ def collect_chinese_tms_providers(url: str = CHINESE_TMS_RAW_URL, timeout: float
             continue
         host, port, use_https, path, (sp_s, sp_e) = converted
         low = (host + path).lower()
-        is_gcj = any(k in low for k in ("autonavi", "gtimg", "map.qq.com", "geoq"))
+        inferred = infer_known_projection(host, path, PROJ_WEBMERCATOR_GLOBAL)
+        is_gcj = inferred == PROJ_WEBMERCATOR_CHINA or "geoq" in low
         is_sat = any(k in low for k in ("style=6", "satetiles", "lyrs=s", "img_w"))
         is_overlay = any(k in low for k in ("style=8", "cia_w", "cva_w"))
         provider = (
@@ -520,4 +522,6 @@ def collect_all(
             collected.extend(disc_batch)
             stats.update(disc_stats)
 
+    # Previous-live records keep stored projection/URLs, so correct them here too.
+    normalize_sources(collected)
     return collected, stats

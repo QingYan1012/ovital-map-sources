@@ -445,6 +445,7 @@ def build_portal_html(
       </select>
       <button type="button" class="btn" onclick="resetFilters()">重置筛选</button>
     </div>
+    <p style="font-size:12.5px;color:#94a3b8;margin:0 0 10px;">延迟为 GitHub 海外节点（ubuntu-latest）测活耗时，不代表中国大陆访问速度。</p>
     <div class="table-wrap">
       <table>
         <thead>
