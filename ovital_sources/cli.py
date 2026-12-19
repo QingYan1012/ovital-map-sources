@@ -9,9 +9,10 @@ from pathlib import Path
 
 from .collector import collect_all
 from .composites import build_and_write_composite_pack, write_proxy_qr_bundle
-from .deduplicator import assign_map_ids, deduplicate_sources
+from .deduplicator import assign_map_ids, deduplicate_sources, load_map_id_registry
 from .health_tracker import load_health_ledger, partition_probe_targets, reconcile_health, save_health_ledger
 from .live_versions import apply_live_versions, refresh_live_versions, save_live_versions
+from .normalize import migrate_tencent_canonical_keys
 from .overlay_binder import bind_default_road_overlays
 from .ovmap_codec import read_ovmap_file
 from .prober import probe_all
@@ -70,6 +71,7 @@ def cmd_build(args: argparse.Namespace) -> int:
         live, dead = unique, []
     else:
         ledger = load_health_ledger(health_path)
+        migrate_tencent_canonical_keys(ledger)
         to_probe, deferred = partition_probe_targets(unique, ledger)
         print(
             f"[3/4] Live-probing {len(to_probe)}/{len(unique)} tile servers "
@@ -98,7 +100,9 @@ def cmd_build(args: argparse.Namespace) -> int:
         )
 
     map_ids_path = root / "data" / "map_ids.json"
-    assign_map_ids(live, registry_path=map_ids_path)
+    map_id_registry = load_map_id_registry(map_ids_path)
+    migrate_tencent_canonical_keys(map_id_registry.setdefault("ids", {}))
+    assign_map_ids(live, registry=map_id_registry, registry_path=map_ids_path)
     ov_stats = bind_default_road_overlays(live)
     print(
         f"      Auto-bound road overlays for {ov_stats['bound_count']}/{ov_stats['imagery_count']} imagery sources "
