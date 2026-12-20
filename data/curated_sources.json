@@ -183,7 +183,7 @@
   {
     "name": "天地图影像中文注记（透明叠加·WGS84）",
     "host": "t{$serverpart}.tianditu.gov.cn",
-    "url_path": "/DataServer?T=cia_w&tk=915de993ea6873664830bf5d8217723c&x={$x}&y={$y}&l={$z}",
+    "url_path": "/DataServer?T=cia_w&tk=YOUR_TIANDITU_TK&x={$x}&y={$y}&l={$z}",
     "serverpart": "0-7",
     "use_https": false,
     "port": 80,
@@ -196,12 +196,13 @@
     "is_overlay": true,
     "region": "china",
     "curated_rank": 9,
-    "notes": "国家天地图无偏移 WGS84 影像透明中文地名路网注记，国内直连"
+    "notes": "国家天地图无偏移 WGS84 影像透明中文地名路网注记，国内直连",
+    "requires_key": true
   },
   {
     "name": "天地图矢量中文注记（透明叠加·WGS84）",
     "host": "t{$serverpart}.tianditu.gov.cn",
-    "url_path": "/DataServer?T=cva_w&tk=915de993ea6873664830bf5d8217723c&x={$x}&y={$y}&l={$z}",
+    "url_path": "/DataServer?T=cva_w&tk=YOUR_TIANDITU_TK&x={$x}&y={$y}&l={$z}",
     "serverpart": "0-7",
     "use_https": false,
     "port": 80,
@@ -214,7 +215,8 @@
     "is_overlay": true,
     "region": "china",
     "curated_rank": 9,
-    "notes": "国家天地图无偏移 WGS84 矢量透明中文注记，国内直连"
+    "notes": "国家天地图无偏移 WGS84 矢量透明中文注记，国内直连",
+    "requires_key": true
   },
   {
     "name": "Google 卫星影像（无偏移 WGS84）",

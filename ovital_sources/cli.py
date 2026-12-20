@@ -64,11 +64,13 @@ def cmd_build(args: argparse.Namespace) -> int:
     unique, removed = deduplicate_sources(collected)
     print(f"      Unique candidates: {len(unique)} (removed {removed} duplicates)", flush=True)
 
+    ledger: dict = {}
     if args.skip_probe:
         print("[3/4] Skipping live probing (--skip-probe)...", flush=True)
         for s in unique:
             s.alive = True
         live, dead = unique, []
+        ledger = load_health_ledger(health_path)
     else:
         ledger = load_health_ledger(health_path)
         migrate_tencent_canonical_keys(ledger)
@@ -157,6 +159,7 @@ def cmd_build(args: argparse.Namespace) -> int:
         branch=args.branch,
         extra_packs=extra_packs,
         live_versions=live_versions.to_dict(),
+        health_ledger=ledger,
     )
     print(
         f"Done! Published {sub['meta']['live_count']} live sources across "

@@ -115,6 +115,63 @@ class TestPublisher(unittest.TestCase):
             self.assertIn("actions/workflows/ci.yml/badge.svg", readme_text)
             self.assertNotIn("Star History", readme_text)
             self.assertNotIn("github/v/release", readme_text)
+            self.assertIn("本分类", readme_text)
+            self.assertIn("绑定叠加", readme_text)
+            self.assertIn("takedown Issue", readme_text)
+            self.assertNotIn("historical_availability", readme_text)
+            self.assertIn("exportSelectedJson", html_text)
+            self.assertIn("exportSelectedQrList", html_text)
+            self.assertIn("toggleSourceSelect", html_text)
+            self.assertNotIn("toggleImagerySelect", html_text)
+
+            report = json.loads((root / "dist" / "report.json").read_text(encoding="utf-8"))
+            self.assertIn("historical_availability_note", report["meta"])
+            self.assertIn("overseas runners", report["meta"]["historical_availability_note"])
+
+    def test_category_pack_count_note_and_placeholder_hygiene(self) -> None:
+        live = [
+            MapSource(
+                name="卫星底图",
+                host="sat.example.org",
+                url_path="/{$z}/{$x}/{$y}.jpg",
+                category="satellite-imagery",
+                map_id=210,
+                overlay_id_1=350,
+                overlay_id_2=350,
+                is_satellite=True,
+                alive=True,
+            ),
+            MapSource(
+                name="透明路网",
+                host="road.example.org",
+                url_path="/{$z}/{$x}/{$y}.png",
+                category="overlays-thematic",
+                map_id=350,
+                is_overlay=True,
+                alive=True,
+            ),
+        ]
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            keyed_path = root / "keyed.json"
+            keyed_path.write_text("[]", encoding="utf-8")
+            publish_all(
+                root_dir=root,
+                live_sources=live,
+                dead_sources=[],
+                origin_stats={"curated": 2},
+                collected_count=2,
+                dedup_removed_count=0,
+                keyed_templates_path=keyed_path,
+            )
+            readme = (root / "README.md").read_text(encoding="utf-8")
+            self.assertIn("本分类 1 + 绑定叠加 1", readme)
+            curated = Path(__file__).resolve().parent.parent / "data" / "curated_sources.json"
+            spec = Path(__file__).resolve().parent.parent / "data" / "google_overlay_spec.json"
+            for path in (curated, spec):
+                text = path.read_text(encoding="utf-8")
+                self.assertIn("YOUR_TIANDITU_TK", text)
+                self.assertNotRegex(text, r"tk=[A-Fa-f0-9]{32}")
 
     def test_qgis_xml_skips_quadkey_and_expressions(self) -> None:
         bing = MapSource(

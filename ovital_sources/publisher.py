@@ -20,6 +20,36 @@ from .secrets import contains_private_secret, redact_url_secrets
 DEFAULT_REPO_SLUG = "QingYan1012/ovital-map-sources"
 DEFAULT_BRANCH = "main"
 
+def historical_availability(entry: dict[str, Any] | None) -> dict[str, Any] | None:
+    """Return overseas-runner historical availability stats from the health ledger."""
+    if not entry:
+        return None
+    ok = int(entry.get("ok", 0) or 0)
+    fail = int(entry.get("fail", 0) or 0)
+    samples = ok + fail
+    if samples <= 0:
+        return None
+    return {
+        "ok": ok,
+        "fail": fail,
+        "samples": samples,
+        "rate": round(ok / samples, 4),
+        "streak_ok": int(entry.get("streak_ok", 0) or 0),
+        "last_ok": entry.get("last_ok") or "",
+        "note": "GitHub overseas runner probe history; not mainland China availability",
+    }
+
+
+def _pack_count_label(pack: dict[str, Any]) -> str:
+    category_count = pack.get("category_count")
+    overlay_count = pack.get("overlay_count")
+    if category_count is None or overlay_count is None:
+        return str(pack.get("count", 0))
+    if int(overlay_count) <= 0:
+        return str(int(category_count))
+    return f"本分类 {int(category_count)} + 绑定叠加 {int(overlay_count)}"
+
+
 def format_beijing_time(iso_utc: str) -> str:
     """Convert an ISO-8601 UTC timestamp string into human-friendly Beijing Time (UTC+8)."""
     try:
@@ -131,10 +161,12 @@ def build_readme(
 
     for p in packs:
         lines.append(
-            f"| **{p['label']}** | {p['count']} | [`{p['filename']}`]({p['cdn_url']}) | [Raw]({p['raw_url']}) |"
+            f"| **{p['label']}** | {_pack_count_label(p)} | [`{p['filename']}`]({p['cdn_url']}) | [Raw]({p['raw_url']}) |"
         )
 
     lines += [
+        "",
+        "> 分类包数量可能高于下方清单标题：`.ovmap` 包会附带该分类底图已绑定、但不属于本分类的叠加层。表中写成「本分类 N + 绑定叠加 M」。",
         "",
         "---",
         "",
@@ -316,7 +348,7 @@ def build_readme(
         "",
         "## 🤝 参与贡献",
         "",
-        "发现失效图源、坐标标注错误或希望补充公开图源时，请在本仓库提交 Issue，并附上图源名称、URL 模板和复现说明。本地构建与测试步骤见下一节。",
+        "发现失效图源、坐标标注错误或希望补充公开图源时，请在本仓库提交 Issue，并附上图源名称、URL 模板和复现说明。地图服务商如需下架或更正收录条目，请提交 takedown Issue，并写明权利依据、涉及 URL 与联系方式。本地构建与测试步骤见下一节。",
         "",
         "---",
         "",
@@ -427,6 +459,7 @@ def publish_all(
     branch: str = DEFAULT_BRANCH,
     extra_packs: list[dict[str, Any]] | None = None,
     live_versions: dict[str, Any] | None = None,
+    health_ledger: dict[str, dict[str, Any]] | None = None,
 ) -> dict[str, Any]:
     """Write all dist/ subscription artifacts, docs/index.html portal, changelog, and README.md."""
     dist_dir = root_dir / "dist"
@@ -483,10 +516,10 @@ def publish_all(
                     extras.append(by_id[ov_id])
         return [*items, *extras]
 
-    curated_top = [s for s in live_sources if s.origin == "curated" or s.curated_rank <= 60]
-    if not curated_top:
-        curated_top = live_sources[:30]
-    curated_top = _with_required_overlays(curated_top)
+    curated_base = [s for s in live_sources if s.origin == "curated" or s.curated_rank <= 60]
+    if not curated_base:
+        curated_base = live_sources[:30]
+    curated_top = _with_required_overlays(curated_base)
     top_path = ovmap_dir / "curated-top.ovmap"
     top_bytes = write_ovmap_file(top_path, curated_top)
     ovmap_packs.append(
@@ -496,6 +529,8 @@ def publish_all(
             "filename": "curated-top.ovmap",
             "rel_path": "dist/ovmap/curated-top.ovmap",
             "count": len(curated_top),
+            "category_count": len(curated_base),
+            "overlay_count": max(0, len(curated_top) - len(curated_base)),
             "bytes": top_bytes,
             "raw_url": _raw_url(repo_slug, branch, "dist/ovmap/curated-top.ovmap"),
             "cdn_url": _cdn_url(repo_slug, branch, "dist/ovmap/curated-top.ovmap"),
@@ -526,6 +561,8 @@ def publish_all(
                 "filename": fname,
                 "rel_path": rel,
                 "count": len(pack_items),
+                "category_count": len(items),
+                "overlay_count": max(0, len(pack_items) - len(items)),
                 "bytes": nbytes,
                 "raw_url": _raw_url(repo_slug, branch, rel),
                 "cdn_url": _cdn_url(repo_slug, branch, rel),
@@ -550,6 +587,8 @@ def publish_all(
                 "filename": "multi-imagery.ovmap",
                 "rel_path": "dist/ovmap/multi-imagery.ovmap",
                 "count": len(multi_pack_sources),
+                "category_count": len(multi_ids),
+                "overlay_count": max(0, len(multi_pack_sources) - len(multi_ids)),
                 "bytes": mi_bytes,
                 "raw_url": _raw_url(repo_slug, branch, "dist/ovmap/multi-imagery.ovmap"),
                 "cdn_url": _cdn_url(repo_slug, branch, "dist/ovmap/multi-imagery.ovmap"),
@@ -558,10 +597,14 @@ def publish_all(
 
     # 2. Build subscription JSON
     serialized_sources: list[dict[str, Any]] = []
+    ledger = health_ledger or {}
     for s in live_sources:
         d = s.to_subscription_dict()
         ov_id = s.overlay_id_2 or s.overlay_id_1
         d["overlay_name"] = by_id[ov_id].name if ov_id > 0 and ov_id in by_id else ""
+        avail = historical_availability(ledger.get(redact_url_secrets(canonical_key(s))))
+        if avail:
+            d.setdefault("health", {})["historical_availability"] = avail
         serialized_sources.append(d)
 
     subscription: dict[str, Any] = {
@@ -623,8 +666,25 @@ def publish_all(
     )
 
     # 4. Write compact diagnostic report (tokens redacted, omit duplicate tested_url)
+    def _availability_for(src: MapSource) -> dict[str, Any] | None:
+        return historical_availability(ledger.get(redact_url_secrets(canonical_key(src))))
+
     report = {
-        "meta": subscription["meta"],
+        "meta": {
+            **subscription["meta"],
+            "historical_availability_note": (
+                "historical_availability is measured from GitHub overseas runners "
+                "and is not mainland China availability."
+            ),
+        },
+        "live_source_health": [
+            {
+                "map_id": s.map_id,
+                "name": s.name,
+                "historical_availability": _availability_for(s),
+            }
+            for s in live_sources
+        ],
         "dead_sources": [
             {
                 "name": s.name,
@@ -635,6 +695,7 @@ def publish_all(
                 "http_status": s.http_status,
                 "error": redact_url_secrets(s.probe_error),
                 "verified_at": s.verified_at,
+                **({"historical_availability": avail} if (avail := _availability_for(s)) else {}),
             }
             for s in dead_sources
         ],

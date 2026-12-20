@@ -10,6 +10,11 @@ import re
 _SECRET_QUERY_RE = re.compile(
     r"(?i)([?&](?:access_token|token|apikey|api_key|key|app_code|connectId|tk|secret|auth|signature|gtoken)=)([^&#\s]+)"
 )
+_TK_QUERY_RE = re.compile(r"(?i)([?&]tk=)([^&#\s]+)")
+_PLACEHOLDER_TOKEN_RE = re.compile(
+    r"(?i)^(?:YOUR_[A-Z0-9_]+|INSERT[_A-Z0-9]*|<[^>\s]+>|demo\d*|your[-_]?key)$"
+)
+TIANDITU_TK_PLACEHOLDER = "YOUR_TIANDITU_TK"
 _ENCODED_GTOKEN_RE = re.compile(r"(?i)(gtoken(?:%3d|=))([^&#\s\"']+)")
 _PREVIEW_KEY_PATH_RE = re.compile(r"(?i)(preview_key_)([^/?#&\s\"']+)")
 _PRIVATE_TOKEN_RE = re.compile(
@@ -52,11 +57,37 @@ def is_keyed_third_party_host(host: str) -> bool:
     return any(marker in low for marker in _KEYED_THIRD_PARTY_HOST_MARKERS)
 
 
+def is_placeholder_token(value: str) -> bool:
+    """Return True for documented key placeholders and short unit-test dummy tokens."""
+    return bool(value) and bool(_PLACEHOLDER_TOKEN_RE.match(value.strip()))
+
+
+def sanitize_tianditu_key(url_or_path: str) -> tuple[str, bool]:
+    """Replace embedded personal Tianditu tk values with the public placeholder.
+
+    Returns `(sanitized, requires_key)`. Demo tokens used only in unit tests are kept.
+    """
+    text = url_or_path or ""
+    requires_key = False
+
+    def _replace(match: re.Match[str]) -> str:
+        nonlocal requires_key
+        value = match.group(2)
+        if is_placeholder_token(value):
+            if value.upper().startswith("YOUR_"):
+                requires_key = True
+            return match.group(0)
+        requires_key = True
+        return f"{match.group(1)}{TIANDITU_TK_PLACEHOLDER}"
+
+    return _TK_QUERY_RE.sub(_replace, text), requires_key
+
+
 def should_exclude_from_live_publish(host: str, url_path: str, *, origin: str = "") -> bool:
     """Exclude discovered third-party keyed tile URLs from the public live subscription.
 
-    Curated Tianditu sources (origin startswith curated / empty with tianditu host) keep their
-    intentional tk; commercial Thunderforest/Mapbox/etc. with embedded apikey are templates.
+    Curated Tianditu sources use the YOUR_TIANDITU_TK placeholder and stay out of the free live
+    feed; commercial Thunderforest/Mapbox/etc. with embedded apikey are templates.
     """
     if not has_embedded_api_key_query(url_path) and not has_embedded_api_key_query(host):
         return False

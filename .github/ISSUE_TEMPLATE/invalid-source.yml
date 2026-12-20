@@ -1,0 +1,42 @@
+name: 失效或错误图源
+description: 报告无法加载、空白占位、坐标偏移或标注错误的图源
+title: "[图源] "
+labels: ["invalid-source"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        请尽量提供可复现信息。延迟和可用性会受网络环境影响，请注明你所在的大致地区与是否使用代理。
+  - type: input
+    id: source-name
+    attributes:
+      label: 图源名称或 MapID
+      placeholder: 例如 253 或 [DE] Berlin/Geoportal DOP20RGB (2025)
+    validations:
+      required: true
+  - type: textarea
+    id: url-template
+    attributes:
+      label: URL 模板或奥维地址
+      description: 可粘贴 README / 订阅 JSON 中的 ovital_url。
+    validations:
+      required: true
+  - type: dropdown
+    id: problem
+    attributes:
+      label: 问题类型
+      options:
+        - 完全无法加载
+        - 返回空白 / 占位图
+        - 坐标偏移
+        - 名称、分类或投影标注错误
+        - 其他
+    validations:
+      required: true
+  - type: textarea
+    id: repro
+    attributes:
+      label: 复现说明
+      description: 包括大致位置、缩放级别、客户端（奥维电脑端 / 手机端 / 其他）以及看到的现象。
+    validations:
+      required: true
