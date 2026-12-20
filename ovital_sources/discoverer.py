@@ -16,6 +16,7 @@ Security & quality invariants:
 from __future__ import annotations
 
 import ipaddress
+from contextvars import copy_context
 import json
 import re
 import sys
@@ -26,6 +27,9 @@ from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any
 
+from .intake import Intake, reject
+from .tile_paths import arcgis_record, normalize_template, wmts_records, zoom_bounds
+from .secrets import has_embedded_api_key_query, contains_private_secret
 from .collector import _http_get, convert_xyz_url_to_ovital
 from .models import (
     FMT_JPG,
@@ -39,8 +43,7 @@ from .ovmap_codec import decode_ovmap
 
 # Patterns for safe extraction of tile URLs from arbitrary Markdown/HTML/Python/JS text
 _URL_CANDIDATE_RE = re.compile(
-    r"""https?://[^\s"'<>`)\]]+(?:\{(?:\$?[xyz]|s|-y|\$y!|\$serverpart|q)\}|TILEMATRIX)[^\s"'<>`)\]]*""",
-    re.IGNORECASE,
+    r"""(?<![:/\w])(?:https?:)?//[^\s"'<>^)\x60\]|]+""", re.IGNORECASE,
 )
 _BRACKET_RANGE_RE = re.compile(r"\{([0-9a-zA-Z])-([0-9a-zA-Z])\}")
 _SWITCH_RE = re.compile(r"\{switch:([^}]+)\}", re.IGNORECASE)
@@ -67,7 +70,7 @@ BLOCKED_HOSTS = frozenset(
 )
 
 # File extensions worth inspecting inside discovered GitHub repositories
-_INSPECTABLE_TEXT_EXTS = (".xml", ".json", ".py", ".js", ".md", ".txt", ".yaml", ".yml")
+_INSPECTABLE_TEXT_EXTS = (".xml", ".json", ".geojson", ".tilejson", ".qgs", ".py", ".js", ".md", ".txt", ".yaml", ".yml")
 _MAX_TEXT_FILE_BYTES = 512 * 1024
 
 
@@ -97,18 +100,21 @@ def _infer_metadata_from_url(
     url: str,
     hint_name: str = "",
     origin: str = "discovered",
+    subdomains: str | list[str] | None = None,
 ) -> MapSource | None:
     """Parse a raw URL template into a validated, SSRF-safe, secret-free MapSource."""
-    raw = url.strip().rstrip(".,;:")
-    if not raw or _PRIVATE_SECRET_RE.search(raw) or _PLACEHOLDER_TOKEN_RE.search(raw):
+    raw = normalize_template(url.strip().rstrip(".,;:"))
+    if (not raw or contains_private_secret(raw) or _PLACEHOLDER_TOKEN_RE.search(raw)
+            or has_embedded_api_key_query(raw)):
+        reject("key_or_placeholder")
         return None
 
     # Normalize OSM Editor Layer Index {switch:a,b,c} or {switch:0,1,2,3} syntax
-    subdomains: str | None = None
     m_sw = _SWITCH_RE.search(raw)
     if m_sw:
         tokens = [t.strip() for t in m_sw.group(1).split(",") if t.strip()]
-        if tokens and all(len(t) == 1 and t.isalnum() for t in tokens):
+        if (len(tokens)>1 and all(len(t)==1 and t.isascii() and t.isalnum() for t in tokens)
+                and all(ord(b)==ord(a)+1 for a,b in zip(tokens,tokens[1:]))):
             subdomains = f"{tokens[0]}-{tokens[-1]}"
             raw = _SWITCH_RE.sub("{s}", raw, count=1)
         elif tokens:
@@ -135,9 +141,11 @@ def _infer_metadata_from_url(
 
     converted = convert_xyz_url_to_ovital(raw, subdomains=subdomains)
     if not converted:
+        reject("unsupported_template")
         return None
     host, port, use_https, path, (sp_s, sp_e) = converted
     if not is_safe_public_host(host):
+        reject("non_public_host")
         return None
 
     low = f"{hint_name} {host} {path}".lower()
@@ -184,21 +192,24 @@ def extract_sources_from_qgis_xml(xml_text: str, origin: str = "discover:qgis-xm
     try:
         root = ET.fromstring(xml_text)
     except ET.ParseError:
+        reject("invalid_xml")
         return sources
+    if root.tag.endswith("Capabilities"):
+        return extract_wmts(xml_text,origin)
 
     for elem in root.iter():
-        if elem.tag.lower().endswith("xyztiles"):
+        if elem.tag.lower().endswith("xyztiles") or elem.tag.lower().endswith("datasource"):
+            if elem.tag.lower().endswith("datasource"):
+                fields = dict(urllib.parse.parse_qsl(elem.text or ""))
+                if fields.get("type") != "xyz":
+                    continue
+                elem.attrib.update(fields)
             url = elem.attrib.get("url", "").strip()
             name = elem.attrib.get("name", "").strip()
             src = _infer_metadata_from_url(url, hint_name=name, origin=origin)
             if not src:
                 continue
-            zmin = elem.attrib.get("zmin", "")
-            zmax = elem.attrib.get("zmax", "")
-            if zmin.isdigit():
-                src.min_zoom = max(0, min(int(zmin), 22))
-            if zmax.isdigit():
-                src.max_zoom = max(src.min_zoom, min(int(zmax), 22))
+            src.min_zoom,src.max_zoom = zoom_bounds(elem.attrib)
             if elem.attrib.get("referer"):
                 src.referer = elem.attrib["referer"]
             sources.append(src)
@@ -210,10 +221,25 @@ def extract_sources_from_text(text: str, origin: str = "discover:text") -> list[
     sources: list[MapSource] = []
     seen_raw: set[str] = set()
 
-    for line in text.splitlines():
+    for line in text.replace(r"\/","/").splitlines():
         matches = _URL_CANDIDATE_RE.findall(line)
         if not matches:
             continue
+        # Some QGIS lists are literal JSON arrays in a Python file. Never run the file.
+        if "connections-xyz" in line and "[" in line:
+            try:
+                row,_ = json.JSONDecoder().raw_decode(line[line.index("["):])
+            except ValueError:
+                row = None
+            if isinstance(row,list) and len(row)>=9 and row[0]=="connections-xyz":
+                if any(row[i] for i in (2,3,6)) or "subscription" in str(row[4]).lower():
+                    reject("restricted_qgis_entry")
+                    continue
+                record = dict(name=row[1],zmax=row[7],zmin=row[8])
+                src = _record_source(record,row[5],origin)
+                if src:
+                    sources.append(src)
+                continue
         # Try extracting a nearby human-readable name (e.g. markdown table cell, dict key, or title)
         hint = ""
         m_kv = re.search(r"""['"]([^'"]{2,48})['"]\s*[:=,]\s*['"]?https?://""", line)
@@ -229,6 +255,8 @@ def extract_sources_from_text(text: str, origin: str = "discover:text") -> list[
         for raw_url in matches:
             # Strip trailing HTML entity or markdown punctuation
             clean_url = raw_url.replace("&amp;", "&").rstrip(".,;:)'\"`")
+            if "{" not in clean_url and "%7b" not in clean_url.lower():
+                continue
             if clean_url in seen_raw:
                 continue
             seen_raw.add(clean_url)
@@ -239,42 +267,129 @@ def extract_sources_from_text(text: str, origin: str = "discover:text") -> list[
     return sources
 
 
-def extract_sources_from_json(json_text: str, origin: str = "discover:json") -> list[MapSource]:
-    """Extract tile sources from generic JSON lists/objects containing URL templates."""
+def _record_source(node, raw_url, origin, preserve_ids=False):
+    if not isinstance(raw_url, str):
+        reject("invalid_url")
+        return None
+    path = normalize_template(raw_url.strip())
+    if node.get("requires_key") or node.get("requires_token"):
+        reject("requires_key")
+        return None
+    if re.search(r"\.(?:pbf|mvt|vector\.pbf)(?:\?|$)", path, re.I):
+        reject("vector_tile")
+        return None
+    if str(node.get("scheme","")).lower()=="tms" or node.get("y_origin_top") is False:
+        path = path.replace("{y}", "{-y}").replace("{$y}", "{$y!}")
+    name = str(node.get("name") or node.get("title") or node.get("id") or "")
+    spec = node.get("serverpart") or node.get("subdomains")
+    if not isinstance(spec,(list,str)):
+        spec = None
+    src = _infer_metadata_from_url(path, hint_name=name, origin=origin, subdomains=spec)
+    if not src:
+        return None
+    src.min_zoom,src.max_zoom = zoom_bounds(node)
+    if node.get("projection_code") in (0,1,2):
+        src.projection = int(node["projection_code"])
+    if str(node.get("format","")).lower() in ("jpeg","jpg","image/jpeg","image/jpg"):
+        src.image_format = FMT_JPG
+    elif str(node.get("format","")).lower() in ("png","image/png","png32","png8"):
+        src.image_format = FMT_PNG
+    size = node.get("tile_size",node.get("tileSize"))
+    if size in (256,512):
+        src.tile_size = size
+    if isinstance(node.get("group"),str) and node["group"]:
+        src.group = node["group"]
+    for key in ("is_satellite","is_overlay"):
+        if isinstance(node.get(key),bool):
+            setattr(src,key,node[key])
+    if node.get("overlay") is True:
+        src.is_overlay = True
+    if preserve_ids:
+        for key in ("map_id","overlay_id_1","overlay_id_2"):
+            if type(node.get(key)) is int and 0 <= node[key] <= 999:
+                setattr(src,key,node[key])
+    return src
+
+
+def extract_sources_from_json(json_text: str, origin: str = "discover:json", *,
+                              service_url: str = "", preserve_ids: bool = False) -> list[MapSource]:
+    """Read JSON, TileJSON, GeoJSON, and cached MapServer metadata."""
     try:
-        data = json.loads(json_text)
-    except Exception:
+        data = json.loads(json_text.lstrip("\ufeff"))
+    except (ValueError,RecursionError):
+        reject("invalid_json")
         return []
+    sources = []
 
-    sources: list[MapSource] = []
-
-    def _walk(node: Any) -> None:
-        if isinstance(node, list):
+    def walk(node, depth=0):
+        if depth > 48:
+            reject("nesting_limit")
+            return
+        if isinstance(node,list):
             for item in node:
-                _walk(item)
-        elif isinstance(node, dict):
-            url_val = None
-            for k in ("ovital_url", "url_template", "xyz_url", "url", "tile_url"):
-                v = node.get(k)
-                if isinstance(v, str) and v.startswith(("http://", "https://")):
-                    url_val = v
-                    break
-            if url_val:
-                name = str(node.get("name") or node.get("title") or node.get("id") or "")
-                src = _infer_metadata_from_url(url_val, hint_name=name, origin=origin)
-                if src:
-                    if isinstance(node.get("min_zoom"), int):
-                        src.min_zoom = max(0, min(node["min_zoom"], 22))
-                    if isinstance(node.get("max_zoom"), int):
-                        src.max_zoom = max(src.min_zoom, min(node["max_zoom"], 22))
-                    sources.append(src)
+                if isinstance(item,str) and item.startswith(("https://","http://","//")):
+                    walk({"url":item},depth+1)
+                elif isinstance(item,(list,dict)):
+                    walk(item,depth+1)
+            return
+        if not isinstance(node,dict):
+            return
+        if isinstance(node.get("tileInfo"),dict):
+            address = service_url or node.get("url")
+            if not isinstance(address,str) or not address:
+                reject("arcgis_base")
                 return
-            for v in node.values():
-                if isinstance(v, (dict, list)):
-                    _walk(v)
+            for record in arcgis_record(node,address):
+                walk(record,depth+1)
+            return
+        if (node.get("type") in ("vector", "raster-dem") or node.get("vector_layers")
+                or str(node.get("format", "")).lower() in ("mvt", "pbf", "vector.pbf")):
+            reject("vector_tile")
+            return
+        for key in ("ovital_url","url_template","xyz_url","tile_url","url"):
+            val = node.get(key)
+            if isinstance(val,str) and val.startswith(("http://","https://","//")):
+                if "{" not in val and "%7b" not in val.lower():
+                    continue
+                src = _record_source(node,val,origin,preserve_ids)
+                if src:
+                    sources.append(src)
+                    break
+        tiles = node.get("tiles")
+        if isinstance(tiles,list):
+            for val in tiles:
+                if isinstance(val,str):
+                    src = _record_source(node,val,origin,preserve_ids)
+                    if src:
+                        sources.append(src)
+                elif isinstance(val,dict):
+                    walk(val,depth+1)
+        for key, child in node.items():
+            if key in ("tiles","geometry","coordinates","bounds","bbox","center"):
+                continue
+            if isinstance(child,(dict,list)):
+                walk(child,depth+1)
 
-    _walk(data)
+    walk(data)
     return sources
+
+
+def extract_wmts(xml_text, origin="discover:wmts", max_sources=80, layers=None):
+    try:
+        root = ET.fromstring(xml_text)
+    except ET.ParseError:
+        reject("invalid_xml")
+        return []
+    sources = []
+    for record in wmts_records(root, layers):
+        src = _record_source(record,record["url"],origin)
+        if src:
+            sources.append(src)
+            if len(sources) >= max_sources:
+                break
+    return sources
+
+
 
 
 def _parse_esri_wayback_releases(data: dict[str, Any]) -> list[tuple[str, str, str, str]]:
@@ -337,6 +452,7 @@ def _load_esri_wayback_config(url: str, timeout: float) -> dict[str, Any] | None
     try:
         data = json.loads(_http_get(url, timeout=timeout, retries=1).decode("utf-8"))
     except Exception as exc:
+        reject("wayback_unavailable")
         print(f"[warn] Esri Wayback discovery failed: {exc}", file=sys.stderr, flush=True)
         return None
     return data if isinstance(data, dict) else None
@@ -347,8 +463,10 @@ def discover_esri_wayback_latest(url: str, max_releases: int = 3, timeout: float
     data = _load_esri_wayback_config(url, timeout)
     if not data:
         return []
+    return _latest_releases(_parse_esri_wayback_releases(data),max_releases)
 
-    releases = _parse_esri_wayback_releases(data)
+
+def _latest_releases(releases,max_releases):
     sources: list[MapSource] = []
     for idx, (date_str, _rel_id, _title, tile_url) in enumerate(releases[:max_releases]):
         src = _wayback_source_from_release(date_str, tile_url, historical=False, rank=50 + idx)
@@ -372,7 +490,10 @@ def discover_esri_wayback_historical(
     if not data:
         return []
 
-    releases = _parse_esri_wayback_releases(data)
+    return _historical_releases(_parse_esri_wayback_releases(data),latest_keep)
+
+
+def _historical_releases(releases,latest_keep):
     latest_ids = {rel_id for _date, rel_id, _title, _url in releases[:latest_keep]}
     newest_year = releases[0][0][:4] if releases and len(releases[0][0]) >= 4 else ""
     yearly_last: dict[str, tuple[str, str, str, str]] = {}
@@ -395,9 +516,11 @@ def discover_esri_wayback_historical(
 
 def discover_esri_wayback(url: str, timeout: float = 15.0) -> list[MapSource]:
     """Discover latest Wayback snapshots plus yearly historical releases."""
-    return discover_esri_wayback_latest(url, timeout=timeout) + discover_esri_wayback_historical(
-        url, timeout=timeout
-    )
+    data = _load_esri_wayback_config(url, timeout)
+    if not data:
+        return []
+    releases = _parse_esri_wayback_releases(data)
+    return _latest_releases(releases,3) + _historical_releases(releases,3)
 
 
 def discover_osm_wiki_providers(url: str, timeout: float = 15.0) -> list[MapSource]:
@@ -405,6 +528,7 @@ def discover_osm_wiki_providers(url: str, timeout: float = 15.0) -> list[MapSour
     try:
         page_html = _http_get(url, timeout=timeout, retries=1).decode("utf-8", errors="replace")
     except Exception as exc:
+        reject("upstream_unavailable")
         print(f"[warn] OSM Wiki discovery failed: {exc}", file=sys.stderr, flush=True)
         return []
 
@@ -426,6 +550,7 @@ def discover_editor_layer_index(
     try:
         data = json.loads(_http_get(url, timeout=timeout, retries=1).decode("utf-8"))
     except Exception as exc:
+        reject("upstream_unavailable")
         print(f"[warn] OSM Editor Layer Index discovery failed: {exc}", file=sys.stderr, flush=True)
         return []
 
@@ -485,6 +610,7 @@ def discover_nextgis_qms(
         try:
             payload = json.loads(_http_get(q_url, timeout=timeout, retries=0).decode("utf-8"))
         except Exception:
+            reject("qms_search_error")
             continue
         for item in payload.get("results", []):
             gid = item.get("id")
@@ -504,6 +630,7 @@ def discover_nextgis_qms(
                 _http_get(f"{base_url.rstrip('/')}/{gid}/", timeout=timeout, retries=0).decode("utf-8")
             )
         except Exception:
+            reject("qms_detail_error")
             return None
         raw_url = str(det.get("url") or "").strip()
         if not raw_url:
@@ -524,7 +651,7 @@ def discover_nextgis_qms(
 
     sources: list[MapSource] = []
     with ThreadPoolExecutor(max_workers=6) as pool:
-        futs = [pool.submit(_fetch_detail, gid, gname) for gid, gname in candidate_ids]
+        futs = [pool.submit(copy_context().run, _fetch_detail, gid, gname) for gid, gname in candidate_ids]
         for fut in as_completed(futs):
             try:
                 src = fut.result()
@@ -555,7 +682,7 @@ def search_github_candidate_repos(
 
         for item in data.get("items", []):
             fn = item.get("full_name", "")
-            if not fn or fn in blocked_repos or item.get("archived") or item.get("disabled"):
+            if not fn or fn.casefold() in {x.casefold() for x in blocked_repos} or item.get("archived") or item.get("disabled"):
                 continue
             # Filter to repos likely containing map tile sources (avoid unrelated software)
             desc = (item.get("description") or "").lower()
@@ -596,6 +723,7 @@ def crawl_github_repo(
         )
         tree = json.loads(raw_tree.decode("utf-8")).get("tree", [])
     except Exception:
+        reject("repository_tree_error")
         return []
 
     ovmap_files: list[str] = []
@@ -613,7 +741,7 @@ def crawl_github_repo(
             score = 0
             if any(k in low for k in ("map", "tile", "xyz", "source", "provider", "ovital", "图源", "basemap")):
                 score += 2
-            if low.endswith((".xml", ".json")):
+            if low.endswith((".xml", ".json", ".geojson", ".tilejson", ".qgs")):
                 score += 1
             if low == "readme.md":
                 score += 1
@@ -621,7 +749,8 @@ def crawl_github_repo(
                 text_files.append((score, path))
 
     text_files.sort(key=lambda x: x[0], reverse=True)
-    selected_ovmaps = ovmap_files[:max_files]
+    text_slots = min(len(text_files), max(1, max_files // 3)) if max_files>1 else 0
+    selected_ovmaps = sorted(ovmap_files)[:max_files-text_slots]
     selected_texts = [p for _, p in text_files[: max(0, max_files - len(selected_ovmaps))]]
 
     extracted: list[MapSource] = []
@@ -634,22 +763,24 @@ def crawl_github_repo(
             return decode_ovmap(blob, origin=origin)
         text = blob.decode("utf-8", errors="replace")
         low = rel_path.lower()
-        if low.endswith(".xml"):
+        if low.endswith((".xml",".qgs")):
             return extract_sources_from_qgis_xml(text, origin=origin)
-        if low.endswith(".json"):
+        if low.endswith((".json",".geojson",".tilejson")):
             return extract_sources_from_json(text, origin=origin)
         return extract_sources_from_text(text, origin=origin)
 
     jobs = [(p, True) for p in selected_ovmaps] + [(p, False) for p in selected_texts]
     if not jobs:
+        reject("no_matching_files")
         return []
 
     with ThreadPoolExecutor(max_workers=4) as pool:
-        futs = {pool.submit(_fetch_and_parse, p, is_ov): p for p, is_ov in jobs}
+        futs = {pool.submit(copy_context().run, _fetch_and_parse, p, is_ov): p for p, is_ov in jobs}
         for fut in as_completed(futs):
             try:
                 extracted.extend(fut.result())
             except Exception:
+                reject("file_read_or_decode")
                 continue
 
     return extracted
@@ -673,12 +804,36 @@ def save_upstream_registry(path: Path, registry: dict[str, dict[str, Any]]) -> N
     )
 
 
+def select_repositories(registry, fresh, blocked, limit, slot=0):
+    """Alternate new and least-recently attempted sources, refilling empty slots."""
+    if limit <= 0:
+        return []
+    excluded = {x.casefold() for x in blocked}
+    candidates = {r["full_name"].casefold():r for r in fresh
+                  if r.get("full_name") and r["full_name"].casefold() not in excluded}
+    old = sorted((r for r in registry.values() if r.get("yield_count",0)>0 and r.get("full_name")
+                  and r["full_name"].casefold() not in excluded),
+                 key=lambda r:(r.get("last_crawled_at",""),r["full_name"]))
+    known = [candidates.pop(r["full_name"].casefold(),r) for r in old]
+    new = list(candidates.values())
+    queues = [new,known] if slot%2==0 else [known,new]
+    result = []
+    for i in range(max(len(new),len(known))):
+        for queue in queues:
+            if i<len(queue):
+                result.append(queue[i])
+                if len(result)==limit:
+                    return result
+    return result
+
+
 def discover_web_sources(
     seeds_path: Path,
     registry_path: Path,
     max_repos: int = 10,
     max_files_per_repo: int = 8,
     timeout: float = 12.0,
+    audit: Intake | None = None,
 ) -> tuple[list[MapSource], dict[str, int]]:
     """Run autonomous multi-channel discovery across web feeds and newly updated GitHub repos."""
     seeds: dict[str, Any] = {}
@@ -694,89 +849,73 @@ def discover_web_sources(
     stats: dict[str, int] = {}
     now_iso = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
 
+    audit = audit or Intake()
     # 1. Crawl structured web feeds in parallel (Esri Wayback latest, OSM Wiki, QGIS basemaps, etc.)
-    def _run_feed(feed: dict[str, Any]) -> tuple[str, list[MapSource]]:
+    def _run_feed(feed: dict[str, Any]) -> list[MapSource]:
         ftype = feed.get("type", "")
         fname = feed.get("name", ftype)
         furl = feed.get("url", "")
         if not furl:
-            return fname, []
+            return []
         if ftype == "esri_wayback":
-            return fname, discover_esri_wayback(furl, timeout=timeout)
+            return discover_esri_wayback(furl, timeout=timeout)
         if ftype == "osm_wiki":
-            return fname, discover_osm_wiki_providers(furl, timeout=timeout)
+            return discover_osm_wiki_providers(furl, timeout=timeout)
         if ftype == "editor_layer_index":
-            return fname, discover_editor_layer_index(
+            return discover_editor_layer_index(
                 furl,
                 max_sources=int(feed.get("max_sources", 80)),
                 timeout=max(timeout, 20.0),
             )
         if ftype == "nextgis_qms":
-            return fname, discover_nextgis_qms(
+            return discover_nextgis_qms(
                 furl,
                 queries=feed.get("queries"),
                 max_services=int(feed.get("max_services", 36)),
                 timeout=timeout,
             )
-        if ftype == "qgis_xml":
-            try:
-                txt = _http_get(furl, timeout=timeout, retries=1).decode("utf-8", errors="replace")
-                return fname, extract_sources_from_qgis_xml(txt, origin=f"discover:{fname}")
-            except Exception:
-                return fname, []
-        if ftype == "text_urls":
-            try:
-                txt = _http_get(furl, timeout=timeout, retries=1).decode("utf-8", errors="replace")
-                return fname, extract_sources_from_text(txt, origin=f"discover:{fname}")
-            except Exception:
-                return fname, []
-        return fname, []
+        if ftype in ("text_urls","qgis_xml","wmts","arcgis","tilejson","geojson","json"):
+            txt = _http_get(furl,timeout=timeout,retries=1).decode("utf-8-sig", errors="replace")
+            origin = "discover:"+fname
+            limit = max(1,int(feed.get("max_sources",80)))
+            if ftype=="text_urls":
+                return extract_sources_from_text(txt,origin=origin)
+            if ftype=="qgis_xml":
+                return extract_sources_from_qgis_xml(txt,origin=origin)
+            if ftype=="wmts":
+                return extract_wmts(txt,origin,limit,feed.get("layers"))
+            return extract_sources_from_json(txt,origin,service_url=furl if ftype=="arcgis" else "")[:limit]
+        reject("unsupported_feed")
+        return []
 
     if web_feeds:
-        with ThreadPoolExecutor(max_workers=min(6, len(web_feeds))) as pool:
-            futs = [pool.submit(_run_feed, f) for f in web_feeds]
-            for fut in as_completed(futs):
-                fname, batch = fut.result()
+        with ThreadPoolExecutor(max_workers=min(6,len(web_feeds))) as pool:
+            tasks = {}
+            for feed in web_feeds:
+                key = "discover:"+feed.get("name",feed.get("type","unknown"))
+                tasks[key] = pool.submit(audit.run,key,_run_feed,feed)
+            for key,task in tasks.items():
+                batch = task.result()
                 discovered.extend(batch)
-                stats[f"discover:{fname}"] = len(batch)
+                stats[key] = len(batch)
 
     # 2. Search GitHub dynamically + merge with previously productive tracked repos
-    fresh_repos = search_github_candidate_repos(
-        queries=queries,
-        blocked_repos=blocked,
-        max_repos=max_repos,
-        timeout=timeout,
-    )
-    repo_targets: dict[str, dict[str, Any]] = {}
-    for fn, meta in registry.items():
-        if fn not in blocked and meta.get("yield_count", 0) > 0:
-            repo_targets[fn] = meta
-    for r in fresh_repos:
-        repo_targets[r["full_name"]] = r
-
-    # Bound total repos crawled per run.
-    # Reserve at least half the slots for freshly searched repos so registered
-    # high-yield repos cannot permanently starve newly updated candidates.
-    registered = [meta for fn, meta in registry.items() if fn not in blocked and meta.get("yield_count", 0) > 0 and fn in repo_targets]
-    fresh = [r for r in fresh_repos if r["full_name"] in repo_targets]
-    fresh_slots = max(1, max_repos // 2) if fresh_repos else 0
-    registered_slots = max_repos - min(fresh_slots, len(fresh))
-    crawl_list = registered[:registered_slots] + fresh[: max_repos - min(registered_slots, len(registered))]
-    # De-dupe while preserving order
-    seen_crawl: set[str] = set()
-    ordered: list[dict[str, Any]] = []
-    for item in crawl_list:
-        fn = item.get("full_name", "")
-        if fn and fn not in seen_crawl:
-            seen_crawl.add(fn)
-            ordered.append(item)
-    crawl_list = ordered[:max_repos]
+    # Rotate the query window within the existing request budget.
+    if queries and max_repos > 0:
+        slot = int(datetime.now(timezone.utc).timestamp() // 43200)
+        start = (slot*7) % len(queries)
+        window = (queries[start:] + queries[:start])[:10]
+        fresh_repos = search_github_candidate_repos(
+            queries=window, blocked_repos=blocked, max_repos=max_repos+len(registry), timeout=timeout)
+    else:
+        slot, fresh_repos = 0, []
+    crawl_list = select_repositories(registry, fresh_repos, blocked, max_repos, slot)
     gh_total = 0
     if crawl_list:
         with ThreadPoolExecutor(max_workers=4) as pool:
             futs = {
                 pool.submit(
-                    crawl_github_repo,
+                    audit.run, "discover:github:"+r["full_name"], crawl_github_repo,
                     r["full_name"],
                     r.get("branch", "main"),
                     max_files_per_repo,
@@ -784,13 +923,14 @@ def discover_web_sources(
                 ): r
                 for r in crawl_list
             }
-            for fut in as_completed(futs):
-                r = futs[fut]
+            for fut,r in futs.items():
                 fn = r["full_name"]
                 try:
                     batch = fut.result()
                 except Exception:
                     batch = []
+                if fn in registry:
+                    registry[fn]["last_crawled_at"] = now_iso
                 if batch:
                     discovered.extend(batch)
                     gh_total += len(batch)

@@ -30,6 +30,8 @@ from .models import (
     MapSource,
     parse_serverpart_range,
 )
+from .tile_paths import normalize_template, valid_tokens
+from .intake import Intake, reject
 from .normalize import infer_known_projection, normalize_sources
 from .ovmap_codec import decode_ovmap
 
@@ -125,6 +127,8 @@ def load_curated_sources(path: Path) -> list[MapSource]:
                 group=item.get("group", "精选图源"),
                 category=item.get("category", "vector-street"),
                 map_id=int(item.get("map_id", 0)),
+                overlay_id_1=int(item.get("overlay_id_1", 0) or 0),
+                overlay_id_2=int(item.get("overlay_id_2", 0) or 0),
                 min_zoom=int(item.get("min_zoom", 1)),
                 max_zoom=int(item.get("max_zoom", 18)),
                 projection=int(item.get("projection", PROJ_WEBMERCATOR_GLOBAL)),
@@ -153,7 +157,7 @@ def convert_xyz_url_to_ovital(
     variant_vars: dict[str, Any] | None = None,
 ) -> tuple[str, int, bool, str, tuple[int, int]] | None:
     """Convert a Leaflet/XYZ URL template into Ovital (host, port, use_https, url_path, serverpart)."""
-    url = url_template.strip()
+    url = normalize_template(url_template.strip())
     if not url:
         return None
     if url.startswith("//"):
@@ -172,16 +176,7 @@ def convert_xyz_url_to_ovital(
     if _KEY_PLACEHOLDER_RE.search(url):
         return None
 
-    # Reject if unknown unresolved non-tile placeholders remain
-    leftover = set(re.findall(r"\{([^{}]+)\}", url))
-    allowed = {"x", "y", "z", "s", "-y", "q", "$x", "$y", "$z", "$y!", "$serverpart"}
-    if leftover - allowed:
-        return None
-
-    # Must contain tile coordinates (supporting both standard {y} and inverted TMS {-y} / {$y!})
-    has_xyz = "x" in leftover and "z" in leftover and ("y" in leftover or "-y" in leftover)
-    has_ov_xyz = "$x" in leftover and "$z" in leftover and ("$y" in leftover or "$y!" in leftover)
-    if not (has_xyz or has_ov_xyz or "q" in leftover):
+    if not valid_tokens(url):
         return None
 
     # Convert placeholders to Ovital syntax
@@ -199,7 +194,14 @@ def convert_xyz_url_to_ovital(
         .replace("{q}", "{$x}{$y}{$z}{4}")
     )
 
-    parsed = urllib.parse.urlsplit(url)
+    try:
+        parsed = urllib.parse.urlsplit(url)
+        if parsed.username is not None or parsed.port == 0:
+            return None
+    except ValueError:
+        return None
+    if not valid_tokens(normalize_template(parsed.path+"?"+parsed.query)):
+        return None
     if parsed.scheme not in ("http", "https") or not parsed.netloc:
         return None
 
@@ -238,6 +240,7 @@ def collect_github_ovmap_repo(repo: str = SONEVERDANCE_REPO, timeout: float = 12
                 if item.get("type") == "blob" and item["path"].lower().endswith(".ovmap")
             ]
         except Exception:
+            reject("tree_fallback")
             ovmap_paths = list(SONEVERDANCE_FALLBACK_FILES)
     else:
         for candidate_branch in ("main", "master"):
@@ -274,6 +277,7 @@ def collect_github_ovmap_repo(repo: str = SONEVERDANCE_REPO, timeout: float = 12
             try:
                 results.extend(fut.result())
             except Exception as exc:
+                reject("file_read_or_decode")
                 print(f"[warn] Failed to fetch {futs[fut]}: {exc}", file=sys.stderr, flush=True)
                 continue
 
@@ -285,6 +289,7 @@ def collect_xyzservices(url: str = XYZSERVICES_RAW_URL, timeout: float = 20.0) -
     try:
         data = json.loads(_http_get(url, timeout=timeout).decode("utf-8"))
     except Exception:
+        reject("upstream_unavailable")
         return []
 
     sources: list[MapSource] = []
@@ -318,6 +323,7 @@ def collect_xyzservices(url: str = XYZSERVICES_RAW_URL, timeout: float = 20.0) -
         ):
             full_name = merged.get("name") or prefix
             if merged.get("requires_token") or "<insert" in json.dumps(merged).lower():
+                reject("requires_key")
                 return
             converted = convert_xyz_url_to_ovital(
                 merged["url"],
@@ -325,6 +331,7 @@ def collect_xyzservices(url: str = XYZSERVICES_RAW_URL, timeout: float = 20.0) -
                 variant_vars=merged,
             )
             if not converted:
+                reject("unsupported_template")
                 return
             host, port, use_https, path, (sp_s, sp_e) = converted
             low_path = path.lower()
@@ -367,6 +374,7 @@ def collect_chinese_tms_providers(url: str = CHINESE_TMS_RAW_URL, timeout: float
     try:
         js = _http_get(url, timeout=timeout).decode("utf-8", errors="replace")
     except Exception:
+        reject("upstream_unavailable")
         return []
 
     sources: list[MapSource] = []
@@ -375,10 +383,12 @@ def collect_chinese_tms_providers(url: str = CHINESE_TMS_RAW_URL, timeout: float
     for idx, raw_url in enumerate(url_matches):
         # Skip Tianditu templates with placeholder key or Baidu custom projection
         if "{key}" in raw_url.lower() or "bdimg.com" in raw_url.lower():
+            reject("requires_key_or_projection")
             continue
         sub = "1-4" if "autonavi" in raw_url else ("0-3" if "gtimg" in raw_url or "google" in raw_url else "0-7")
         converted = convert_xyz_url_to_ovital(raw_url, subdomains=sub)
         if not converted:
+            reject("unsupported_template")
             continue
         host, port, use_https, path, (sp_s, sp_e) = converted
         low = (host + path).lower()
@@ -423,6 +433,7 @@ def load_previous_live_sources(subscription_path: Path) -> list[MapSource]:
     try:
         data = json.loads(subscription_path.read_text(encoding="utf-8"))
     except Exception:
+        reject("upstream_unavailable")
         return []
 
     sources: list[MapSource] = []
@@ -441,6 +452,8 @@ def load_previous_live_sources(subscription_path: Path) -> list[MapSource]:
                 group=str(item.get("group", "综合图源")),
                 category=str(item.get("category", "vector-street")),
                 map_id=int(item.get("map_id", 0)),
+                overlay_id_1=int(item.get("overlay_id_1", 0) or 0),
+                overlay_id_2=int(item.get("overlay_id_2", 0) or 0),
                 min_zoom=int(item.get("min_zoom", 1)),
                 max_zoom=int(item.get("max_zoom", 18)),
                 projection=int(item.get("projection_code", PROJ_WEBMERCATOR_GLOBAL)),
@@ -470,17 +483,21 @@ def collect_all(
     registry_path: Path | None = None,
     previous_subscription_path: Path | None = None,
     discover_max_repos: int = 10,
+    audit: Intake | None = None,
 ) -> tuple[list[MapSource], dict[str, int]]:
     """Collect sources from local, fixed upstreams, previous live pool, and autonomous web discovery."""
     collected: list[MapSource] = []
     stats: dict[str, int] = {}
 
+    audit = audit or Intake()
     curated = load_curated_sources(curated_path)
+    audit.groups["curated_2026"].extend(curated)
     collected.extend(curated)
     stats["curated_2026"] = len(curated)
 
     if previous_subscription_path and previous_subscription_path.exists():
         prev = load_previous_live_sources(previous_subscription_path)
+        audit.groups["previous_live_pool"].extend(prev)
         collected.extend(prev)
         stats["previous_live_pool"] = len(prev)
 
@@ -491,6 +508,7 @@ def collect_all(
                 local_ov.extend(decode_ovmap(p.read_bytes(), origin=f"local:{p.name}"))
             except Exception:
                 continue
+        audit.groups["local_ovmap"].extend(local_ov)
         collected.extend(local_ov)
         stats["local_ovmap"] = len(local_ov)
 
@@ -501,9 +519,8 @@ def collect_all(
             "github:htoooth/Leaflet.ChineseTmsProviders": lambda: collect_chinese_tms_providers(CHINESE_TMS_RAW_URL),
         }
         with ThreadPoolExecutor(max_workers=len(remote_jobs)) as pool:
-            futs = {pool.submit(fn): name for name, fn in remote_jobs.items()}
-            for fut in as_completed(futs):
-                name = futs[fut]
+            futs = {pool.submit(audit.run, name, fn): name for name, fn in remote_jobs.items()}
+            for fut,name in futs.items():
                 try:
                     batch = fut.result()
                 except Exception as exc:
@@ -519,6 +536,7 @@ def collect_all(
                 seeds_path=seeds_path,
                 registry_path=registry_path,
                 max_repos=discover_max_repos,
+                audit=audit,
             )
             collected.extend(disc_batch)
             stats.update(disc_stats)

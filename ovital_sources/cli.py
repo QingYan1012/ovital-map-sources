@@ -9,6 +9,7 @@ import sys
 from pathlib import Path
 
 from .collector import collect_all
+from .intake import Intake
 from .composites import build_and_write_composite_pack, write_proxy_qr_bundle
 from .deduplicator import assign_map_ids, deduplicate_sources, load_map_id_registry
 from .health_tracker import load_health_ledger, partition_probe_targets, reconcile_health, save_health_ledger
@@ -72,7 +73,9 @@ def cmd_build(args: argparse.Namespace) -> int:
     )
 
     print("[1/4] Collecting & autonomously discovering latest public map sources...", flush=True)
+    audit = Intake()
     collected, origin_stats = collect_all(
+        audit=audit,
         curated_path=curated_path,
         include_remote=not args.no_remote,
         extra_ovmap_dir=extra_dir,
@@ -92,6 +95,7 @@ def cmd_build(args: argparse.Namespace) -> int:
     unique, removed = deduplicate_sources(collected)
     print(f"      Unique candidates: {len(unique)} (removed {removed} duplicates)", flush=True)
 
+    outcomes = {}
     ledger: dict = {}
     if args.guard_publish and args.skip_probe:
         raise ValueError("--guard-publish requires live probing")
@@ -124,6 +128,9 @@ def cmd_build(args: argparse.Namespace) -> int:
                 max_per_host=args.max_per_host,
                 on_progress=_progress,
             )
+        # Capture the actual probe decision before grace preservation changes alive.
+        outcomes.update({id(s): "passed" if s.alive else "failed" for s in to_probe})
+        outcomes.update({id(s): "deferred" for s in deferred})
         live, dead, hstats = reconcile_health(to_probe, ledger)
         dead.extend(deferred)
         if args.guard_publish:
@@ -134,11 +141,27 @@ def cmd_build(args: argparse.Namespace) -> int:
             f"{len(dead)} dead (health ledger: {hstats['tracked_total']} tracked)"
         )
 
+    intake = audit.results(unique, outcomes)
     label_wayback(live)
     map_ids_path = root / "data" / "map_ids.json"
     map_id_registry = load_map_id_registry(map_ids_path)
     migrate_tencent_canonical_keys(map_id_registry.setdefault("ids", {}))
     assign_map_ids(live, registry=map_id_registry, registry_path=map_ids_path)
+    # Reuse previous bindings only when both local IDs still exist on a compatible grid.
+    previous = {s.map_id:s for s in audit.groups.get("previous_live_pool", []) if s.map_id}
+    current = {s.map_id:s for s in live}
+    for base in live:
+        prior = previous.get(base.map_id)
+        if not prior:
+            continue
+        for field in ("overlay_id_1","overlay_id_2"):
+            target = getattr(prior,field)
+            if not target or getattr(base,field) not in (0,target):
+                continue
+            ov = current.get(target)
+            valid = (ov and ov.is_overlay and ov.projection==base.projection and base is not ov
+                     and max(ov.min_zoom,base.min_zoom)<=min(ov.max_zoom,base.max_zoom))
+            setattr(base,field,target if valid else 0)
     ov_stats = bind_default_road_overlays(live)
     print(
         f"      Auto-bound road overlays for {ov_stats['bound_count']}/{ov_stats['imagery_count']} imagery sources "
@@ -195,6 +218,10 @@ def cmd_build(args: argparse.Namespace) -> int:
         live_versions=live_versions.to_dict(),
         health_ledger=ledger,
     )
+    intake["mode"] = "skip_probe" if args.skip_probe else "live"
+    intake["generated_at"] = sub["meta"]["generated_at"]
+    (root/"dist/discovery-report.json").write_text(
+        json.dumps(intake,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
     print(
         f"Done! Published {sub['meta']['live_count']} live sources across "
         f"{len(sub['ovmap_packs'])} .ovmap packs in {root / 'dist'}"
