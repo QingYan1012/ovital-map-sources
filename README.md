@@ -1,10 +1,14 @@
 # 🗺️ 奥维互动地图最新图源订阅源（国内直连极速 + 国外源双线路）
 
-![Live Sources](https://img.shields.io/badge/Live%20Sources-236-brightgreen?style=flat-square) ![Updated](https://img.shields.io/badge/Updated-2026-12-20-blue?style=flat-square) ![Native QR](https://img.shields.io/badge/Import-ovobj%3Ft%3D37%20QR%20%7C%20JSON%20%7C%20QGIS-orange?style=flat-square) ![License](https://img.shields.io/badge/License-MIT-lightgrey?style=flat-square)
+![Live Sources](https://img.shields.io/badge/Live%20Sources-236-brightgreen?style=flat-square) ![Updated](https://img.shields.io/badge/Updated-2026-12-20-blue?style=flat-square) ![Native QR](https://img.shields.io/badge/Import-ovobj%3Ft%3D37%20QR%20%7C%20JSON%20%7C%20QGIS-orange?style=flat-square) ![License](https://img.shields.io/badge/License-MIT-lightgrey?style=flat-square) [![CI Tests](https://github.com/QingYan1012/ovital-map-sources/actions/workflows/ci.yml/badge.svg)](https://github.com/QingYan1012/ovital-map-sources/actions/workflows/ci.yml) ![GitHub stars](https://img.shields.io/github/stars/QingYan1012/ovital-map-sources?style=flat-square)
 
 全网自动历寻已公开的奥维互动地图（OvitalMap）与标准 XYZ/WMTS/QuadKey 瓦片图源，经过**语义去重**与**真实瓦片图像魔数测活**，按 **🇨🇳 国内直连极速源（免代理秒开）** 与 **🌍 国外原生高清源（需代理/海外）** 分线路发布官方原生 `ovobj?t=37` 二维码、JSON 订阅源与 QGIS 配置，并通过 GitHub Actions 每日两次（北京时间 09:17 / 21:43）自动测活更新。
 
+**导航：** [下载与订阅](#download) · [项目特色](#features) · [快速开始](#quick-start) · [导入教程](#import) · [图源清单](#sources) · [测活统计](#status) · [常见问题](#faq) · [免责声明](#disclaimer)
+
 ---
+
+<a id="download"></a>
 
 ## 📡 一键订阅链接（分国内 / 国外线路）
 
@@ -34,12 +38,35 @@
 
 ---
 
+<a id="features"></a>
+
+## ✨ 项目特色
+
+- **236 个已测活图源**：只发布最近一次真实瓦片测活通过的公开图源，并按国内直连 / 国外线路分开订阅。
+- **坐标系已标注**：国内高德、腾讯和已核验的 Google 中国路网使用 GCJ-02，其余全球图源保持 WGS84，减少偏移。
+- **分类下载**：卫星、地形、矢量、叠加、官方测绘和历史影像都有独立 `.ovmap` 包。
+- **原生扫码导入**：提供奥维官方 `ovobj?t=37` 二维码，电脑端和手机端都可以直接导入。
+- **自动更新**：GitHub Actions 每日两次重新发现、去重、测活并刷新本 README。
+
+<a id="quick-start"></a>
+
+## 🚀 快速开始
+
+1. 先看上方 [下载与订阅](#download)，按国内直连或国外线路复制 JSON 订阅，或下载对应 `.ovmap` 包。
+2. 更推荐用下方 [导入教程](#import) 里的官方二维码：电脑端扫码，或手机端用奥维「扫一扫」。
+3. 需要逐个挑选时，打开 [在线门户](https://qingyan1012.github.io/ovital-map-sources/) 查看图源并扫码。
+4. 导入后如发现国内底图偏移，优先选择标注为 **GCJ-02** 的图源；全球无偏移图源选择 **WGS84**。
+
+---
+
+<a id="import"></a>
+
 ## 🚀 导入使用教程（100% 原生可用）
 
 ### 1. 官方二维码扫码导入（PC 端 & 手机端通用，最推荐！）
 - **为什么优先用二维码？** 奥维新版客户端对 `.ovmap` 二进制文件末尾校验了官方闭源的 16 字节签名（第三方未签名 `.ovmap` 会提示“无效的文件”）；而奥维官方 **`ovobj?t=37` 二维码协议**无需签名，**电脑端与手机端 100% 原生直接识别导入**，且自动携带投影、HTTPS、多服务器轮询及叠加层绑定！
-- **PC 端操作**：打开奥维电脑端 → 顶部菜单 **「自定义地图」→「自定义地图管理」→ 左下角「扫描二维码」** → 选择本仓库 `dist/qr/google-road-overlay/*.png` 图片（或在 [在线门户](https://qingyan1012.github.io/ovital-map-sources/) 点击任意图源的 **「📱 扫码」** 按钮直接截屏/扫码导入）。
-- **手机端操作**：打开奥维 App → 右上角 **「扫一扫」** 扫描屏幕或相册中的二维码图片即可秒速添加。
+- **💻 电脑端操作**：打开奥维电脑端 → 顶部菜单 **「自定义地图」→「自定义地图管理」→ 左下角「扫描二维码」** → 选择本仓库 `dist/qr/google-road-overlay/*.png` 图片（或在 [在线门户](https://qingyan1012.github.io/ovital-map-sources/) 点击任意图源的 **「📱 扫码」** 按钮直接截屏/扫码导入）。
+- **📱 手机端操作**：打开奥维 App → 右上角 **「扫一扫」** 扫描屏幕或相册中的二维码图片即可秒速添加。
 
 ### 🇨🇳 国内直连极速组二维码（免代理秒开，HTTP 低延迟优化）
 
@@ -99,6 +126,8 @@ curl -sL https://cdn.jsdelivr.net/gh/QingYan1012/ovital-map-sources@main/dist/su
 
 ---
 
+<a id="status"></a>
+
 ## 📊 最新采集与测活统计
 
 - **更新时间**：`2026-12-20 09:16 (北京时间)`（UTC `2026-12-20T01:16:20Z`）
@@ -106,9 +135,12 @@ curl -sL https://cdn.jsdelivr.net/gh/QingYan1012/ovital-map-sources@main/dist/su
 - **语义去重剔除**：`421`（自动合并 HTTP/HTTPS、多子域与等价参数重复项）
 - **待测活去重总数**：`495`
 - **真实瓦片测活通过**：**`236`**（已校验真实 PNG/JPG/WebP/GIF 魔数头，拒绝 200 HTML/JSON 错误页）
+- **本轮测活可用率**：`47.7%`（`236` / `495` 个去重候选）
 - **失效/不可达已剔除**：`259`（完整诊断详见 [`dist/report.json`](dist/report.json)）
 
 ---
+
+<a id="sources"></a>
 
 ## ✅ 已测活可用图源清单
 
@@ -405,6 +437,30 @@ curl -sL https://cdn.jsdelivr.net/gh/QingYan1012/ovital-map-sources@main/dist/su
 
 ---
 
+<a id="faq"></a>
+
+## ❓ 常见问题
+
+- **为什么优先扫二维码，而不是直接导入 `.ovmap`？** 新版奥维会校验 `.ovmap` 末尾签名；官方 `ovobj?t=37` 二维码无需该签名，电脑端和手机端都能直接导入。
+- **为什么有的图源在国内会偏移？** 国内互联网地图常用 GCJ-02。清单里的坐标系已经标注，GCJ-02 图源可与高德/腾讯路网对齐，WGS84 图源适合无偏移全球底图。
+- **表里的延迟能代表国内速度吗？** 不能。延迟来自 GitHub 海外节点 `ubuntu-latest`，不代表中国大陆访问速度。
+- **历史影像在哪里？** 见分类包 `08-historical-imagery.ovmap` 和上方「历史影像图源」清单，名称中带发布或拍摄日期。
+- **天地图等官方源为什么要自己申请 Key？** 这些服务需要个人免费密钥。仓库只提供占位模板，不内置公共 Key。
+
+---
+
+## 📝 更新日志
+
+每日自动更新的新增 / 下线图源记录在 [`dist/changelog.json`](dist/changelog.json)。完整测活诊断见 [`dist/report.json`](dist/report.json)。
+
+---
+
+## 🤝 参与贡献
+
+发现失效图源、坐标标注错误或希望补充公开图源时，请在本仓库提交 Issue，并附上图源名称、URL 模板和复现说明。本地构建与测试步骤见下一节。
+
+---
+
 ## 🛠️ 本地运行与二次开发
 
 本项目纯 Python 标准库实现，**零第三方运行依赖**，内置原生 `.ovmap` 二进制编解码器、多源采集器、语义去重器与高并发瓦片测活引擎。
@@ -432,6 +488,8 @@ python -m unittest discover -s tests -v
 - **自定义发现种子**：编辑 [`data/discovery_seeds.json`](data/discovery_seeds.json) 即可追加自定义 GitHub 检索词或公开网页图源地址。
 
 ---
+
+<a id="disclaimer"></a>
 
 ## ⚠️ 免责声明
 
