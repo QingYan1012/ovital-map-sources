@@ -21,6 +21,7 @@ _HARD_ERROR_PREFIXES = (
     "http_401",
     "http_410",
     "non_image_payload",
+    "blank_or_placeholder",
     "requires_api_key",
     "host_unreachable:dns_or_refused",
 )

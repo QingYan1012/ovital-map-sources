@@ -9,6 +9,7 @@ from __future__ import annotations
 
 from .deduplicator import canonical_key
 from .models import PROJ_WEBMERCATOR_CHINA, PROJ_WEBMERCATOR_GLOBAL, MapSource
+from .secrets import sanitize_tianditu_key
 
 # Exact published names that are safe to replace; later curated names are left alone.
 _SAFE_NAME_FIXES: dict[str, str] = {
@@ -63,6 +64,16 @@ def normalize_source(src: MapSource) -> tuple[str, str] | None:
     new_path = rewrite_tencent_y_axis(src.host, src.url_path)
     if new_path != src.url_path:
         src.url_path = new_path
+    sanitized_path, keyed = sanitize_tianditu_key(src.url_path)
+    if sanitized_path != src.url_path:
+        src.url_path = sanitized_path
+    if keyed:
+        src.requires_key = True
+    hay = f"{src.host} {src.url_path} {src.name}".lower()
+    if any(tok in hay for tok in ("epsg3031", "epsg3413", "ice_velocity_antarctica", "ice_velocity_greenland")):
+        note = "极地投影图层，URL 使用 EPSG:3031/3413，并非 Web Mercator"
+        if note not in (src.notes or ""):
+            src.notes = f"{src.notes} | {note}" if src.notes else note
     fixed_name = _SAFE_NAME_FIXES.get(src.name)
     if fixed_name:
         src.name = fixed_name

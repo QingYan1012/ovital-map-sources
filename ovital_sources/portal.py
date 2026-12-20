@@ -265,9 +265,9 @@ def build_portal_html(
     .mi-tags {{ display: flex; flex-wrap: wrap; gap: 5px; }}
     .mi-tag {{ font-size: 11px; padding: 1px 6px; border-radius: 6px; background: rgba(15,23,42,.7); color: #cbd5e1; }}
     .toast {{
-      position: fixed; right: 20px; bottom: 20px; background: #0ea5e9; color: #fff;
+      position: fixed; right: 20px; bottom: 128px; background: #0ea5e9; color: #fff;
       padding: 10px 16px; border-radius: 10px; font-size: 13px; font-weight: 600;
-      box-shadow: 0 10px 30px rgba(0,0,0,.35); opacity: 0; pointer-events: none; transition: .2s;
+      box-shadow: 0 10px 30px rgba(0,0,0,.35); opacity: 0; pointer-events: none; transition: .2s; z-index: 80;
     }}
     .toast.show {{ opacity: 1; }}
   </style>
@@ -386,7 +386,7 @@ def build_portal_html(
   <section class="panel" id="multi-imagery">
     <h2>🛰️ 多重影像源互备与对比组（一键生成多卫星 + 统一路网叠加二维码包）</h2>
     <p style="font-size:12.5px;color:#94a3b8;margin-bottom:8px;">
-      支持同一地区在奥维内无缝切换多套高清卫星源（Google / Bing / Esri / 高德 / 腾讯 / Wayback 历史影像），且自动共享精准对齐的路网叠加层；也可在下方全库表格勾选任意多个影像自定义组合。
+      支持同一地区在奥维内无缝切换多套高清卫星源（Google / Bing / Esri / 高德 / 腾讯 / Wayback 历史影像），且自动共享精准对齐的路网叠加层；也可在下方全库表格勾选任意图源，导出自定义 JSON 列表或二维码协议串列表。浏览器不生成 `.ovmap`，因为新版奥维会校验文件签名。
     </p>
     <div class="mi-grid" id="miGrid"></div>
   </section>
@@ -413,7 +413,7 @@ def build_portal_html(
   </section>
 
   <section class="panel" id="catalog">
-    <h2>✅ 已测活可用图源列表（共 <span id="visibleCount">{meta["live_count"]}</span> / {meta["live_count"]} 个 · 支持同义词检索与任意影像叠加路网）</h2>
+    <h2>✅ 已测活可用图源列表（共 <span id="visibleCount">{meta["live_count"]}</span> / {meta["live_count"]} 个 · 支持同义词检索、全库勾选与 JSON / 二维码导出）</h2>
     <div class="quick-tabs" id="quickTabs">
       <button type="button" class="tab-btn active" data-preset="all">📋 全部图源</button>
       <button type="button" class="tab-btn" data-preset="imagery">🛰️ 全部影像图源（支持叠加路网）</button>
@@ -457,9 +457,11 @@ def build_portal_html(
       </table>
     </div>
     <div class="batch-bar" id="batchBar">
-      <div><strong>🛰️ 多重影像组合：</strong>已勾选 <span id="batchCount">0</span> 个影像源（将自动合并去重共享路网叠加层）</div>
+      <div><strong>自定义组合：</strong>已勾选 <span id="batchCount">0</span> 个图源。可导出 JSON / 二维码列表；卫星影像仍可生成多重影像二维码包。浏览器不生成 `.ovmap`。</div>
       <div class="btn-row">
-        <button type="button" class="btn primary" onclick="openMultiImageryModal(Array.from(selectedImagery))">一键生成多重影像二维码包</button>
+        <button type="button" class="btn primary" onclick="exportSelectedJson()">导出 JSON 列表</button>
+        <button type="button" class="btn primary" onclick="exportSelectedQrList()">导出二维码列表</button>
+        <button type="button" class="btn" onclick="openSelectedImageryQrPack()">卫星影像二维码包</button>
         <button type="button" class="btn" onclick="clearBatchSelection()">清空勾选</button>
       </div>
     </div>
@@ -520,7 +522,7 @@ const MULTI_GROUPS = {multi_groups_json};
 const CAT_LABELS = {json.dumps(CATEGORY_LABELS, ensure_ascii=False, separators=(",", ":"))};
 const SOURCE_BY_ID = Object.fromEntries(SOURCES.map(s => [s.map_id, s]));
 const ROAD_OVERLAYS = SOURCES.filter(s => s.is_road_overlay);
-const selectedImagery = new Set();
+const selectedSources = new Set();
 let currentModalSource = null;
 let currentModalMultiIds = null;
 let currentFontSize = 'normal';
@@ -744,16 +746,80 @@ document.querySelectorAll('#qrFontBar .font-btn').forEach(btn => {{
   }});
 }});
 
-function toggleImagerySelect(mapId, checked) {{
-  if (checked) selectedImagery.add(mapId);
-  else selectedImagery.delete(mapId);
+function toggleSourceSelect(mapId, checked) {{
+  if (checked) selectedSources.add(mapId);
+  else selectedSources.delete(mapId);
   const bar = document.getElementById('batchBar');
-  document.getElementById('batchCount').textContent = selectedImagery.size;
-  bar.classList.toggle('show', selectedImagery.size > 0);
+  document.getElementById('batchCount').textContent = selectedSources.size;
+  bar.classList.toggle('show', selectedSources.size > 0);
+}}
+
+function selectedSourceList() {{
+  return Array.from(selectedSources).map(id => SOURCE_BY_ID[id]).filter(Boolean);
+}}
+
+function downloadTextFile(filename, text, mime) {{
+  const blob = new Blob([text], {{ type: mime || 'application/json;charset=utf-8' }});
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = filename;
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+  URL.revokeObjectURL(url);
+}}
+
+function exportSelectedJson() {{
+  const items = selectedSourceList();
+  if (!items.length) {{ showToast('请先勾选至少 1 个图源'); return; }}
+  const payload = {{
+    generated_from: 'ovital-map-sources-portal',
+    note: 'JSON list only. Browser does not generate .ovmap because new Ovital clients verify a file signature.',
+    count: items.length,
+    sources: items.map(s => ({{
+      map_id: s.map_id,
+      name: s.name,
+      group: s.group,
+      category: s.category,
+      host: s.host,
+      url_path: s.url_path,
+      ovital_url: s.ovital_url,
+      ovobj_qr: s.ovobj_qr,
+      projection: s.projection,
+      min_zoom: s.min_zoom,
+      max_zoom: s.max_zoom,
+      overlay_id_1: s.overlay_id_1,
+      overlay_id_2: s.overlay_id_2,
+      is_overlay: s.is_overlay
+    }}))
+  }};
+  downloadTextFile('ovital-custom-sources.json', JSON.stringify(payload, null, 2));
+  showToast('已导出 JSON 列表');
+}}
+
+function exportSelectedQrList() {{
+  const items = selectedSourceList();
+  if (!items.length) {{ showToast('请先勾选至少 1 个图源'); return; }}
+  const payload = {{
+    generated_from: 'ovital-map-sources-portal',
+    note: 'Scan each ovobj_qr with Ovital. Browser does not generate .ovmap.',
+    count: items.length,
+    qr_list: items.map(s => ({{ map_id: s.map_id, name: s.name, ovobj_qr: s.ovobj_qr }}))
+  }};
+  downloadTextFile('ovital-custom-qr-list.json', JSON.stringify(payload, null, 2));
+  showToast('已导出二维码协议串列表');
+}}
+
+function openSelectedImageryQrPack() {{
+  const ids = selectedSourceList().filter(s => s.is_satellite).map(s => s.map_id);
+  if (!ids.length) {{ showToast('请至少勾选 1 个卫星影像源以生成二维码包'); return; }}
+  openMultiImageryModal(ids);
 }}
 
 function clearBatchSelection() {{
-  selectedImagery.clear();
+  selectedSources.clear();
+  document.getElementById('batchCount').textContent = '0';
   document.getElementById('batchBar').classList.remove('show');
   render();
 }}
@@ -1048,9 +1114,7 @@ function render() {{
       ? `<div class="ov-pill">🛣️ 默认叠加 [${{s.overlay_id_2}}] ${{esc(s.overlay_name)}}</div>`
       : (s.is_satellite ? `<div class="ov-pill">🛣️ 支持自选叠加路网</div>` : '');
     const qrBtnLabel = s.is_satellite ? '🛣️ 叠加扫码' : (s.is_road_overlay ? '🔤 调字扫码' : '📱 扫码');
-    const chkCell = s.is_satellite
-      ? `<input type="checkbox" aria-label="多选影像" ${{selectedImagery.has(s.map_id) ? 'checked' : ''}} onchange="toggleImagerySelect(${{s.map_id}}, this.checked)" />`
-      : '';
+    const chkCell = `<input type="checkbox" aria-label="多选图源" ${{selectedSources.has(s.map_id) ? 'checked' : ''}} onchange="toggleSourceSelect(${{s.map_id}}, this.checked)" />`;
     return `<tr>
       <td style="text-align:center;">${{chkCell}}</td>
       <td><code>${{s.map_id}}</code></td>

@@ -55,6 +55,7 @@ class TestHealthAndFonts(unittest.TestCase):
         self.assertEqual([s.name for s in live], ["StableSat"])
         self.assertEqual([s.name for s in dead], ["BrokenSat"])
         self.assertTrue(is_hard_failure("http_401"))
+        self.assertTrue(is_hard_failure("blank_or_placeholder"))
         self.assertFalse(is_graceable_hard_failure("http_401"))
         self.assertFalse(is_hard_failure("timeout"))
 

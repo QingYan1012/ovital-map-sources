@@ -2,7 +2,10 @@
 
 from __future__ import annotations
 
+import struct
 import unittest
+import zlib
+from unittest.mock import patch
 
 from ovital_sources.collector import convert_xyz_url_to_ovital
 from ovital_sources.models import PROJ_LATLON, PROJ_WEBMERCATOR_GLOBAL, MapSource
@@ -10,9 +13,32 @@ from ovital_sources.prober import (
     choose_probe_targets,
     detect_image_mime,
     latlon_to_xyz,
+    probe_source,
     render_tile_url,
     xyz_to_quadkey,
 )
+
+
+def _solid_png(pixel: tuple[int, int, int, int]) -> bytes:
+    width = height = 32
+    raw = bytearray()
+    row = bytes(pixel) * width
+    for _ in range(height):
+        raw.append(0)
+        raw.extend(row)
+    ihdr = struct.pack(">IIBBBBB", width, height, 8, 6, 0, 0, 0)
+
+    def chunk(tag: bytes, data: bytes) -> bytes:
+        return struct.pack(">I", len(data)) + tag + data + struct.pack(">I", zlib.crc32(tag + data) & 0xFFFFFFFF)
+
+    # Pad above the basemap 120-byte floor so the blank check, not tiny_tile, is exercised.
+    return (
+        b"\x89PNG\r\n\x1a\n"
+        + chunk(b"IHDR", ihdr)
+        + chunk(b"tEXt", b"Comment\x00" + b"x" * 80)
+        + chunk(b"IDAT", zlib.compress(bytes(raw), 9))
+        + chunk(b"IEND", b"")
+    )
 
 
 class TestProber(unittest.TestCase):
@@ -73,6 +99,40 @@ class TestProber(unittest.TestCase):
         jp = MapSource(name="日本国土地理院", host="cyberjapandata.gsi.go.jp", url_path="/xyz/std/{$z}/{$x}/{$y}.png")
         targets_jp = choose_probe_targets(jp)
         self.assertAlmostEqual(targets_jp[0][0], 35.6762, places=3)
+
+    def test_blank_basemap_is_not_alive_but_transparent_overlay_is(self) -> None:
+        blank = _solid_png((0, 0, 0, 0))
+        content = _solid_png((20, 90, 160, 255))
+        basemap = MapSource(name="BlankSat", host="tiles.example.org", url_path="/{$z}/{$x}/{$y}.png", is_overlay=False)
+        overlay = MapSource(name="RoadOverlay", host="tiles.example.org", url_path="/{$z}/{$x}/{$y}.png", is_overlay=True)
+
+        def fake_read(_req, _timeout, _context):
+            return 200, blank, len(blank)
+
+        with patch("ovital_sources.prober._read_probe_tile", side_effect=fake_read):
+            dead = probe_source(basemap, timeout=1.0)
+            live_overlay = probe_source(overlay, timeout=1.0)
+        self.assertFalse(dead.alive)
+        self.assertEqual(dead.error, "blank_or_placeholder")
+        self.assertTrue(live_overlay.alive)
+
+        calls = {"n": 0}
+
+        def fake_read_then_content(_req, _timeout, _context):
+            calls["n"] += 1
+            body = blank if calls["n"] == 1 else content
+            return 200, body, len(body)
+
+        regional = MapSource(
+            name="[CH] Kanton Aargau 20cm",
+            host="mapproxy.osm.ch",
+            url_path="/{$z}/{$x}/{$y}.png",
+            is_overlay=False,
+        )
+        with patch("ovital_sources.prober._read_probe_tile", side_effect=fake_read_then_content):
+            recovered = probe_source(regional, timeout=1.0)
+        self.assertTrue(recovered.alive)
+        self.assertGreaterEqual(calls["n"], 2)
 
     def test_convert_xyz_url_to_ovital_rejects_keyed(self) -> None:
         self.assertIsNone(

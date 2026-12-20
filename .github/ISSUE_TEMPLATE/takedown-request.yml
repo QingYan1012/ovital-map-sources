@@ -1,0 +1,36 @@
+name: 下架或权利请求
+description: 地图服务商或权利人请求更正、停止收录或下架图源
+title: "[下架] "
+labels: ["takedown"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        本仓库只收录公开可访问的在线瓦片地址，不托管地图数据。如果你是服务商或权利人，请说明需要下架或更正的条目。
+  - type: input
+    id: requester
+    attributes:
+      label: 请求方名称与身份
+      placeholder: 例如某某测绘局 / 版权代理
+    validations:
+      required: true
+  - type: textarea
+    id: urls
+    attributes:
+      label: 涉及的图源名称、MapID 或 URL
+    validations:
+      required: true
+  - type: textarea
+    id: basis
+    attributes:
+      label: 权利依据与请求内容
+      description: 请说明为何需要下架或更正，以及希望仓库采取的具体动作。
+    validations:
+      required: true
+  - type: input
+    id: contact
+    attributes:
+      label: 联系方式
+      placeholder: 邮箱或其他可回复渠道
+    validations:
+      required: true

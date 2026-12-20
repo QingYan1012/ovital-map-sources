@@ -152,7 +152,7 @@
         {
           "label": "tianditu-cia-http",
           "host": "t{$serverpart}.tianditu.gov.cn",
-          "url_path": "/DataServer?T=cia_w&tk=915de993ea6873664830bf5d8217723c&x={$x}&y={$y}&l={$z}",
+          "url_path": "/DataServer?T=cia_w&tk=YOUR_TIANDITU_TK&x={$x}&y={$y}&l={$z}",
           "serverpart": "0-7",
           "use_https": false,
           "port": 80

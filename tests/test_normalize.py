@@ -17,6 +17,26 @@ from ovital_sources.normalize import (
 
 
 class TestNormalize(unittest.TestCase):
+    def test_personal_tianditu_key_is_replaced_with_placeholder(self) -> None:
+        src = MapSource(
+            name="天地图影像中文注记",
+            host="t{$serverpart}.tianditu.gov.cn",
+            url_path="/DataServer?T=cia_w&tk=aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa&x={$x}&y={$y}&l={$z}",
+        )
+        normalize_source(src)
+        self.assertIn("tk=YOUR_TIANDITU_TK", src.url_path)
+        self.assertNotIn("aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa", src.url_path)
+        self.assertTrue(src.requires_key)
+
+        curated = MapSource(
+            name="天地图占位",
+            host="t0.tianditu.gov.cn",
+            url_path="/DataServer?T=cia_w&tk=YOUR_TIANDITU_TK&x={$x}&y={$y}&l={$z}",
+        )
+        normalize_source(curated)
+        self.assertIn("tk=YOUR_TIANDITU_TK", curated.url_path)
+        self.assertTrue(curated.requires_key)
+
     def test_gaode_and_google_cn_imagery_are_gcj02(self) -> None:
         self.assertEqual(
             infer_known_projection(

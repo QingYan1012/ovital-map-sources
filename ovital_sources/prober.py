@@ -8,6 +8,8 @@ Handles:
     Yunnan, Xiamen, Europe, US, etc.) are tested inside their real coverage bbox.
   - Real image signature validation (PNG, JPEG, WebP, GIF) so HTTP 200 HTML/JSON/XML
     error pages and blank 0-byte tiles are accurately rejected.
+  - Basemap blank/placeholder rejection (fully transparent, pure white, or pure black)
+    with continued probing at later points. Transparent overlays stay healthy.
 """
 
 from __future__ import annotations
@@ -25,6 +27,7 @@ from datetime import datetime, timezone
 from typing import Callable
 
 from .models import PROJ_LATLON, MapSource, ProbeResult
+from .tile_inspect import classify_blank_tile
 
 def normalize_probe_error(error: str) -> str:
     """Collapse equivalent probe failure strings into stable taxonomy labels."""
@@ -50,6 +53,10 @@ def normalize_probe_error(error: str) -> str:
         return "non_image_payload"
     if low.startswith("tiny_tile_"):
         return low
+    if low.startswith("blank_or_placeholder"):
+        return "blank_or_placeholder"
+    if low.startswith("no_coverage_at_probe"):
+        return "no_coverage_at_probe"
     if low.startswith("<urlopen error"):
         inner = low[len("<urlopen error"):].strip(" >")
         return normalize_probe_error(inner)
@@ -62,8 +69,8 @@ DEFAULT_USER_AGENT = (
     "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 "
     "(KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36"
 )
-# Only read first 4 KB per probe (64x less RAM/bandwidth vs 256 KB; magic bytes live in first 12 B)
-_PROBE_READ_BYTES = 4096
+# Read enough of the tile to decode PNG/JPEG pixels for blank/placeholder checks.
+_PROBE_READ_BYTES = 512 * 1024
 _HOST_TIMEOUT_BREAKER = 2
 
 # Module-level cached SSLContext singletons (avoids reloading OS root CA store per request)
@@ -72,36 +79,75 @@ _SSL_RELAXED = ssl.create_default_context()
 _SSL_RELAXED.check_hostname = False
 _SSL_RELAXED.verify_mode = ssl.CERT_NONE
 
-# Regional test coordinates: (lat, lon, candidate zooms)
-REGIONAL_PROBES: list[tuple[tuple[str, ...], tuple[float, float, tuple[int, ...]]]] = [
-    (("云南", "ynmap"), (25.0389, 102.7183, (10, 8, 12))),
-    (("厦门", "xmmap", "222.76.242.138"), (24.4798, 118.0894, (11, 10, 12))),
-    (("福建", "fjmap"), (26.0745, 119.2965, (10, 8, 12))),
-    (("吉林", "jlmap"), (43.8171, 125.3235, (10, 8, 12))),
-    (("山东", "sdmap"), (36.6512, 117.1201, (10, 8, 12))),
-    (("新疆", "xjmap"), (43.8256, 87.6168, (10, 8, 12))),
-    (("江苏", "jsmap"), (32.0603, 118.7969, (10, 8, 12))),
-    (("浙江", "zjmap"), (30.2741, 120.1551, (10, 8, 12))),
-    (("湖北", "hbmap"), (30.5928, 114.3055, (10, 8, 12))),
-    (("湖南", "hnmap"), (28.2282, 112.9388, (10, 8, 12))),
-    (("贵州", "gzmap"), (26.6470, 106.6302, (10, 8, 12))),
-    (("重庆", "cqmap", "数字重庆"), (29.5630, 106.5516, (11, 10, 12))),
-    (("台湾", "nlsc.gov.tw", "taiwan"), (25.0330, 121.5654, (11, 10, 12))),
-    (("香港", "landsd.gov.hk", "hong kong", "hongkong"), (22.3193, 114.1694, (12, 11, 13))),
-    (("日本", "gsi.go.jp", "japan"), (35.6762, 139.6503, (10, 8, 12))),
-    (("新加坡", "onemap.gov.sg", "singapore"), (1.3521, 103.8198, (12, 11, 13))),
-    (("瑞士", "swisstopo", "geo.admin.ch"), (46.9480, 7.4474, (10, 8, 12))),
-    (("奥地利", "basemap.at", "wien.gv.at"), (48.2082, 16.3738, (10, 8, 12))),
-    (("法国", "geoportail", "ign.fr", "geopf.fr"), (48.8566, 2.3522, (10, 8, 12))),
-    (("挪威", "kartverket", "norgeskart"), (59.9139, 10.7522, (10, 8, 12))),
-    (("西班牙", "ign.es"), (40.4168, -3.7038, (10, 8, 12))),
-    (("波兰", "geoportal.gov.pl"), (52.2297, 21.0122, (10, 8, 12))),
-    (("usgs", "nationalmap", "us_"), (38.9072, -77.0369, (10, 8, 6))),
-    (("ordnance", "os.uk", "nls.uk"), (51.5074, -0.1278, (10, 8, 6))),
-    (("germany", "openstreetmap.de", "bkg.bund.de", "basemap.de"), (52.5200, 13.4050, (10, 8, 12))),
-    (("nl.", "pdok.nl", "netherlands"), (52.3676, 4.9041, (10, 8, 12))),
-    (("openflightmaps", "newaydata.com"), (48.8566, 2.3522, (8, 7, 9))),
-    (("wdpa", "unep-wcmc.org", "globalforestwatch"), (39.9042, 116.4074, (6, 5, 7))),
+# Place-specific probes run before broader regional rules so cantonal layers
+# are tested inside the named coverage instead of a neighbouring city.
+PLACE_PROBES: list[tuple[tuple[str, ...], tuple[tuple[float, float, tuple[int, ...]], ...]]] = [
+    (("aargau", "aarau", "agis"), ((47.3925, 8.0442, (12, 14, 10)),)),
+    (("fribourg", "freiburg"), ((46.8065, 7.1610, (12, 10, 14)),)),
+    (("basel-stadt", "basel stadt", "basel-stadt"), ((47.5596, 7.5886, (12, 10, 14)),)),
+    (("basel-landschaft", "baselland"), ((47.4840, 7.7350, (12, 10, 14)),)),
+    (("zürich", "zurich", "stadt zürich", "stadt zurich"), ((47.3769, 8.5417, (12, 10, 14)),)),
+    (("uster",), ((47.3470, 8.7210, (12, 10, 14)),)),
+    (("bern", "kanton bern"), ((46.9480, 7.4474, (12, 10, 14)),)),
+    (("genève", "geneva", "geneve"), ((46.2044, 6.1432, (12, 10, 14)),)),
+]
+
+# Regional test coordinates: keywords -> one or more (lat, lon, candidate zooms)
+REGIONAL_PROBES: list[tuple[tuple[str, ...], tuple[tuple[float, float, tuple[int, ...]], ...]]] = [
+    (("云南", "ynmap"), ((25.0389, 102.7183, (10, 8, 12)),)),
+    (("厦门", "xmmap", "222.76.242.138"), ((24.4798, 118.0894, (11, 10, 12)),)),
+    (("福建", "fjmap"), ((26.0745, 119.2965, (10, 8, 12)),)),
+    (("吉林", "jlmap"), ((43.8171, 125.3235, (10, 8, 12)),)),
+    (("山东", "sdmap"), ((36.6512, 117.1201, (10, 8, 12)),)),
+    (("新疆", "xjmap"), ((43.8256, 87.6168, (10, 8, 12)),)),
+    (("江苏", "jsmap"), ((32.0603, 118.7969, (10, 8, 12)),)),
+    (("浙江", "zjmap"), ((30.2741, 120.1551, (10, 8, 12)),)),
+    (("湖北", "hbmap"), ((30.5928, 114.3055, (10, 8, 12)),)),
+    (("湖南", "hnmap"), ((28.2282, 112.9388, (10, 8, 12)),)),
+    (("贵州", "gzmap"), ((26.6470, 106.6302, (10, 8, 12)),)),
+    (("重庆", "cqmap", "数字重庆"), ((29.5630, 106.5516, (11, 10, 12)),)),
+    (("台湾", "nlsc.gov.tw", "taiwan"), ((25.0330, 121.5654, (11, 10, 12)),)),
+    (("香港", "landsd.gov.hk", "hong kong", "hongkong"), ((22.3193, 114.1694, (12, 11, 13)),)),
+    (("東京", "东京", "tokyo", "迅速測図", "sakura.ne.jp"), ((35.6762, 139.6503, (12, 10, 14)),)),
+    (("日本", "gsi.go.jp", "japan"), ((35.6762, 139.6503, (10, 8, 12)),)),
+    (("新加坡", "onemap.gov.sg", "singapore"), ((1.3521, 103.8198, (12, 11, 13)),)),
+    (
+        ("瑞士", "swisstopo", "geo.admin.ch", "[ch]", "osm.ch", "kanton", "canton", "swissimage"),
+        (
+            (46.9480, 7.4474, (12, 10, 14)),
+            (47.3769, 8.5417, (12, 10, 14)),
+            (46.2044, 6.1432, (12, 10, 14)),
+            (47.5596, 7.5886, (12, 10, 14)),
+            (47.3925, 8.0442, (12, 14, 10)),
+            (46.8065, 7.1610, (12, 10, 14)),
+        ),
+    ),
+    (
+        ("imagico", "eastern alps", "central alps", "western alps", "alpen"),
+        (
+            (47.2692, 11.4041, (11, 10, 12)),  # Innsbruck / Eastern Alps
+            (47.0500, 12.1000, (10, 11, 12)),
+            (46.8500, 9.5300, (10, 11, 12)),
+            (46.5000, 10.0000, (10, 11, 12)),
+        ),
+    ),
+    (("奥地利", "basemap.at", "wien.gv.at"), ((48.2082, 16.3738, (10, 8, 12)),)),
+    (("法国", "geoportail", "ign.fr", "geopf.fr"), ((48.8566, 2.3522, (10, 8, 12)),)),
+    (("挪威", "kartverket", "norgeskart"), ((59.9139, 10.7522, (10, 8, 12)),)),
+    (("西班牙", "ign.es"), ((40.4168, -3.7038, (10, 8, 12)),)),
+    (("波兰", "geoportal.gov.pl"), ((52.2297, 21.0122, (10, 8, 12)),)),
+    (("berlin", "geoportal", "codefor.de"), ((52.5200, 13.4050, (12, 10, 14)),)),
+    (("mecklenburg", "orka-mv", "orkamv", "schwerin", "rostock"), ((53.6355, 11.4012, (12, 13, 14)), (54.0924, 12.0991, (12, 13, 14)))),
+    (("tasmania", "thelist.tas.gov.au", "hobart"), ((-42.8821, 147.3272, (12, 10, 14)),)),
+    (("arcticimagery", "arctic_imagery", "polar/arctic"), ((78.2200, 15.6500, (6, 5, 7)), (80.0000, 20.0000, (5, 4, 6)))),
+    (("epsg3031", "icevelocity3031", "ice_velocity_antarctica", "antarctic"), ((-80.0000, 0.0000, (3, 2, 4)),)),
+    (("epsg3413", "icevelocity3413", "ice_velocity_greenland", "greenland"), ((72.0000, -40.0000, (3, 2, 4)),)),
+    (("usgs", "nationalmap", "us_"), ((38.9072, -77.0369, (10, 8, 6)),)),
+    (("ordnance", "os.uk", "nls.uk"), ((51.5074, -0.1278, (10, 8, 6)),)),
+    (("germany", "openstreetmap.de", "bkg.bund.de", "basemap.de"), ((52.5200, 13.4050, (10, 8, 12)),)),
+    (("nl.", "pdok.nl", "netherlands"), ((52.3676, 4.9041, (10, 8, 12)),)),
+    (("openflightmaps", "newaydata.com"), ((48.8566, 2.3522, (8, 7, 9)),)),
+    (("wdpa", "unep-wcmc.org", "globalforestwatch"), ((39.9042, 116.4074, (6, 5, 7)),)),
 ]
 
 # Default probes: Beijing (dense urban for both China & Global), fallback London/Global
@@ -201,21 +247,48 @@ def detect_image_mime(payload: bytes) -> str:
     return ""
 
 
+def _source_haystack(src: MapSource) -> str:
+    return f"{src.name} {src.group} {src.host} {src.url_path} {src.region}".lower()
+
+
+def _is_overlay_like(src: MapSource) -> bool:
+    """Transparent tiles are legitimate for overlays, heatmaps, and thematic layers."""
+    if src.is_overlay:
+        return True
+    hay = _source_haystack(src)
+    if src.category == "overlays-thematic":
+        return True
+    return any(tok in hay for tok in ("heatmap", "strava", "overlay", "注记", "路网"))
+
+
 def choose_probe_targets(src: MapSource) -> list[tuple[float, float, int]]:
-    """Select up to 3 (lat, lon, zoom) probe targets tailored to the source's coverage & zoom range."""
-    hay = f"{src.name} {src.group} {src.host} {src.url_path} {src.region}".lower()
+    """Select (lat, lon, zoom) probe targets tailored to the source's coverage & zoom range."""
+    hay = _source_haystack(src)
     targets: list[tuple[float, float, int]] = []
 
     def _clamp_z(z: int) -> int:
         return max(src.min_zoom, min(src.max_zoom, z))
 
-    for keywords, (lat, lon, zooms) in REGIONAL_PROBES:
-        if any(k in hay for k in keywords):
+    def _add_locations(locations: tuple[tuple[float, float, tuple[int, ...]], ...], limit: int) -> list[tuple[float, float, int]]:
+        chosen: list[tuple[float, float, int]] = []
+        for lat, lon, zooms in locations:
             for z in zooms:
                 cz = _clamp_z(z)
-                if (lat, lon, cz) not in targets:
-                    targets.append((lat, lon, cz))
-            return targets[:3]
+                item = (lat, lon, cz)
+                if item not in chosen:
+                    chosen.append(item)
+                if len(chosen) >= limit:
+                    return chosen
+        return chosen
+
+    for keywords, locations in PLACE_PROBES:
+        if any(k in hay for k in keywords):
+            return _add_locations(locations, 3)
+
+    for keywords, locations in REGIONAL_PROBES:
+        if any(k in hay for k in keywords):
+            # Regional sources may need several in-coverage cities; blank tiles continue.
+            return _add_locations(locations, 8)
 
     # Non-regional: test Beijing first (covers China + Global), then London/Europe (covers EU/Global)
     for lat, lon, zooms in DEFAULT_PROBE_COORDS:
@@ -269,6 +342,8 @@ def probe_source(
     last_err = "no_targets"
     last_status: int | None = None
     last_url = ""
+    saw_blank_basemap = False
+    overlay_like = _is_overlay_like(src)
 
     # Acquire per-host semaphore to avoid tripping tile-server rate limits
     sem: threading.Semaphore | None = None
@@ -354,6 +429,15 @@ def probe_source(
                 last_err = f"tiny_tile_{tile_len}b"
                 continue
 
+            # Overlays may be fully transparent; basemaps that are blank at this
+            # probe are treated as no-coverage / placeholder and the next point is tried.
+            if not overlay_like:
+                blank_kind = classify_blank_tile(body)
+                if blank_kind:
+                    saw_blank_basemap = True
+                    last_err = "blank_or_placeholder"
+                    continue
+
             return ProbeResult(
                 alive=True,
                 latency_ms=latency,
@@ -410,6 +494,8 @@ def probe_source(
             if sem is not None:
                 sem.release()
 
+    if saw_blank_basemap:
+        last_err = "blank_or_placeholder"
     return ProbeResult(
         alive=False,
         latency_ms=None,

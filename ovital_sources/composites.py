@@ -38,6 +38,7 @@ def _fallback_display_name(slot_name: str, mirror_label: str, host: str) -> str:
     return f"{prefix}{provider}（主源回退·{mirror_label}）"
 
 from .models import FMT_JPG, FMT_PNG, PROJ_WEBMERCATOR_CHINA, PROJ_WEBMERCATOR_GLOBAL, MapSource, ProbeResult, parse_serverpart_range
+from .secrets import sanitize_tianditu_key
 from .ovmap_codec import write_ovmap_file
 from .prober import probe_source
 from .qr_codec import encode_ovobj_qr, write_ovobj_qr_png
@@ -56,6 +57,7 @@ def _build_candidate_source(
     url_path = str(mirror["url_path"])
     if live_versions is not None:
         url_path = apply_live_versions_to_url(host, url_path, live_versions)
+    url_path, keyed = sanitize_tianditu_key(url_path)
     return MapSource(
         name=str(slot["name"]),
         host=host,
@@ -80,6 +82,7 @@ def _build_candidate_source(
         region=str(slot.get("region", "global")),
         network_route=str(slot.get("network_route", "overseas")),
         curated_rank=1,
+        requires_key=keyed,
         notes=str(slot.get("notes", "")),
     )
 
@@ -112,6 +115,11 @@ def resolve_composite_pack(
         for idx, mirror in enumerate(mirrors):
             cand = _build_candidate_source(slot, mirror, live_versions=live_versions)
             label = str(mirror.get("label", f"mirror-{idx}"))
+            keyed_placeholder = "YOUR_TIANDITU_TK" in (cand.url_path or "") or cand.requires_key
+            if keyed_placeholder:
+                # Personal keys are not published; skip to the next public fallback mirror.
+                attempts.append({"label": label, "alive": False, "error": "requires_api_key"})
+                continue
             if skip_probe:
                 cand.alive = True
                 cand.verified_at = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
