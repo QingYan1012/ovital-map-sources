@@ -127,11 +127,11 @@ class MapSource:
         if "{$serverpart}" in url and parts:
             url = url.replace("{$serverpart}", parts[0])
         return (
-            url.replace("{$x}", "{x}")
+            url.replace("{$x}{$y}{$z}{4}", "{q}")
+            .replace("{$x}", "{x}")
             .replace("{$y}", "{y}")
             .replace("{$y!}", "{-y}")
             .replace("{$z}", "{z}")
-            .replace("{$x}{$y}{$z}{4}", "{q}")
         )
 
     def to_subscription_dict(self) -> dict[str, Any]:

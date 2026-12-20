@@ -9,7 +9,13 @@
     "xyz tile url china map",
     "leaflet chinese tms providers",
     "virtualearth tiles bing map",
-    "mt0.google.com vt lyrs"
+    "mt0.google.com vt lyrs",
+    "WMTS GetCapabilities basemap",
+    "TileJSON raster tiles",
+    "QGIS xyztiles qgs",
+    "ArcGIS MapServer tile",
+    "奥维 卫星 瓦片",
+    "GeoJSON imagery tms"
   ],
   "web_feeds": [
     {
@@ -48,6 +54,24 @@
       "name": "qgis-china-xyz-gist",
       "type": "text_urls",
       "url": "https://raw.githubusercontent.com/klakar/QGIS_resources/master/collections/Geosupportsystem/python/qgis_basemaps.py"
+    },
+    {
+      "name": "esri-world-imagery",
+      "type": "arcgis",
+      "url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer?f=pjson"
+    },
+    {
+      "name": "nasa-gibs-mercator",
+      "type": "wmts",
+      "url": "https://gibs.earthdata.nasa.gov/wmts/epsg3857/best/1.0.0/WMTSCapabilities.xml",
+      "layers": [
+        "BlueMarble_NextGeneration",
+        "BlueMarble_ShadedRelief",
+        "BlueMarble_ShadedRelief_Bathymetry",
+        "ASTER_GDEM_Color_Shaded_Relief",
+        "SRTM_Color_Index"
+      ],
+      "max_sources": 5
     }
   ],
   "blocked_repos": [
