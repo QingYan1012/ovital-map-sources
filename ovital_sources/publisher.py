@@ -100,67 +100,115 @@ def build_readme(
     origin_stats: dict[str, int],
     repo_slug: str = DEFAULT_REPO_SLUG,
     branch: str = DEFAULT_BRANCH,
+    changelog: dict[str, Any] | None = None,
 ) -> str:
     """Generate a clear, comprehensive README.md with live badges, subscription URLs, and verified table."""
     meta = subscription["meta"]
     live_sources = subscription["sources"]
     packs = subscription["ovmap_packs"]
 
-    sub_raw = _raw_url(repo_slug, branch, "dist/subscription.json")
     sub_cdn = _cdn_url(repo_slug, branch, "dist/subscription.json")
-    sub_cn_cdn = _cdn_url(repo_slug, branch, "dist/subscription-china.json")
-    sub_os_cdn = _cdn_url(repo_slug, branch, "dist/subscription-overseas.json")
-    all_raw = _raw_url(repo_slug, branch, "dist/ovmap/all-live.ovmap")
-    all_cdn = _cdn_url(repo_slug, branch, "dist/ovmap/all-live.ovmap")
-    top_raw = _raw_url(repo_slug, branch, "dist/ovmap/curated-top.ovmap")
-    top_cdn = _cdn_url(repo_slug, branch, "dist/ovmap/curated-top.ovmap")
-    groad_raw = _raw_url(repo_slug, branch, "dist/ovmap/google-road-overlay.ovmap")
-    groad_cdn = _cdn_url(repo_slug, branch, "dist/ovmap/google-road-overlay.ovmap")
-    groad_json_cdn = _cdn_url(repo_slug, branch, "dist/google-road-overlay.json")
-    qgis_cdn = _cdn_url(repo_slug, branch, "dist/qgis-xyz-tiles.xml")
-
     unique_count = int(meta.get("unique_count") or 0)
     live_count = int(meta.get("live_count") or 0)
     availability = f"{(live_count / unique_count * 100):.1f}%" if unique_count else "n/a"
     ci_badge = f"https://github.com/{repo_slug}/actions/workflows/ci.yml/badge.svg"
-    stars_badge = f"https://img.shields.io/github/stars/{repo_slug}?style=flat-square"
 
+
+    owner, _, project = repo_slug.partition("/")
+    portal = f"https://{owner.lower()}.github.io/{project}/"
+    qr_link = "[下载二维码包](dist/recommended-qr.zip) · " if subscription.get("recommended_qr") else ""
     lines = [
-        "# 🗺️ 奥维互动地图最新图源订阅源（国内候选 + 国外源双线路）",
+        "# 🗺️ 奥维互动地图图源订阅",
         "",
         f"![Live Sources](https://img.shields.io/badge/Live%20Sources-{meta['live_count']}-brightgreen?style=flat-square) "
         f"![Updated](https://img.shields.io/badge/Updated-{meta['generated_date']}-blue?style=flat-square) "
-        f"![Native QR](https://img.shields.io/badge/Import-ovobj%3Ft%3D37%20QR%20%7C%20JSON%20%7C%20QGIS-orange?style=flat-square) "
-        f"![License](https://img.shields.io/badge/License-MIT-lightgrey?style=flat-square) "
-        f"[![CI Tests]({ci_badge})](https://github.com/{repo_slug}/actions/workflows/ci.yml) "
-        f"![GitHub stars]({stars_badge})",
+        f"[![CI Tests]({ci_badge})](https://github.com/{repo_slug}/actions/workflows/ci.yml)",
         "",
-        "全网自动历寻已公开的奥维互动地图（OvitalMap）与标准 XYZ/WMTS/QuadKey 瓦片图源，经过**语义去重**与**真实瓦片图像魔数测活**，按 **🇨🇳 国内候选源（以本地网络实测为准）** 与 **🌍 国外原生高清源（需代理/海外）** 分线路发布官方原生 `ovobj?t=37` 二维码、JSON 订阅源与 QGIS 配置，并通过 GitHub Actions 每日两次（北京时间 09:17 / 21:43）自动测活更新。",
+        "按地区和用途查找卫星影像、路网、地形及历史地图。奥维用户可扫码导入，脚本和 QGIS 用户可直接下载配置。",
         "",
-        "**导航：** [下载与订阅](#download) · [项目特色](#features) · [快速开始](#quick-start) · [导入教程](#import) · [图源清单](#sources) · [测活统计](#status) · [常见问题](#faq) · [免责声明](#disclaimer)",
+        f"**[在线选图]({portal}) · {qr_link}[订阅地址](#download) · [导入教程](#import)**",
         "",
-        "---",
+        "[图源清单](#sources) · [测活统计](#status) · [常见问题](#faq) · [更新日志](#changes)",
         "",
+        '<a id="quick-start"></a>',
+        "",
+        "## 🚀 快速开始",
+        "",
+        f"1. **选图**　打开[在线管理页面]({portal})选取图源，或使用下方的高德组合。",
+        "2. **扫码**　先扫路网或注记，再扫配套底图。单层地图只需扫一次。",
+        "3. **检查**　在奥维里切换到新底图，放大到熟悉的路口。如有偏移，先核对两层的[坐标系](#faq)。",
+        "",
+        '<a id="import"></a>',
+        "",
+        "## 📱 扫码导入",
+        "",
+        "- **电脑**　打开「自定义地图 → 自定义地图管理 → 扫描二维码」，选择保存的二维码图片。",
+        "- **手机**　使用奥维右上角的「扫一扫」，扫描另一台设备的屏幕或从相册选图。",
+        "",
+    ]
+    if qr_link:
+        lines += [
+            "使用[二维码包](dist/recommended-qr.zip)时，先导入 `1-overlays`，再导入 `2-maps`。每个图层只导入一次。",
+            "",
+        ]
+
+    def qr_group(title: str, entries: list[tuple[int, str]]) -> None:
+        lines.extend([f"<details><summary>{title}</summary>", ""])
+        for map_id, label in entries:
+            path = f"dist/qr/google-road-overlay/{map_id}.png"
+            lines.extend([f"**{map_id} · {label}**", "", f"[![{map_id} {label}]({path})]({path})", ""])
+        lines.extend(["</details>", ""])
+
+    lines += [
+        "### 🇨🇳 高德卫星与路网 · GCJ-02",
+        "",
+        "| 先扫 801 路网 | 再扫 800 卫星 |",
+        "| :---: | :---: |",
+        '| [<img src="dist/qr/google-road-overlay/801.png" width="132" alt="801 高德路网">](dist/qr/google-road-overlay/801.png) '
+        '| [<img src="dist/qr/google-road-overlay/800.png" width="132" alt="800 高德卫星">](dist/qr/google-road-overlay/800.png) |',
+        "",
+        "点击二维码可查看原图。其他组合请按需展开，境外服务的可用性取决于所在网络。",
+        "",
+    ]
+    qr_group("国内候选 · Esri 或 Bing 卫星与地名注记（WGS84）", [
+        (803, "先扫地名注记（天地图或 Esri）"), (802, "底图 A · Esri 卫星"), (804, "底图 B · Bing 卫星"),
+    ])
+    qr_group("海外 · 谷歌卫星与谷歌路网（WGS84）", [
+        (811, "先扫谷歌路网"), (810, "再扫谷歌卫星"), (812, "备用单层 · 谷歌混合"),
+    ])
+    qr_group("海外 · 谷歌卫星与高德路网（GCJ-02）", [
+        (821, "先扫高德路网"), (820, "再扫谷歌卫星"), (822, "备用单层 · 谷歌混合"),
+    ])
+    lines += [
         '<a id="download"></a>',
         "",
-        "## 📡 一键订阅链接（分国内 / 国外线路）",
+        "## 📡 下载与订阅",
         "",
-        "| 订阅 / 资源类型 | jsDelivr 国内加速 | GitHub Raw 直连 | 说明 |",
-        "| :--- | :--- | :--- | :--- |",
-        f"| **🇨🇳 国内候选 JSON 订阅** | `{sub_cn_cdn}` | `{_raw_url(repo_slug, branch, 'dist/subscription-china.json')}` | 按域名分组，实际速度请查看分城市测量记录 |",
-        f"| **🌍 国外高清源 JSON 订阅** | `{sub_os_cdn}` | `{_raw_url(repo_slug, branch, 'dist/subscription-overseas.json')}` | 仅含 Google/OSM/OpenTopo/SwissTopo/GSI 等海外源（需代理或海外网络） |",
-        f"| **📦 全量合集 JSON 订阅** | `{sub_cdn}` | `{sub_raw}` | 含全部 **{meta['live_count']}** 个存活图源与 `ovobj_qr` 协议串 |",
-        f"| **🛰️ 卫星+路网叠加专属 JSON** | `{groad_json_cdn}` | `{_raw_url(repo_slug, branch, 'dist/google-road-overlay.json')}` | 含国内直连（800–804）与国外谷歌（810–822）双线路故障自愈状态 |",
-        f"| **QGIS XYZ 图源配置** | [下载 `qgis-xyz-tiles.xml`]({qgis_cdn}) | [GitHub Raw]({_raw_url(repo_slug, branch, 'dist/qgis-xyz-tiles.xml')}) | 可在 QGIS `XYZ Tiles -> Load Connections` 直接导入 |",
+        "脚本及支持 JSON 的客户端可复制下方链接。QGIS 用户请选择最后一行的 XML 配置。",
         "",
-        "### 首选二维码导入",
+        "| 用途 | jsDelivr | GitHub |",
+        "| --- | --- | --- |",
+    ]
+    addresses = []
+    for label, filename in (
+        ("国内候选", "subscription-china.json"),
+        ("海外图源", "subscription-overseas.json"),
+        (f"全部 {live_count} 条", "subscription.json"),
+        ("卫星与路网", "google-road-overlay.json"),
+        ("QGIS XYZ", "qgis-xyz-tiles.xml"),
+    ):
+        cdn = _cdn_url(repo_slug, branch, "dist/" + filename)
+        raw = _raw_url(repo_slug, branch, "dist/" + filename)
+        lines.append(f"| {label} | [{filename.split('.')[-1].upper()}]({cdn}) | [Raw]({raw}) |")
+        addresses.extend([f"**{label}** · jsDelivr / GitHub Raw", "", "```text", cdn, raw, "```", ""])
+    lines += [
         "",
-        ("[下载精品二维码包](dist/recommended-qr.zip) · " if subscription.get("recommended_qr") else "") +
-        "[查看测速和配准记录](docs/quality.html)",
+        "<details><summary>展开复制完整地址（每行一个）</summary>",
         "",
-        "解压后先扫 1-overlays 中的道路，再扫 2-maps 中的底图。每个图层只导入一次。",
+        *addresses,
+        "</details>",
         "",
-        "### 兼容性有限的 .ovmap 分类包",
+        "<details><summary>按分类下载 .ovmap 包及兼容性说明</summary>",
         "",
         "Windows 奥维 10.7.7 实测拒绝了脚本生成的精品文件。下列文件仅保留兼容用途，建议先用二维码导入，再从客户端导出。",
 
@@ -178,59 +226,137 @@ def build_readme(
         "",
         "> 分类包数量可能高于下方清单标题：`.ovmap` 包会附带该分类底图已绑定、但不属于本分类的叠加层。表中写成「本分类 N + 绑定叠加 M」。",
         "",
-        "---",
+        "</details>",
+        "",
+        '<a id="status"></a>',
+        "",
+        "## 📊 采集与测活统计",
+        "",
+        f"更新于 **{format_beijing_time(meta['generated_at'])}** · [测活报告](dist/report.json) · [测速与配准](docs/quality.html)",
+        "",
+        "| 采集 | 去重剔除 | 候选 | 收录 | 未收录 |",
+        "| ---: | ---: | ---: | ---: | ---: |",
+        f"| {meta['collected_count']} | {meta['dedup_removed_count']} | {unique_count} | {live_count} | {meta['dead_count']} |",
+        "",
+        f"本轮收录比例为 **{availability}**。部分图源可能因健康记录暂缓检测或在宽限期内保留。",
+        "",
+        "<details><summary>查看各来源采集数量</summary>",
+        "",
+        "| 来源 | 数量 |",
+        "| --- | ---: |",
+        *(f"| `{name}` | {count} |" for name, count in sorted(origin_stats.items())),
+        "",
+        "</details>",
+        "",
+        '<a id="changes"></a>',
+        "",
+        "### 📝 更新日志",
+        "",
+    ]
+    if changelog is not None and changelog.get("generated_at") == meta["generated_at"]:
+        lines += [
+            f"上轮 {changelog['previous_live_count']} 条，本轮 **新增 {changelog['added_count']} 条**、"
+            f"**移除 {changelog['removed_count']} 条**，现收录 {live_count} 条。",
+            "",
+        ]
+    lines += [
+        "[查看本轮新增与移除明细](dist/changelog.json)",
+        "",
+        '<a id="sources"></a>',
+        "",
+        "## 🗂️ 图源清单",
+        "",
+        "展开分类查看地图编号、坐标系与瓦片路径。手机上可横向滑动表格。",
+        "",
+        "> 表中「延迟」为 GitHub 海外节点（`ubuntu-latest`）测活耗时，不代表中国大陆访问速度。",
+        "",
+    ]
+
+    # Group live sources by category for readability
+    by_cat: dict[str, list[dict[str, Any]]] = {}
+    for s in live_sources:
+        by_cat.setdefault(s["category"], []).append(s)
+
+    for cat_id, cat_label, _fname in CATEGORIES:
+        items = by_cat.get(cat_id, [])
+        if not items:
+            continue
+        lines += [
+            f"<details><summary>{cat_label}（{len(items)}）</summary>",
+            "",
+            "| 编号与名称 | 坐标系与层级 | 格式与延迟 | 奥维 URL 模板与主机编号 |",
+            "| --- | --- | --- | --- |",
+        ]
+        for s in items:
+            lat = f"{s['health']['latency_ms']}ms" if s["health"]["latency_ms"] is not None else "-"
+            sp = s["serverpart"] or "-"
+            url_escaped = s["ovital_url"].replace("|", "\\|")
+            name_escaped = s["name"].replace("|", "\\|")
+            lines.append(
+                f"| `{s['map_id']}`<br>{name_escaped} | {s['projection']}<br>Z{s['min_zoom']}-{s['max_zoom']} "
+                f"| {s['format'].upper()}<br>{lat} | `{url_escaped}`<br>主机编号 `{sp}` |"
+            )
+        lines.extend(["", "</details>", ""])
+
+    lines += [
+        "<details><summary>🔑 需要个人 API Key 的图源与申请入口</summary>",
+        "",
+        "出于合规与稳定性考虑，以下需要个人免费申请 `tk` / `apikey` 的图源不硬编码失效公共 Key，请前往官方控制台免费申请后替换模板中的占位符：",
+        "",
+        "| 图源名称 | 官方免费申请入口 | 坐标系 | 奥维 URL 模板 | 主机编号 |",
+        "| :--- | :--- | :--- | :--- | :---: |",
+    ]
+    for k in keyed_templates:
+        sp = k.get("serverpart") or "-"
+        tpl = f"https://{k['host']}{k['url_path']}"
+        lines.append(
+            f"| {k['name']} | [{k['provider']}]({k['apply_url']}) | {k['projection']} | `{tpl}` | `{sp}` |"
+        )
+
+    lines += [
+        "",
+        "</details>",
+        "",
+        '<a id="faq"></a>',
+        "",
+        "## ❓ 常见问题",
+        "",
+        "**导入与显示**",
+        "",
+        "- **无法导入 .ovmap 怎么办？** 请改用[扫码导入](#import)。Windows 奥维 10.7.7 已验证过一组 18 个图层的二维码，其他版本请先试扫一组。",
+        "- **为什么有的图源在国内会偏移？** 国内互联网地图常用 GCJ-02。清单里的坐标系已经标注，GCJ-02 图源可与高德/腾讯路网对齐，WGS84 图源适合无偏移全球底图。",
+        "",
+        "**速度与图源选择**",
+        "",
+        "- **表里的延迟能代表国内速度吗？** 不能。延迟来自 GitHub 海外节点 `ubuntu-latest`，不代表中国大陆访问速度。",
+        "- **历史影像在哪里？** 见分类包 `08-historical-imagery.ovmap` 和上方「历史影像图源」清单，名称中带发布或拍摄日期。",
+        "- **天地图等官方源为什么要自己申请 Key？** 这些服务需要个人免费密钥。仓库只提供占位模板，不内置公共 Key。",
         "",
         '<a id="features"></a>',
         "",
         "## ✨ 项目特色",
         "",
-        f"- **{live_count} 个已测活图源**：只发布最近一次真实瓦片测活通过的公开图源，并按国内直连 / 国外线路分开订阅。",
-        "- **坐标系已标注**：国内高德、腾讯和已核验的 Google 中国路网使用 GCJ-02，其余全球图源保持 WGS84，减少偏移。",
-        "- **分类下载**：卫星、地形、矢量、叠加、官方测绘和历史影像都有独立 `.ovmap` 包。",
-        "- **扫码导入**：使用奥维自定义地图管理中的扫描二维码功能。",
-        "- **自动更新**：GitHub Actions 每日两次重新发现、去重、测活并刷新本 README。",
+        "- 自动发现公开的 XYZ、WMTS 和 QuadKey 瓦片路径，合并重复地址并检查返回的图片。",
+        "- 按线路和用途组织图源，保留坐标系、缩放层级与叠加关系。",
+        "- GitHub Actions 每日计划运行两次，同步生成订阅、二维码和本页统计。",
         "",
-        '<a id="quick-start"></a>',
+        "[快速开始](#quick-start) · [高级配置](#advanced) · [免责声明](#disclaimer)",
         "",
-        "## 🚀 快速开始",
+        '<a id="advanced"></a>',
         "",
-        "1. 先看上方 [下载与订阅](#download)，按国内直连或国外线路复制 JSON 订阅，或下载对应 `.ovmap` 包。",
-        "2. 更推荐用下方 [导入教程](#import) 里的官方二维码：电脑端扫码，或手机端用奥维「扫一扫」。",
-        "3. 需要逐个挑选时，打开 [在线门户](https://qingyan1012.github.io/ovital-map-sources/) 查看图源并扫码。",
-        "4. 导入后如发现国内底图偏移，优先选择标注为 **GCJ-02** 的图源；全球无偏移图源选择 **WGS84**。",
+        "## 🛠️ 高级配置",
         "",
-        "---",
+        "<details><summary>脚本订阅与 JSON 读取</summary>",
         "",
-        '<a id="import"></a>',
+        "直接拉取 JSON 订阅源即可获取全部存活图源的结构化参数及 `ovobj_qr` 官方扫码协议串：",
+        "```bash",
+        f"curl -sL {sub_cdn} | jq '.meta'",
+        "```",
         "",
-        "## 🚀 导入使用教程",
+        "</details>",
         "",
-        "### 1. 官方二维码扫码导入（PC 端 & 手机端通用，最推荐！）",
-        "- Windows 奥维 10.7.7 已验证一批 18 个图层的二维码。新版图源和其他客户端仍需实测。",
-        "- **💻 电脑端操作**：打开奥维电脑端 → 顶部菜单 **「自定义地图」→「自定义地图管理」→ 左下角「扫描二维码」** → 选择本仓库 `dist/qr/google-road-overlay/*.png` 图片（或在 [在线门户](https://qingyan1012.github.io/ovital-map-sources/) 点击任意图源的 **「📱 扫码」** 按钮直接截屏/扫码导入）。",
-        "- **📱 手机端操作**：打开奥维 App → 右上角 **「扫一扫」** 扫描屏幕或相册中的二维码图片即可秒速添加。",
+        "<details><summary>Cloudflare Workers 自建代理与二维码生成</summary>",
         "",
-        "### 🇨🇳 国内候选组二维码（以本地网络实测为准，HTTP 低延迟优化）",
-        "",
-        "> 建议先扫叠加层（`801` / `803`），再扫对应底图（`800` / `802` / `804`）。",
-        "",
-        "| `[801]` 高德透明路网（GCJ-02 叠加） | `[800]` 高德卫星+路网（GCJ-02 · ~266ms） | `[803]` 天地图注记（WGS84 叠加·不可用时回退 Esri 境界地名） | `[802]` Esri卫星+注记（WGS84 无偏移） | `[804]` Bing卫星+注记（WGS84 无偏移） |",
-        "| :---: | :---: | :---: | :---: | :---: |",
-        "| ![801](dist/qr/google-road-overlay/801.png) | ![800](dist/qr/google-road-overlay/800.png) | ![803](dist/qr/google-road-overlay/803.png) | ![802](dist/qr/google-road-overlay/802.png) | ![804](dist/qr/google-road-overlay/804.png) |",
-        "",
-        "### 🌍 国外原生谷歌组二维码（需开启 TUN 透明代理 / 奥维代理设置 / 海外网络）",
-        "",
-        "> 建议先扫叠加层（`811` / `821`），再扫对应卫星底图（`810` / `820`）。如在奥维电脑端直连谷歌加载慢，请开启代理软件的 **TUN 模式** 或在奥维菜单「系统 → 代理设置」填入本机代理地址与端口。",
-        "",
-        "| `[811]` 谷歌透明路网（WGS84 叠加） | `[810]` 谷歌卫星+谷歌路网（WGS84 无偏移） | `[812]` 谷歌混合（WGS84 单层备用） |",
-        "| :---: | :---: | :---: |",
-        "| ![811](dist/qr/google-road-overlay/811.png) | ![810](dist/qr/google-road-overlay/810.png) | ![812](dist/qr/google-road-overlay/812.png) |",
-        "",
-        "| `[821]` 高德透明路网（GCJ-02 极速叠加） | `[820]` 谷歌卫星+高德路网（GCJ-02 对齐） | `[822]` 谷歌混合（GCJ-02 单层备用） |",
-        "| :---: | :---: | :---: |",
-        "| ![821](dist/qr/google-road-overlay/821.png) | ![820](dist/qr/google-road-overlay/820.png) | ![822](dist/qr/google-road-overlay/822.png) |",
-        "",
-        "### ⚡ 自建免费 Cloudflare Workers 国内免代理直连谷歌（手机/电脑通用）",
         "- 仓库内置开箱即用的 [`workers/google-tile-proxy/`](workers/google-tile-proxy/README.md)（严格瓦片路径白名单、支持 `ACCESS_KEY` 密钥防盗刷、7 天 Cloudflare 边缘缓存）。",
         "- 部署并绑定自定义域名后，在命令行执行一行即可生成全套 6 张专属国内直连谷歌+路网叠加二维码（也可直接在[在线门户](https://qingyan1012.github.io/ovital-map-sources/#cf-worker)填域名秒出二维码）：",
         "```bash",
@@ -260,114 +386,16 @@ def build_readme(
         "6. 最后告诉我：是否部署成功、自定义域名、健康检查结果、6 张二维码在哪里，以及在奥维里应先扫叠加层再扫对应底图。不要在回复里重复完整密钥。",
         "```",
         "",
-        "### 2. 自动化订阅（脚本 / 第三方客户端）",
-        "直接拉取 JSON 订阅源即可获取全部存活图源的结构化参数及 `ovobj_qr` 官方扫码协议串：",
-        "```bash",
-        f"curl -sL {sub_cdn} | jq '.meta'",
-        "```",
+        "</details>",
         "",
-        "---",
+        "<details><summary>本地运行、自动更新与二次开发</summary>",
         "",
-        '<a id="status"></a>',
-        "",
-        "## 📊 最新采集与测活统计",
-        "",
-        f"- **更新时间**：`{format_beijing_time(meta['generated_at'])}`（UTC `{meta['generated_at']}`）",
-        f"- **原始采集总数**：`{meta['collected_count']}`（来源分布："
-        + "，".join(f"`{k}`: {v}" for k, v in sorted(origin_stats.items()))
-        + "）",
-        f"- **语义去重剔除**：`{meta['dedup_removed_count']}`（自动合并 HTTP/HTTPS、多子域与等价参数重复项）",
-        f"- **待测活去重总数**：`{meta['unique_count']}`",
-        f"- **真实瓦片测活通过**：**`{meta['live_count']}`**（已校验真实 PNG/JPG/WebP/GIF 魔数头，拒绝 200 HTML/JSON 错误页）",
-        f"- **本轮测活可用率**：`{availability}`（`{live_count}` / `{unique_count}` 个去重候选）",
-        f"- **失效/不可达已剔除**：`{meta['dead_count']}`（完整诊断详见 [`dist/report.json`](dist/report.json)）",
-        "",
-        "---",
-        "",
-        '<a id="sources"></a>',
-        "",
-        "## ✅ 已测活可用图源清单",
-        "",
-        "> 表中「延迟」为 GitHub 海外节点（`ubuntu-latest`）测活耗时，不代表中国大陆访问速度。",
-        "",
-    ]
-
-    # Group live sources by category for readability
-    by_cat: dict[str, list[dict[str, Any]]] = {}
-    for s in live_sources:
-        by_cat.setdefault(s["category"], []).append(s)
-
-    for cat_id, cat_label, _fname in CATEGORIES:
-        items = by_cat.get(cat_id, [])
-        if not items:
-            continue
-        lines += [
-            f"### {cat_label}（{len(items)}）",
-            "",
-            "| MapID | 图源名称 | 坐标系 | 级别 | 格式 | 延迟 | 奥维 URL 模板 | 主机编号 |",
-            "| :---: | :--- | :--- | :---: | :---: | :---: | :--- | :---: |",
-        ]
-        for s in items:
-            lat = f"{s['health']['latency_ms']}ms" if s["health"]["latency_ms"] is not None else "-"
-            sp = s["serverpart"] or "-"
-            url_escaped = s["ovital_url"].replace("|", "\\|")
-            name_escaped = s["name"].replace("|", "\\|")
-            lines.append(
-                f"| `{s['map_id']}` | {name_escaped} | {s['projection']} | Z{s['min_zoom']}-{s['max_zoom']} | {s['format'].upper()} | {lat} | `{url_escaped}` | `{sp}` |"
-            )
-        lines.append("")
-
-    lines += [
-        "---",
-        "",
-        "## 🔑 需自备免费 API Key 的官方图源（如天地图国家节点）",
-        "",
-        "出于合规与稳定性考虑，以下需要个人免费申请 `tk` / `apikey` 的图源不硬编码失效公共 Key，请前往官方控制台免费申请后替换模板中的占位符：",
-        "",
-        "| 图源名称 | 官方免费申请入口 | 坐标系 | 奥维 URL 模板 | 主机编号 |",
-        "| :--- | :--- | :--- | :--- | :---: |",
-    ]
-    for k in keyed_templates:
-        sp = k.get("serverpart") or "-"
-        tpl = f"https://{k['host']}{k['url_path']}"
-        lines.append(
-            f"| {k['name']} | [{k['provider']}]({k['apply_url']}) | {k['projection']} | `{tpl}` | `{sp}` |"
-        )
-
-    lines += [
-        "",
-        "---",
-        "",
-        '<a id="faq"></a>',
-        "",
-        "## ❓ 常见问题",
-        "",
-        "- Windows 奥维 10.7.7 已验证一批 18 个图层的二维码。新版图源和其他客户端仍需实测。",
-        "- **为什么有的图源在国内会偏移？** 国内互联网地图常用 GCJ-02。清单里的坐标系已经标注，GCJ-02 图源可与高德/腾讯路网对齐，WGS84 图源适合无偏移全球底图。",
-        "- **表里的延迟能代表国内速度吗？** 不能。延迟来自 GitHub 海外节点 `ubuntu-latest`，不代表中国大陆访问速度。",
-        "- **历史影像在哪里？** 见分类包 `08-historical-imagery.ovmap` 和上方「历史影像图源」清单，名称中带发布或拍摄日期。",
-        "- **天地图等官方源为什么要自己申请 Key？** 这些服务需要个人免费密钥。仓库只提供占位模板，不内置公共 Key。",
-        "",
-        "---",
-        "",
-        "## 📝 更新日志",
-        "",
-        "每日自动更新的新增 / 下线图源记录在 [`dist/changelog.json`](dist/changelog.json)。完整测活诊断见 [`dist/report.json`](dist/report.json)。",
-        "",
-        "---",
-        "",
-        "## 🤝 参与贡献",
-        "",
-        "发现失效图源、坐标标注错误或希望补充公开图源时，请在本仓库提交 Issue，并附上图源名称、URL 模板和复现说明。地图服务商如需下架或更正收录条目，请提交 takedown Issue，并写明权利依据、涉及 URL 与联系方式。本地构建与测试步骤见下一节。",
-        "",
-        "---",
-        "",
-        "## 🛠️ 本地运行与二次开发",
+        "[查看采集配置与统计说明](DISCOVERY.md)",
         "",
         "本项目纯 Python 标准库实现，**零第三方运行依赖**，内置原生 `.ovmap` 二进制编解码器、多源采集器、语义去重器与高并发瓦片测活引擎。",
         "",
         "```bash",
-        "# 1. 全网自动历寻最新图源 + 去重 + 真实瓦片测活 + 生成全部订阅产物",
+        "# 1. 全网自动发现最新图源 + 去重 + 真实瓦片测活 + 生成全部订阅产物",
         "python -m ovital_sources build",
         "",
         "# 2. 单独预览全网自动发现的候选图源（GitHub 检索 / OSM Wiki / Esri Wayback）",
@@ -383,10 +411,16 @@ def build_readme(
         "python -m unittest discover -s tests -v",
         "```",
         "",
-        "### 🔄 自动历寻与每日两次更新机制",
+        "### 🔄 自动发现与每日两次更新机制",
         "- **多渠道自动发现**：每日两次定时通过 GitHub Search API 检索新更新的 `.ovmap` / QGIS XML / JSON / 瓦片清单仓库，并同步拉取 OpenStreetMap Wiki 瓦片目录与 Esri World Imagery Wayback 最新卫星影像发布。",
         "- **安全与防误删保障**：内置 SSRF 内网地址拦截、私有 Token 自动过滤与脱敏、历史存活池保底回测以及每日增删差异审计（[`dist/changelog.json`](dist/changelog.json)）。",
         "- **自定义发现种子**：编辑 [`data/discovery_seeds.json`](data/discovery_seeds.json) 即可追加自定义 GitHub 检索词或公开网页图源地址。",
+        "",
+        "</details>",
+        "",
+        "## 🤝 参与贡献",
+        "",
+        "发现失效图源、坐标标注错误或希望补充公开图源时，请在本仓库提交 Issue，并附上图源名称、URL 模板和复现说明。地图服务商如需下架或更正收录条目，请提交 takedown Issue，并写明权利依据、涉及 URL 与联系方式。本地构建与测试步骤见下一节。",
         "",
         "---",
         "",
@@ -396,6 +430,8 @@ def build_readme(
         "",
         "- 本仓库仅收录互联网公开可访问的在线瓦片图源地址与开源社区配置，不托管、不代理、不存储任何地图瓦片数据。",
         "- 部分境外图源（如 Google、部分海外节点）受网络环境影响，国内访问速度可能随网络条件变化；请严格遵守各图源服务商的 Terms of Service 及当地测绘法规，仅限个人学习、户外探索与非商业研究用途。",
+        "",
+        "[返回快速开始](#quick-start) · [下载与订阅](#download) · [项目特色](#features)",
         "",
     ]
     return "\n".join(lines)
@@ -744,7 +780,7 @@ def publish_all(
     for output in (docs_dir/"index.html", docs_dir/"quality.html", dist_dir/"quality.html"):
         output.write_text(page, encoding="utf-8")
     (root_dir / "README.md").write_text(
-        build_readme(subscription, keyed_templates, origin_stats, repo_slug=repo_slug, branch=branch),
+        build_readme(subscription, keyed_templates, origin_stats, repo_slug=repo_slug, branch=branch, changelog=changelog),
         encoding="utf-8",
     )
 
