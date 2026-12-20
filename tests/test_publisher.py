@@ -109,6 +109,12 @@ class TestPublisher(unittest.TestCase):
             self.assertIn("ubuntu-latest", readme_text)
             self.assertIn("不代表中国大陆访问速度", readme_text)
             self.assertIn("不代表中国大陆访问速度", html_text)
+            self.assertIn("项目特色", readme_text)
+            self.assertIn("快速开始", readme_text)
+            self.assertIn("常见问题", readme_text)
+            self.assertIn("actions/workflows/ci.yml/badge.svg", readme_text)
+            self.assertNotIn("Star History", readme_text)
+            self.assertNotIn("github/v/release", readme_text)
 
     def test_qgis_xml_skips_quadkey_and_expressions(self) -> None:
         bing = MapSource(
