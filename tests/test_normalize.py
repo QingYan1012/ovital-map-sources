@@ -40,14 +40,22 @@ class TestNormalize(unittest.TestCase):
             PROJ_WEBMERCATOR_CHINA,
         )
 
-    def test_google_cn_road_map_keeps_existing_projection(self) -> None:
+    def test_google_road_maps_are_gcj02(self) -> None:
         self.assertEqual(
             infer_known_projection(
                 "www.google.cn",
                 "/maps/vt?lyrs=m@189&gl=cn&x={$x}&y={$y}&z={$z}",
                 PROJ_WEBMERCATOR_GLOBAL,
             ),
-            PROJ_WEBMERCATOR_GLOBAL,
+            PROJ_WEBMERCATOR_CHINA,
+        )
+        self.assertEqual(
+            infer_known_projection(
+                "mt{$serverpart}.google.com",
+                "/vt/lyrs=m&hl=zh-CN&x={$x}&y={$y}&z={$z}",
+                PROJ_WEBMERCATOR_GLOBAL,
+            ),
+            PROJ_WEBMERCATOR_CHINA,
         )
         self.assertEqual(
             infer_known_projection(
@@ -57,6 +65,17 @@ class TestNormalize(unittest.TestCase):
             ),
             PROJ_WEBMERCATOR_GLOBAL,
         )
+
+    def test_previous_live_google_road_maps_are_corrected(self) -> None:
+        src = MapSource(
+            name="Google_TMS_10",
+            host="www.google.cn",
+            url_path="/maps/vt?lyrs=m@189&gl=cn&x={$x}&y={$y}&z={$z}",
+            projection=PROJ_WEBMERCATOR_GLOBAL,
+            origin="previous-live",
+        )
+        self.assertIsNone(normalize_source(src))
+        self.assertEqual(src.projection, PROJ_WEBMERCATOR_CHINA)
 
     def test_tencent_unflipped_y_is_rewritten(self) -> None:
         self.assertEqual(

@@ -24,6 +24,7 @@ CATEGORIES: list[tuple[str, str, str]] = [
     ("overlays-thematic", "透明叠加图层（路网 / 铁路 / 海图 / 境界）", "05-overlays-thematic.ovmap"),
     ("asia-pacific-official", "港澳台与亚太 / 欧美官方测绘", "06-asia-pacific-official.ovmap"),
     ("tianditu-provincial", "天地图与国内省市政务节点", "07-tianditu-provincial.ovmap"),
+    ("historical-imagery", "历史影像图源", "08-historical-imagery.ovmap"),
 ]
 
 CATEGORY_LABELS: dict[str, str] = {cid: label for cid, label, _ in CATEGORIES}
@@ -37,6 +38,27 @@ _LETTER_SUBDOMAIN_RE = re.compile(r"^([a-d])(\..+)$")
 
 # Query parameters that are purely cache-busters or benign cosmetic defaults
 _VOLATILE_QUERY_KEYS = frozenset({"_ts", "t", "timestamp", "v", "version", "og"})
+# Gaode satellite style=6 ignores these extras; style=7/8 do not, so keep them elsewhere.
+_GAODE_STYLE6_OPTIONAL_KEYS = frozenset({"lang", "size", "scale"})
+_HISTORICAL_PATH_MARKERS = (
+    "ort_riku",
+    "ort_old",
+    "ort_usa",
+    "/gazo1/",
+    "/gazo2/",
+    "/gazo3/",
+    "/gazo4/",
+    "nendophoto",
+    "zeitreihen",
+)
+_HISTORICAL_NAME_MARKERS = (
+    "历史卫星",
+    "历史影像",
+    "空中写真:19",
+    "journeythroughtime",
+    "zeitreihen",
+)
+_DATED_HISTORICAL_YEAR_RE = re.compile(r"(?:19\d{2}|20(?:0\d|1\d|2[0-4]))")
 
 
 def normalize_host_signature(host: str) -> str:
@@ -69,7 +91,7 @@ def normalize_host_signature(host: str) -> str:
     return h
 
 
-def normalize_path_signature(url_path: str) -> str:
+def normalize_path_signature(url_path: str, host: str = "") -> str:
     """Normalize tile URL path and query params for semantic duplicate detection."""
     parsed = urllib.parse.urlsplit(url_path.strip())
     path = parsed.path
@@ -86,6 +108,7 @@ def normalize_path_signature(url_path: str) -> str:
     )
     # Sort query parameters deterministically, stripping non-semantic cache versions
     q_pairs = urllib.parse.parse_qsl(parsed.query, keep_blank_values=True)
+    drop_gaode_style6_extras = _is_gaode_style6(host, path, q_pairs)
     filtered = sorted(
         (
             k.lower(),
@@ -97,18 +120,45 @@ def normalize_path_signature(url_path: str) -> str:
         )
         for k, v in q_pairs
         if not (k.lower() in _VOLATILE_QUERY_KEYS and k != "T")
+        and not (drop_gaode_style6_extras and k.lower() in _GAODE_STYLE6_OPTIONAL_KEYS)
     )
     norm_query = urllib.parse.urlencode(filtered, safe="{}$/-!:")
     return f"{path}?{norm_query}" if norm_query else path
 
 
+def _is_gaode_style6(host: str, path: str, q_pairs: list[tuple[str, str]]) -> bool:
+    """Return True only for AutoNavi satellite style=6 endpoints."""
+    hay = f"{host} {path}".lower()
+    if "autonavi.com" not in hay and "amap.com" not in hay:
+        return False
+    return any(k.lower() == "style" and v.strip() == "6" for k, v in q_pairs)
+
+
 def canonical_key(src: MapSource) -> str:
     """Return a scheme-agnostic canonical deduplication key for a MapSource."""
     host_sig = normalize_host_signature(src.host)
-    path_sig = normalize_path_signature(src.url_path)
+    path_sig = normalize_path_signature(src.url_path, host=src.host)
     default_port = 443 if src.use_https else 80
     port_suffix = "" if src.port == default_port else f":{src.port}"
     return f"{host_sig}{port_suffix}{path_sig}"
+
+
+def is_historical_imagery(src: MapSource) -> bool:
+    """Return True for dated historical satellite / aerial / time-series imagery."""
+    hay = f"{src.name} {src.group} {src.host} {src.url_path}".lower()
+    if src.category == "historical-imagery":
+        return True
+    if any(marker in hay for marker in _HISTORICAL_PATH_MARKERS) or any(
+        marker in hay for marker in _HISTORICAL_NAME_MARKERS
+    ):
+        return True
+    if "wayback" in hay and "最新" not in src.name:
+        return True
+    if not (src.is_satellite or any(k in hay for k in ("aerial", "ortho", "imagery", "dop", "航拍", "影像", "空中写真", "orthophoto"))):
+        return False
+    if any(k in hay for k in ("2025", "2026", "最新", "current", "seamlessphoto", "swissimage")):
+        return False
+    return bool(_DATED_HISTORICAL_YEAR_RE.search(src.name) or _DATED_HISTORICAL_YEAR_RE.search(src.notes or ""))
 
 
 def classify_category(src: MapSource) -> str:
@@ -118,6 +168,8 @@ def classify_category(src: MapSource) -> str:
 
     hay = f"{src.name} {src.group} {src.host} {src.url_path}".lower()
 
+    if is_historical_imagery(src):
+        return "historical-imagery"
     if any(k in hay for k in ("tianditu", "天地图", "ynmap", "xmmap", "数字重庆", "cqmap", "sdmap", "zjmap", "jsmap", "hbmap", "hnmap", "fjmap", "gzmap", "xjmap", "jlmap", "218.2.231.245")):
         return "tianditu-provincial"
     if any(k in hay for k in ("autonavi", "amap", "高德", "gtimg", "map.qq.com", "腾讯", "bdimg", "baidu", "百度")):

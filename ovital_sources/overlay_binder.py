@@ -133,7 +133,7 @@ def is_imagery_source(src: MapSource) -> bool:
         return True
     if any(ex in hay for ex in _IMAGERY_EXCLUDE):
         return False
-    if src.is_satellite or src.category == "satellite-imagery":
+    if src.is_satellite or src.category in {"satellite-imagery", "historical-imagery"}:
         return True
     return any(tok in hay for tok in _IMAGERY_POSITIVE)
 
@@ -418,8 +418,9 @@ def build_multi_imagery_groups(live_sources: list[MapSource]) -> list[dict[str, 
         (
             "multi-epoch-wayback",
             "⏳ 时序历史对比多重影像组（多时期变迁对比）",
-            "Esri Wayback 最新多期归档 + 日本历史航拍 + 江苏历年影像，适合地形变迁核查",
-            lambda s: any(k in (s.name + s.host + s.url_path).lower() for k in ("wayback", "2016", "2018", "1984", "1974", "1961", "1936", "s2cloudless")),
+            "Esri Wayback 历史存档 + 日本历史航拍 + 其他已核验历史影像，适合地形变迁核查",
+            lambda s: s.category == "historical-imagery"
+            or any(k in (s.name + s.host + s.url_path).lower() for k in ("wayback", "2016", "2018", "1984", "1974", "1961", "1936", "s2cloudless")),
         ),
         (
             "regional-official-ortho",

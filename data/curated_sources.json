@@ -255,13 +255,13 @@
     "serverpart": "0-3",
     "group": "全球矢量",
     "category": "vector-street",
-    "projection": 0,
+    "projection": 1,
     "format": "png",
     "min_zoom": 1,
     "max_zoom": 21,
     "region": "global",
     "curated_rank": 12,
-    "notes": "谷歌标准矢量街道图"
+    "notes": "谷歌标准矢量街道图（中国区域为 GCJ-02）"
   },
   {
     "name": "Google 地形等高线图（中文）",
