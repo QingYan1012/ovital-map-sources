@@ -126,7 +126,7 @@ def build_readme(
     stars_badge = f"https://img.shields.io/github/stars/{repo_slug}?style=flat-square"
 
     lines = [
-        "# 🗺️ 奥维互动地图最新图源订阅源（国内直连极速 + 国外源双线路）",
+        "# 🗺️ 奥维互动地图最新图源订阅源（国内候选 + 国外源双线路）",
         "",
         f"![Live Sources](https://img.shields.io/badge/Live%20Sources-{meta['live_count']}-brightgreen?style=flat-square) "
         f"![Updated](https://img.shields.io/badge/Updated-{meta['generated_date']}-blue?style=flat-square) "
@@ -135,7 +135,7 @@ def build_readme(
         f"[![CI Tests]({ci_badge})](https://github.com/{repo_slug}/actions/workflows/ci.yml) "
         f"![GitHub stars]({stars_badge})",
         "",
-        "全网自动历寻已公开的奥维互动地图（OvitalMap）与标准 XYZ/WMTS/QuadKey 瓦片图源，经过**语义去重**与**真实瓦片图像魔数测活**，按 **🇨🇳 国内直连极速源（免代理秒开）** 与 **🌍 国外原生高清源（需代理/海外）** 分线路发布官方原生 `ovobj?t=37` 二维码、JSON 订阅源与 QGIS 配置，并通过 GitHub Actions 每日两次（北京时间 09:17 / 21:43）自动测活更新。",
+        "全网自动历寻已公开的奥维互动地图（OvitalMap）与标准 XYZ/WMTS/QuadKey 瓦片图源，经过**语义去重**与**真实瓦片图像魔数测活**，按 **🇨🇳 国内候选源（以本地网络实测为准）** 与 **🌍 国外原生高清源（需代理/海外）** 分线路发布官方原生 `ovobj?t=37` 二维码、JSON 订阅源与 QGIS 配置，并通过 GitHub Actions 每日两次（北京时间 09:17 / 21:43）自动测活更新。",
         "",
         "**导航：** [下载与订阅](#download) · [项目特色](#features) · [快速开始](#quick-start) · [导入教程](#import) · [图源清单](#sources) · [测活统计](#status) · [常见问题](#faq) · [免责声明](#disclaimer)",
         "",
@@ -147,13 +147,23 @@ def build_readme(
         "",
         "| 订阅 / 资源类型 | jsDelivr 国内加速 | GitHub Raw 直连 | 说明 |",
         "| :--- | :--- | :--- | :--- |",
-        f"| **🇨🇳 国内直连极速 JSON 订阅** | `{sub_cn_cdn}` | `{_raw_url(repo_slug, branch, 'dist/subscription-china.json')}` | 仅含国内免代理可直连的高德/腾讯/天地图/Esri/Bing 等图源 |",
+        f"| **🇨🇳 国内候选 JSON 订阅** | `{sub_cn_cdn}` | `{_raw_url(repo_slug, branch, 'dist/subscription-china.json')}` | 按域名分组，实际速度请查看分城市测量记录 |",
         f"| **🌍 国外高清源 JSON 订阅** | `{sub_os_cdn}` | `{_raw_url(repo_slug, branch, 'dist/subscription-overseas.json')}` | 仅含 Google/OSM/OpenTopo/SwissTopo/GSI 等海外源（需代理或海外网络） |",
         f"| **📦 全量合集 JSON 订阅** | `{sub_cdn}` | `{sub_raw}` | 含全部 **{meta['live_count']}** 个存活图源与 `ovobj_qr` 协议串 |",
         f"| **🛰️ 卫星+路网叠加专属 JSON** | `{groad_json_cdn}` | `{_raw_url(repo_slug, branch, 'dist/google-road-overlay.json')}` | 含国内直连（800–804）与国外谷歌（810–822）双线路故障自愈状态 |",
         f"| **QGIS XYZ 图源配置** | [下载 `qgis-xyz-tiles.xml`]({qgis_cdn}) | [GitHub Raw]({_raw_url(repo_slug, branch, 'dist/qgis-xyz-tiles.xml')}) | 可在 QGIS `XYZ Tiles -> Load Connections` 直接导入 |",
         "",
-        "### 📦 按分类下载原生 `.ovmap` 包",
+        "### 首选二维码导入",
+        "",
+        ("[下载精品二维码包](dist/recommended-qr.zip) · " if subscription.get("recommended_qr") else "") +
+        "[查看测速和配准记录](docs/quality.html)",
+        "",
+        "解压后先扫 1-overlays 中的道路，再扫 2-maps 中的底图。每个图层只导入一次。",
+        "",
+        "### 兼容性有限的 .ovmap 分类包",
+        "",
+        "Windows 奥维 10.7.7 实测拒绝了脚本生成的精品文件。下列文件仅保留兼容用途，建议先用二维码导入，再从客户端导出。",
+
         "",
         "| 分类包 | 图源数量 | jsDelivr CDN 下载 | GitHub Raw 下载 |",
         "| :--- | :---: | :--- | :--- |",
@@ -177,7 +187,7 @@ def build_readme(
         f"- **{live_count} 个已测活图源**：只发布最近一次真实瓦片测活通过的公开图源，并按国内直连 / 国外线路分开订阅。",
         "- **坐标系已标注**：国内高德、腾讯和已核验的 Google 中国路网使用 GCJ-02，其余全球图源保持 WGS84，减少偏移。",
         "- **分类下载**：卫星、地形、矢量、叠加、官方测绘和历史影像都有独立 `.ovmap` 包。",
-        "- **原生扫码导入**：提供奥维官方 `ovobj?t=37` 二维码，电脑端和手机端都可以直接导入。",
+        "- **扫码导入**：使用奥维自定义地图管理中的扫描二维码功能。",
         "- **自动更新**：GitHub Actions 每日两次重新发现、去重、测活并刷新本 README。",
         "",
         '<a id="quick-start"></a>',
@@ -193,14 +203,14 @@ def build_readme(
         "",
         '<a id="import"></a>',
         "",
-        "## 🚀 导入使用教程（100% 原生可用）",
+        "## 🚀 导入使用教程",
         "",
         "### 1. 官方二维码扫码导入（PC 端 & 手机端通用，最推荐！）",
-        "- **为什么优先用二维码？** 奥维新版客户端对 `.ovmap` 二进制文件末尾校验了官方闭源的 16 字节签名（第三方未签名 `.ovmap` 会提示“无效的文件”）；而奥维官方 **`ovobj?t=37` 二维码协议**无需签名，**电脑端与手机端 100% 原生直接识别导入**，且自动携带投影、HTTPS、多服务器轮询及叠加层绑定！",
+        "- Windows 奥维 10.7.7 已验证一批 18 个图层的二维码。新版图源和其他客户端仍需实测。",
         "- **💻 电脑端操作**：打开奥维电脑端 → 顶部菜单 **「自定义地图」→「自定义地图管理」→ 左下角「扫描二维码」** → 选择本仓库 `dist/qr/google-road-overlay/*.png` 图片（或在 [在线门户](https://qingyan1012.github.io/ovital-map-sources/) 点击任意图源的 **「📱 扫码」** 按钮直接截屏/扫码导入）。",
         "- **📱 手机端操作**：打开奥维 App → 右上角 **「扫一扫」** 扫描屏幕或相册中的二维码图片即可秒速添加。",
         "",
-        "### 🇨🇳 国内直连极速组二维码（免代理秒开，HTTP 低延迟优化）",
+        "### 🇨🇳 国内候选组二维码（以本地网络实测为准，HTTP 低延迟优化）",
         "",
         "> 建议先扫叠加层（`801` / `803`），再扫对应底图（`800` / `802` / `804`）。",
         "",
@@ -332,7 +342,7 @@ def build_readme(
         "",
         "## ❓ 常见问题",
         "",
-        "- **为什么优先扫二维码，而不是直接导入 `.ovmap`？** 新版奥维会校验 `.ovmap` 末尾签名；官方 `ovobj?t=37` 二维码无需该签名，电脑端和手机端都能直接导入。",
+        "- Windows 奥维 10.7.7 已验证一批 18 个图层的二维码。新版图源和其他客户端仍需实测。",
         "- **为什么有的图源在国内会偏移？** 国内互联网地图常用 GCJ-02。清单里的坐标系已经标注，GCJ-02 图源可与高德/腾讯路网对齐，WGS84 图源适合无偏移全球底图。",
         "- **表里的延迟能代表国内速度吗？** 不能。延迟来自 GitHub 海外节点 `ubuntu-latest`，不代表中国大陆访问速度。",
         "- **历史影像在哪里？** 见分类包 `08-historical-imagery.ovmap` 和上方「历史影像图源」清单，名称中带发布或拍摄日期。",
@@ -603,10 +613,23 @@ def publish_all(
         ov_id = s.overlay_id_2 or s.overlay_id_1
         d["overlay_name"] = by_id[ov_id].name if ov_id > 0 and ov_id in by_id else ""
         avail = historical_availability(ledger.get(redact_url_secrets(canonical_key(s))))
+        if ledger.get(redact_url_secrets(canonical_key(s)), {}).get("grace"):
+            d["health"]["grace"] = True
         if avail:
             d.setdefault("health", {})["historical_availability"] = avail
         serialized_sources.append(d)
 
+    from .quality import generate
+    quality_report = generate(root_dir, live_sources, serialized_sources, render_page=False)
+    rel = "dist/ovmap/recommended.ovmap"
+    if quality_report["pack_count"]:
+        ovmap_packs.append(dict(
+            id="recommended", label="质量评分精品包", filename="recommended.ovmap",
+            count=quality_report["pack_count"], category_count=quality_report["base_count"],
+            overlay_count=quality_report["pack_count"] - quality_report["base_count"],
+            rel_path=rel, bytes=(root_dir / rel).stat().st_size,
+            raw_url=_raw_url(repo_slug, branch, rel), cdn_url=_cdn_url(repo_slug, branch, rel),
+        ))
     subscription: dict[str, Any] = {
         "schema_version": "1.0",
         "meta": {
@@ -627,6 +650,12 @@ def publish_all(
         "sources": serialized_sources,
     }
 
+    if quality_report["pack_count"]:
+        subscription["recommended_qr"] = {
+            "path": "dist/recommended-qr.zip", "count": quality_report["pack_count"],
+            "import_order": ["1-overlays", "2-maps"],
+            "matches_tested_10_7_7": quality_report["qr_matches_tested"],
+        }
     (dist_dir / "subscription.json").write_text(
         json.dumps(subscription, ensure_ascii=False, indent=2) + "\n",
         encoding="utf-8",
@@ -635,7 +664,7 @@ def publish_all(
 
     # Write dedicated China-Direct and Overseas route subscription feeds (compact JSON for lower disk & faster CDN)
     for route_id, fname, title_suffix in (
-        ("china-direct", "subscription-china.json", "国内直连极速版"),
+        ("china-direct", "subscription-china.json", "国内候选版"),
         ("overseas", "subscription-overseas.json", "国外高清源版"),
     ):
         route_items = [s for s in subscription["sources"] if s.get("network_route") == route_id]
@@ -710,10 +739,10 @@ def publish_all(
     )
 
     # 5. Write interactive web portal & README.md
-    (docs_dir / "index.html").write_text(
-        build_portal_html(subscription, keyed_templates, repo_slug=repo_slug, branch=branch),
-        encoding="utf-8",
-    )
+    page = build_portal_html(subscription, keyed_templates, repo_slug=repo_slug, branch=branch,
+                             report=quality_report, folder=dist_dir, root=root_dir)
+    for output in (docs_dir/"index.html", docs_dir/"quality.html", dist_dir/"quality.html"):
+        output.write_text(page, encoding="utf-8")
     (root_dir / "README.md").write_text(
         build_readme(subscription, keyed_templates, origin_stats, repo_slug=repo_slug, branch=branch),
         encoding="utf-8",

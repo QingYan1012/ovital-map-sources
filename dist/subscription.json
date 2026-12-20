@@ -11663,5 +11663,14 @@
       },
       "overlay_name": "Esri 全球透明交通路网（透明叠加）"
     }
-  ]
+  ],
+  "recommended_qr": {
+    "path": "dist/recommended-qr.zip",
+    "count": 18,
+    "import_order": [
+      "1-overlays",
+      "2-maps"
+    ],
+    "matches_tested_10_7_7": true
+  }
 }

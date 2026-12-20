@@ -506,7 +506,8 @@ def collect_all(
                 name = futs[fut]
                 try:
                     batch = fut.result()
-                except Exception:
+                except Exception as exc:
+                    print(f"::warning::{name} failed ({type(exc).__name__})", file=sys.stderr)
                     batch = []
                 collected.extend(batch)
                 stats[name] = len(batch)

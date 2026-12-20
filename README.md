@@ -1,8 +1,8 @@
-# 🗺️ 奥维互动地图最新图源订阅源（国内直连极速 + 国外源双线路）
+# 🗺️ 奥维互动地图最新图源订阅源（国内候选 + 国外源双线路）
 
 ![Live Sources](https://img.shields.io/badge/Live%20Sources-233-brightgreen?style=flat-square) ![Updated](https://img.shields.io/badge/Updated-2026-12-20-blue?style=flat-square) ![Native QR](https://img.shields.io/badge/Import-ovobj%3Ft%3D37%20QR%20%7C%20JSON%20%7C%20QGIS-orange?style=flat-square) ![License](https://img.shields.io/badge/License-MIT-lightgrey?style=flat-square) [![CI Tests](https://github.com/QingYan1012/ovital-map-sources/actions/workflows/ci.yml/badge.svg)](https://github.com/QingYan1012/ovital-map-sources/actions/workflows/ci.yml) ![GitHub stars](https://img.shields.io/github/stars/QingYan1012/ovital-map-sources?style=flat-square)
 
-全网自动历寻已公开的奥维互动地图（OvitalMap）与标准 XYZ/WMTS/QuadKey 瓦片图源，经过**语义去重**与**真实瓦片图像魔数测活**，按 **🇨🇳 国内直连极速源（免代理秒开）** 与 **🌍 国外原生高清源（需代理/海外）** 分线路发布官方原生 `ovobj?t=37` 二维码、JSON 订阅源与 QGIS 配置，并通过 GitHub Actions 每日两次（北京时间 09:17 / 21:43）自动测活更新。
+全网自动历寻已公开的奥维互动地图（OvitalMap）与标准 XYZ/WMTS/QuadKey 瓦片图源，经过**语义去重**与**真实瓦片图像魔数测活**，按 **🇨🇳 国内候选源（以本地网络实测为准）** 与 **🌍 国外原生高清源（需代理/海外）** 分线路发布官方原生 `ovobj?t=37` 二维码、JSON 订阅源与 QGIS 配置，并通过 GitHub Actions 每日两次（北京时间 09:17 / 21:43）自动测活更新。
 
 **导航：** [下载与订阅](#download) · [项目特色](#features) · [快速开始](#quick-start) · [导入教程](#import) · [图源清单](#sources) · [测活统计](#status) · [常见问题](#faq) · [免责声明](#disclaimer)
 
@@ -14,13 +14,21 @@
 
 | 订阅 / 资源类型 | jsDelivr 国内加速 | GitHub Raw 直连 | 说明 |
 | :--- | :--- | :--- | :--- |
-| **🇨🇳 国内直连极速 JSON 订阅** | `https://cdn.jsdelivr.net/gh/QingYan1012/ovital-map-sources@main/dist/subscription-china.json` | `https://raw.githubusercontent.com/QingYan1012/ovital-map-sources/main/dist/subscription-china.json` | 仅含国内免代理可直连的高德/腾讯/天地图/Esri/Bing 等图源 |
+| **🇨🇳 国内候选 JSON 订阅** | `https://cdn.jsdelivr.net/gh/QingYan1012/ovital-map-sources@main/dist/subscription-china.json` | `https://raw.githubusercontent.com/QingYan1012/ovital-map-sources/main/dist/subscription-china.json` | 按域名分组，实际速度请查看分城市测量记录 |
 | **🌍 国外高清源 JSON 订阅** | `https://cdn.jsdelivr.net/gh/QingYan1012/ovital-map-sources@main/dist/subscription-overseas.json` | `https://raw.githubusercontent.com/QingYan1012/ovital-map-sources/main/dist/subscription-overseas.json` | 仅含 Google/OSM/OpenTopo/SwissTopo/GSI 等海外源（需代理或海外网络） |
 | **📦 全量合集 JSON 订阅** | `https://cdn.jsdelivr.net/gh/QingYan1012/ovital-map-sources@main/dist/subscription.json` | `https://raw.githubusercontent.com/QingYan1012/ovital-map-sources/main/dist/subscription.json` | 含全部 **233** 个存活图源与 `ovobj_qr` 协议串 |
 | **🛰️ 卫星+路网叠加专属 JSON** | `https://cdn.jsdelivr.net/gh/QingYan1012/ovital-map-sources@main/dist/google-road-overlay.json` | `https://raw.githubusercontent.com/QingYan1012/ovital-map-sources/main/dist/google-road-overlay.json` | 含国内直连（800–804）与国外谷歌（810–822）双线路故障自愈状态 |
 | **QGIS XYZ 图源配置** | [下载 `qgis-xyz-tiles.xml`](https://cdn.jsdelivr.net/gh/QingYan1012/ovital-map-sources@main/dist/qgis-xyz-tiles.xml) | [GitHub Raw](https://raw.githubusercontent.com/QingYan1012/ovital-map-sources/main/dist/qgis-xyz-tiles.xml) | 可在 QGIS `XYZ Tiles -> Load Connections` 直接导入 |
 
-### 📦 按分类下载原生 `.ovmap` 包
+### 首选二维码导入
+
+[下载精品二维码包](dist/recommended-qr.zip) · [查看测速和配准记录](docs/quality.html)
+
+解压后先扫 1-overlays 中的道路，再扫 2-maps 中的底图。每个图层只导入一次。
+
+### 兼容性有限的 .ovmap 分类包
+
+Windows 奥维 10.7.7 实测拒绝了脚本生成的精品文件。下列文件仅保留兼容用途，建议先用二维码导入，再从客户端导出。
 
 | 分类包 | 图源数量 | jsDelivr CDN 下载 | GitHub Raw 下载 |
 | :--- | :---: | :--- | :--- |
@@ -47,7 +55,7 @@
 - **233 个已测活图源**：只发布最近一次真实瓦片测活通过的公开图源，并按国内直连 / 国外线路分开订阅。
 - **坐标系已标注**：国内高德、腾讯和已核验的 Google 中国路网使用 GCJ-02，其余全球图源保持 WGS84，减少偏移。
 - **分类下载**：卫星、地形、矢量、叠加、官方测绘和历史影像都有独立 `.ovmap` 包。
-- **原生扫码导入**：提供奥维官方 `ovobj?t=37` 二维码，电脑端和手机端都可以直接导入。
+- **扫码导入**：使用奥维自定义地图管理中的扫描二维码功能。
 - **自动更新**：GitHub Actions 每日两次重新发现、去重、测活并刷新本 README。
 
 <a id="quick-start"></a>
@@ -63,14 +71,14 @@
 
 <a id="import"></a>
 
-## 🚀 导入使用教程（100% 原生可用）
+## 🚀 导入使用教程
 
 ### 1. 官方二维码扫码导入（PC 端 & 手机端通用，最推荐！）
-- **为什么优先用二维码？** 奥维新版客户端对 `.ovmap` 二进制文件末尾校验了官方闭源的 16 字节签名（第三方未签名 `.ovmap` 会提示“无效的文件”）；而奥维官方 **`ovobj?t=37` 二维码协议**无需签名，**电脑端与手机端 100% 原生直接识别导入**，且自动携带投影、HTTPS、多服务器轮询及叠加层绑定！
+- Windows 奥维 10.7.7 已验证一批 18 个图层的二维码。新版图源和其他客户端仍需实测。
 - **💻 电脑端操作**：打开奥维电脑端 → 顶部菜单 **「自定义地图」→「自定义地图管理」→ 左下角「扫描二维码」** → 选择本仓库 `dist/qr/google-road-overlay/*.png` 图片（或在 [在线门户](https://qingyan1012.github.io/ovital-map-sources/) 点击任意图源的 **「📱 扫码」** 按钮直接截屏/扫码导入）。
 - **📱 手机端操作**：打开奥维 App → 右上角 **「扫一扫」** 扫描屏幕或相册中的二维码图片即可秒速添加。
 
-### 🇨🇳 国内直连极速组二维码（免代理秒开，HTTP 低延迟优化）
+### 🇨🇳 国内候选组二维码（以本地网络实测为准，HTTP 低延迟优化）
 
 > 建议先扫叠加层（`801` / `803`），再扫对应底图（`800` / `802` / `804`）。
 
@@ -440,7 +448,7 @@ curl -sL https://cdn.jsdelivr.net/gh/QingYan1012/ovital-map-sources@main/dist/su
 
 ## ❓ 常见问题
 
-- **为什么优先扫二维码，而不是直接导入 `.ovmap`？** 新版奥维会校验 `.ovmap` 末尾签名；官方 `ovobj?t=37` 二维码无需该签名，电脑端和手机端都能直接导入。
+- Windows 奥维 10.7.7 已验证一批 18 个图层的二维码。新版图源和其他客户端仍需实测。
 - **为什么有的图源在国内会偏移？** 国内互联网地图常用 GCJ-02。清单里的坐标系已经标注，GCJ-02 图源可与高德/腾讯路网对齐，WGS84 图源适合无偏移全球底图。
 - **表里的延迟能代表国内速度吗？** 不能。延迟来自 GitHub 海外节点 `ubuntu-latest`，不代表中国大陆访问速度。
 - **历史影像在哪里？** 见分类包 `08-historical-imagery.ovmap` 和上方「历史影像图源」清单，名称中带发布或拍摄日期。

@@ -204,20 +204,17 @@ def reconcile_health(
     }
     return live, dead, stats
 
-def should_defer_probe(entry: dict[str, Any], *, fail_threshold: int = 3, probe_every: int = 4) -> bool:
-    """Defer probing chronic hard-failing sources most builds; re-check every N failures.
-
-    Keeps CI fast and avoids treating long-dead endpoints as flapping live sources.
-    """
-    if not entry:
+def should_defer_probe(entry: dict[str, Any], *, fail_threshold: int = 3,
+                       now: datetime | None = None) -> bool:
+    """Retry chronic failures after 48 hours, independently of build frequency."""
+    if entry.get("streak_ok") or int(entry.get("streak_fail", 0)) < fail_threshold:
         return False
-    streak_ok = int(entry.get("streak_ok", 0))
-    streak_fail = int(entry.get("streak_fail", 0))
-    fail = int(entry.get("fail", 0))
-    if streak_ok > 0 or streak_fail < fail_threshold or fail < fail_threshold:
+    try:
+        last = datetime.strptime(entry["last_seen"], "%Y-%m-%dT%H:%M:%SZ").replace(tzinfo=timezone.utc)
+    except (KeyError, TypeError, ValueError):
         return False
-    # Re-probe periodically so recoveries are still detected.
-    return (fail % probe_every) != 0
+    elapsed = (now or datetime.now(timezone.utc)) - last
+    return timedelta(0) <= elapsed < timedelta(hours=48)
 
 
 def partition_probe_targets(
