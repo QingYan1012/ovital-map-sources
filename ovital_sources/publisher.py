@@ -15,6 +15,8 @@ from .models import FORMAT_NAMES, PROJECTION_NAMES, MapSource
 from .overlay_binder import build_multi_imagery_groups
 from .ovmap_codec import write_ovmap_file
 from .portal import build_portal_html
+from .readme_atlas import write_charts
+from .readme_guide import diagnostics, overview, picks
 from .secrets import contains_private_secret, redact_url_secrets
 
 DEFAULT_REPO_SLUG = "QingYan1012/ovital-map-sources"
@@ -101,6 +103,7 @@ def build_readme(
     repo_slug: str = DEFAULT_REPO_SLUG,
     branch: str = DEFAULT_BRANCH,
     changelog: dict[str, Any] | None = None,
+    quality: dict[str, Any] | None = None,
 ) -> str:
     """Generate a clear, comprehensive README.md with live badges, subscription URLs, and verified table."""
     meta = subscription["meta"]
@@ -118,11 +121,14 @@ def build_readme(
     portal = f"https://{owner.lower()}.github.io/{project}/"
     qr_link = "[下载二维码包](dist/recommended-qr.zip) · " if subscription.get("recommended_qr") else ""
     lines = [
-        "# 🗺️ 奥维互动地图图源订阅",
+        "![Ovital Map Sources · 奥维互动地图图源订阅](docs/readme/cover.svg)",
         "",
-        f"![Live Sources](https://img.shields.io/badge/Live%20Sources-{meta['live_count']}-brightgreen?style=flat-square) "
+        "# 奥维互动地图图源订阅",
+        "",
+        f"![收录图源](https://img.shields.io/badge/Sources-{meta['live_count']}-brightgreen?style=flat-square) "
         f"![Updated](https://img.shields.io/badge/Updated-{meta['generated_date']}-blue?style=flat-square) "
-        f"[![CI Tests]({ci_badge})](https://github.com/{repo_slug}/actions/workflows/ci.yml)",
+        f"[![CI Tests]({ci_badge})](https://github.com/{repo_slug}/actions/workflows/ci.yml) "
+        "[![MIT](https://img.shields.io/badge/License-MIT-52657f?style=flat-square)](LICENSE)",
         "",
         "按地区和用途查找卫星影像、路网、地形及历史地图。奥维用户可扫码导入，脚本和 QGIS 用户可直接下载配置。",
         "",
@@ -130,6 +136,7 @@ def build_readme(
         "",
         "[图源清单](#sources) · [测活统计](#status) · [常见问题](#faq) · [更新日志](#changes)",
         "",
+        *overview(live_sources),
         '<a id="quick-start"></a>',
         "",
         "## 🚀 快速开始",
@@ -138,13 +145,21 @@ def build_readme(
         "2. **扫码**　先扫路网或注记，再扫配套底图。单层地图只需扫一次。",
         "3. **检查**　在奥维里切换到新底图，放大到熟悉的路口。如有偏移，先核对两层的[坐标系](#faq)。",
         "",
+        "[直接查看高德组合二维码 ↓](#import)", "",
+        *picks(live_sources, quality or {}, portal),
         '<a id="import"></a>',
         "",
         "## 📱 扫码导入",
         "",
         "- **电脑**　打开「自定义地图 → 自定义地图管理 → 扫描二维码」，选择保存的二维码图片。",
-        "- **手机**　使用奥维右上角的「扫一扫」，扫描另一台设备的屏幕或从相册选图。",
+        "- **Android**　用奥维的扫码入口扫描另一台设备上的二维码。若支持相册识别，也可选取已下载的原图。",
+        "- **iOS**　先保存二维码原图，使用奥维扫码入口选取图片。若版本不支持相册识别，请改扫另一块屏幕。",
         "",
+        "<details><summary>多图层导入顺序与 QGIS 配置</summary>", "",
+        "1. 解压二维码包，按编号逐张导入叠加层。只需导入一次共用的路网。",
+        "2. 再导入底图，逐个打开检查。编号已经存在时，先核对名称和坐标系。",
+        "3. QGIS 用户可从[下载区](#download)取得 XML，在浏览器面板的 XYZ Tiles 连接菜单中导入，再双击图层。",
+        "", "</details>", "",
     ]
     if qr_link:
         lines += [
@@ -224,7 +239,7 @@ def build_readme(
 
     lines += [
         "",
-        "> 分类包数量可能高于下方清单标题：`.ovmap` 包会附带该分类底图已绑定、但不属于本分类的叠加层。表中写成「本分类 N + 绑定叠加 M」。",
+        "> 分类包数量可能高于清单中的分类数量。`.ovmap` 包会附带该分类底图已绑定、但不属于本分类的叠加层。表中写成「本分类 N + 绑定叠加 M」。",
         "",
         "</details>",
         "",
@@ -262,6 +277,7 @@ def build_readme(
     lines += [
         "[查看本轮新增与移除明细](dist/changelog.json)",
         "",
+        *diagnostics(live_sources, quality or {}, subscription),
         '<a id="sources"></a>',
         "",
         "## 🗂️ 图源清单",
@@ -321,6 +337,19 @@ def build_readme(
         "",
         "## ❓ 常见问题",
         "",
+        "```mermaid",
+        "flowchart TD",
+        "    A[图层无法使用] --> B{能否导入}",
+        "    B -->|否| C[下载二维码原图并检查编号冲突]",
+        "    B -->|是| D{底图是否可见}",
+        "    D -->|否| E[检查网络与授权并切换缩放级别]",
+        "    D -->|是| F[检查叠加层顺序与坐标系]",
+        "```", "",
+        "<details><summary>白屏、瓦片缺失或扫码失败</summary>", "",
+        "先关闭叠加层试载底图。若只有局部空白，检查覆盖范围与缩放层级。"
+        "若所有级别均失败，切换到同地区其他来源，并检查是否需要个人密钥。"
+        "扫码失败时打开二维码原图，避免使用压缩截图。",
+        "", "</details>", "",
         "**导入与显示**",
         "",
         "- **无法导入 .ovmap 怎么办？** 请改用[扫码导入](#import)。Windows 奥维 10.7.7 已验证过一组 18 个图层的二维码，其他版本请先试扫一组。",
@@ -335,6 +364,16 @@ def build_readme(
         '<a id="features"></a>',
         "",
         "## ✨ 项目特色",
+        "",
+        "```mermaid",
+        "flowchart TD",
+        "    A[公开图源] --> B[解析路径与去重] --> C[测活与健康记录]",
+        "    C --> D[分类及评分]",
+        "    D --> E[订阅与地图包]",
+        "    D --> F[二维码与质量记录]",
+        "    E --> G[README 与统计图]",
+        "    F --> G",
+        "```",
         "",
         "- 自动发现公开的 XYZ、WMTS 和 QuadKey 瓦片路径，合并重复地址并检查返回的图片。",
         "- 按线路和用途组织图源，保留坐标系、缩放层级与叠加关系。",
@@ -779,8 +818,10 @@ def publish_all(
                              report=quality_report, folder=dist_dir, root=root_dir)
     for output in (docs_dir/"index.html", docs_dir/"quality.html", dist_dir/"quality.html"):
         output.write_text(page, encoding="utf-8")
+    write_charts(root_dir, subscription)
     (root_dir / "README.md").write_text(
-        build_readme(subscription, keyed_templates, origin_stats, repo_slug=repo_slug, branch=branch, changelog=changelog),
+        build_readme(subscription, keyed_templates, origin_stats, repo_slug=repo_slug, branch=branch,
+                     changelog=changelog, quality=quality_report),
         encoding="utf-8",
     )
 

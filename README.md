@@ -1,12 +1,20 @@
-# 🗺️ 奥维互动地图图源订阅
+![Ovital Map Sources · 奥维互动地图图源订阅](docs/readme/cover.svg)
 
-![Live Sources](https://img.shields.io/badge/Live%20Sources-231-brightgreen?style=flat-square) ![Updated](https://img.shields.io/badge/Updated-2026-12-20-blue?style=flat-square) [![CI Tests](https://github.com/QingYan1012/ovital-map-sources/actions/workflows/ci.yml/badge.svg)](https://github.com/QingYan1012/ovital-map-sources/actions/workflows/ci.yml)
+# 奥维互动地图图源订阅
+
+![收录图源](https://img.shields.io/badge/Sources-231-brightgreen?style=flat-square) ![Updated](https://img.shields.io/badge/Updated-2026-12-20-blue?style=flat-square) [![CI Tests](https://github.com/QingYan1012/ovital-map-sources/actions/workflows/ci.yml/badge.svg)](https://github.com/QingYan1012/ovital-map-sources/actions/workflows/ci.yml) [![MIT](https://img.shields.io/badge/License-MIT-52657f?style=flat-square)](LICENSE)
 
 按地区和用途查找卫星影像、路网、地形及历史地图。奥维用户可扫码导入，脚本和 QGIS 用户可直接下载配置。
 
 **[在线选图](https://qingyan1012.github.io/ovital-map-sources/) · [下载二维码包](dist/recommended-qr.zip) · [订阅地址](#download) · [导入教程](#import)**
 
 [图源清单](#sources) · [测活统计](#status) · [常见问题](#faq) · [更新日志](#changes)
+
+| 收录图源 | 国内候选 | 海外线路 | 图源分类 |
+| ---: | ---: | ---: | ---: |
+| **231** | **84** | **147** | **7** |
+
+[场景推荐](#picks) · [质量记录](#quality) · [坐标与叠加](#coordinates) · [故障排查](#faq)
 
 <a id="quick-start"></a>
 
@@ -16,12 +24,42 @@
 2. **扫码**　先扫路网或注记，再扫配套底图。单层地图只需扫一次。
 3. **检查**　在奥维里切换到新底图，放大到熟悉的路口。如有偏移，先核对两层的[坐标系](#faq)。
 
+[直接查看高德组合二维码 ↓](#import)
+
+<a id="picks"></a>
+
+## 按用途选图
+
+在[在线管理页](https://qingyan1012.github.io/ovital-map-sources/)查找图名并扫码。表内编号对应全量订阅，与下方组合包编号分开使用。
+
+| 场景 | 编号与图源 | 选择依据 |
+| --- | --- | --- |
+| 日常浏览 | 202 · 高德标准电子地图（wprd）<br>GCJ-02 (火星墨卡托) | 入选精品包 |
+| 快速预览 | 226 · Esri Wayback 历史卫星影像 (2026-10-29)<br>WGS84 (WebMercator) | 海外单次延迟最低的候选底图 |
+| 卫星影像 | 210 · Google 卫星影像（无偏移 WGS84）<br>WGS84 (WebMercator) | 查看地物纹理 |
+| 地物比对 | 216 · Esri ArcGIS Clarity 超清卫星影像<br>WGS84 (WebMercator) | 有区域相对配准通过记录 |
+| 户外地形 | 277 · 腾讯地形晕渲地图<br>GCJ-02 (火星墨卡托) | 查看地形起伏 |
+| 历史对比 | 225 · Esri Wayback 历史卫星影像 (2026-09-24)<br>WGS84 (WebMercator) | 按影像日期选择 |
+| 夜间浏览 | 205 · 腾讯暗黑电子地图<br>GCJ-02 (火星墨卡托) | 暗色底图 |
+| 透明路网 | 343 · 腾讯纯道路骨架（透明叠加）<br>GCJ-02 (火星墨卡托) | 叠加到同坐标系底图 |
+
+除快速预览外，同类候选按[现有质量评分](dist/quality.json)优先选取。排除宽限期和已标记异常的图源。
+
 <a id="import"></a>
 
 ## 📱 扫码导入
 
 - **电脑**　打开「自定义地图 → 自定义地图管理 → 扫描二维码」，选择保存的二维码图片。
-- **手机**　使用奥维右上角的「扫一扫」，扫描另一台设备的屏幕或从相册选图。
+- **Android**　用奥维的扫码入口扫描另一台设备上的二维码。若支持相册识别，也可选取已下载的原图。
+- **iOS**　先保存二维码原图，使用奥维扫码入口选取图片。若版本不支持相册识别，请改扫另一块屏幕。
+
+<details><summary>多图层导入顺序与 QGIS 配置</summary>
+
+1. 解压二维码包，按编号逐张导入叠加层。只需导入一次共用的路网。
+2. 再导入底图，逐个打开检查。编号已经存在时，先核对名称和坐标系。
+3. QGIS 用户可从[下载区](#download)取得 XML，在浏览器面板的 XYZ Tiles 连接菜单中导入，再双击图层。
+
+</details>
 
 使用[二维码包](dist/recommended-qr.zip)时，先导入 `1-overlays`，再导入 `2-maps`。每个图层只导入一次。
 
@@ -153,7 +191,7 @@ Windows 奥维 10.7.7 实测拒绝了脚本生成的精品文件。下列文件�
 | **多重影像互备与对比合集（含对齐路网）** | 本分类 29 + 绑定叠加 4 | [`multi-imagery.ovmap`](https://cdn.jsdelivr.net/gh/QingYan1012/ovital-map-sources@main/dist/ovmap/multi-imagery.ovmap) | [Raw](https://raw.githubusercontent.com/QingYan1012/ovital-map-sources/main/dist/ovmap/multi-imagery.ovmap) |
 | **质量评分精品包** | 本分类 15 + 绑定叠加 3 | [`recommended.ovmap`](https://cdn.jsdelivr.net/gh/QingYan1012/ovital-map-sources@main/dist/ovmap/recommended.ovmap) | [Raw](https://raw.githubusercontent.com/QingYan1012/ovital-map-sources/main/dist/ovmap/recommended.ovmap) |
 
-> 分类包数量可能高于下方清单标题：`.ovmap` 包会附带该分类底图已绑定、但不属于本分类的叠加层。表中写成「本分类 N + 绑定叠加 M」。
+> 分类包数量可能高于清单中的分类数量。`.ovmap` 包会附带该分类底图已绑定、但不属于本分类的叠加层。表中写成「本分类 N + 绑定叠加 M」。
 
 </details>
 
@@ -196,6 +234,90 @@ Windows 奥维 10.7.7 实测拒绝了脚本生成的精品文件。下列文件�
 上轮 233 条，本轮 **新增 0 条**、**移除 2 条**，现收录 231 条。
 
 [查看本轮新增与移除明细](dist/changelog.json)
+
+<a id="quality"></a>
+
+## 质量记录
+
+![按类别分布](docs/readme/categories.svg) | ![按线路分布](docs/readme/routes.svg)
+:---: | :---:
+![筛选数量](docs/readme/collection.svg) | ![最近发布批次](docs/readme/trend.svg)
+![历史可用率](docs/readme/history.svg) | ![海外延迟](docs/readme/latency.svg)
+
+趋势横轴按发布批次等距排列，最多保留 [30 份快照](docs/readme/history.json)。两张榜单只看仍收录且未处于宽限期的有效记录。历史可用率相同时优先展示样本较多的图源。
+
+<details><summary>查看排名明细与健康记录</summary>
+
+- 201 · 高德矢量电子地图 — 100.0%（18 次）
+- 202 · 高德标准电子地图（wprd） — 100.0%（18 次）
+- 203 · 腾讯卫星影像图 — 100.0%（18 次）
+- 204 · 腾讯标准电子地图 — 100.0%（18 次）
+- 205 · 腾讯暗黑电子地图 — 100.0%（18 次）
+
+- 226 · Esri Wayback 历史卫星影像 (2026-10-29) — 50 ms
+- 227 · Esri Wayback 历史卫星影像 (2026-11-18) — 50 ms
+- 532 · Esri Wayback 最新卫星影像 (2026-12-17) — 50 ms
+- 213 · Google Earth 超清卫星（khms 自动追踪最新版） — 100 ms
+- 467 · Arcgis_World_Imagery_Firefly — 100 ms
+
+宽限期保留 0 条。曾失败且当前连续成功 1 次的图源有 0 条。可在[诊断报告](dist/report.json)查看失败原因及上次成功时间。
+
+</details>
+
+### 国内城市抽测
+
+每行对应一次云端抽测，按成功城市数和延迟中位数阅读。历史记录仅反映采样时的网络。
+
+| 图源 | 日期 UTC | 成功城市 | 中位数 |
+| --- | --- | ---: | ---: |
+| 高德矢量电子地图 | 2026-12-20 | 24/24 | 38.5 ms |
+| 高德卫星影像图 | 2026-12-20 | 23/24 | 62 ms |
+| Esri ArcGIS 全球高清卫星影像 | 2026-12-20 | 23/24 | 685 ms |
+
+<a id="coordinates"></a>
+
+### 坐标与叠加
+
+| 标记 | 选图建议 |
+| --- | --- |
+| WGS84 | 先选同标记的全球底图与路网，再核对地物。 |
+| GCJ-02 | 高德、腾讯图层优先配同标记底图。 |
+| BD-09 | 百度图层需核对专用投影、瓦片编号及客户端支持。 |
+
+```mermaid
+flowchart LR
+    A[路网或注记] --> C{坐标与层级一致}
+    B[卫星底图] --> C
+    C -->|是| D[叠加后核对多个路口]
+    C -->|否| E[更换配套图层]
+```
+
+在多个路口检查同方向偏移。若只有局部错位，还需检查拍摄时间与影像拼接。以下数值是独立验证点的相对配准残差，无法据此确定绝对定位精度或工程放样精度。
+
+<details><summary>相对配准 · 6 条通过，6 条待复核</summary>
+
+- 2026-12-20 · 39.9042, 116.4074 · Z15 · 216 对照 215 · 中位残差 2.17 m · 通过
+- 2026-12-20 · 39.9928, 116.3913 · Z15 · 216 对照 215 · 中位残差 2.38 m · 通过
+- 2026-12-20 · 39.91, 116.46 · Z15 · 216 对照 215 · 中位残差 1.70 m · 通过
+- 2026-12-20 · 39.9042, 116.4074 · Z17 · 216 对照 215 · 中位残差 1.79 m · 通过
+- 2026-12-20 · 39.9928, 116.3913 · Z17 · 216 对照 215 · 中位残差 暂无 · 待复核
+- 2026-12-20 · 39.91, 116.46 · Z17 · 216 对照 215 · 中位残差 暂无 · 待复核
+- 2026-12-20 · 39.9042, 116.4074 · Z15 · 219 对照 215 · 中位残差 3.08 m · 待复核
+- 2026-12-20 · 39.9928, 116.3913 · Z15 · 219 对照 215 · 中位残差 1.63 m · 通过
+- 2026-12-20 · 39.91, 116.46 · Z15 · 219 对照 215 · 中位残差 2.55 m · 通过
+- 2026-12-20 · 39.9042, 116.4074 · Z17 · 219 对照 215 · 中位残差 暂无 · 待复核
+- 2026-12-20 · 39.9928, 116.3913 · Z17 · 219 对照 215 · 中位残差 暂无 · 待复核
+- 2026-12-20 · 39.91, 116.46 · Z17 · 219 对照 215 · 中位残差 暂无 · 待复核
+
+</details>
+
+### 客户端兼容性
+
+| 环境 | 验证范围与建议 |
+| --- | --- |
+| Windows 奥维 10.7.7 | 曾验证 18 个图层的二维码。当前包尚未整包复验。 |
+| Android | 暂无本轮实机记录。先试扫一组路网与底图。 |
+| iOS | 暂无本轮实机记录。先确认扫码或相册读取功能。 |
 
 <a id="sources"></a>
 
@@ -507,6 +629,21 @@ Windows 奥维 10.7.7 实测拒绝了脚本生成的精品文件。下列文件�
 
 ## ❓ 常见问题
 
+```mermaid
+flowchart TD
+    A[图层无法使用] --> B{能否导入}
+    B -->|否| C[下载二维码原图并检查编号冲突]
+    B -->|是| D{底图是否可见}
+    D -->|否| E[检查网络与授权并切换缩放级别]
+    D -->|是| F[检查叠加层顺序与坐标系]
+```
+
+<details><summary>白屏、瓦片缺失或扫码失败</summary>
+
+先关闭叠加层试载底图。若只有局部空白，检查覆盖范围与缩放层级。若所有级别均失败，切换到同地区其他来源，并检查是否需要个人密钥。扫码失败时打开二维码原图，避免使用压缩截图。
+
+</details>
+
 **导入与显示**
 
 - **无法导入 .ovmap 怎么办？** 请改用[扫码导入](#import)。Windows 奥维 10.7.7 已验证过一组 18 个图层的二维码，其他版本请先试扫一组。
@@ -521,6 +658,16 @@ Windows 奥维 10.7.7 实测拒绝了脚本生成的精品文件。下列文件�
 <a id="features"></a>
 
 ## ✨ 项目特色
+
+```mermaid
+flowchart TD
+    A[公开图源] --> B[解析路径与去重] --> C[测活与健康记录]
+    C --> D[分类及评分]
+    D --> E[订阅与地图包]
+    D --> F[二维码与质量记录]
+    E --> G[README 与统计图]
+    F --> G
+```
 
 - 自动发现公开的 XYZ、WMTS 和 QuadKey 瓦片路径，合并重复地址并检查返回的图片。
 - 按线路和用途组织图源，保留坐标系、缩放层级与叠加关系。
