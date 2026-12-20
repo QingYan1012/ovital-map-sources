@@ -16,6 +16,7 @@ from .overlay_binder import build_multi_imagery_groups
 from .ovmap_codec import write_ovmap_file
 from .portal import build_portal_html
 from .readme_atlas import write_charts
+from .readme_qr import gallery, gallery_files
 from .readme_guide import diagnostics, overview, picks
 from .secrets import contains_private_secret, redact_url_secrets
 
@@ -104,6 +105,7 @@ def build_readme(
     branch: str = DEFAULT_BRANCH,
     changelog: dict[str, Any] | None = None,
     quality: dict[str, Any] | None = None,
+    qr_images: dict | None = None,
 ) -> str:
     """Generate a clear, comprehensive README.md with live badges, subscription URLs, and verified table."""
     meta = subscription["meta"]
@@ -120,6 +122,7 @@ def build_readme(
     owner, _, project = repo_slug.partition("/")
     portal = f"https://{owner.lower()}.github.io/{project}/"
     qr_link = "[下载二维码包](dist/recommended-qr.zip) · " if subscription.get("recommended_qr") else ""
+    common_link = "[常用二维码](#common-qr) · " if qr_images else ""
     lines = [
         "![Ovital Map Sources · 奥维互动地图图源订阅](docs/readme/cover.svg)",
         "",
@@ -132,7 +135,7 @@ def build_readme(
         "",
         "按地区和用途查找卫星影像、路网、地形及历史地图。奥维用户可扫码导入，脚本和 QGIS 用户可直接下载配置。",
         "",
-        f"**[在线选图]({portal}) · {qr_link}[订阅地址](#download) · [导入教程](#import)**",
+        f"**[在线选图]({portal}) · {common_link}{qr_link}[订阅地址](#download) · [导入教程](#import)**",
         "",
         "[图源清单](#sources) · [测活统计](#status) · [常见问题](#faq) · [更新日志](#changes)",
         "",
@@ -141,11 +144,11 @@ def build_readme(
         "",
         "## 🚀 快速开始",
         "",
-        f"1. **选图**　打开[在线管理页面]({portal})选取图源，或使用下方的高德组合。",
+        f"1. **选图**　打开[在线管理页面]({portal})选取图源。",
         "2. **扫码**　先扫路网或注记，再扫配套底图。单层地图只需扫一次。",
         "3. **检查**　在奥维里切换到新底图，放大到熟悉的路口。如有偏移，先核对两层的[坐标系](#faq)。",
         "",
-        "[直接查看高德组合二维码 ↓](#import)", "",
+        *(gallery(qr_images) if qr_images else []),
         *picks(live_sources, quality or {}, portal),
         '<a id="import"></a>',
         "",
@@ -167,33 +170,6 @@ def build_readme(
             "",
         ]
 
-    def qr_group(title: str, entries: list[tuple[int, str]]) -> None:
-        lines.extend([f"<details><summary>{title}</summary>", ""])
-        for map_id, label in entries:
-            path = f"dist/qr/google-road-overlay/{map_id}.png"
-            lines.extend([f"**{map_id} · {label}**", "", f"[![{map_id} {label}]({path})]({path})", ""])
-        lines.extend(["</details>", ""])
-
-    lines += [
-        "### 🇨🇳 高德卫星与路网 · GCJ-02",
-        "",
-        "| 先扫 801 路网 | 再扫 800 卫星 |",
-        "| :---: | :---: |",
-        '| [<img src="dist/qr/google-road-overlay/801.png" width="132" alt="801 高德路网">](dist/qr/google-road-overlay/801.png) '
-        '| [<img src="dist/qr/google-road-overlay/800.png" width="132" alt="800 高德卫星">](dist/qr/google-road-overlay/800.png) |',
-        "",
-        "点击二维码可查看原图。其他组合请按需展开，境外服务的可用性取决于所在网络。",
-        "",
-    ]
-    qr_group("国内候选 · Esri 或 Bing 卫星与地名注记（WGS84）", [
-        (803, "先扫地名注记（天地图或 Esri）"), (802, "底图 A · Esri 卫星"), (804, "底图 B · Bing 卫星"),
-    ])
-    qr_group("海外 · 谷歌卫星与谷歌路网（WGS84）", [
-        (811, "先扫谷歌路网"), (810, "再扫谷歌卫星"), (812, "备用单层 · 谷歌混合"),
-    ])
-    qr_group("海外 · 谷歌卫星与高德路网（GCJ-02）", [
-        (821, "先扫高德路网"), (820, "再扫谷歌卫星"), (822, "备用单层 · 谷歌混合"),
-    ])
     lines += [
         '<a id="download"></a>',
         "",
@@ -821,7 +797,8 @@ def publish_all(
     write_charts(root_dir, subscription)
     (root_dir / "README.md").write_text(
         build_readme(subscription, keyed_templates, origin_stats, repo_slug=repo_slug, branch=branch,
-                     changelog=changelog, quality=quality_report),
+                     changelog=changelog, quality=quality_report,
+                     qr_images=gallery_files(root_dir, subscription)),
         encoding="utf-8",
     )
 
