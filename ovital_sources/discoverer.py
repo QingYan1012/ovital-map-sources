@@ -277,19 +277,9 @@ def extract_sources_from_json(json_text: str, origin: str = "discover:json") -> 
     return sources
 
 
-def discover_esri_wayback_latest(url: str, max_releases: int = 3, timeout: float = 15.0) -> list[MapSource]:
-    """Fetch Esri's official Wayback config JSON and extract the newest World Imagery releases."""
-    try:
-        data = json.loads(_http_get(url, timeout=timeout, retries=1).decode("utf-8"))
-    except Exception as exc:
-        print(f"[warn] Esri Wayback discovery failed: {exc}", file=sys.stderr, flush=True)
-        return []
-
-    if not isinstance(data, dict):
-        return []
-
-    # Sort releases descending by releaseNum / itemTitle date
-    releases: list[tuple[str, str, str]] = []
+def _parse_esri_wayback_releases(data: dict[str, Any]) -> list[tuple[str, str, str, str]]:
+    """Return Wayback releases as (date, release_id, title, tile_url), newest first."""
+    releases: list[tuple[str, str, str, str]] = []
     for rel_id, info in data.items():
         if not isinstance(info, dict):
             continue
@@ -299,30 +289,115 @@ def discover_esri_wayback_latest(url: str, max_releases: int = 3, timeout: float
             continue
         m_date = re.search(r"(\d{4}-\d{2}-\d{2})", title)
         date_str = m_date.group(1) if m_date else str(rel_id)
-        releases.append((date_str, title, tile_url))
-
+        releases.append((date_str, str(rel_id), title, tile_url))
     releases.sort(key=lambda x: x[0], reverse=True)
+    return releases
+
+
+def _wayback_source_from_release(
+    date_str: str,
+    tile_url: str,
+    *,
+    historical: bool,
+    rank: int,
+) -> MapSource | None:
+    ov_url = (
+        tile_url.replace("{level}", "{$z}")
+        .replace("{row}", "{$y}")
+        .replace("{col}", "{$x}")
+    )
+    if historical:
+        hint = f"Esri Wayback 历史卫星影像 ({date_str})"
+        notes = f"Esri 官方 Wayback 历史存档影像（发布日期 {date_str}）"
+        category = "historical-imagery"
+        group = "历史影像"
+    else:
+        hint = f"Esri Wayback 最新卫星影像 ({date_str})"
+        notes = f"Esri 官方自动发现最新 Wayback 存档影像（发布日期 {date_str}）"
+        category = "satellite-imagery"
+        group = "高清卫星"
+    src = _infer_metadata_from_url(
+        ov_url,
+        hint_name=hint,
+        origin="discover:esri-wayback",
+    )
+    if not src:
+        return None
+    src.group = group
+    src.category = category
+    src.is_satellite = True
+    src.max_zoom = 19
+    src.curated_rank = rank
+    src.notes = notes
+    src.projection = PROJ_WEBMERCATOR_GLOBAL
+    return src
+
+
+def _load_esri_wayback_config(url: str, timeout: float) -> dict[str, Any] | None:
+    try:
+        data = json.loads(_http_get(url, timeout=timeout, retries=1).decode("utf-8"))
+    except Exception as exc:
+        print(f"[warn] Esri Wayback discovery failed: {exc}", file=sys.stderr, flush=True)
+        return None
+    return data if isinstance(data, dict) else None
+
+
+def discover_esri_wayback_latest(url: str, max_releases: int = 3, timeout: float = 15.0) -> list[MapSource]:
+    """Fetch Esri's official Wayback config JSON and extract the newest World Imagery releases."""
+    data = _load_esri_wayback_config(url, timeout)
+    if not data:
+        return []
+
+    releases = _parse_esri_wayback_releases(data)
     sources: list[MapSource] = []
-    for idx, (date_str, _title, tile_url) in enumerate(releases[:max_releases]):
-        ov_url = (
-            tile_url.replace("{level}", "{$z}")
-            .replace("{row}", "{$y}")
-            .replace("{col}", "{$x}")
-        )
-        src = _infer_metadata_from_url(
-            ov_url,
-            hint_name=f"Esri Wayback 最新卫星影像 ({date_str})",
-            origin="discover:esri-wayback",
-        )
+    for idx, (date_str, _rel_id, _title, tile_url) in enumerate(releases[:max_releases]):
+        src = _wayback_source_from_release(date_str, tile_url, historical=False, rank=50 + idx)
         if src:
-            src.group = "高清卫星"
-            src.category = "satellite-imagery"
-            src.is_satellite = True
-            src.max_zoom = 19
-            src.curated_rank = 50 + idx
-            src.notes = f"Esri 官方自动发现最新 Wayback 存档影像（发布日期 {date_str}）"
             sources.append(src)
     return sources
+
+
+def discover_esri_wayback_historical(
+    url: str,
+    latest_keep: int = 3,
+    timeout: float = 15.0,
+) -> list[MapSource]:
+    """Extract one older Wayback World Imagery release per calendar year.
+
+    The newest `latest_keep` releases stay in the latest-imagery feed. Historical
+    picks are the last dated release of each earlier year, so automatic updates
+    keep a stable yearly archive instead of only the current snapshots.
+    """
+    data = _load_esri_wayback_config(url, timeout)
+    if not data:
+        return []
+
+    releases = _parse_esri_wayback_releases(data)
+    latest_ids = {rel_id for _date, rel_id, _title, _url in releases[:latest_keep]}
+    newest_year = releases[0][0][:4] if releases and len(releases[0][0]) >= 4 else ""
+    yearly_last: dict[str, tuple[str, str, str, str]] = {}
+    for date_str, rel_id, title, tile_url in releases:
+        year = date_str[:4]
+        if not year.isdigit() or year == newest_year or rel_id in latest_ids:
+            continue
+        prev = yearly_last.get(year)
+        if prev is None or date_str > prev[0]:
+            yearly_last[year] = (date_str, rel_id, title, tile_url)
+
+    sources: list[MapSource] = []
+    for idx, year in enumerate(sorted(yearly_last)):
+        date_str, _rel_id, _title, tile_url = yearly_last[year]
+        src = _wayback_source_from_release(date_str, tile_url, historical=True, rank=80 + idx)
+        if src:
+            sources.append(src)
+    return sources
+
+
+def discover_esri_wayback(url: str, timeout: float = 15.0) -> list[MapSource]:
+    """Discover latest Wayback snapshots plus yearly historical releases."""
+    return discover_esri_wayback_latest(url, timeout=timeout) + discover_esri_wayback_historical(
+        url, timeout=timeout
+    )
 
 
 def discover_osm_wiki_providers(url: str, timeout: float = 15.0) -> list[MapSource]:
@@ -627,7 +702,7 @@ def discover_web_sources(
         if not furl:
             return fname, []
         if ftype == "esri_wayback":
-            return fname, discover_esri_wayback_latest(furl, timeout=timeout)
+            return fname, discover_esri_wayback(furl, timeout=timeout)
         if ftype == "osm_wiki":
             return fname, discover_osm_wiki_providers(furl, timeout=timeout)
         if ftype == "editor_layer_index":

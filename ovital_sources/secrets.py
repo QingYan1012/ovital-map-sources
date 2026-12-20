@@ -8,8 +8,10 @@ from __future__ import annotations
 import re
 
 _SECRET_QUERY_RE = re.compile(
-    r"(?i)([?&](?:access_token|token|apikey|api_key|key|app_code|connectId|tk|secret|auth|signature)=)([^&#\s]+)"
+    r"(?i)([?&](?:access_token|token|apikey|api_key|key|app_code|connectId|tk|secret|auth|signature|gtoken)=)([^&#\s]+)"
 )
+_ENCODED_GTOKEN_RE = re.compile(r"(?i)(gtoken(?:%3d|=))([^&#\s\"']+)")
+_PREVIEW_KEY_PATH_RE = re.compile(r"(?i)(preview_key_)([^/?#&\s\"']+)")
 _PRIVATE_TOKEN_RE = re.compile(
     r"\b(?:(?:sk|pk)\.eyJ[A-Za-z0-9._-]+|AIza[0-9A-Za-z_-]{35}|gh[pousr]_[A-Za-z0-9]{36}|github_pat_[A-Za-z0-9_]{22,}|AKIA[0-9A-Z]{16})\b"
 )
@@ -34,6 +36,8 @@ def contains_private_secret(text: str) -> bool:
 def redact_url_secrets(url: str) -> str:
     """Redact API keys and tokens from diagnostic / ledger URLs so secret scanners never trigger."""
     masked = _SECRET_QUERY_RE.sub(r"\1<REDACTED>", url)
+    masked = _ENCODED_GTOKEN_RE.sub(r"\1<REDACTED>", masked)
+    masked = _PREVIEW_KEY_PATH_RE.sub(r"\1<REDACTED>", masked)
     return _PRIVATE_TOKEN_RE.sub("<REDACTED_TOKEN>", masked)
 
 

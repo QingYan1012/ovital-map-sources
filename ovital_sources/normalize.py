@@ -14,21 +14,28 @@ from .models import PROJ_WEBMERCATOR_CHINA, PROJ_WEBMERCATOR_GLOBAL, MapSource
 _SAFE_NAME_FIXES: dict[str, str] = {
     "Chian Satellite images": "高德卫星影像（NextGIS）",
     "Gaode.Normal": "高德标准地图（Normal）",
+    "Arcgis_Clarity_World_Imagery": "Esri Wayback 历史卫星影像 (2019-05-15)",
 }
 
 
 def infer_known_projection(host: str, url_path: str, current: int = PROJ_WEBMERCATOR_GLOBAL) -> int:
     """Return a confirmed projection for well-known China tile endpoints.
 
-    Google road maps (`lyrs=m`) stay unchanged: `gl=cn` does not shift those tiles.
-    Google satellite / hybrid tiles with `gl=cn` are GCJ-02.
+    Google road maps (`lyrs=m`) over China are GCJ-02 even when `gl=cn` does not
+    change the tile bytes. Google satellite / hybrid tiles with `gl=cn` are GCJ-02.
     """
     hay = f"{host} {url_path}".lower()
     if any(marker in hay for marker in ("autonavi.com", "amap.com", "gtimg.com", "map.qq.com")):
         return PROJ_WEBMERCATOR_CHINA
+    if "google." in hay and _is_google_road_map(hay):
+        return PROJ_WEBMERCATOR_CHINA
     if "google." in hay and "gl=cn" in hay and _is_google_imagery_or_hybrid(hay):
         return PROJ_WEBMERCATOR_CHINA
     return current
+
+
+def _is_google_road_map(hay: str) -> bool:
+    return "lyrs=m" in hay
 
 
 def _is_google_imagery_or_hybrid(hay: str) -> bool:

@@ -9,6 +9,7 @@ from pathlib import Path
 from unittest.mock import patch
 
 from ovital_sources.discoverer import (
+    discover_esri_wayback_historical,
     discover_esri_wayback_latest,
     extract_sources_from_json,
     extract_sources_from_qgis_xml,
@@ -95,6 +96,44 @@ class TestDiscoverer(unittest.TestCase):
         self.assertEqual(len(sources), 1)
         self.assertIn("2026-11-12", sources[0].name)
         self.assertIn("/tile/200/{$z}/{$y}/{$x}", sources[0].url_path)
+
+    def test_discover_esri_wayback_historical_keeps_one_release_per_earlier_year(self) -> None:
+        fake_cfg = {
+            "10": {
+                "itemTitle": "World Imagery (Wayback 2014-02-20)",
+                "itemURL": "https://wayback.maptiles.arcgis.com/arcgis/rest/services/World_Imagery/WMTS/1.0.0/default028mm/MapServer/tile/10/{level}/{row}/{col}",
+            },
+            "11": {
+                "itemTitle": "World Imagery (Wayback 2014-12-30)",
+                "itemURL": "https://wayback.maptiles.arcgis.com/arcgis/rest/services/World_Imagery/WMTS/1.0.0/default028mm/MapServer/tile/11/{level}/{row}/{col}",
+            },
+            "20": {
+                "itemTitle": "World Imagery (Wayback 2024-12-12)",
+                "itemURL": "https://wayback.maptiles.arcgis.com/arcgis/rest/services/World_Imagery/WMTS/1.0.0/default028mm/MapServer/tile/20/{level}/{row}/{col}",
+            },
+            "30": {
+                "itemTitle": "World Imagery (Wayback 2026-09-24)",
+                "itemURL": "https://wayback.maptiles.arcgis.com/arcgis/rest/services/World_Imagery/WMTS/1.0.0/default028mm/MapServer/tile/30/{level}/{row}/{col}",
+            },
+            "31": {
+                "itemTitle": "World Imagery (Wayback 2026-10-29)",
+                "itemURL": "https://wayback.maptiles.arcgis.com/arcgis/rest/services/World_Imagery/WMTS/1.0.0/default028mm/MapServer/tile/31/{level}/{row}/{col}",
+            },
+            "32": {
+                "itemTitle": "World Imagery (Wayback 2026-11-12)",
+                "itemURL": "https://wayback.maptiles.arcgis.com/arcgis/rest/services/World_Imagery/WMTS/1.0.0/default028mm/MapServer/tile/32/{level}/{row}/{col}",
+            },
+        }
+        with patch("ovital_sources.discoverer._http_get", return_value=json.dumps(fake_cfg).encode("utf-8")):
+            sources = discover_esri_wayback_historical("https://example.invalid/wb.json")
+        names = [src.name for src in sources]
+        self.assertEqual(names, [
+            "Esri Wayback 历史卫星影像 (2014-12-30)",
+            "Esri Wayback 历史卫星影像 (2024-12-12)",
+        ])
+        self.assertTrue(all(src.category == "historical-imagery" for src in sources))
+        self.assertTrue(all(src.projection == 0 for src in sources))
+        self.assertIn("/tile/11/{$z}/{$y}/{$x}", sources[0].url_path)
 
     def test_registry_persistence_and_diff_changelog(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:

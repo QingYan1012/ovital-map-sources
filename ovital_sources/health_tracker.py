@@ -67,8 +67,9 @@ def load_health_ledger(path: Path | None) -> dict[str, dict[str, Any]]:
 def save_health_ledger(path: Path, ledger: dict[str, dict[str, Any]]) -> None:
     path.parent.mkdir(parents=True, exist_ok=True)
     # Compact JSON keeps disk footprint minimal (~20 KB for 500 tracked sources)
+    redacted = {redact_url_secrets(str(k)): v for k, v in ledger.items()}
     path.write_text(
-        json.dumps(ledger, ensure_ascii=False, separators=(",", ":"), sort_keys=True),
+        json.dumps(redacted, ensure_ascii=False, separators=(",", ":"), sort_keys=True),
         encoding="utf-8",
     )
 

@@ -127,6 +127,18 @@ class TestPublisher(unittest.TestCase):
         self.assertIn("access_token=<REDACTED>", redacted)
         self.assertIn("foo=1", redacted)
 
+        fake_preview = "preview_key_" + "aaaaaaaa-bbbb-cccc-dddd-eeeeeeeeeeee"
+        preview_url = f"https://example.invalid/arcgis/rest/services/demo/{fake_preview}/MapServer/tile/1/2/3"
+        preview_redacted = redact_url_secrets(preview_url)
+        self.assertNotIn("aaaaaaaa-bbbb-cccc-dddd-eeeeeeeeeeee", preview_redacted)
+        self.assertIn("preview_key_<REDACTED>", preview_redacted)
+
+        fake_gtoken = "0123456789abcdef0123456789abcdef"
+        gtoken_url = f"https://example.invalid/proxy?GTOKEN={fake_gtoken}&z=1"
+        gtoken_redacted = redact_url_secrets(gtoken_url)
+        self.assertNotIn(fake_gtoken, gtoken_redacted)
+        self.assertIn("GTOKEN=<REDACTED>", gtoken_redacted)
+
     def test_format_beijing_time_handles_rollover_and_fallback(self) -> None:
         self.assertEqual(format_beijing_time("2026-12-12T18:30:00Z"), "2026-12-13 02:30 (北京时间)")
         self.assertEqual(format_beijing_time("2026-12-13T01:17:00Z"), "2026-12-13 09:17 (北京时间)")

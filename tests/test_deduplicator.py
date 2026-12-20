@@ -95,6 +95,66 @@ class TestDeduplicator(unittest.TestCase):
         )
         self.assertEqual(classify_category(topo), "outdoor-topo")
 
+        historical = MapSource(
+            name="Esri Wayback 历史卫星影像 (2014-12-30)",
+            host="wayback.maptiles.arcgis.com",
+            url_path="/arcgis/rest/services/World_Imagery/WMTS/1.0.0/default028mm/MapServer/tile/5844/{$z}/{$y}/{$x}",
+            is_satellite=True,
+            origin="discover:esri-wayback",
+        )
+        self.assertEqual(classify_category(historical), "historical-imagery")
+
+        latest = MapSource(
+            name="Esri Wayback 最新卫星影像 (2026-12-17)",
+            host="wayback.maptiles.arcgis.com",
+            url_path="/arcgis/rest/services/World_Imagery/WMTS/1.0.0/default028mm/MapServer/tile/12718/{$z}/{$y}/{$x}",
+            is_satellite=True,
+            origin="discover:esri-wayback",
+        )
+        self.assertEqual(classify_category(latest), "satellite-imagery")
+
+    def test_gaode_style6_optional_params_dedup_but_style7_and_style8_do_not(self) -> None:
+        sat_plain = MapSource(
+            name="高德卫星影像图",
+            host="webst0{$serverpart}.is.autonavi.com",
+            url_path="/appmaptile?style=6&x={$x}&y={$y}&z={$z}",
+            origin="curated",
+        )
+        sat_extra = MapSource(
+            name="高德卫星影像（NextGIS）",
+            host="webst01.is.autonavi.com",
+            url_path="/appmaptile?lang=zh_cn&size=1&scale=1&style=6&x={$x}&y={$y}&z={$z}",
+            origin="discover:nextgis-qms",
+        )
+        self.assertEqual(canonical_key(sat_plain), canonical_key(sat_extra))
+        unique, removed = deduplicate_sources([sat_extra, sat_plain])
+        self.assertEqual(removed, 1)
+        self.assertEqual(unique[0].name, "高德卫星影像图")
+
+        normal_extra = MapSource(
+            name="高德标准地图（Normal）",
+            host="webrd01.is.autonavi.com",
+            url_path="/appmaptile?lang=zh_cn&size=1&scale=1&style=7&x={$x}&y={$y}&z={$z}",
+        )
+        normal_plain = MapSource(
+            name="高德地图大字体（老版）",
+            host="webst0{$serverpart}.is.autonavi.com",
+            url_path="/appmaptile?style=7&x={$x}&y={$y}&z={$z}",
+        )
+        self.assertNotEqual(canonical_key(normal_extra), canonical_key(normal_plain))
+
+        road_extra = MapSource(
+            name="高德矢量电子地图",
+            host="webrd0{$serverpart}.is.autonavi.com",
+            url_path="/appmaptile?lang=zh_cn&size=1&scale=1&style=8&x={$x}&y={$y}&z={$z}",
+        )
+        road_plain = MapSource(
+            name="高德路网标注（透明叠加）",
+            host="webst0{$serverpart}.is.autonavi.com",
+            url_path="/appmaptile?style=8&x={$x}&y={$y}&z={$z}",
+        )
+        self.assertNotEqual(canonical_key(road_extra), canonical_key(road_plain))
+
     def test_assign_map_ids_uniqueness_and_preservation(self) -> None:
         s1 = MapSource(name="A", host="tile-a.example.org", url_path="/{$z}/{$x}/{$y}.png", map_id=461)
         s2 = MapSource(name="B", host="tile-b.example.org", url_path="/{$z}/{$x}/{$y}.png", map_id=461)  # collision
