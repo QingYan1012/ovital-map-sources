@@ -37,6 +37,7 @@ jobs:
           python -m ovital_sources build \
             --repo "${{ github.repository }}" \
             --discover-max-repos "$MAX_REPOS" \
+            --guard-publish \
             --workers 40 \
             --max-per-host 3 \
             --timeout 7

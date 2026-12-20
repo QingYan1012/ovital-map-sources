@@ -1,0 +1,126 @@
+<dialog id="fieldDialog" class="panel" style="width:min(740px,94vw);max-height:86vh;overflow:auto;margin:auto;color:var(--text);box-shadow:0 16px 80px #0008">
+  <div class="btn-row" style="justify-content:space-between;align-items:center;margin-bottom:12px">
+    <h2 id="fieldTitle" style="margin:0">测速与配准</h2>
+    <form method="dialog"><button class="btn">关闭</button></form>
+  </div>
+  <div id="fieldContent" style="font-size:13px;line-height:1.9"></div>
+</dialog>
+<script>
+window.qualityTools=(()=>{
+ const data=/*DATA*/, rows=data.rows, index=new Map(rows.map(r=>[r.id,r]));
+ const box=document.getElementById('fieldDialog'), body=document.getElementById('fieldContent');
+ const states={pass:'通过',review:'待复核',insufficient:'匹配不足',inconsistent:'位移不一致',poor_spread:'分布不足',no_data:'无数据',identical:'相同影像'};
+ function put(parent,tag,text,cls=''){
+  const el=document.createElement(tag);el.textContent=text;el.className=cls;parent.append(el);return el;
+ }
+ function begin(title){
+  body.replaceChildren();document.getElementById('fieldTitle').textContent=title;
+  if(!box.open)box.showModal();box.scrollTop=0;
+ }
+ function action(parent,label,fn){
+  const el=put(parent,'button',label,'btn copy-mini');el.type='button';el.onclick=fn;return el;
+ }
+ function table(headers,items){
+  const wrap=put(body,'div','','table-wrap'), t=put(wrap,'table','');
+  const h=put(put(t,'thead',''),'tr','');headers.forEach(v=>put(h,'th',v));
+  const tb=put(t,'tbody','');
+  for(const item of items){
+   const tr=put(tb,'tr','');
+   item.forEach(v=>{const cell=put(tr,'td','');if(typeof v==='function')v(cell);else cell.textContent=v??'—'});
+  }
+ }
+ function regional(list){
+  if(!list.length)return;
+  const ok=list.filter(x=>x.status==='pass').length;
+  put(body,'div','北京样区相对配准 · '+ok+'/'+list.length+' 通过 · '+list[0].date,'route-h');
+  put(body,'p','以 Esri 215 为参考。通过表示至少 75% 的留出点误差在 3 像素内。结果仅适用于当前样区，未修改图源坐标。','subtitle');
+  table(['图源','纬度 / 经度','层级','结果','残差中位数','东移 / 北移'],list.map(t=>[
+   t.moving,t.lat+' / '+t.lon,'Z'+t.z,states[t.status]||t.status,
+   t.median_residual_m==null?'—':t.median_residual_m+' m',
+   t.status==='pass'?t.shift_east_m+' / '+t.shift_north_m+' m':'—']));
+ }
+ function summary(){
+  begin('图源测速与配准');
+  if(data.pack_count){
+   put(body,'p',data.base_count+' 个精选底图，共 '+data.pack_count+' 个图层。'+(data.qr_matches_tested?'二维码与 Windows 奥维 10.7.7 实测批次一致。':'本次组合尚未实机复核。'));
+   put(body,'p','先扫 1-overlays 中的道路，再扫 2-maps 中的底图。已有同名图层请勿重复导入。','subtitle');
+  }
+  const tests=rows.filter(r=>r.cloud).sort((a,b)=>(a.cloud.median_ms??Infinity)-(b.cloud.median_ms??Infinity));
+  if(tests.length){
+   put(body,'div','多城市云测速 · 北京 Z15 瓦片','route-h');
+   table(['图源','成功城市','中位数','P95','采样日期 UTC'],tests.map(r=>[
+    cell=>action(cell,r.name,()=>detail(r.id)),r.cloud.success+'/'+r.cloud.cities,
+    (r.cloud.median_ms??'—')+' ms',(r.cloud.p95_ms??'—')+' ms',r.cloud.time.slice(0,10)+(r.cloud.active?'':' · 历史')]));
+   put(body,'p','国内线路按域名分组。云端返回 HTTP 200 和图片类型计为成功，速度因地区和运营商而异。','subtitle');
+  }
+  const local=rows.filter(r=>r.local);
+  if(local.length){
+   put(body,'div',data.network||'本机测速','route-h');
+   table(['图源','成功次数','中位数','最高通过层级'],local.map(r=>[cell=>action(cell,r.name,()=>detail(r.id)),r.local.samples_ms.length+'/3',(r.local.median_ms??'—')+' ms',r.local.highest??'—']));
+  }
+  regional(rows.flatMap(r=>r.regional));
+  put(body,'div','评分说明','route-h');
+  put(body,'p','海外历史、本机、云端和影像层级权重分别为 60、25、25、15，缺项按已有权重折算。云端样本需在构建前七天内且至少覆盖五城。实测层级仅表示相邻瓦片通过检查。','subtitle');
+ }
+ function detail(id){
+  const r=index.get(id);if(!r)return;
+  begin('#'+r.id+' · '+r.name);
+  put(body,'p','评分 '+(r.score??'暂无')+(r.recommended?' · 精品推荐':'')+' · '+r.projection);
+  put(body,'p','海外历史记录 '+r.samples+' 次 · 成功率 '+(r.history==null?'暂无':(100*r.history).toFixed(1)+'%'));
+  if(r.cloud){
+   const c=r.cloud;
+   put(body,'p','云端 '+c.success+'/'+c.cities+' 城成功 · 中位数 '+(c.median_ms??'—')+' ms · P95 '+(c.p95_ms??'—')+' ms · '+c.time.slice(0,10)+' UTC');
+   if(c.failed.length)put(body,'p','失败城市 '+c.failed.join('、'));
+  }
+  if(r.local){
+   const l=r.local;
+   put(body,'p','本机 Z'+l.tested_zoom+' · '+l.samples_ms.length+'/3 成功 · 中位数 '+(l.median_ms??'—')+' ms · '+l.measured_at);
+   put(body,'p',Object.entries(l.levels).map(([z,pass])=>'Z'+z+(pass?' ✓':' ×')).join('  '));
+  }
+  if(r.offsets_m.length)put(body,'p','控制点偏移 '+r.offsets_m.join(' / ')+' 米');
+  if(r.issues.length)put(body,'p',r.issues.join(' · '),'badge b-warn');
+  const bar=put(body,'div','','btn-row');bar.style.margin='12px 0';
+  action(bar,'测速与配准汇总',summary);
+  const stage=put(body,'div','');stage.style.cssText='width:min(100%,320px);position:relative;margin:auto';
+  const hint=put(body,'p','预览采样点 '+r.center.join(', ')+'。点击后连接第三方图源。','subtitle');
+  const go=action(bar,'加载在线预览 · Z'+r.zoom,()=>{
+   go.disabled=true;hint.textContent='正在加载瓦片…';
+   function add(url,road){
+    if(!/^https?:\/\//i.test(url)){hint.textContent='预览地址不可用';return}
+    const im=new Image();im.alt=road?'道路':'底图';im.referrerPolicy='no-referrer';
+    im.style.cssText='display:block;width:100%;border-radius:8px;'+(road?'position:absolute;inset:0;opacity:.8':'');
+    im.onload=()=>{
+     if(!im.isConnected)return;
+     if(!road&&r.road){add(r.road,true);return}
+     hint.textContent=road?'已叠加道路，可调节透明度':'底图已加载';
+     if(road){const slider=put(bar,'input','');slider.type='range';slider.value=80;slider.setAttribute('aria-label','道路透明度');slider.oninput=()=>im.style.opacity=slider.value/100}
+    };
+    im.onerror=()=>{im.remove();hint.textContent=(road?'道路':'底图')+'加载失败，请检查网络或浏览器限制';go.disabled=false;stage.replaceChildren()};
+    stage.append(im);im.src=url;
+   }
+   add(r.preview,false);
+  });
+  regional(r.regional);
+ }
+ function sort(items,mode){
+  function key(s){
+   const r=index.get(s.map_id);
+   if(mode==='quality')return -(r?.score??-1);
+   if(mode==='cloud')return r?.cloud?.median_ms??Infinity;
+   if(mode==='local')return r?.local?.median_ms??Infinity;
+   if(mode==='tested')return -(r?.local?.highest??-1);
+   return 0;
+  }
+  if(['cloud','quality','local','tested'].includes(mode))items.sort((a,b)=>key(a)-key(b));
+ }
+ function accept(id,preset){
+  const r=index.get(id);
+  return preset==='featured'?r?.recommended:preset==='cloud'?r?.cloud:preset==='regional'?r?.regional.length:preset==='local'?r?.local:preset==='review'?r?.issues.length:true;
+ }
+ function link(id){
+  const r=index.get(id);if(!r)return '';
+  return '<br><button class="btn copy-mini" onclick="qualityTools.detail('+Number(id)+')">'+(r.score==null?'详情':r.score+' 分')+' · 预览</button>';
+ }
+ return {summary,detail,sort,accept,link};
+})();
+</script>

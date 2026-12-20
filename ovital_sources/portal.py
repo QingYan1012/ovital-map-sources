@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import html
+import base64
 import json
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
@@ -41,6 +42,7 @@ def build_portal_html(
     keyed_templates: list[dict[str, Any]],
     repo_slug: str = DEFAULT_REPO_SLUG,
     branch: str = DEFAULT_BRANCH,
+    *, report=None, folder=None, root=None,
 ) -> str:
     """Render a compact, zero-dependency static HTML portal for GitHub Pages."""
     # Slim client-side JSON projection (~50% smaller HTML & faster parsing in China)
@@ -73,6 +75,7 @@ def build_portal_html(
         for s in subscription["sources"]
     ]
     sources_json = json.dumps(compact_sources, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
+    sources_json = sources_json.replace("<", "\\u003c")
     qr_js = _load_qr_js()
     keyed_json = json.dumps(keyed_templates, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
     multi_groups_json = json.dumps(
@@ -100,7 +103,23 @@ def build_portal_html(
             f"Sentinel-2 {html.escape(str(lv.get('sentinel2_year', '-')))}"
         )
 
-    return f"""<!DOCTYPE html>
+    tools = buttons = options = tabs = ""
+    if report is not None:
+        from .field_checks import embed_archive
+        template = Path(__file__).with_name("templates") / "quality.html"
+        payload = json.dumps(report, ensure_ascii=False, separators=(",", ":")).replace("<", "\\u003c")
+        tools = template.read_text(encoding="utf-8").replace("/*DATA*/", payload)
+        if report["pack_count"]:
+            buttons = embed_archive(
+                '<a class="btn cn" href="recommended-qr.zip" download>下载精品二维码</a>',
+                (folder/"recommended-qr.zip").read_bytes())
+        buttons += '<button class="btn" onclick="qualityTools.summary()">测速与配准</button>'
+        for key, label in [("quality","综合评分"),("cloud","云端速度"),("local","本机速度"),("tested","实测层级")]:
+            options += f'<option value="{key}">排序：{label}</option>'
+        for key, label in [("featured","精品推荐"),("cloud","云端已测"),("regional","配准记录"),("local","本机已测"),("review","待复核")]:
+            tabs += f'<button type="button" class="tab-btn" data-preset="{key}">{label}</button>'
+
+    page = f"""<!DOCTYPE html>
 <html lang="zh-CN">
 <head>
   <meta charset="UTF-8" />
@@ -284,6 +303,7 @@ def build_portal_html(
       <a class="btn primary" href="#qr-overseas">🌍 国外谷歌叠加二维码</a>
       <a class="btn" href="#repos-dir">📚 已接入图源库</a>
       <a class="btn" href="https://github.com/{html.escape(repo_slug)}" target="_blank" rel="noopener">GitHub 仓库</a>
+      {buttons}
     </div>
   </header>
 
@@ -421,6 +441,7 @@ def build_portal_html(
       <button type="button" class="tab-btn" data-preset="google">🌐 谷歌最新系列</button>
       <button type="button" class="tab-btn" data-preset="bing">🔷 必应最新系列</button>
       <button type="button" class="tab-btn" data-preset="china">🇨🇳 国内直连极速</button>
+      {tabs}
     </div>
     <div class="controls">
       <input id="q" type="search" placeholder="搜索图源名称、域名、分类（支持多词空格 AND 及中文同义词）..." />
@@ -442,6 +463,7 @@ def build_portal_html(
         <option value="latency">排序：延迟最快优先</option>
         <option value="zoom">排序：最大级别优先</option>
         <option value="name">排序：名称 A-Z</option>
+        {options}
       </select>
       <button type="button" class="btn" onclick="resetFilters()">重置筛选</button>
     </div>
@@ -1081,6 +1103,7 @@ function render() {{
     }} else if (activePreset === 'china') {{
       if ((s.network_route || 'overseas') !== 'china-direct') return false;
     }}
+    if (window.qualityTools && !qualityTools.accept(s.map_id, activePreset)) return false;
     if (route && (s.network_route || 'overseas') !== route) return false;
     if (cat && s.category !== cat) return false;
     if (proj !== '' && String(s.projection_code) !== proj) return false;
@@ -1088,6 +1111,7 @@ function render() {{
     if (q && !matchesQuery(hay, q)) return false;
     return true;
   }});
+  window.qualityTools?.sort(rows, sortMode);
   if (sortMode === 'latency') {{
     rows.sort((a, b) => (a.health.latency_ms ?? 999999) - (b.health.latency_ms ?? 999999));
   }} else if (sortMode === 'zoom') {{
@@ -1123,7 +1147,7 @@ function render() {{
       <td><span class="badge b-cat">${{esc(CAT_LABELS[s.category] || s.category)}}</span></td>
       <td>${{esc(s.projection)}}</td>
       <td>Z${{s.min_zoom}}-${{s.max_zoom}}</td>
-      <td><span class="badge ${{latCls}}">${{lat}}</span></td>
+      <td><span class="badge ${{latCls}}">${{lat}}</span>${{window.qualityTools?.link(s.map_id) || ''}}</td>
       <td class="mono">${{highlightText(s.ovital_url, q)}}${{s.serverpart ? `<br><span style="color:#38bdf8">主机编号: ${{esc(s.serverpart)}}</span>` : ''}}</td>
       <td class="op-col">
         <div class="btn-row">
@@ -1193,7 +1217,14 @@ render();
   el.textContent += ` · ${{rel}}`;
 }})();
 </script>
+{tools}
+<script>if(window.qualityTools)render();</script>
 </body>
 </html>
 """
-
+    if root is not None:
+        for png in (root/"dist/qr/google-road-overlay").glob("*.png"):
+            if png.stem.isdigit():
+                uri = "data:image/png;base64," + base64.b64encode(png.read_bytes()).decode()
+                page = page.replace(f'"{qr_base_cdn}/{png.name}"', f'"{uri}"')
+    return page

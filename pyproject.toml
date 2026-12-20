@@ -16,3 +16,6 @@ ovital-sources = "ovital_sources.cli:main"
 
 [tool.setuptools.packages.find]
 include = ["ovital_sources*"]
+
+[tool.setuptools.package-data]
+ovital_sources = ["templates/*.html", "templates/*.js"]

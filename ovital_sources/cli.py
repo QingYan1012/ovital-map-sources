@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import re
 import sys
 from pathlib import Path
 
@@ -21,6 +22,30 @@ from .publisher import DEFAULT_BRANCH, DEFAULT_REPO_SLUG, publish_all
 
 def _default_root() -> Path:
     return Path(__file__).resolve().parent.parent
+
+
+def check_publication(previous: Path, live_count: int, stats: dict[str, int]) -> None:
+    """Stop unattended publication on empty remote intake or a major drop."""
+    if not any(n > 0 for key, n in stats.items() if key.startswith(("github:", "discover:"))):
+        raise ValueError("No remote sources collected. Check upstream jobs before publishing.")
+    baseline = len(json.loads(previous.read_text(encoding="utf-8"))["sources"]) if previous.exists() else 0
+    if not live_count or live_count * 5 < baseline * 4:
+        raise ValueError(f"Publication blocked: {baseline} previous, {live_count} live. Review source loss.")
+
+
+def label_wayback(live) -> None:
+    """Reclassify rolling releases retained from previous subscriptions."""
+    releases = []
+    for src in live:
+        match = re.fullmatch(r"Esri Wayback 最新卫星影像 \((\d{4}-\d{2}-\d{2})\)", src.name)
+        if match:
+            releases.append((match[1], src))
+    latest = max((date for date, _ in releases), default=None)
+    for date, src in releases:
+        if date != latest:
+            src.name = f"Esri Wayback 历史卫星影像 ({date})"
+            src.group, src.category = "历史影像", "historical-imagery"
+            src.notes = f"Esri 官方 Wayback 历史存档影像（发布日期 {date}）"
 
 
 def cmd_build(args: argparse.Namespace) -> int:
@@ -57,6 +82,9 @@ def cmd_build(args: argparse.Namespace) -> int:
         previous_subscription_path=None if args.fresh else prev_sub_path,
         discover_max_repos=args.discover_max_repos,
     )
+    for key, count in origin_stats.items():
+        if key.startswith(("github:", "discover:")) and count == 0:
+            print(f"::warning::No sources returned by {key}", file=sys.stderr)
     upgraded = apply_live_versions(collected, live_versions)
     print(f"      Collected {len(collected)} raw sources (upgraded {upgraded} version-pinned URLs): {origin_stats}", flush=True)
 
@@ -65,6 +93,8 @@ def cmd_build(args: argparse.Namespace) -> int:
     print(f"      Unique candidates: {len(unique)} (removed {removed} duplicates)", flush=True)
 
     ledger: dict = {}
+    if args.guard_publish and args.skip_probe:
+        raise ValueError("--guard-publish requires live probing")
     if args.skip_probe:
         print("[3/4] Skipping live probing (--skip-probe)...", flush=True)
         for s in unique:
@@ -94,13 +124,17 @@ def cmd_build(args: argparse.Namespace) -> int:
                 max_per_host=args.max_per_host,
                 on_progress=_progress,
             )
-        live, dead, hstats = reconcile_health(to_probe + deferred, ledger)
+        live, dead, hstats = reconcile_health(to_probe, ledger)
+        dead.extend(deferred)
+        if args.guard_publish:
+            check_publication(prev_sub_path, len(live), origin_stats)
         save_health_ledger(health_path, ledger)
         print(
             f"      Probe complete: {len(live)} live ({hstats['grace_preserved']} grace-preserved), "
             f"{len(dead)} dead (health ledger: {hstats['tracked_total']} tracked)"
         )
 
+    label_wayback(live)
     map_ids_path = root / "data" / "map_ids.json"
     map_id_registry = load_map_id_registry(map_ids_path)
     migrate_tencent_canonical_keys(map_id_registry.setdefault("ids", {}))
@@ -267,6 +301,8 @@ def build_parser() -> argparse.ArgumentParser:
     p_build.add_argument("--branch", default=DEFAULT_BRANCH, help="Git branch for raw/CDN links")
     p_build.add_argument("--no-remote", action="store_true", help="Only load local curated sources")
     p_build.add_argument("--no-discover", action="store_true", help="Disable autonomous GitHub/web discovery")
+    p_build.add_argument("--guard-publish", action="store_true",
+                         help="Require remote results and at least 80%% of previous live count")
     p_build.add_argument("--fresh", action="store_true", help="Ignore previous dist/subscription.json pool")
     p_build.add_argument("--discover-max-repos", type=int, default=10, help="Max GitHub repos to crawl during discovery")
     p_build.add_argument("--extra-ovmap-dir", default="", help="Optional directory of extra .ovmap files")

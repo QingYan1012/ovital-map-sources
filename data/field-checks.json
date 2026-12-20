@@ -1,0 +1,247 @@
+{
+  "client_sha256": "cf4c372489829196070977910a4217cff11e3cbf9a587af5d69d50042ffae74d",
+  "endpoints": {
+    "200": [
+      "http://webst0{$serverpart}.is.autonavi.com/appmaptile?style=6&x={$x}&y={$y}&z={$z}",
+      "1-4",
+      1,
+      1,
+      18
+    ],
+    "201": [
+      "http://webrd0{$serverpart}.is.autonavi.com/appmaptile?lang=zh_cn&size=1&scale=1&style=8&x={$x}&y={$y}&z={$z}",
+      "1-4",
+      1,
+      1,
+      18
+    ],
+    "215": [
+      "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{$z}/{$y}/{$x}",
+      "",
+      0,
+      1,
+      19
+    ],
+    "216": [
+      "https://clarity.maptiles.arcgis.com/arcgis/rest/services/World_Imagery/MapServer/tile/{$z}/{$y}/{$x}",
+      "",
+      0,
+      1,
+      19
+    ],
+    "219": [
+      "https://t{$serverpart}.ssl.ak.dynamic.tiles.virtualearth.net/comp/ch/{$x}{$y}{$z}{4}?mkt=zh-CN&it=A&n=z",
+      "0-3",
+      0,
+      1,
+      19
+    ]
+  },
+  "cloud": {
+    "200": {
+      "time": "2026-12-20T03:20:33.617Z",
+      "measurement": "26ZkzSS57mLAbS0gD00021iYa",
+      "cities": 24,
+      "success": 23,
+      "median_ms": 62,
+      "p95_ms": 241,
+      "failed": [
+        "Fuzhou"
+      ]
+    },
+    "201": {
+      "time": "2026-12-20T03:20:53.100Z",
+      "measurement": "2Ch8bOyyei5hcv9hi00021iYa",
+      "cities": 24,
+      "success": 24,
+      "median_ms": 38.5,
+      "p95_ms": 416,
+      "failed": []
+    },
+    "215": {
+      "time": "2026-12-20T03:20:13.690Z",
+      "measurement": "2S4jPAJmvUJfV6QoB00021iYa",
+      "cities": 24,
+      "success": 23,
+      "median_ms": 685,
+      "p95_ms": 3104,
+      "failed": [
+        "Shiyan"
+      ]
+    }
+  },
+  "alignment": [
+    {
+      "status": "review",
+      "matches": 70,
+      "fit_inliers": 27,
+      "holdout": 34,
+      "within_3px": 0.7353,
+      "median_residual_m": 3.082,
+      "p90_residual_m": 21.221,
+      "pixel_m": 3.6648,
+      "reference": 215,
+      "moving": 219,
+      "lat": 39.9042,
+      "lon": 116.4074,
+      "z": 15,
+      "date": "2026-12-20"
+    },
+    {
+      "status": "pass",
+      "matches": 69,
+      "fit_inliers": 34,
+      "holdout": 35,
+      "within_3px": 1.0,
+      "median_residual_m": 2.165,
+      "p90_residual_m": 4.488,
+      "shift_east_m": 0.144,
+      "shift_north_m": 2.149,
+      "pixel_m": 3.6648,
+      "reference": 215,
+      "moving": 216,
+      "lat": 39.9042,
+      "lon": 116.4074,
+      "z": 15,
+      "date": "2026-12-20"
+    },
+    {
+      "status": "pass",
+      "matches": 71,
+      "fit_inliers": 33,
+      "holdout": 36,
+      "within_3px": 0.9722,
+      "median_residual_m": 1.633,
+      "p90_residual_m": 4.733,
+      "shift_east_m": 1.227,
+      "shift_north_m": 0.637,
+      "pixel_m": 3.66,
+      "reference": 215,
+      "moving": 219,
+      "lat": 39.9928,
+      "lon": 116.3913,
+      "z": 15,
+      "date": "2026-12-20"
+    },
+    {
+      "status": "pass",
+      "matches": 62,
+      "fit_inliers": 30,
+      "holdout": 32,
+      "within_3px": 1.0,
+      "median_residual_m": 2.381,
+      "p90_residual_m": 4.03,
+      "shift_east_m": -1.821,
+      "shift_north_m": 1.117,
+      "pixel_m": 3.66,
+      "reference": 215,
+      "moving": 216,
+      "lat": 39.9928,
+      "lon": 116.3913,
+      "z": 15,
+      "date": "2026-12-20"
+    },
+    {
+      "status": "pass",
+      "matches": 34,
+      "fit_inliers": 17,
+      "holdout": 17,
+      "within_3px": 1.0,
+      "median_residual_m": 2.552,
+      "p90_residual_m": 5.959,
+      "shift_east_m": 1.194,
+      "shift_north_m": 1.791,
+      "pixel_m": 3.6645,
+      "reference": 215,
+      "moving": 219,
+      "lat": 39.91,
+      "lon": 116.46,
+      "z": 15,
+      "date": "2026-12-20"
+    },
+    {
+      "status": "pass",
+      "matches": 65,
+      "fit_inliers": 34,
+      "holdout": 30,
+      "within_3px": 1.0,
+      "median_residual_m": 1.702,
+      "p90_residual_m": 3.49,
+      "shift_east_m": 0.87,
+      "shift_north_m": 4.289,
+      "pixel_m": 3.6645,
+      "reference": 215,
+      "moving": 216,
+      "lat": 39.91,
+      "lon": 116.46,
+      "z": 15,
+      "date": "2026-12-20"
+    },
+    {
+      "status": "inconsistent",
+      "reference": 215,
+      "moving": 219,
+      "lat": 39.9042,
+      "lon": 116.4074,
+      "z": 17,
+      "date": "2026-12-20"
+    },
+    {
+      "status": "pass",
+      "matches": 43,
+      "fit_inliers": 16,
+      "holdout": 22,
+      "within_3px": 0.7727,
+      "median_residual_m": 1.789,
+      "p90_residual_m": 4.439,
+      "shift_east_m": -1.639,
+      "shift_north_m": 0.964,
+      "pixel_m": 0.9162,
+      "reference": 215,
+      "moving": 216,
+      "lat": 39.9042,
+      "lon": 116.4074,
+      "z": 17,
+      "date": "2026-12-20"
+    },
+    {
+      "status": "inconsistent",
+      "reference": 215,
+      "moving": 219,
+      "lat": 39.9928,
+      "lon": 116.3913,
+      "z": 17,
+      "date": "2026-12-20"
+    },
+    {
+      "status": "inconsistent",
+      "reference": 215,
+      "moving": 216,
+      "lat": 39.9928,
+      "lon": 116.3913,
+      "z": 17,
+      "date": "2026-12-20"
+    },
+    {
+      "status": "insufficient",
+      "matches": 2,
+      "reference": 215,
+      "moving": 219,
+      "lat": 39.91,
+      "lon": 116.46,
+      "z": 17,
+      "date": "2026-12-20"
+    },
+    {
+      "status": "insufficient",
+      "matches": 10,
+      "reference": 215,
+      "moving": 216,
+      "lat": 39.91,
+      "lon": 116.46,
+      "z": 17,
+      "date": "2026-12-20"
+    }
+  ],
+  "qr_sha256": "1525007a913eb83e8da3f36b97311c68db309417e81a639941f7c12fb80ee759"
+}
