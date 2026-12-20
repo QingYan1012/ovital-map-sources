@@ -6,7 +6,7 @@
 
 按地区和用途查找卫星影像、路网、地形及历史地图。奥维用户可扫码导入，脚本和 QGIS 用户可直接下载配置。
 
-**[在线选图](https://qingyan1012.github.io/ovital-map-sources/) · [下载二维码包](dist/recommended-qr.zip) · [订阅地址](#download) · [导入教程](#import)**
+**[在线选图](https://qingyan1012.github.io/ovital-map-sources/) · [常用二维码](#common-qr) · [下载二维码包](dist/recommended-qr.zip) · [订阅地址](#download) · [导入教程](#import)**
 
 [图源清单](#sources) · [测活统计](#status) · [常见问题](#faq) · [更新日志](#changes)
 
@@ -20,17 +20,59 @@
 
 ## 🚀 快速开始
 
-1. **选图**　打开[在线管理页面](https://qingyan1012.github.io/ovital-map-sources/)选取图源，或使用下方的高德组合。
+1. **选图**　打开[在线管理页面](https://qingyan1012.github.io/ovital-map-sources/)选取图源。
 2. **扫码**　先扫路网或注记，再扫配套底图。单层地图只需扫一次。
 3. **检查**　在奥维里切换到新底图，放大到熟悉的路口。如有偏移，先核对两层的[坐标系](#faq)。
 
-[直接查看高德组合二维码 ↓](#import)
+<a id="common-qr"></a>
+
+## 📱 常用图源二维码
+
+点击二维码查看原图。组合地图先扫左侧路网或注记，再扫对应底图。单层地图只扫一张。
+
+编号相近的路网不能互换。每个编号只需导入一次，境外服务的可用性取决于所在网络。
+
+### 高德 · GCJ-02
+
+| 801 高德路网 | 800 高德卫星 | 201 高德电子地图 |
+| :---: | :---: | :---: |
+| [<img src="dist/qr/google-road-overlay/801.png" width="195" alt="801 高德路网 GCJ-02">](dist/qr/google-road-overlay/801.png)<br>GCJ-02 · 先扫 | [<img src="dist/qr/google-road-overlay/800.png" width="207" alt="800 高德卫星 GCJ-02">](dist/qr/google-road-overlay/800.png)<br>GCJ-02 · 先扫 801 | [<img src="dist/qr/common/201.png" width="183" alt="201 高德电子地图 GCJ-02">](dist/qr/common/201.png)<br>GCJ-02 · 单层 |
+
+### 全球影像 · WGS84
+
+| 803 Esri 地名注记 | 802 Esri 卫星 | 804 Bing 卫星 |
+| :---: | :---: | :---: |
+| [<img src="dist/qr/google-road-overlay/803.png" width="207" alt="803 Esri 地名注记 WGS84">](dist/qr/google-road-overlay/803.png)<br>WGS84 · 先扫 | [<img src="dist/qr/google-road-overlay/802.png" width="207" alt="802 Esri 卫星 WGS84">](dist/qr/google-road-overlay/802.png)<br>WGS84 · 先扫 803 | [<img src="dist/qr/google-road-overlay/804.png" width="207" alt="804 Bing 卫星 WGS84">](dist/qr/google-road-overlay/804.png)<br>WGS84 · 先扫 803 |
+
+### 谷歌 · WGS84
+
+| 811 谷歌路网 | 810 谷歌卫星 | 812 谷歌混合 |
+| :---: | :---: | :---: |
+| [<img src="dist/qr/google-road-overlay/811.png" width="195" alt="811 谷歌路网 WGS84">](dist/qr/google-road-overlay/811.png)<br>WGS84 · 先扫 | [<img src="dist/qr/google-road-overlay/810.png" width="195" alt="810 谷歌卫星 WGS84">](dist/qr/google-road-overlay/810.png)<br>WGS84 · 先扫 811 | [<img src="dist/qr/google-road-overlay/812.png" width="195" alt="812 谷歌混合 WGS84">](dist/qr/google-road-overlay/812.png)<br>WGS84 · 单层 |
+
+### 谷歌与高德 · GCJ-02
+
+| 821 高德路网 | 820 谷歌卫星 | 822 谷歌混合 |
+| :---: | :---: | :---: |
+| [<img src="dist/qr/google-road-overlay/821.png" width="207" alt="821 高德路网 GCJ-02">](dist/qr/google-road-overlay/821.png)<br>GCJ-02 · 先扫 | [<img src="dist/qr/google-road-overlay/820.png" width="207" alt="820 谷歌卫星 GCJ-02">](dist/qr/google-road-overlay/820.png)<br>GCJ-02 · 先扫 821 | [<img src="dist/qr/google-road-overlay/822.png" width="195" alt="822 谷歌混合 GCJ-02">](dist/qr/google-road-overlay/822.png)<br>GCJ-02 · 单层 |
+
+### 卫星与路网组合
+
+| 底图 | 先扫 | 再扫 |
+| --- | :---: | :---: |
+| 高德卫星 · GCJ-02 | 801 | 800 |
+| Esri 卫星 · WGS84 | 803 | 802 |
+| Bing 卫星 · WGS84 | 803 | 804 |
+| 谷歌卫星 · WGS84 | 811 | 810 |
+| 谷歌卫星 · GCJ-02 | 821 | 820 |
+
+[查看各平台导入步骤](#import) · [更多图源](#sources) · [下载与订阅](#download)
 
 <a id="picks"></a>
 
 ## 按用途选图
 
-在[在线管理页](https://qingyan1012.github.io/ovital-map-sources/)查找图名并扫码。表内编号对应全量订阅，与下方组合包编号分开使用。
+在[在线管理页](https://qingyan1012.github.io/ovital-map-sources/)查找图名并扫码。表内编号对应全量订阅，与上方卫星组合编号分开使用。
 
 | 场景 | 编号与图源 | 选择依据 |
 | --- | --- | --- |
@@ -62,62 +104,6 @@
 </details>
 
 使用[二维码包](dist/recommended-qr.zip)时，先导入 `1-overlays`，再导入 `2-maps`。每个图层只导入一次。
-
-### 🇨🇳 高德卫星与路网 · GCJ-02
-
-| 先扫 801 路网 | 再扫 800 卫星 |
-| :---: | :---: |
-| [<img src="dist/qr/google-road-overlay/801.png" width="132" alt="801 高德路网">](dist/qr/google-road-overlay/801.png) | [<img src="dist/qr/google-road-overlay/800.png" width="132" alt="800 高德卫星">](dist/qr/google-road-overlay/800.png) |
-
-点击二维码可查看原图。其他组合请按需展开，境外服务的可用性取决于所在网络。
-
-<details><summary>国内候选 · Esri 或 Bing 卫星与地名注记（WGS84）</summary>
-
-**803 · 先扫地名注记（天地图或 Esri）**
-
-[![803 先扫地名注记（天地图或 Esri）](dist/qr/google-road-overlay/803.png)](dist/qr/google-road-overlay/803.png)
-
-**802 · 底图 A · Esri 卫星**
-
-[![802 底图 A · Esri 卫星](dist/qr/google-road-overlay/802.png)](dist/qr/google-road-overlay/802.png)
-
-**804 · 底图 B · Bing 卫星**
-
-[![804 底图 B · Bing 卫星](dist/qr/google-road-overlay/804.png)](dist/qr/google-road-overlay/804.png)
-
-</details>
-
-<details><summary>海外 · 谷歌卫星与谷歌路网（WGS84）</summary>
-
-**811 · 先扫谷歌路网**
-
-[![811 先扫谷歌路网](dist/qr/google-road-overlay/811.png)](dist/qr/google-road-overlay/811.png)
-
-**810 · 再扫谷歌卫星**
-
-[![810 再扫谷歌卫星](dist/qr/google-road-overlay/810.png)](dist/qr/google-road-overlay/810.png)
-
-**812 · 备用单层 · 谷歌混合**
-
-[![812 备用单层 · 谷歌混合](dist/qr/google-road-overlay/812.png)](dist/qr/google-road-overlay/812.png)
-
-</details>
-
-<details><summary>海外 · 谷歌卫星与高德路网（GCJ-02）</summary>
-
-**821 · 先扫高德路网**
-
-[![821 先扫高德路网](dist/qr/google-road-overlay/821.png)](dist/qr/google-road-overlay/821.png)
-
-**820 · 再扫谷歌卫星**
-
-[![820 再扫谷歌卫星](dist/qr/google-road-overlay/820.png)](dist/qr/google-road-overlay/820.png)
-
-**822 · 备用单层 · 谷歌混合**
-
-[![822 备用单层 · 谷歌混合](dist/qr/google-road-overlay/822.png)](dist/qr/google-road-overlay/822.png)
-
-</details>
 
 <a id="download"></a>
 
