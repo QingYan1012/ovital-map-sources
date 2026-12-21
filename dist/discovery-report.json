@@ -1,6 +1,6 @@
 {
   "previous_pool": true,
-  "unique": 510,
+  "unique": 513,
   "feeds": {
     "curated_2026": {
       "parsed": 68,
@@ -47,21 +47,6 @@
       "deferred": 0,
       "not_tested": 0
     },
-    "discover:github:Australes-Inc/rgb-weaver": {
-      "parsed": 0,
-      "collected": 0,
-      "rejected": 0,
-      "events": {},
-      "reasons": {},
-      "retained": 0,
-      "duplicates": 0,
-      "excluded": 0,
-      "new": 0,
-      "passed": 0,
-      "failed": 0,
-      "deferred": 0,
-      "not_tested": 0
-    },
     "discover:github:darkwater/ovmap": {
       "parsed": 0,
       "collected": 0,
@@ -78,6 +63,24 @@
       "new": 0,
       "passed": 0,
       "failed": 0,
+      "deferred": 0,
+      "not_tested": 0
+    },
+    "discover:github:htoooth/Leaflet.ChineseTmsProviders": {
+      "parsed": 16,
+      "collected": 24,
+      "rejected": 8,
+      "events": {},
+      "reasons": {
+        "key_or_placeholder": 6,
+        "unsupported_template": 2
+      },
+      "retained": 3,
+      "duplicates": 13,
+      "excluded": 0,
+      "new": 3,
+      "passed": 0,
+      "failed": 3,
       "deferred": 0,
       "not_tested": 0
     },
@@ -190,39 +193,6 @@
       "deferred": 0,
       "not_tested": 0
     },
-    "discover:github:ralscha/tileserver-go": {
-      "parsed": 0,
-      "collected": 3,
-      "rejected": 3,
-      "events": {},
-      "reasons": {
-        "non_public_host": 1,
-        "vector_tile": 2
-      },
-      "retained": 0,
-      "duplicates": 0,
-      "excluded": 0,
-      "new": 0,
-      "passed": 0,
-      "failed": 0,
-      "deferred": 0,
-      "not_tested": 0
-    },
-    "discover:github:rowanwins/mapbox-gl-arcgis-featureserver": {
-      "parsed": 0,
-      "collected": 0,
-      "rejected": 0,
-      "events": {},
-      "reasons": {},
-      "retained": 0,
-      "duplicates": 0,
-      "excluded": 0,
-      "new": 0,
-      "passed": 0,
-      "failed": 0,
-      "deferred": 0,
-      "not_tested": 0
-    },
     "discover:github:xiaox1234/ovmap-tool": {
       "parsed": 0,
       "collected": 0,
@@ -262,25 +232,25 @@
       "rejected": 0,
       "events": {},
       "reasons": {},
-      "retained": 4,
-      "duplicates": 1,
+      "retained": 0,
+      "duplicates": 5,
       "excluded": 0,
-      "new": 4,
-      "passed": 4,
+      "new": 0,
+      "passed": 0,
       "failed": 0,
       "deferred": 0,
       "not_tested": 0
     },
     "discover:nextgis-quickmapservices": {
-      "parsed": 33,
+      "parsed": 34,
       "collected": 36,
-      "rejected": 3,
+      "rejected": 2,
       "events": {},
       "reasons": {
-        "key_or_placeholder": 3
+        "key_or_placeholder": 2
       },
       "retained": 10,
-      "duplicates": 23,
+      "duplicates": 24,
       "excluded": 0,
       "new": 10,
       "passed": 0,
@@ -344,11 +314,11 @@
       "reasons": {
         "restricted_qgis_entry": 14
       },
-      "retained": 11,
-      "duplicates": 4,
+      "retained": 1,
+      "duplicates": 14,
       "excluded": 0,
-      "new": 11,
-      "passed": 10,
+      "new": 1,
+      "passed": 0,
       "failed": 1,
       "deferred": 0,
       "not_tested": 0
@@ -361,13 +331,13 @@
       "reasons": {
         "requires_key": 13
       },
-      "retained": 10,
-      "duplicates": 19,
+      "retained": 8,
+      "duplicates": 21,
       "excluded": 0,
-      "new": 10,
-      "passed": 2,
-      "failed": 3,
-      "deferred": 5,
+      "new": 8,
+      "passed": 0,
+      "failed": 0,
+      "deferred": 8,
       "not_tested": 0
     },
     "github:htoooth/Leaflet.ChineseTmsProviders": {
@@ -404,21 +374,21 @@
       "not_tested": 0
     },
     "previous_live_pool": {
-      "parsed": 231,
-      "collected": 231,
+      "parsed": 247,
+      "collected": 247,
       "rejected": 0,
       "events": {},
       "reasons": {},
-      "retained": 166,
+      "retained": 182,
       "duplicates": 65,
       "excluded": 0,
       "new": 0,
-      "passed": 166,
-      "failed": 0,
+      "passed": 177,
+      "failed": 5,
       "deferred": 0,
       "not_tested": 0
     }
   },
   "mode": "live",
-  "generated_at": "2026-12-20T17:56:38Z"
+  "generated_at": "2026-12-21T07:16:34Z"
 }
