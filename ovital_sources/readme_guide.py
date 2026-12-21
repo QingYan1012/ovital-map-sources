@@ -12,8 +12,6 @@ def overview(rows):
         "| ---: | ---: | ---: | ---: |",
         f"| **{len(rows)}** | **{routes['china-direct']}** | **{routes['overseas']}** | **{len({r['category'] for r in rows})}** |",
         "",
-        "[场景推荐](#picks) · [质量记录](#quality) · [坐标与叠加](#coordinates) · [故障排查](#faq)",
-        "",
     ]
 
 
@@ -41,7 +39,7 @@ def picks(rows, quality, portal):
     ]
     lines = [
         '<a id="picks"></a>', "", "## 按用途选图", "",
-        f"在[在线管理页]({portal})查找图名并扫码。表内编号对应全量订阅，与上方卫星组合编号分开使用。",
+        f"在[在线管理页]({portal})按名称选图。这里使用全量订阅编号。",
         "",
         "| 场景 | 编号与图源 | 选择依据 |", "| --- | --- | --- |",
     ]
@@ -51,17 +49,22 @@ def picks(rows, quality, portal):
             lines.append(f'| {scene} | {row["map_id"]} · {safe_name(row)}<br>{row["projection"]} | {reason} |')
         else:
             lines.append(f"| {scene} | 暂无符合条件的记录 | — |")
-    lines += ["", "除快速预览外，同类候选按[现有质量评分](dist/quality.json)优先选取。排除宽限期和已标记异常的图源。", ""]
+    lines += ["", "已排除宽限期和异常图源。除快速预览外，同类优先推荐[评分](dist/quality.json)较高的图源。", ""]
     return lines
+
+
+def _chart(name, title):
+    path = f"docs/readme/{name}.svg"
+    return f'[<img src="{path}" width="416" alt="{title}">]({path})'
 
 
 def diagnostics(rows, quality, subscription):
     lines = [
         '<a id="quality"></a>', "", "## 质量记录", "",
-        "![按类别分布](docs/readme/categories.svg) | ![按线路分布](docs/readme/routes.svg)",
+        _chart("categories", "按类别分布") + " | " + _chart("routes", "按线路分布"),
         ":---: | :---:",
-        "![筛选数量](docs/readme/collection.svg) | ![最近发布批次](docs/readme/trend.svg)",
-        "![历史可用率](docs/readme/history.svg) | ![海外延迟](docs/readme/latency.svg)",
+        _chart("collection", "筛选数量") + " | " + _chart("trend", "最近发布批次"),
+        _chart("history", "历史可用率") + " | " + _chart("latency", "海外延迟"),
         "",
         "趋势横轴按发布批次等距排列，最多保留 [30 份快照](docs/readme/history.json)。"
         "两张榜单只看仍收录且未处于宽限期的有效记录。历史可用率相同时优先展示样本较多的图源。",
@@ -69,6 +72,7 @@ def diagnostics(rows, quality, subscription):
         "<details><summary>查看排名明细与健康记录</summary>", "",
     ]
     for historical in (True, False):
+        lines.extend(["**历史可用率**" if historical else "**海外节点延迟**", ""])
         for row in ranking(rows, historical):
             h = hist(row)
             measure = (f'{h["rate"]:.1%}（{h["samples"]} 次）' if historical

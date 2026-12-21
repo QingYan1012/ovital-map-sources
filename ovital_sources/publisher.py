@@ -124,6 +124,7 @@ def build_readme(
     qr_link = "[下载二维码包](dist/recommended-qr.zip) · " if subscription.get("recommended_qr") else ""
     common_link = "[常用二维码](#common-qr) · " if qr_images else ""
     lines = [
+        '<a id="top"></a>', "",
         "![Ovital Map Sources · 奥维互动地图图源订阅](docs/readme/cover.svg)",
         "",
         "# 奥维互动地图图源订阅",
@@ -133,11 +134,11 @@ def build_readme(
         f"[![CI Tests]({ci_badge})](https://github.com/{repo_slug}/actions/workflows/ci.yml) "
         "[![MIT](https://img.shields.io/badge/License-MIT-52657f?style=flat-square)](LICENSE)",
         "",
-        "按地区和用途查找卫星影像、路网、地形及历史地图。奥维用户可扫码导入，脚本和 QGIS 用户可直接下载配置。",
+        "扫码导入卫星影像、路网和地形图，或下载 JSON 订阅与 QGIS 配置。",
         "",
-        f"**[在线选图]({portal}) · {common_link}{qr_link}[订阅地址](#download) · [导入教程](#import)**",
+        f"**{common_link}{qr_link}[下载与订阅](#download) · [在线选图]({portal})**",
         "",
-        "[图源清单](#sources) · [测活统计](#status) · [常见问题](#faq) · [更新日志](#changes)",
+        "[导入教程](#import) · [场景推荐](#picks) · [图源清单](#sources) · [质量记录](#quality) · [常见问题](#faq)",
         "",
         *overview(live_sources),
         '<a id="quick-start"></a>',
@@ -145,8 +146,8 @@ def build_readme(
         "## 🚀 快速开始",
         "",
         f"1. **选图**　打开[在线管理页面]({portal})选取图源。",
-        "2. **扫码**　先扫路网或注记，再扫配套底图。单层地图只需扫一次。",
-        "3. **检查**　在奥维里切换到新底图，放大到熟悉的路口。如有偏移，先核对两层的[坐标系](#faq)。",
+        "2. **扫码**　先扫路网或注记，再扫配套底图。",
+        "3. **检查**　在奥维里切换到新底图，放大到熟悉的路口。如有偏移，先核对两层的[坐标系](#coordinates)。",
         "",
         *(gallery(qr_images) if qr_images else []),
         *picks(live_sources, quality or {}, portal),
@@ -155,8 +156,7 @@ def build_readme(
         "## 📱 扫码导入",
         "",
         "- **电脑**　打开「自定义地图 → 自定义地图管理 → 扫描二维码」，选择保存的二维码图片。",
-        "- **Android**　用奥维的扫码入口扫描另一台设备上的二维码。若支持相册识别，也可选取已下载的原图。",
-        "- **iOS**　先保存二维码原图，使用奥维扫码入口选取图片。若版本不支持相册识别，请改扫另一块屏幕。",
+        "- **Android / iOS**　用奥维扫描另一台设备上的二维码。若当前版本支持相册识别，也可选取已保存的原图。",
         "",
         "<details><summary>多图层导入顺序与 QGIS 配置</summary>", "",
         "1. 解压二维码包，按编号逐张导入叠加层。只需导入一次共用的路网。",
@@ -221,7 +221,8 @@ def build_readme(
         "",
         '<a id="status"></a>',
         "",
-        "## 📊 采集与测活统计",
+        "## 📊 采集与测活统计", "",
+        "[更新日志](#changes) · [质量记录](#quality) · [坐标与叠加](#coordinates)",
         "",
         f"更新于 **{format_beijing_time(meta['generated_at'])}** · [测活报告](dist/report.json) · [测速与配准](docs/quality.html)",
         "",
@@ -258,7 +259,7 @@ def build_readme(
         "",
         "## 🗂️ 图源清单",
         "",
-        "展开分类查看地图编号、坐标系与瓦片路径。手机上可横向滑动表格。",
+        "展开分类查看参数。需要复制瓦片路径时，再展开该分类的地址表。",
         "",
         "> 表中「延迟」为 GitHub 海外节点（`ubuntu-latest`）测活耗时，不代表中国大陆访问速度。",
         "",
@@ -276,9 +277,10 @@ def build_readme(
         lines += [
             f"<details><summary>{cat_label}（{len(items)}）</summary>",
             "",
-            "| 编号与名称 | 坐标系与层级 | 格式与延迟 | 奥维 URL 模板与主机编号 |",
-            "| --- | --- | --- | --- |",
+            "| 编号与名称 | 坐标系与层级 | 格式与延迟 |",
+            "| --- | --- | --- |",
         ]
+        paths = []
         for s in items:
             lat = f"{s['health']['latency_ms']}ms" if s["health"]["latency_ms"] is not None else "-"
             sp = s["serverpart"] or "-"
@@ -286,14 +288,17 @@ def build_readme(
             name_escaped = s["name"].replace("|", "\\|")
             lines.append(
                 f"| `{s['map_id']}`<br>{name_escaped} | {s['projection']}<br>Z{s['min_zoom']}-{s['max_zoom']} "
-                f"| {s['format'].upper()}<br>{lat} | `{url_escaped}`<br>主机编号 `{sp}` |"
+                f"| {s['format'].upper()}<br>{lat} |"
             )
-        lines.extend(["", "</details>", ""])
+            paths.append(f"| `{s['map_id']}` | `{url_escaped}` | `{sp}` |")
+        lines.extend(["", "<details><summary>瓦片地址与主机编号</summary>", "",
+                      "| 编号 | 奥维 URL 模板 | 主机编号 |", "| --- | --- | --- |",
+                      *paths, "", "</details>", "", "</details>", ""])
 
     lines += [
         "<details><summary>🔑 需要个人 API Key 的图源与申请入口</summary>",
         "",
-        "出于合规与稳定性考虑，以下需要个人免费申请 `tk` / `apikey` 的图源不硬编码失效公共 Key，请前往官方控制台免费申请后替换模板中的占位符：",
+        "出于合规与稳定性考虑，以下需要个人免费申请 `tk` / `apikey` 的图源不硬编码失效公共 Key，请前往官方控制台申请后替换模板中的占位符：",
         "",
         "| 图源名称 | 官方免费申请入口 | 坐标系 | 奥维 URL 模板 | 主机编号 |",
         "| :--- | :--- | :--- | :--- | :---: |",
@@ -339,7 +344,8 @@ def build_readme(
         "",
         '<a id="features"></a>',
         "",
-        "## ✨ 项目特色",
+        "## ✨ 项目特色", "",
+        "<details><summary>查看采集与发布流程</summary>",
         "",
         "```mermaid",
         "flowchart TD",
@@ -351,6 +357,7 @@ def build_readme(
         "    F --> G",
         "```",
         "",
+        "</details>", "",
         "- 自动发现公开的 XYZ、WMTS 和 QuadKey 瓦片路径，合并重复地址并检查返回的图片。",
         "- 按线路和用途组织图源，保留坐标系、缩放层级与叠加关系。",
         "- GitHub Actions 每日计划运行两次，同步生成订阅、二维码和本页统计。",
@@ -435,7 +442,7 @@ def build_readme(
         "",
         "## 🤝 参与贡献",
         "",
-        "发现失效图源、坐标标注错误或希望补充公开图源时，请在本仓库提交 Issue，并附上图源名称、URL 模板和复现说明。地图服务商如需下架或更正收录条目，请提交 takedown Issue，并写明权利依据、涉及 URL 与联系方式。本地构建与测试步骤见下一节。",
+        "发现失效图源、坐标标注错误或希望补充公开图源时，请在本仓库提交 Issue，并附上图源名称、URL 模板和复现说明。地图服务商如需下架或更正收录条目，请提交 takedown Issue，并写明权利依据、涉及 URL 与联系方式。[查看本地构建与测试步骤](#advanced)。",
         "",
         "---",
         "",
@@ -446,7 +453,7 @@ def build_readme(
         "- 本仓库仅收录互联网公开可访问的在线瓦片图源地址与开源社区配置，不托管、不代理、不存储任何地图瓦片数据。",
         "- 部分境外图源（如 Google、部分海外节点）受网络环境影响，国内访问速度可能随网络条件变化；请严格遵守各图源服务商的 Terms of Service 及当地测绘法规，仅限个人学习、户外探索与非商业研究用途。",
         "",
-        "[返回快速开始](#quick-start) · [下载与订阅](#download) · [项目特色](#features)",
+        "[↑ 返回顶部](#top) · [快速开始](#quick-start) · [下载与订阅](#download) · [测活统计](#status) · [项目特色](#features)",
         "",
     ]
     return "\n".join(lines)
