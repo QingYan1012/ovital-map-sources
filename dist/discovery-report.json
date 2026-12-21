@@ -12,8 +12,8 @@
       "duplicates": 0,
       "excluded": 0,
       "new": 3,
-      "passed": 65,
-      "failed": 0,
+      "passed": 62,
+      "failed": 3,
       "deferred": 3,
       "not_tested": 0
     },
@@ -40,6 +40,21 @@
       "reasons": {},
       "retained": 0,
       "duplicates": 1,
+      "excluded": 0,
+      "new": 0,
+      "passed": 0,
+      "failed": 0,
+      "deferred": 0,
+      "not_tested": 0
+    },
+    "discover:github:Australes-Inc/rgb-weaver": {
+      "parsed": 0,
+      "collected": 0,
+      "rejected": 0,
+      "events": {},
+      "reasons": {},
+      "retained": 0,
+      "duplicates": 0,
       "excluded": 0,
       "new": 0,
       "passed": 0,
@@ -159,15 +174,29 @@
       "deferred": 0,
       "not_tested": 0
     },
-    "discover:github:onebom/Sollang_OVMap": {
+    "discover:github:paulwongkwan/ovmap-privacy": {
       "parsed": 0,
       "collected": 0,
       "rejected": 0,
-      "events": {
-        "no_matching_files": 1
-      },
+      "events": {},
+      "reasons": {},
+      "retained": 0,
+      "duplicates": 0,
+      "excluded": 0,
+      "new": 0,
+      "passed": 0,
+      "failed": 0,
+      "deferred": 0,
+      "not_tested": 0
+    },
+    "discover:github:ralscha/tileserver-go": {
+      "parsed": 0,
+      "collected": 3,
+      "rejected": 3,
+      "events": {},
       "reasons": {
-        "no_matching_files": 1
+        "non_public_host": 1,
+        "vector_tile": 2
       },
       "retained": 0,
       "duplicates": 0,
@@ -178,7 +207,7 @@
       "deferred": 0,
       "not_tested": 0
     },
-    "discover:github:paulwongkwan/ovmap-privacy": {
+    "discover:github:rowanwins/mapbox-gl-arcgis-featureserver": {
       "parsed": 0,
       "collected": 0,
       "rejected": 0,
@@ -331,12 +360,12 @@
       "reasons": {
         "requires_key": 13
       },
-      "retained": 8,
-      "duplicates": 21,
+      "retained": 10,
+      "duplicates": 19,
       "excluded": 0,
-      "new": 8,
+      "new": 10,
       "passed": 0,
-      "failed": 0,
+      "failed": 2,
       "deferred": 8,
       "not_tested": 0
     },
@@ -374,21 +403,21 @@
       "not_tested": 0
     },
     "previous_live_pool": {
-      "parsed": 247,
-      "collected": 247,
+      "parsed": 245,
+      "collected": 245,
       "rejected": 0,
       "events": {},
       "reasons": {},
-      "retained": 182,
+      "retained": 180,
       "duplicates": 65,
       "excluded": 0,
       "new": 0,
-      "passed": 177,
-      "failed": 5,
+      "passed": 179,
+      "failed": 1,
       "deferred": 0,
       "not_tested": 0
     }
   },
   "mode": "live",
-  "generated_at": "2026-12-21T07:16:34Z"
+  "generated_at": "2026-12-21T21:51:22Z"
 }
