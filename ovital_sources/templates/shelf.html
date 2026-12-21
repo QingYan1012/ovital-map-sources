@@ -1,0 +1,14 @@
+<section class="panel" id="atlasShelf">
+  <h2>精品图源 <button id="moreShelf" class="btn">展开推荐</button></h2>
+  <p class="small">按质量记录优先选择不同用途的图源。地图和测速按需加载，点开时会连接图源服务。</p>
+  <div class="featureDeck" id="featuredDeck"></div>
+  <div class="btn-row">
+    <button class="btn primary" data-tool="map">打开地图对比</button>
+    <button class="btn" id="bench">本机测速</button>
+    <button class="btn" id="results">查看本机结果</button>
+    <a class="btn" href="#catalog">全部图源 ↓</a>
+    <button class="btn" onclick="window.qualityTools?.summary()">历史质量记录</button>
+  </div>
+  <p class="small">测速优先使用勾选的前 6 个图源，未勾选时测推荐图源。每项请求 3 次，成功至少 2 次才参与本次排名。浏览器缓存和采样位置会影响结果。</p>
+  <div id="atlasResult" role="status"></div>
+</section>

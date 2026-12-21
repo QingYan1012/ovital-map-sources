@@ -1,0 +1,29 @@
+<div id="atlasTools">
+  <div class="btn-row atlasActions">
+    <button data-tool="cards" class="btn" id="cardBtn">▦ 卡片</button>
+    <button data-tool="table" class="btn" id="tableBtn">☷ 列表</button>
+    <button data-tool="saved" class="btn" id="favBtn">☆ 收藏</button>
+    <button data-tool="recent" class="btn" id="recentBtn">最近使用</button>
+    <button class="btn" id="allBtn">显示全部</button>
+    <button class="btn" id="benchPick">测速所选</button>
+    <button class="btn" id="batchPics">批量生成二维码</button>
+  </div>
+  <details id="manage"><summary>管理本地收藏与分组</summary>
+    <p class="small">收藏只保存在当前浏览器。可导出备份，在其他设备上导入。分组仅作用于本地收藏。</p>
+    <div class="controls"><input id="newGroup" maxlength="24" placeholder="输入分组名称，例如 外业" aria-label="分组名称">
+      <button class="btn" id="groupPick">将勾选项加入分组</button>
+      <button class="btn" id="exportFav">导出收藏</button>
+      <button class="btn" id="importFav">合并导入</button>
+      <input id="readFav" type="file" accept=".json" hidden>
+      <button class="btn" id="clearRecent">清空最近使用</button>
+    </div>
+  </details>
+  <div class="controls">
+    <select id="groupSelect" aria-label="按收藏分组筛选"><option value="">所有分组</option></select>
+    <select id="speed" aria-label="速度筛选"><option value="">不限速度</option><option value="500">海外 ≤ 500 ms</option><option value="1000">海外 ≤ 1 秒</option><option value="local">本机已测成功</option></select>
+    <select id="reliable" aria-label="历史可用率"><option value="">不限稳定性</option><option value="0.9">历史 ≥ 90%（至少 5 次）</option><option value="0.98">历史 ≥ 98%（至少 5 次）</option></select>
+    <select id="zoomMin" aria-label="层级筛选"><option value="">不限最高层级</option><option value="16">支持 Z16 或更高</option><option value="18">支持 Z18 或更高</option><option value="20">支持 Z20 或更高</option></select>
+  </div>
+  <p id="saveStatus" role="status"></p>
+</div>
+<div id="atlasCards"></div><button id="nextCards" hidden class="btn">加载更多</button><p id="emptyList" hidden>没有匹配项，请调整筛选条件或点「显示全部」。</p>

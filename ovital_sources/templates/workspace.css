@@ -1,0 +1,165 @@
+/* Shared desktop and phone controls. */
+:root{color-scheme:dark;--sky:#173152;--glass:#0b1120f5;--pad:18px}
+html[data-tone="light"]{color-scheme:light;--bg:#f0f5fa;--surface:#fff;--surface-2:#f3f7fb;--text:#132e4a;--dim:#506880;--accent:#036996;--green:#147651;--purple:#7048b4;--border:#ceddea;--sky:#dceefd;--glass:#f0f5faf5}
+body{background:radial-gradient(1100px 480px at 55% -125px,var(--sky),var(--bg));overflow-wrap:anywhere}
+.wrap{padding-top:0;max-width:1360px}
+header{padding:18px 0 0;margin-bottom:16px;gap:8px 16px}
+header h1{font-size:clamp(20px,2vw,26px);line-height:1.35}
+header .subtitle{flex-basis:100%;display:flex;gap:3px 18px;flex-wrap:wrap;margin:0}
+#updBadge{color:var(--dim)}
+header .subtitle{font-size:13px}
+header .btn-row{gap:7px}
+.btn,.chip,.tab-btn,.font-btn,.hero-bar input,.controls input,.controls select{min-height:36px}
+button,select,input{font:inherit;max-width:100%}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+a{color:var(--accent)}
+section,.panel,header{scroll-margin-top:76px}
+#dock,#mobileBar{display:flex;align-items:center;gap:17px;padding:10px 0;background:var(--glass);border-bottom:1px solid var(--border);backdrop-filter:blur(12px);font-size:14px;font-weight:600}
+#dock{position:sticky;top:0;z-index:35;gap:clamp(14px,2.15vw,34px);
+ padding:12px max(18px,calc((100% - 1324px)/2));box-shadow:0 3px 16px #0612250d}
+#dock .dock-search{display:flex;align-items:center;gap:9px;min-width:0;flex:1 1 240px;max-width:260px;margin-left:auto;
+ color:var(--dim);border:1px solid var(--border);border-radius:22px;background:var(--surface);padding:0 13px}
+#dock .dock-search svg{flex:none}
+#dock .dock-search:focus-within{border-color:var(--accent)}
+#dock #themeBtn{display:grid;place-items:center;flex:none;width:38px;height:38px;line-height:1;font-size:20px;
+ border-radius:50%;background:var(--surface-2);border:1px solid var(--border);margin-left:-8px}
+#dock #themeBtn:hover{border-color:var(--accent)}
+#dock button,#mobileBar button{background:none;border:none;padding:0}
+#dock a,#dock button,#mobileBar button,#mobileBar a{color:var(--text);text-decoration:none;white-space:nowrap}
+#dock a:hover,#dock button:hover,#mobileBar a:hover{color:var(--accent)}
+#dock .brand{display:flex;gap:5px;align-items:center;font-size:19px;letter-spacing:-.6px}
+#dock .brand svg,#dock .brand b{color:var(--accent)}
+html[data-tone="light"] #dock .deploy{color:#974400}
+#dock .deploy{border:1px solid #f8993d66;color:#ffbb70;background:#f8993d15;border-radius:20px;padding:5px 11px}
+#dockQuery{min-width:0;width:100%;height:36px;background:none;border:0;outline:none;padding:0;color:var(--text);font-weight:400}
+#dockQuery::placeholder{color:var(--dim)}
+#mobileBar,#toTop{display:none}
+#toTop{position:fixed;right:16px;bottom:84px;border-radius:50%;width:38px;height:38px;background:var(--surface-2);border:1px solid var(--border);text-align:center;line-height:36px;text-decoration:none;z-index:32}
+.stats{gap:10px}
+.stat{padding:11px 16px}
+.stat .val{font-variant-numeric:tabular-nums;line-height:1.3}
+.hero-search{padding:16px}
+.hero-bar input{min-width:0}
+.panel .small,.small,#mapState{font-size:13px;color:var(--dim);margin:6px 0 10px}
+#cf-worker{border-color:#d8a95285;background:linear-gradient(120deg,#d8a9520c,transparent),var(--surface)}
+#cf-worker h2{font-size:19px}
+#cf-worker .steps{display:flex;gap:12px;flex-wrap:wrap;margin:10px 0}
+.steps span{font-size:13px;color:var(--dim)}
+.steps b{color:var(--text)}
+.qr-grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,248px),1fr))}
+.qr-card{min-width:0;padding:12px 8px;display:flex;flex-direction:column;align-items:center;justify-content:space-between}
+.qr-card img,.modal-qr-box img{width:224px;height:auto;aspect-ratio:1;object-fit:contain;max-width:100%;padding:0;border-radius:4px;cursor:zoom-in;image-rendering:pixelated}
+.qr-card .qt{font-size:14px}
+.qr-card .qs{font-size:12px;color:var(--dim)}
+#qr-china .qr-grid,#qr-overseas .qr-grid{grid-template-columns:repeat(3,1fr)}
+.featureDeck,#atlasCards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));gap:12px}
+.atlasCard{border:1px solid var(--border);border-radius:12px;padding:15px;min-width:0;background:var(--surface-2);display:flex;flex-direction:column;gap:9px}
+.atlasCard:hover{border-color:var(--accent)}
+.atlasCard strong{font-size:15px;line-height:1.45}
+.atlasCard .btn-row{margin-top:auto;gap:6px}
+.atlasCard .meta{font-size:12px;color:var(--dim)}
+.atlasCard .thumb{width:100%;height:150px;object-fit:cover;border-radius:8px}
+.atlasCard .tag{font-size:12px;font-weight:600;color:var(--accent)}
+.atlasCard .tag button{float:right}
+.atlasCard .btn{font-size:12px;padding:5px 10px}
+#atlasShelf h2,#catalog h2{font-size:18px}
+#atlasShelf .btn-row,.atlasActions{margin:10px 0}
+#atlasShelf .featureDeck{grid-template-columns:repeat(4,minmax(0,1fr))}
+.btn[aria-pressed="true"],.starred{border-color:var(--accent);color:var(--accent)}
+[hidden]{display:none!important}
+#atlasTools{font-size:13px}
+#atlasTools summary{cursor:pointer;padding:10px 0;color:var(--accent)}
+#atlasTools select,#catalog .controls select{max-width:100%}
+#atlasTools .controls{margin:10px 0}
+#atlasTools .btn-row{margin-bottom:10px}
+#atlasTools input[type=file]{max-width:100%}
+#atlasResult{font-size:13px;color:var(--green);margin-bottom:8px}
+.atlasDialog{color:var(--text);background:var(--surface);border:1px solid var(--border);border-radius:15px;margin:auto;padding:18px;max-width:96vw;max-height:94dvh;overflow:auto}
+.atlasDialog::backdrop{background:#071321c9}
+.atlasDialog form{float:right}
+.atlasDialog h2{font-size:18px;line-height:36px;margin-bottom:12px}
+#bigQR{text-align:center;max-width:min(96vw,690px)}
+#bigImage{display:block;max-width:100%;margin:14px auto;image-rendering:pixelated}
+#mapBox{width:1050px;font-size:13px}
+#mapBox .controls{align-items:center;gap:9px}
+#mapBox label{display:flex;gap:6px;align-items:center;max-width:100%}
+#mapBox select{width:165px}
+#mapBox input[type=number]{width:125px}
+#mapPane{height:clamp(220px,48vh,550px);position:relative;overflow:hidden;background:repeating-conic-gradient(var(--surface) 0 25%,var(--surface-2) 0 50%) 50%/44px 44px;touch-action:none;cursor:grab;border:1px solid var(--border);margin-bottom:12px}
+#mapPane>div{position:absolute;inset:0;pointer-events:none}
+#mapPane img{position:absolute;max-width:none;user-select:none}
+#divider{position:absolute;top:0;bottom:0;width:3px;background:white;box-shadow:0 0 4px #000;pointer-events:none}
+html[data-tone="light"] :is(.btn:not(.primary,.cn),.guide-card,.tab-btn:not(.active),.chip,.font-btn,.hero-bar input,.modal,.modal-qr-box,.sub-box code,.font-bar,.batch-bar,th,.badge,.toast,.modal-ov-row select){background:var(--surface-2);color:var(--text)}
+html[data-tone="light"] :is(.hero-search,.hero-bar,.modal-overlay .modal){background:var(--surface)}
+html[data-tone="light"] :is(.mono,.subtitle,.ov-pill,.batch-bar strong,[style*="color:#94a3b8"],[style*="color:#cbd5e1"],[style*="color:#38bdf8"]){color:var(--dim)!important}
+html[data-tone="light"] mark{color:#764411}
+html[data-tone="light"] .tab-btn.active{background:#036996;color:white}
+@media(max-width:1060px){
+ #dock{gap:10px;font-size:13px}
+ #dock .brand{font-size:16px}
+ #atlasShelf .featureDeck{grid-template-columns:repeat(2,minmax(0,1fr))}
+ #qr-china .qr-grid,#qr-overseas .qr-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:860px){
+ #dock>a:not(.deploy),#dock button[data-tool="map"],#dock button[data-tool="saved"]{display:none}
+ #dock{padding:10px 12px;gap:10px}
+ #dock .dock-search{max-width:none;margin:0;order:-1}
+ #dock #themeBtn{margin-left:0}
+ #mobileBar{display:flex;position:fixed;bottom:0;left:0;right:0;z-index:36;justify-content:space-around;gap:0;padding:0 0 env(safe-area-inset-bottom);border-top:1px solid var(--border)}
+ #mobileBar>*{padding:14px 2px!important;font-size:14px}
+ .wrap{padding:0 12px 100px}
+ header .btn-row{gap:6px}
+ .batch-bar.show{bottom:58px;max-height:36vh;overflow:auto}
+ .controls>*{min-width:0}
+ .guide-grid,.stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .stats .stat:first-child{grid-column:1/-1;display:flex;align-items:center;gap:12px}
+ .hero-search,.panel{padding:13px}
+ .hero-bar{display:flex;flex-wrap:wrap}
+ .hero-bar input{flex-basis:100%;width:100%}
+ .btn,.tab-btn{min-height:40px}
+ .sub-grid,.mi-grid,.repo-grid{grid-template-columns:1fr}
+ .qr-grid{gap:8px}
+ .qr-card .qs,.qr-card .qt{font-size:12px}
+ .atlasDialog{padding:12px}
+ #catalog .controls input,#cf-worker .controls input{flex-basis:100%;width:100%}
+}
+@media(max-width:620px){
+ #atlasShelf .featureDeck{grid-template-columns:1fr}
+ #atlasShelf .featureDeck:not(.expanded) .atlasCard:nth-child(n+3){display:none}
+ .guide-grid .gd{display:none}
+ .guide-card{padding:10px}
+ .hot-chips,.quick-tabs{display:flex;flex-wrap:nowrap;overflow-x:auto}
+ .hot-chips>*,.quick-tabs>*{flex-shrink:0}
+ .guide-card .gt{font-size:12px}
+ .stat .val{font-size:22px}
+ .btn{padding:7px 10px}
+ #mapBox select{width:140px}
+ #dockQuery{font-size:13px}
+ #dock .deploy{padding:6px}
+ #mapBox input[type=number]{width:97px}
+}
+@media(min-width:621px){#moreShelf{display:none}}
+#dock .brand{margin-right:5px;letter-spacing:1px}
+#dock .brand b{font-weight:600}
+#dock .brand svg{margin-right:3px}
+#atlasShelf .atlasCard{border-top:2px solid var(--accent)}
+#atlasShelf .atlasCard:nth-child(2){border-top-color:var(--green)}
+#atlasShelf .atlasCard:nth-child(3){border-top-color:var(--purple)}
+#atlasShelf .atlasCard:nth-child(4){border-top-color:var(--amber)}
+.atlasCard .tag{display:flex;align-items:center;justify-content:space-between;gap:6px}
+#catalog .controls select{flex:1 1 144px;min-width:0}
+@media(max-width:620px){
+ .hot-chips,.quick-tabs{scrollbar-width:none}
+ header .subtitle{font-size:12px}
+ header{padding-top:14px;gap:10px}
+ header .subtitle span+span{display:none}
+ header .btn-row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));width:100%}
+ header .btn-row .btn{justify-content:center}
+ #dock .dock-search{gap:5px;padding:0 9px}
+ .btn-row .btn{font-size:12px}
+ .guide-grid{gap:7px}
+ .guide-card{padding:9px 6px}
+ #mapBox .controls label{flex:1 1 125px;flex-wrap:wrap}
+ #mapBox .controls select{max-width:100%}
+}
