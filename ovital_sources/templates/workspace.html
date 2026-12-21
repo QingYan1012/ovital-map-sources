@@ -1,0 +1,40 @@
+<nav id="dock" aria-label="快捷操作">
+  <a class="brand" href="#home" title="首页"><svg viewBox="0 0 36 36" width="33" height="33" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linejoin="round"><path d="M3 14l10-4 11 4 9-4v19l-9 4-11-4-10 4zM13 12v17m11-15v18"/><path fill="var(--surface)" d="M18 23C14 17 6 9 13 4a9 9 0 0 1 10 0c7 5-1 13-5 19Z"/><circle cx="18" cy="10" r="2.3"/></svg><span>奥维<b>图源</b></span></a>
+  <a href="#catalog">图源库</a><a href="#qr-china">扫码导入</a>
+  <a class="deploy" href="#cf-worker">⚡ 直连部署</a>
+  <button data-tool="map">地图对比</button><button data-tool="saved">☆ 收藏</button>
+  <label class="dock-search">
+    <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>
+    <input id="dockQuery" type="search" placeholder="搜索图源 / 拼音 / ID" aria-label="快捷搜索">
+  </label>
+  <button data-tool="theme" id="themeBtn" title="切换配色" aria-label="切换配色"></button>
+</nav>
+<nav id="mobileBar" aria-label="手机快捷操作"><a href="#home">首页</a><a href="#catalog">图源</a><a href="#qr-china">扫码</a><button data-tool="map">对比</button><button data-tool="saved">收藏</button></nav>
+<a id="toTop" href="#home" aria-label="返回顶部">↑</a>
+<dialog class="atlasDialog" id="bigQR">
+  <form method="dialog"><button class="btn">关闭</button></form><h2 id="bigTitle">二维码原图</h2>
+  <img id="bigImage" alt="二维码原图"><a class="btn primary" id="bigSave" download>保存原图</a>
+</dialog>
+<dialog class="atlasDialog" id="mapBox">
+  <form method="dialog"><button class="btn">关闭</button></form>
+  <h2>地图预览与对比</h2>
+  <div class="controls">
+    <label>底图 A <select id="baseA"></select></label>
+    <label>底图 B <select id="baseB"></select></label>
+    <label>历史影像 B <select id="dates"></select></label>
+    <label>路网 <select id="road"></select></label>
+  </div>
+  <div class="controls">
+    <label>经度 <input type="number" step="any" id="lon" value="116.4074"></label>
+    <label>纬度 <input type="number" step="any" id="lat" value="39.9042"></label>
+    <button class="btn primary" id="locate">定位</button>
+    <button class="btn" id="minus" aria-label="缩小">−</button><strong id="level"></strong><button class="btn" id="plus" aria-label="放大">＋</button>
+  </div>
+  <div id="mapPane" aria-label="拖动平移，滚轮缩放"><div id="mapA"></div><div id="mapB"></div><div id="mapRoad"></div><i id="divider"></i></div>
+  <div class="controls">
+    <label>左右分割 <input id="split" type="range" value="50"></label>
+    <label>路网透明度 <input id="opacity" type="range" value="20"></label>
+  </div>
+  <p id="mapState" role="status"></p>
+  <p class="small">仅支持有共同层级、同坐标系的墨卡托图层。输入对应图源坐标。拖动或缩放时向所选地图服务请求瓦片，HTTP 图源可能受浏览器限制。</p>
+</dialog>

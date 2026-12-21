@@ -45,11 +45,17 @@ def build_portal_html(
     *, report=None, folder=None, root=None,
 ) -> str:
     """Render a compact, zero-dependency static HTML portal for GitHub Pages."""
+    from .search_aliases import romanize
+
+    def fragment(name):
+        return (Path(__file__).with_name("templates") / name).read_text(encoding="utf8")
+
     # Slim client-side JSON projection (~50% smaller HTML & faster parsing in China)
     compact_sources = [
         {
             "map_id": s["map_id"],
             "name": s["name"],
+            "pinyin": romanize(s["name"]),
             "group": s["group"],
             "category": s["category"],
             "network_route": s.get("network_route", "overseas"),
@@ -119,12 +125,20 @@ def build_portal_html(
         for key, label in [("featured","精品推荐"),("cloud","云端已测"),("regional","配准记录"),("local","本机已测"),("review","待复核")]:
             tabs += f'<button type="button" class="tab-btn" data-preset="{key}">{label}</button>'
 
+    common = ""
+    if root is not None and (root / "dist/qr/common/201.png").is_file():
+        if any(s["map_id"] == 201 and "高德" in s["name"] for s in compact_sources):
+            uri = "data:image/png;base64," + base64.b64encode((root / "dist/qr/common/201.png").read_bytes()).decode()
+            common = (f'<div class="qr-card"><img src="{uri}" alt="201" />'
+                      '<div class="qt">[201] 高德电子地图</div><div class="qs">GCJ-02 · 单层导入</div>'
+                      f'<a class="btn copy-mini" href="{uri}" download="201.png">下载二维码</a></div>')
+
     page = f"""<!DOCTYPE html>
 <html lang="zh-CN">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>奥维互动地图最新图源订阅中心 · 国内直连 + 国外源双线路</title>
+  <title>奥维互动地图图源订阅中心 · 国内直连 + 国外源双线路</title>
   <style>
     :root {{
       --bg: #0b1120; --surface: #111827; --surface-2: #1e293b; --border: rgba(148,163,184,.18);
@@ -289,35 +303,36 @@ def build_portal_html(
       box-shadow: 0 10px 30px rgba(0,0,0,.35); opacity: 0; pointer-events: none; transition: .2s; z-index: 80;
     }}
     .toast.show {{ opacity: 1; }}
+  {fragment("workspace.css")}
   </style>
 </head>
-<body>
+<body id="home">
+{fragment("workspace.html")}
 <div class="wrap">
   <header>
-    <div>
-      <h1>🗺️ 奥维互动地图最新图源订阅中心</h1>
-      <div class="subtitle">🇨🇳 国内直连极速 + 🌍 国外原生双线路 · 每日 09:17 / 21:43 自动历寻测活与版本追踪 · 官方 <code>ovobj?t=37</code> 扫码导入 · <span id="updBadge" data-utc="{html.escape(meta["generated_at"])}" title="UTC: {html.escape(meta["generated_at"])}">更新：{html.escape(format_beijing_time(meta["generated_at"]))}</span>{lv_badge}</div>
-    </div>
+    <h1>奥维互动地图图源订阅中心</h1>
     <div class="btn-row">
-      <a class="btn cn" href="#qr-china">🇨🇳 国内直连极速二维码</a>
-      <a class="btn primary" href="#qr-overseas">🌍 国外谷歌叠加二维码</a>
-      <a class="btn" href="#repos-dir">📚 已接入图源库</a>
-      <a class="btn" href="https://github.com/{html.escape(repo_slug)}" target="_blank" rel="noopener">GitHub 仓库</a>
+      <a class="btn primary" href="#downloads">订阅下载</a>
       {buttons}
+      <a class="btn" href="https://github.com/{html.escape(repo_slug)}" target="_blank" rel="noopener">GitHub ↗</a>
+    </div>
+    <div class="subtitle">
+      <span id="updBadge" data-utc="{html.escape(meta["generated_at"])}" title="UTC: {html.escape(meta["generated_at"])}">更新于 {html.escape(format_beijing_time(meta["generated_at"]))}</span>
+      <span>北京时间 09:17 / 21:43 计划更新{lv_badge}</span>
     </div>
   </header>
 
   <section class="hero-search" id="guide-hero">
     <div class="hero-bar">
-      <input id="heroQ" type="search" placeholder="🔍 按 / 随时全库检索（支持中文同义词与多词组合：如 谷歌 卫星 / 必应 动态 / 高德 HTTP / 天地图 注记 / 户外 等高线 / 香港 / 日本）..." />
+      <input id="heroQ" type="search" placeholder="搜索名称、拼音或编号，例如 gaode weixing、谷歌 卫星、215" />
       <button type="button" class="btn primary" onclick="jumpToCatalog()">立即检索</button>
       <button type="button" class="btn" onclick="resetFilters()">重置</button>
     </div>
     <div class="hot-chips" id="hotChips">
       <span>热门检索：</span>
       <button type="button" class="chip" data-q="谷歌 卫星">谷歌卫星</button>
-      <button type="button" class="chip" data-q="必应 动态">必应动态最新版</button>
-      <button type="button" class="chip" data-q="高德">高德 HTTP 秒开</button>
+      <button type="button" class="chip" data-q="必应 动态">必应动态</button>
+      <button type="button" class="chip" data-q="高德">高德地图</button>
       <button type="button" class="chip" data-q="天地图 注记">天地图中文注记</button>
       <button type="button" class="chip" data-q="wayback">Esri Wayback 历史卫星</button>
       <button type="button" class="chip" data-q="路网 叠加">全部透明路网</button>
@@ -328,51 +343,49 @@ def build_portal_html(
     </div>
     <div class="guide-grid">
       <button type="button" class="guide-card" onclick="applyGuide('china-qr')">
-        <span class="gt">🇨🇳 场景 1｜国内免代理秒开</span>
-        <span class="gd">直接扫码导入高德/Esri/Bing 卫星+路网，无需代理毫秒加载</span>
+        <span class="gt">🇨🇳 国内常用图源</span>
+        <span class="gd">高德、Esri、Bing 卫星与路网组合</span>
       </button>
       <button type="button" class="guide-card" onclick="applyGuide('cf-worker')">
-        <span class="gt">⚡ 场景 2｜国内直连谷歌卫星</span>
-        <span class="gd">用自建 Cloudflare Workers 免费每日 10 万次额度生成专属扫码</span>
+        <span class="gt">⚡ 国内直连谷歌卫星</span>
+        <span class="gd">用自建 Worker 域名生成 6 张专属二维码</span>
       </button>
       <button type="button" class="guide-card" onclick="applyGuide('imagery-overlay')">
-        <span class="gt">🛣️ 场景 3｜任意影像叠加路网</span>
-        <span class="gd">一键筛选全部卫星航拍影像，点击「叠加扫码」自由搭配 27+ 路网</span>
+        <span class="gt">🛣️ 任意影像叠加路网</span>
+        <span class="gd">按坐标系选择底图与路网，组合扫码</span>
       </button>
       <button type="button" class="guide-card" onclick="applyGuide('repos')">
-        <span class="gt">📚 场景 4｜按开源图源库浏览</span>
-        <span class="gd">聚合 OSM Editor Layer Index / NextGIS QMS / Leafmap 等 10 大库</span>
+        <span class="gt">📚 按开源图源库浏览</span>
+        <span class="gd">查看来源和数量，按库筛选图源</span>
       </button>
     </div>
   </section>
 
   <section class="stats">
-    <div class="stat"><div class="val ok">{meta["live_count"]}</div><div class="lbl">真实瓦片测活可用</div></div>
-    <div class="stat"><div class="val ok">{cn_count}</div><div class="lbl">🇨🇳 国内直连极速源</div></div>
+    <div class="stat"><div class="val ok">{meta["live_count"]}</div><div class="lbl">本轮收录</div></div>
+    <div class="stat"><div class="val ok">{cn_count}</div><div class="lbl">🇨🇳 国内候选</div></div>
     <div class="stat"><div class="val os">{os_count}</div><div class="lbl">🌍 国外源（需代理/海外）</div></div>
     <div class="stat"><div class="val">{meta["collected_count"]}</div><div class="lbl">全网采集原始图源</div></div>
     <div class="stat"><div class="val">{meta["dedup_removed_count"]}</div><div class="lbl">自动语义去重</div></div>
   </section>
 
+  {fragment("shelf.html")}
   <section class="panel" id="qr-china">
-    <h2>🇨🇳 国内直连极速组（无需代理 · 毫秒级秒开 · 奥维 PC「扫描二维码」/ 手机「扫一扫」）</h2>
-    <p style="font-size:13px;color:#94a3b8;margin-bottom:8px;">
-      优先使用 HTTP 低延迟直连节点（实测高德 HTTP ~266ms、天地图注记 ~403ms），彻底解决国内加载转圈问题。先扫叠加层（<code>801</code> / <code>803</code>），再扫卫星底图（<code>800</code> / <code>802</code> / <code>804</code>）。
-    </p>
+    <h2>🇨🇳 国内常用二维码 <a class="btn" href="#qr-overseas">谷歌二维码 ↓</a></h2>
+    <p class="small">点击放大或保存。高德先扫 801，再扫 800。Esri 与 Bing 共用 803，再扫 802 或 804。201 可单独导入。</p>
     <div class="qr-grid">
       <div class="qr-card"><img src="{html.escape(qr_base_cdn)}/801.png" onerror="this.src='{html.escape(qr_base_raw)}/801.png'" alt="801" /><div class="qt">[801] 高德透明路网</div><div class="qs">🇨🇳 国内直连 · GCJ-02 叠加</div><a class="btn copy-mini" href="{html.escape(qr_base_cdn)}/801.png" download="801_china_amap_road.png">下载二维码</a></div>
-      <div class="qr-card"><img src="{html.escape(qr_base_cdn)}/800.png" onerror="this.src='{html.escape(qr_base_raw)}/800.png'" alt="800" /><div class="qt">[800] 高德卫星+路网</div><div class="qs">🇨🇳 国内秒开 · 绑定 801</div><a class="btn copy-mini" href="{html.escape(qr_base_cdn)}/800.png" download="800_china_amap_sat.png">下载二维码</a></div>
-      <div class="qr-card"><img src="{html.escape(qr_base_cdn)}/803.png" onerror="this.src='{html.escape(qr_base_raw)}/803.png'" alt="803" /><div class="qt">[803] 天地图中文注记（不可用时回退 Esri 境界地名）</div><div class="qs">🇨🇳 国内直连 · WGS84 叠加</div><a class="btn copy-mini" href="{html.escape(qr_base_cdn)}/803.png" download="803_china_tianditu_cia.png">下载二维码</a></div>
+      <div class="qr-card"><img src="{html.escape(qr_base_cdn)}/800.png" onerror="this.src='{html.escape(qr_base_raw)}/800.png'" alt="800" /><div class="qt">[800] 高德卫星+路网</div><div class="qs">🇨🇳 国内候选 · 绑定 801</div><a class="btn copy-mini" href="{html.escape(qr_base_cdn)}/800.png" download="800_china_amap_sat.png">下载二维码</a></div>
+      {common}
+      <div class="qr-card"><img src="{html.escape(qr_base_cdn)}/803.png" onerror="this.src='{html.escape(qr_base_raw)}/803.png'" alt="803" /><div class="qt">[803] 地名注记（天地图或 Esri）</div><div class="qs">🇨🇳 国内直连 · WGS84 叠加</div><a class="btn copy-mini" href="{html.escape(qr_base_cdn)}/803.png" download="803_china_tianditu_cia.png">下载二维码</a></div>
       <div class="qr-card"><img src="{html.escape(qr_base_cdn)}/802.png" onerror="this.src='{html.escape(qr_base_raw)}/802.png'" alt="802" /><div class="qt">[802] Esri卫星+注记</div><div class="qs">🇨🇳 国内直连 · WGS84 绑定803</div><a class="btn copy-mini" href="{html.escape(qr_base_cdn)}/802.png" download="802_china_esri_sat.png">下载二维码</a></div>
       <div class="qr-card"><img src="{html.escape(qr_base_cdn)}/804.png" onerror="this.src='{html.escape(qr_base_raw)}/804.png'" alt="804" /><div class="qt">[804] Bing卫星+注记</div><div class="qs">🇨🇳 国内直连 · WGS84 绑定803</div><a class="btn copy-mini" href="{html.escape(qr_base_cdn)}/804.png" download="804_china_bing_sat.png">下载二维码</a></div>
     </div>
   </section>
 
   <section class="panel" id="qr-overseas">
-    <h2>🌍 国外原生谷歌组（需开启代理 / TUN 模式或在海外使用 · 全球最高清）</h2>
-    <p style="font-size:13px;color:#94a3b8;margin-bottom:8px;">
-      奥维电脑端若使用本组谷歌图源加载慢，请开启代理软件的 <b>TUN 透明代理</b>，或在奥维菜单「系统 → 代理设置」填入本机代理端口后即可秒开。先扫叠加层（<code>811</code> / <code>821</code>），再扫底图（<code>810</code> / <code>820</code>）。
-    </p>
+    <h2>🌍 谷歌卫星与路网</h2>
+    <p class="small">WGS84 先扫 811 再扫 810，GCJ-02 先扫 821 再扫 820。812、822 是单层备用。请按所在网络选择可用线路。</p>
     <div class="qr-grid">
       <div class="qr-card"><img src="{html.escape(qr_base_cdn)}/811.png" onerror="this.src='{html.escape(qr_base_raw)}/811.png'" alt="811" /><div class="qt">[811] 谷歌透明路网</div><div class="qs">🌍 国外源 · WGS84 叠加</div><a class="btn copy-mini" href="{html.escape(qr_base_cdn)}/811.png" download="811_google_road_wgs84.png">下载二维码</a></div>
       <div class="qr-card"><img src="{html.escape(qr_base_cdn)}/810.png" onerror="this.src='{html.escape(qr_base_raw)}/810.png'" alt="810" /><div class="qt">[810] 谷歌卫星+谷歌路网</div><div class="qs">🌍 国外源 · WGS84 绑定811</div><a class="btn copy-mini" href="{html.escape(qr_base_cdn)}/810.png" download="810_google_sat_wgs84.png">下载二维码</a></div>
@@ -384,13 +397,20 @@ def build_portal_html(
   </section>
 
   <section class="panel" id="cf-worker">
-    <h2>⚡ 自建 Cloudflare Workers 国内免代理直连谷歌专属二维码生成器（3 分钟免费部署）</h2>
-    <p style="font-size:13px;color:#94a3b8;margin-bottom:10px;">
-      部署本仓库 <a href="https://github.com/{html.escape(repo_slug)}/tree/{html.escape(branch)}/workers/google-tile-proxy" target="_blank" rel="noopener" style="color:#38bdf8;"><code>workers/google-tile-proxy</code></a> 到 Cloudflare（免费版每日 10 万次请求 + 7 天边缘缓存）并绑定自己的域名后，在下方输入域名即可立即生成 6 张专属奥维扫码二维码（手机/电脑均免代理国内直连谷歌！）。
-    </p>
+    <h2>⚡ 直连部署 · Cloudflare Workers</h2>
+    <div class="steps">
+      <span><b>01</b> 创建 Worker 并配置 ACCESS_KEY</span>
+      <span><b>02</b> 绑定域名并检查 /health</span>
+      <span><b>03</b> 在本机生成专属二维码</span>
+    </div>
+    <div class="btn-row">
+      <a class="btn" href="https://github.com/{html.escape(repo_slug)}/tree/{html.escape(branch)}/workers/google-tile-proxy" target="_blank" rel="noopener">手动部署教程 ↗</a>
+      <a class="btn" href="https://github.com/{html.escape(repo_slug)}#direct-deploy" target="_blank" rel="noopener">AI 部署提示词 ↗</a>
+    </div>
+    <p class="small">此处只生成二维码，不会替你部署。请使用自己的域名和密钥。二维码及协议串包含个人配置，请勿公开分享。</p>
     <div class="controls" style="margin-bottom:10px;">
       <input id="cfHost" type="text" placeholder="你的 Worker 自定义域名，如 tiles.yourdomain.com" />
-      <input id="cfKey" type="text" placeholder="ACCESS_KEY（必填；Worker 未配置密钥时拒绝服务）" style="max-width:240px;" />
+      <input id="cfKey" type="password" autocomplete="off" placeholder="ACCESS_KEY（必填；Worker 未配置密钥时拒绝服务）" style="max-width:240px;" />
       <select id="cfFontSize" title="路网字体大小">
         <option value="normal">🔤 路网字号：标准</option>
         <option value="small">🔤 路网字号：小字精细</option>
@@ -400,6 +420,7 @@ def build_portal_html(
       </select>
       <button class="btn primary" type="button" onclick="genWorkerQrs()">⚡ 一键生成 6 张专属二维码</button>
     </div>
+    <button type="button" class="btn" id="clearKey">清除密钥与专属二维码</button>
     <div class="qr-grid" id="cfQrGrid"></div>
   </section>
 
@@ -411,11 +432,11 @@ def build_portal_html(
     <div class="mi-grid" id="miGrid"></div>
   </section>
 
-  <section class="panel">
+  <section class="panel" id="downloads">
     <h2>📡 分线路 JSON 订阅源（国内直连 / 国外源 / 全量）</h2>
     <div class="sub-grid">
       <div class="sub-box">
-        <div class="t">🇨🇳 国内直连极速订阅源（{cn_count} 个免代理源）</div>
+        <div class="t">🇨🇳 国内候选订阅源（{cn_count} 个免代理源）</div>
         <code>{html.escape(sub_cn_cdn)}</code>
         <div class="btn-row"><button class="btn copy-mini" onclick="copyText('{html.escape(sub_cn_cdn)}')">复制国内订阅</button></div>
       </div>
@@ -433,21 +454,21 @@ def build_portal_html(
   </section>
 
   <section class="panel" id="catalog">
-    <h2>✅ 已测活可用图源列表（共 <span id="visibleCount">{meta["live_count"]}</span> / {meta["live_count"]} 个 · 支持同义词检索、全库勾选与 JSON / 二维码导出）</h2>
+    <h2>图源库（共 <span id="visibleCount">{meta["live_count"]}</span> / {meta["live_count"]} 个）</h2>
     <div class="quick-tabs" id="quickTabs">
       <button type="button" class="tab-btn active" data-preset="all">📋 全部图源</button>
       <button type="button" class="tab-btn" data-preset="imagery">🛰️ 全部影像图源（支持叠加路网）</button>
       <button type="button" class="tab-btn" data-preset="roads">🛣️ 全部路网叠加</button>
       <button type="button" class="tab-btn" data-preset="google">🌐 谷歌最新系列</button>
       <button type="button" class="tab-btn" data-preset="bing">🔷 必应最新系列</button>
-      <button type="button" class="tab-btn" data-preset="china">🇨🇳 国内直连极速</button>
+      <button type="button" class="tab-btn" data-preset="china">🇨🇳 国内候选</button>
       {tabs}
     </div>
     <div class="controls">
       <input id="q" type="search" placeholder="搜索图源名称、域名、分类（支持多词空格 AND 及中文同义词）..." />
       <select id="routeFilter">
         <option value="">全部线路（国内+国外）</option>
-        <option value="china-direct">🇨🇳 仅国内直连极速</option>
+        <option value="china-direct">🇨🇳 仅国内候选</option>
         <option value="overseas">🌍 仅国外源（需代理）</option>
       </select>
       <select id="catFilter"><option value="">全部分类</option></select>
@@ -464,10 +485,13 @@ def build_portal_html(
         <option value="zoom">排序：最大级别优先</option>
         <option value="name">排序：名称 A-Z</option>
         {options}
+        <option value="history">排序：历史可用率</option>
+        <option value="device">排序：本次测速</option>
       </select>
       <button type="button" class="btn" onclick="resetFilters()">重置筛选</button>
     </div>
     <p style="font-size:12.5px;color:#94a3b8;margin:0 0 10px;">延迟为 GitHub 海外节点（ubuntu-latest）测活耗时，不代表中国大陆访问速度。</p>
+    {fragment("library.html")}
     <div class="table-wrap">
       <table>
         <thead>
@@ -492,7 +516,7 @@ def build_portal_html(
   <section class="panel" id="repos-dir">
     <h2>📚 已接入的 10 大开源图源库与自动历寻源（点击一键按库筛选）</h2>
     <p style="font-size:12.5px;color:#94a3b8;margin-bottom:8px;">
-      每 12 小时自动从以下全球权威 GIS/地图开源库拉取、去重、实时探测最新版本号并真实瓦片测活。
+      按计划采集、去重和测活。查看来源说明，或选择一个库筛选下方图源。
     </p>
     <div class="repo-grid" id="repoGrid"></div>
   </section>
@@ -514,7 +538,7 @@ def build_portal_html(
     <h3 id="qrTitle" style="font-size:15px;"></h3>
     <div id="qrSub" style="font-size:12px;color:#94a3b8;margin-top:4px;">奥维电脑端「扫描二维码」或手机端「扫一扫」直接导入</div>
     <div class="modal-ov-row" id="qrOvBox">
-      <label for="qrOverlaySelect">🛣️ 叠加路网层（所有影像图源均可自由选择 · 自动按坐标系防偏移推荐）</label>
+      <label for="qrOverlaySelect">🛣️ 叠加路网层（所有影像图源均可自由选择 · 优先匹配相同坐标系）</label>
       <select id="qrOverlaySelect"></select>
       <div class="modal-ov-warn" id="qrOvWarn"></div>
     </div>
@@ -558,7 +582,8 @@ function showToast(msg) {{
 }}
 
 function copyText(text) {{
-  navigator.clipboard.writeText(text).then(() => showToast('已复制：' + text.slice(0, 48)));
+  if (!navigator.clipboard) {{showToast('浏览器不支持复制，请改用 HTTPS');return;}}
+  navigator.clipboard.writeText(text).then(() => showToast('已复制'),()=>showToast('复制失败，请检查浏览器权限'));
 }}
 
 function ovB64Dec(tok) {{
@@ -720,6 +745,7 @@ function renderModalQr() {{
 function openSourceQr(mapId) {{
   const src = SOURCE_BY_ID[mapId];
   if (!src) return;
+  window.atlas?.remember(mapId);
   currentModalMultiIds = null;
   currentModalSource = src;
   document.getElementById('qrTitle').textContent = `[${{src.map_id}}] ${{src.name}}`;
@@ -734,7 +760,7 @@ function openSourceQr(mapId) {{
     const defaultOv = src.overlay_id_2 || src.overlay_id_1 || 0;
     let htmlOpts = `<option value="0"${{defaultOv === 0 ? ' selected' : ''}}>🚫 不叠加路网（仅纯底图）</option>`;
     if (sameProj.length) {{
-      htmlOpts += `<optgroup label="✅ 坐标系精准匹配推荐（${{esc(src.projection)}}·无偏移）">`;
+      htmlOpts += `<optgroup label="✅ 相同坐标系推荐（${{esc(src.projection)}}）">`;
       htmlOpts += sameProj.map(o => `<option value="${{o.map_id}}"${{o.map_id === defaultOv ? ' selected' : ''}}>[${{o.map_id}}] ${{esc(o.name)}} (${{o.network_route === 'china-direct' ? '国内直连' : '国外源'}})</option>`).join('');
       htmlOpts += `</optgroup>`;
     }}
@@ -882,7 +908,8 @@ function genWorkerQrs() {{
   const rawHost = document.getElementById('cfHost').value.trim().replace(/^https?:\\/\\//i, '').replace(/\\/+$/, '');
   const key = document.getElementById('cfKey').value.trim();
   const fs = (document.getElementById('cfFontSize') || {{ value: 'normal' }}).value;
-  if (!rawHost || rawHost.indexOf('.') < 0) {{ showToast('请输入有效的自定义域名（如 tiles.yourdomain.com）'); return; }}
+  if (!key) {{ showToast('请在本机填写 ACCESS_KEY'); return; }}
+  if (!/^(?:[a-z0-9](?:[a-z0-9-]{{0,61}}[a-z0-9])?\\.)+[a-z]{{2,63}}$/i.test(rawHost)) {{ showToast('请输入有效的自定义域名（如 tiles.yourdomain.com）'); return; }}
   const ks = key ? '&k=' + encodeURIComponent(key) : '';
   const gScale = fs === 'small' ? '&scale=1' : (fs === 'large' ? '&scale=2' : (fs === 'xlarge' ? '&scale=4' : ''));
   const amapPath = fs === 'small'
@@ -918,7 +945,7 @@ Object.entries(CAT_LABELS).forEach(([k, v]) => {{
 }});
 
 const UPSTREAM_REPOS = [
-  {{ key: 'curated', label: '⭐ 本仓库 2026 核心精选库', url: 'https://github.com/{html.escape(repo_slug)}/blob/{html.escape(branch)}/data/curated_sources.json', desc: '高德 HTTP 秒开 / 腾讯 / 天地图 / 最新谷歌 khms / 必应动态 / 全量路网' }},
+  {{ key: 'curated', label: '⭐ 本仓库 2026 核心精选库', url: 'https://github.com/{html.escape(repo_slug)}/blob/{html.escape(branch)}/data/curated_sources.json', desc: '高德地图 / 腾讯 / 天地图 / 最新谷歌 khms / 必应动态 / 全量路网' }},
   {{ key: 'soneverdance/ovital', label: '🗺️ soneverdance/ovital', url: 'https://github.com/soneverdance/ovital', desc: '奥维原生 .ovmap 社区合集（含全国各省市天地图、智图、ArcGIS、Bing）' }},
   {{ key: 'osmlab/editor-layer-index', label: '🛰️ OSM Editor Layer Index', url: 'https://github.com/osmlab/editor-layer-index', desc: 'OpenStreetMap iD/JOSM 官方 1780+ 全球航拍正射与政府测绘注册表' }},
   {{ key: 'nextgis-qms', label: '🧭 NextGIS QuickMapServices', url: 'https://qms.nextgis.com/', desc: 'QGIS 装机量第一插件官方 API（944+ 已测活 EPSG:3857 TMS 图源）' }},
@@ -978,6 +1005,10 @@ function esc(s) {{
 }}
 
 const SYNONYMS = {{
+  'gaode': ['高德','amap','autonavi'], 'guge':['谷歌','google'], 'weixing':['卫星','影像','satellite'],
+  'tengxun':['腾讯','gtimg'], 'tianditu':['天地图'], 'luwang':['路网','road'], 'dixing':['地形','topo'],
+  'biying':['必应','bing'], 'lishi':['历史','wayback'], 'yingxiang':['影像','imagery'],
+  'denggaoxian':['等高线','topo'], 'huwai':['户外','outdoor'], 'zhuji':['注记','label'],
   '谷歌': ['google', '谷歌', 'khms', 'mt0'],
   'google': ['google', '谷歌', 'khms'],
   '必应': ['bing', '必应', 'virtualearth'],
@@ -1010,7 +1041,7 @@ function matchesQuery(hay, rawQ) {{
   const tokens = rawQ.split(/\\s+/).filter(Boolean);
   if (!tokens.length) return true;
   return tokens.every(tok => {{
-    const alts = SYNONYMS[tok] || [tok];
+    const alts = Object.hasOwn(SYNONYMS,tok) ? SYNONYMS[tok] : [tok];
     return alts.some(a => hay.includes(a));
   }});
 }}
@@ -1052,6 +1083,7 @@ function filterByOrigin(key) {{
 }}
 
 function resetFilters(silent) {{
+  window.atlas?.reset();
   syncQuery('');
   setPreset('all');
   document.getElementById('routeFilter').value = '';
@@ -1091,7 +1123,8 @@ function render() {{
   const originKey = originSel.value;
   const sortMode = document.getElementById('sortFilter').value;
   const rows = SOURCES.filter(s => {{
-    const hay = `${{s.name}} ${{s.group}} ${{s.host}} ${{s.url_path}} ${{s.notes}} ${{s.projection}} ${{s.network_route}} ${{s.origin}}`.toLowerCase();
+    if (window.atlas && !atlas.accept(s)) return false;
+    const hay = `${{s.map_id}} ${{s.pinyin}} ${{s.name}} ${{s.group}} ${{s.host}} ${{s.url_path}} ${{s.notes}} ${{s.projection}} ${{s.network_route}} ${{s.origin}}`.toLowerCase();
     if (activePreset === 'imagery') {{
       if (!s.is_satellite) return false;
     }} else if (activePreset === 'roads') {{
@@ -1125,9 +1158,11 @@ function render() {{
     if (activePreset !== 'all') sp.set('preset', activePreset);
     if (originKey) sp.set('origin', originKey);
     const qs = sp.toString();
-    history.replaceState(null, '', qs ? '?' + qs : location.pathname + location.hash);
+    history.replaceState(null, '', location.pathname + (qs ? '?' + qs : '') + location.hash);
   }} catch (_e) {{}}
   document.getElementById('visibleCount').textContent = rows.length;
+  window.atlas?.sort(rows,sortMode);
+  window.atlas?.draw(rows);
   const tbody = document.getElementById('tbody');
   tbody.innerHTML = rows.map(s => {{
     const lat = s.health.latency_ms != null ? `${{s.health.latency_ms}}ms` : '-';
@@ -1152,7 +1187,9 @@ function render() {{
       <td class="op-col">
         <div class="btn-row">
           <button class="btn primary copy-mini" onclick="openSourceQr(${{s.map_id}})">${{qrBtnLabel}}</button>
-          <button class="btn copy-mini" onclick='copyText(${{JSON.stringify(s.ovital_url)}})'>复制 URL</button>
+          <button class="btn copy-mini" data-tool="copy" data-id="${{s.map_id}}">复制 URL</button>
+          <button class="btn copy-mini" data-tool="star" data-id="${{s.map_id}}">${{window.atlas?.isStar(s.map_id)?'★ 已收藏':'☆ 收藏'}}</button>
+          ${{window.atlas?.mappable(s)&&!s.is_overlay?' <button class="btn copy-mini" data-tool="map" data-id="'+s.map_id+'">地图</button>':''}}
         </div>
       </td>
     </tr>`;
@@ -1190,6 +1227,7 @@ document.getElementById('projFilter').addEventListener('change', render);
 originSel.addEventListener('change', render);
 document.getElementById('sortFilter').addEventListener('change', render);
 document.addEventListener('keydown', e => {{
+  if (document.querySelector('dialog[open]')) return;
   if (e.key === '/' && !/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName)) {{
     e.preventDefault();
     document.getElementById('heroQ').focus();
@@ -1218,7 +1256,7 @@ render();
 }})();
 </script>
 {tools}
-<script>if(window.qualityTools)render();</script>
+<script>{fragment("workspace.js")}</script>
 </body>
 </html>
 """

@@ -121,6 +121,6 @@ window.qualityTools=(()=>{
   const r=index.get(id);if(!r)return '';
   return '<br><button class="btn copy-mini" onclick="qualityTools.detail('+Number(id)+')">'+(r.score==null?'详情':r.score+' 分')+' · 预览</button>';
  }
- return {summary,detail,sort,accept,link};
+ return {summary,detail,sort,accept,link,record:id=>index.get(id)};
 })();
 </script>

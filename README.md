@@ -8,9 +8,9 @@
 
 扫码导入卫星影像、路网和地形图，或下载 JSON 订阅与 QGIS 配置。
 
-**[常用二维码](#common-qr) · [下载二维码包](dist/recommended-qr.zip) · [下载与订阅](#download) · [在线选图](https://qingyan1012.github.io/ovital-map-sources/)**
+**[常用二维码](#common-qr) · [⚡ 直连部署](#direct-deploy) · [下载二维码包](dist/recommended-qr.zip) · [下载与订阅](#download) · [在线选图](https://qingyan1012.github.io/ovital-map-sources/)**
 
-[导入教程](#import) · [场景推荐](#picks) · [图源清单](#sources) · [质量记录](#quality) · [常见问题](#faq)
+[导入教程](#import) · [测速报告](#quality) · [场景推荐](#picks) · [图源清单](#sources) · [常见问题](#faq)
 
 | 收录图源 | 国内候选 | 海外线路 | 图源分类 |
 | ---: | ---: | ---: | ---: |
@@ -69,6 +69,42 @@
 </details>
 
 [查看各平台导入步骤](#import) · [更多图源](#sources) · [下载与订阅](#download)
+
+<a id="direct-deploy"></a>
+
+## ⚡ 直连部署 · Cloudflare Workers
+
+**[打开专属二维码生成器](https://qingyan1012.github.io/ovital-map-sources/#cf-worker)** · [部署目录](workers/google-tile-proxy/) · [手动部署详解](workers/google-tile-proxy/README.md)
+
+已有 Worker 的用户可直接打开生成器。首次配置请准备自己的 Cloudflare 账户与域名，并确认有权使用对应图源。可用性、速度和费用取决于网络与账户方案。
+
+### 手动部署
+
+1. 在 [Workers 控制台](https://dash.cloudflare.com/) 创建 Worker，使用仓库的 [worker.js](workers/google-tile-proxy/worker.js)。保留路径白名单与访问校验。
+2. 在 Settings → Variables and Secrets 中添加 [Secret](https://developers.cloudflare.com/workers/configuration/secrets/) `ACCESS_KEY`，由自己设置随机值并保存部署。不要把密钥贴进聊天、仓库或截图。
+3. 在 Settings → Domains & Routes 添加[自定义域名](https://developers.cloudflare.com/workers/configuration/routing/custom-domains/)，例如 `tiles.example.com`。等待 DNS 与 HTTPS 证书生效。
+4. 打开 `https://tiles.example.com/health`，将示例域名换成自己的域名。返回 `{"ok":true,"service":"ovital-google-tile-proxy"}` 表示服务已响应。还需检查实际瓦片是否能显示。
+5. 在[生成器](https://qingyan1012.github.io/ovital-map-sources/#cf-worker)输入域名和密钥，生成 6 张专属二维码。WGS84 先扫 831 再扫 830，GCJ-02 先扫 841 再扫 840。832 和 842 可单独使用。二维码含个人配置，请勿公开分享。
+
+```mermaid
+flowchart LR
+    A[创建 Worker] --> B[配置密钥] --> C[绑定域名] --> D[健康检查] --> E[生成二维码并试载]
+```
+
+### AI 一键部署提示词
+
+使用代码块右上角的复制按钮，交给有权操作该账户的助手。复制文本不会自动执行部署。
+
+```text
+请先检查 https://github.com/QingYan1012/ovital-map-sources/tree/main/workers/google-tile-proxy 的 README.md、worker.js 和 wrangler.toml。
+向我说明计划，等我确认部署后再操作我的 Cloudflare Worker。保留路径白名单和访问校验。
+登录和设置 ACCESS_KEY 由我在控制台完成。不要索取或输出密钥。确认我的自定义域名后再绑定。
+验证 HTTPS 和 /health，说明如何生成 6 张专属二维码、按顺序导入并验证瓦片。不要上传二维码。
+```
+
+**排查**　域名打不开时检查 DNS 和证书。健康检查成功但瓦片被拒绝时，核对密钥和域名后重新生成。地图空白时，检查图源授权、覆盖区域、网络及缩放级别。
+
+命令行用户可在仓库根目录运行 `python -m ovital_sources build-proxy-qr --help`，查看本地生成与验证选项。
 
 <a id="picks"></a>
 
@@ -995,39 +1031,6 @@ flowchart TD
 直接拉取 JSON 订阅源即可获取全部存活图源的结构化参数及 `ovobj_qr` 官方扫码协议串：
 ```bash
 curl -sL https://cdn.jsdelivr.net/gh/QingYan1012/ovital-map-sources@main/dist/subscription.json | jq '.meta'
-```
-
-</details>
-
-<details><summary>Cloudflare Workers 自建代理与二维码生成</summary>
-
-- 仓库内置开箱即用的 [`workers/google-tile-proxy/`](workers/google-tile-proxy/README.md)（严格瓦片路径白名单、支持 `ACCESS_KEY` 密钥防盗刷、7 天 Cloudflare 边缘缓存）。
-- 部署并绑定自定义域名后，在命令行执行一行即可生成全套 6 张专属国内直连谷歌+路网叠加二维码（也可直接在[在线门户](https://qingyan1012.github.io/ovital-map-sources/#cf-worker)填域名秒出二维码）：
-```bash
-python -m ovital_sources build-proxy-qr --host tiles.yourdomain.com --key YOUR_ACCESS_KEY --verify
-```
-
-- **支持 AI Agent 一键部署**：复制下面的提示词，发给 Cursor、ChatGPT、Gemini、Claude 等 AI Agent，由它按本仓库的 `workers/google-tile-proxy` 完成部署，并写入自定义域名和 `ACCESS_KEY`。Cloudflare 登录、你自己的域名和密钥需要你提供；不要让 Agent 把密钥写进公开仓库。
-
-**一键部署提示词（整段复制）：**
-
-```text
-请帮我一键把这个仓库里的自建免费 Cloudflare Workers 谷歌图源反代装入并写入配置，实现国内免代理直连谷歌。
-
-仓库：https://github.com/QingYan1012/ovital-map-sources
-请先阅读并严格按仓库现有说明操作，不要改成开放代理：
-- workers/google-tile-proxy/README.md
-- workers/google-tile-proxy/worker.js
-- workers/google-tile-proxy/wrangler.toml
-
-1. 使用 workers/google-tile-proxy 里的现有代码，部署到我自己的 Cloudflare 免费账号。需要登录 Cloudflare 时停下来，让我自己完成登录。
-2. 不要把 *.workers.dev 当作国内访问地址，这个默认子域名在中国大陆被阻断。请绑定我自己的、已托管在 Cloudflare 的自定义域名。如果我还没提供域名，先问我。
-3. 在该 Worker 中设置 Secret：ACCESS_KEY。密钥由我提供；如果我还没提供，先问我。不要把密钥写进仓库、提交记录、README 或任何公开页面。
-4. 部署完成后访问 https://我的自定义域名/health 。成功时应返回 {"ok":true,"service":"ovital-google-tile-proxy"}。
-5. 然后生成 6 张奥维专属二维码，下面两种方式任选一种：
-   - 打开 https://qingyan1012.github.io/ovital-map-sources/#cf-worker ，填入自定义域名和 ACCESS_KEY 后生成；
-   - 或在仓库根目录执行：python -m ovital_sources build-proxy-qr --host 我的自定义域名 --key 我的ACCESS_KEY --verify
-6. 最后告诉我：是否部署成功、自定义域名、健康检查结果、6 张二维码在哪里，以及在奥维里应先扫叠加层再扫对应底图。不要在回复里重复完整密钥。
 ```
 
 </details>
