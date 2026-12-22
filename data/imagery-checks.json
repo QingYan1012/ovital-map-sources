@@ -1,0 +1,188 @@
+{
+  "time": "2026-12-22T10:41:28.652847+00:00",
+  "levels": {
+    "200": {
+      "15": "image",
+      "16": "detail_candidate",
+      "17": "detail_candidate",
+      "18": "detail_candidate",
+      "19": "outside_range",
+      "20": "outside_range",
+      "21": "outside_range",
+      "22": "outside_range"
+    },
+    "203": {
+      "15": "image",
+      "16": "detail_candidate",
+      "17": "detail_candidate",
+      "18": "detail_candidate",
+      "19": "outside_range",
+      "20": "outside_range",
+      "21": "outside_range",
+      "22": "outside_range"
+    },
+    "210": {
+      "15": "image",
+      "16": "detail_candidate",
+      "17": "detail_candidate",
+      "18": "detail_candidate",
+      "19": "detail_candidate",
+      "20": "detail_candidate",
+      "21": "detail_candidate",
+      "22": "outside_range"
+    },
+    "215": {
+      "15": "image",
+      "16": "detail_candidate",
+      "17": "detail_candidate",
+      "18": "detail_candidate",
+      "19": "detail_candidate",
+      "20": "outside_range",
+      "21": "outside_range",
+      "22": "outside_range"
+    },
+    "216": {
+      "15": "image",
+      "16": "detail_candidate",
+      "17": "detail_candidate",
+      "18": "detail_candidate",
+      "19": "detail_candidate",
+      "20": "outside_range",
+      "21": "outside_range",
+      "22": "outside_range"
+    },
+    "219": {
+      "15": "image",
+      "16": "detail_candidate",
+      "17": "detail_candidate",
+      "18": "detail_candidate",
+      "19": "detail_candidate",
+      "20": "outside_range",
+      "21": "outside_range",
+      "22": "outside_range"
+    }
+  },
+  "alignment": [
+    {
+      "status": "pass",
+      "matches": 53,
+      "fit_inliers": 26,
+      "holdout": 27,
+      "within_3px": 1.0,
+      "median_residual_m": 1.957,
+      "p90_residual_m": 3.802,
+      "shift_east_m": -1.008,
+      "shift_north_m": 0.816,
+      "pixel_m": 4.085,
+      "reference": 215,
+      "moving": 216,
+      "lat": 31.2304,
+      "lon": 121.4737,
+      "z": 15,
+      "date": "2026-12-22"
+    },
+    {
+      "status": "pass",
+      "matches": 34,
+      "fit_inliers": 19,
+      "holdout": 14,
+      "within_3px": 1.0,
+      "median_residual_m": 3.53,
+      "p90_residual_m": 7.655,
+      "shift_east_m": -0.08,
+      "shift_north_m": 0.785,
+      "pixel_m": 4.085,
+      "reference": 215,
+      "moving": 219,
+      "lat": 31.2304,
+      "lon": 121.4737,
+      "z": 15,
+      "date": "2026-12-22"
+    },
+    {
+      "status": "pass",
+      "matches": 22,
+      "fit_inliers": 10,
+      "holdout": 11,
+      "within_3px": 0.9091,
+      "median_residual_m": 3.981,
+      "p90_residual_m": 9.521,
+      "shift_east_m": -0.273,
+      "shift_north_m": -0.482,
+      "pixel_m": 4.3933,
+      "reference": 215,
+      "moving": 216,
+      "lat": 23.1291,
+      "lon": 113.2644,
+      "z": 15,
+      "date": "2026-12-22"
+    },
+    {
+      "status": "pass",
+      "matches": 65,
+      "fit_inliers": 32,
+      "holdout": 31,
+      "within_3px": 1.0,
+      "median_residual_m": 2.875,
+      "p90_residual_m": 5.117,
+      "shift_east_m": 0.886,
+      "shift_north_m": 1.241,
+      "pixel_m": 4.3933,
+      "reference": 215,
+      "moving": 219,
+      "lat": 23.1291,
+      "lon": 113.2644,
+      "z": 15,
+      "date": "2026-12-22"
+    }
+  ],
+  "endpoints": {
+    "200": [
+      "http://webst0{$serverpart}.is.autonavi.com/appmaptile?style=6&x={$x}&y={$y}&z={$z}",
+      "1-4",
+      1,
+      1,
+      18
+    ],
+    "203": [
+      "https://p{$serverpart}.map.gtimg.com/sateTiles/{$z}/{$x/16}/{$y!/16}/{$x}_{$y!}.jpg",
+      "0-3",
+      1,
+      1,
+      18
+    ],
+    "210": [
+      "https://mt{$serverpart}.google.com/vt/lyrs=s&hl=zh-CN&x={$x}&y={$y}&z={$z}",
+      "0-3",
+      0,
+      1,
+      21
+    ],
+    "215": [
+      "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{$z}/{$y}/{$x}",
+      "",
+      0,
+      1,
+      19
+    ],
+    "216": [
+      "https://clarity.maptiles.arcgis.com/arcgis/rest/services/World_Imagery/MapServer/tile/{$z}/{$y}/{$x}",
+      "",
+      0,
+      1,
+      19
+    ],
+    "219": [
+      "https://t{$serverpart}.ssl.ak.dynamic.tiles.virtualearth.net/comp/ch/{$x}{$y}{$z}{4}?mkt=zh-CN&it=A&n=z",
+      "0-3",
+      0,
+      1,
+      19
+    ]
+  },
+  "duplicates": [],
+  "location": [
+    39.9042,
+    116.4074
+  ]
+}

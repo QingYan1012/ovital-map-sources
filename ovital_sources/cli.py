@@ -216,7 +216,7 @@ def cmd_build(args: argparse.Namespace) -> int:
         branch=args.branch,
         extra_packs=extra_packs,
         live_versions=live_versions.to_dict(),
-        health_ledger=ledger,
+        health_ledger=ledger, intake=intake,
     )
     intake["mode"] = "skip_probe" if args.skip_probe else "live"
     intake["generated_at"] = sub["meta"]["generated_at"]

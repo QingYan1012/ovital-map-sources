@@ -59,6 +59,7 @@ def build_portal_html(
             "group": s["group"],
             "category": s["category"],
             "network_route": s.get("network_route", "overseas"),
+            "region": s.get("region","global"),
             "host": s["host"],
             "url_path": s["url_path"],
             "ovital_url": s["ovital_url"],
@@ -755,18 +756,15 @@ function openSourceQr(mapId) {{
     ovBox.style.display = 'none';
   }} else {{
     ovBox.style.display = 'flex';
-    const sameProj = ROAD_OVERLAYS.filter(o => o.projection_code === src.projection_code && o.map_id !== src.map_id);
-    const otherProj = ROAD_OVERLAYS.filter(o => o.projection_code !== src.projection_code && o.map_id !== src.map_id);
+    const sameProj = ROAD_OVERLAYS.filter(o => o.projection_code === src.projection_code &&
+      o.map_id !== src.map_id && ['global',src.region].includes(o.region) &&
+      Math.max(o.min_zoom,src.min_zoom)<=Math.min(o.max_zoom,src.max_zoom));
+
     const defaultOv = src.overlay_id_2 || src.overlay_id_1 || 0;
     let htmlOpts = `<option value="0"${{defaultOv === 0 ? ' selected' : ''}}>🚫 不叠加路网（仅纯底图）</option>`;
     if (sameProj.length) {{
       htmlOpts += `<optgroup label="✅ 相同坐标系推荐（${{esc(src.projection)}}）">`;
       htmlOpts += sameProj.map(o => `<option value="${{o.map_id}}"${{o.map_id === defaultOv ? ' selected' : ''}}>[${{o.map_id}}] ${{esc(o.name)}} (${{o.network_route === 'china-direct' ? '国内直连' : '国外源'}})</option>`).join('');
-      htmlOpts += `</optgroup>`;
-    }}
-    if (otherProj.length) {{
-      htmlOpts += `<optgroup label="⚠️ 其他坐标系路网（跨坐标可能偏移）">`;
-      htmlOpts += otherProj.map(o => `<option value="${{o.map_id}}"${{o.map_id === defaultOv ? ' selected' : ''}}>[${{o.map_id}}] ${{esc(o.name)}} (${{esc(o.projection)}})</option>`).join('');
       htmlOpts += `</optgroup>`;
     }}
     sel.innerHTML = htmlOpts;

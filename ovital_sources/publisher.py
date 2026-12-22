@@ -16,6 +16,7 @@ from .overlay_binder import build_multi_imagery_groups
 from .ovmap_codec import write_ovmap_file
 from .portal import build_portal_html
 from .readme_atlas import write_charts
+from .reliability import windows, overview as quality_overview
 from .readme_qr import gallery, gallery_files
 from .readme_guide import diagnostics, overview, picks
 from .secrets import contains_private_secret, redact_url_secrets
@@ -36,6 +37,7 @@ def historical_availability(entry: dict[str, Any] | None) -> dict[str, Any] | No
         "ok": ok,
         "fail": fail,
         "samples": samples,
+        **({"windows": windows(entry)} if entry.get("days") else {}),
         "rate": round(ok / samples, 4),
         "streak_ok": int(entry.get("streak_ok", 0) or 0),
         "last_ok": entry.get("last_ok") or "",
@@ -187,6 +189,7 @@ def build_readme(
         "命令行用户可在仓库根目录运行 `python -m ovital_sources build-proxy-qr --help`，查看本地生成与验证选项。",
         "",
         *picks(live_sources, quality or {}, portal),
+        *quality_overview(quality or {}),
         '<a id="import"></a>',
         "",
         "## 📱 扫码导入",
@@ -530,6 +533,7 @@ def publish_all(
     branch: str = DEFAULT_BRANCH,
     extra_packs: list[dict[str, Any]] | None = None,
     live_versions: dict[str, Any] | None = None,
+    intake: dict | None = None,
     health_ledger: dict[str, dict[str, Any]] | None = None,
 ) -> dict[str, Any]:
     """Write all dist/ subscription artifacts, docs/index.html portal, changelog, and README.md."""
@@ -681,7 +685,7 @@ def publish_all(
         serialized_sources.append(d)
 
     from .quality import generate
-    quality_report = generate(root_dir, live_sources, serialized_sources, render_page=False)
+    quality_report = generate(root_dir, live_sources, serialized_sources, render_page=False, intake=intake)
     rel = "dist/ovmap/recommended.ovmap"
     if quality_report["pack_count"]:
         ovmap_packs.append(dict(

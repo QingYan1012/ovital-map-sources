@@ -32,15 +32,21 @@ window.qualityTools=(()=>{
  function regional(list){
   if(!list.length)return;
   const ok=list.filter(x=>x.status==='pass').length;
-  put(body,'div','北京样区相对配准 · '+ok+'/'+list.length+' 通过 · '+list[0].date,'route-h');
+  put(body,'div','多地相对配准 · '+ok+'/'+list.length+' 通过','route-h');
   put(body,'p','以 Esri 215 为参考。通过表示至少 75% 的留出点误差在 3 像素内。结果仅适用于当前样区，未修改图源坐标。','subtitle');
-  table(['图源','纬度 / 经度','层级','结果','残差中位数','东移 / 北移'],list.map(t=>[
-   t.moving,t.lat+' / '+t.lon,'Z'+t.z,states[t.status]||t.status,
+  table(['图源','日期','纬度 / 经度','层级','结果','残差中位数','东移 / 北移'],list.map(t=>[
+   t.moving,t.date,t.lat+' / '+t.lon,'Z'+t.z,states[t.status]||t.status,
    t.median_residual_m==null?'—':t.median_residual_m+' m',
    t.status==='pass'?t.shift_east_m+' / '+t.shift_north_m+' m':'—']));
  }
  function summary(){
-  begin('图源测速与配准');
+  begin('图源健康中心 · 测速与配准');
+  if(data.grades){
+   put(body,'p',Object.entries(data.grades).map(([k,n])=>k+' '+n+' 条').join(' · '));
+   put(body,'p','海外历史通过率 A ≥ 95%，B ≥ 85%，C 低于 85%。少于 5 次待验证。S 需至少 10 次、通过率 ≥ 99%、近期云测 ≥ 95% 且配准全部通过。异常项请查看风险详情。','subtitle');
+   const feeds=data.feeds.filter(f=>f.tested>=10);
+   if(feeds.length)table(['上游来源','通过 / 实测','通过率'],feeds.map(f=>[f.name,f.passed+'/'+f.tested,(100*f.rate).toFixed(1)+'%']));
+  }
   if(data.pack_count){
    put(body,'p',data.base_count+' 个精选底图，共 '+data.pack_count+' 个图层。'+(data.qr_matches_tested?'二维码与 Windows 奥维 10.7.7 实测批次一致。':'本次组合尚未实机复核。'));
    put(body,'p','先扫 1-overlays 中的道路，再扫 2-maps 中的底图。已有同名图层请勿重复导入。','subtitle');
@@ -50,7 +56,7 @@ window.qualityTools=(()=>{
    put(body,'div','多城市云测速 · 北京 Z15 瓦片','route-h');
    table(['图源','成功城市','中位数','P95','采样日期 UTC'],tests.map(r=>[
     cell=>action(cell,r.name,()=>detail(r.id)),r.cloud.success+'/'+r.cloud.cities,
-    (r.cloud.median_ms??'—')+' ms',(r.cloud.p95_ms??'—')+' ms',r.cloud.time.slice(0,10)+(r.cloud.active?'':' · 历史')]));
+    (r.cloud.median_ms??'—')+' ms',(r.cloud.p95_ms??'—')+' ms',r.cloud.time.slice(0,10)+(r.cloud.redirects?' · 跳转 '+r.cloud.redirects:(r.cloud.active?'':' · 历史'))]));
    put(body,'p','国内线路按域名分组。云端返回 HTTP 200 和图片类型计为成功，速度因地区和运营商而异。','subtitle');
   }
   const local=rows.filter(r=>r.local);
@@ -67,10 +73,20 @@ window.qualityTools=(()=>{
   begin('#'+r.id+' · '+r.name);
   put(body,'p','评分 '+(r.score??'暂无')+(r.recommended?' · 精品推荐':'')+' · '+r.projection);
   put(body,'p','海外历史记录 '+r.samples+' 次 · 成功率 '+(r.history==null?'暂无':(100*r.history).toFixed(1)+'%'));
+  if(r.grade)put(body,'p','稳定等级 '+r.grade+' · 声明上限 Z'+r.declared);
+  const periods=Object.entries(r.windows||{});
+  if(periods.length)table(['周期','采样天数','次数','通过率'],periods.map(([d,w])=>[d+' 天',w.days,w.samples,(100*w.rate).toFixed(1)+'%']));
+  else put(body,'p','7 天与 30 天通过率等待逐日采样。','subtitle');
+  if(r.levels){
+   const names={image:'收到图片',detail_candidate:'细节候选',flat:'低纹理',repeat:'重复',possible_upscale:'疑似放大',outside_range:'超出声明范围',error:'未测通'};
+   put(body,'p',r.checked+' 北京单点抽样，不能证明原生分辨率。');
+   table(['层级','与父级对比'],Object.entries(r.levels).map(([k,v])=>['Z'+k,names[v]||v]));
+  }
+  if(r.cloud?.redirects)put(body,'p',r.cloud.redirects+' 个城市返回跳转，未跟随验证。');
   if(r.cloud){
    const c=r.cloud;
    put(body,'p','云端 '+c.success+'/'+c.cities+' 城成功 · 中位数 '+(c.median_ms??'—')+' ms · P95 '+(c.p95_ms??'—')+' ms · '+c.time.slice(0,10)+' UTC');
-   if(c.failed.length)put(body,'p','失败城市 '+c.failed.join('、'));
+   if(c.failed.length)put(body,'p','未直接返回图片的城市 '+c.failed.join('、'));
   }
   if(r.local){
    const l=r.local;

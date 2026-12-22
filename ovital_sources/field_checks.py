@@ -22,6 +22,10 @@ MIN_CITIES = 5
 TARGETS = {
     200: "http://webst01.is.autonavi.com/appmaptile?style=6&x=26979&y=12416&z=15",
     201: "http://webrd01.is.autonavi.com/appmaptile?lang=zh_cn&size=1&scale=1&style=8&x=26979&y=12416&z=15",
+    203: "https://p0.map.gtimg.com/sateTiles/15/1686/1271/26979_20351.jpg",
+    216: "https://clarity.maptiles.arcgis.com/arcgis/rest/services/World_Imagery/MapServer/tile/15/12416/26979",
+    219: "https://t0.ssl.ak.dynamic.tiles.virtualearth.net/comp/ch/132100121100011?mkt=zh-CN&it=A&n=z",
+    350: "https://server.arcgisonline.com/ArcGIS/rest/services/Reference/World_Transportation/MapServer/tile/15/12416/26979",
     215: "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/15/12416/26979",
 }
 
@@ -54,10 +58,12 @@ def summarize(record, mid):
             or req.get("query", "") != target.query):
         raise ValueError("Cloud response does not match the expected tile")
     samples = {}
+    redirects = 0
     for item in record["results"]:
         p, r = item["probe"], item["result"]
         if p["country"] != "CN" or not p.get("city") or p["city"] in samples:
             continue
+        redirects += int(r.get("statusCode") in (301, 302, 303, 307, 308))
         ms = r.get("timings", {}).get("total")
         ok = (r.get("statusCode") == 200
               and r.get("headers", {}).get("content-type", "").lower().startswith("image/")
@@ -67,7 +73,7 @@ def summarize(record, mid):
         raise ValueError("No eligible cloud samples")
     good = sorted(ms for ms in samples.values() if ms is not None)
     return dict(time=record["createdAt"], measurement=record["id"], cities=len(samples),
-                success=len(good), median_ms=statistics.median(good) if good else None,
+                redirects=redirects, success=len(good), median_ms=statistics.median(good) if good else None,
                 p95_ms=good[math.ceil(len(good)*.95)-1] if good else None,
                 failed=sorted(k for k,v in samples.items() if v is None))
 
@@ -95,7 +101,7 @@ def observations(root, sources, now=None, local=False):
     for key, row in data["cloud"].items():
         mid = int(key)
         if mid in valid:
-            row["active"] = row["cities"] >= MIN_CITIES and recent(row["time"], now, MAX_AGE_DAYS)
+            row["active"] = row.get("redirects", 0) < row["cities"] and row["cities"] >= MIN_CITIES and recent(row["time"], now, MAX_AGE_DAYS)
             cloud[mid] = row
     regions = {}
     for row in data["alignment"]:
@@ -142,7 +148,7 @@ def refresh(root):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     group = parser.add_mutually_exclusive_group(required=True)
-    group.add_argument("--refresh", action="store_true", help="Submit the three public sample tiles to Globalping")
+    group.add_argument("--refresh", action="store_true", help="Submit allowlisted public sample tiles to Globalping")
     group.add_argument("--verify-client", type=Path, help="Compare with the tested Windows 10.7.7 export")
     args = parser.parse_args()
     root = Path.cwd()

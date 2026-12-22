@@ -163,3 +163,13 @@ html[data-tone="light"] .tab-btn.active{background:#036996;color:white}
  #mapBox .controls label{flex:1 1 125px;flex-wrap:wrap}
  #mapBox .controls select{max-width:100%}
 }
+
+#mapBox [hidden]{display:none!important}
+#mapBox.wide{width:100vw;height:100dvh;max-width:none;max-height:none;margin:0;border-radius:0;box-sizing:border-box}
+#mapBox.wide #mapPane{height:65dvh}
+#mapPane.quad>div{inset:auto;width:50%;height:50%;overflow:hidden;outline:1px solid var(--border)}
+#mapPane.quad #mapA{left:0;top:0}
+#mapPane.quad #mapB{right:0;top:0}
+#mapPane.quad #mapC{left:0;bottom:0}
+#mapPane.quad #mapD{right:0;bottom:0}
+#mapPane.quad>div::after{content:attr(data-label);position:absolute;top:4px;left:4px;padding:2px 6px;border-radius:4px;background:#0f172acc;color:white;font-size:12px}

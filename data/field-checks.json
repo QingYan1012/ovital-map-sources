@@ -35,6 +35,20 @@
       0,
       1,
       19
+    ],
+    "203": [
+      "https://p{$serverpart}.map.gtimg.com/sateTiles/{$z}/{$x/16}/{$y!/16}/{$x}_{$y!}.jpg",
+      "0-3",
+      1,
+      1,
+      18
+    ],
+    "350": [
+      "https://server.arcgisonline.com/ArcGIS/rest/services/Reference/World_Transportation/MapServer/tile/{$z}/{$y}/{$x}",
+      "",
+      0,
+      1,
+      19
     ]
   },
   "cloud": {
@@ -68,6 +82,73 @@
       "failed": [
         "Shiyan"
       ]
+    },
+    "203": {
+      "time": "2026-12-22T10:40:47.067Z",
+      "measurement": "2TPACrgBhDHQqfiXx00021jQ8",
+      "cities": 24,
+      "success": 24,
+      "median_ms": 132.0,
+      "p95_ms": 388,
+      "failed": [],
+      "redirects": 0
+    },
+    "216": {
+      "time": "2026-12-22T10:40:37.285Z",
+      "measurement": "265RWFJnyw7iNIGTE00021jQ8",
+      "cities": 24,
+      "success": 0,
+      "median_ms": null,
+      "p95_ms": null,
+      "failed": [
+        "Beijing",
+        "Changsha",
+        "Chengdu",
+        "Chongqing",
+        "Dongguan",
+        "Guangzhou",
+        "Guilin",
+        "Guiyang",
+        "Hangzhou",
+        "Huzhou",
+        "Jiaxing",
+        "Jinan",
+        "Kunming",
+        "Nanchang",
+        "Nanjing",
+        "Nanning",
+        "Ningbo",
+        "Puyang",
+        "Shanghai",
+        "Shenzhen",
+        "Shiyan",
+        "Wuhan",
+        "Xi'an",
+        "Yangzhou"
+      ],
+      "redirects": 24
+    },
+    "219": {
+      "time": "2026-12-22T10:41:05.622Z",
+      "measurement": "2zdoqkX8z7n6vRdR500021jQ9",
+      "cities": 24,
+      "success": 23,
+      "median_ms": 897,
+      "p95_ms": 5906,
+      "failed": [
+        "Guiyang"
+      ],
+      "redirects": 0
+    },
+    "350": {
+      "time": "2026-12-22T10:40:53.868Z",
+      "measurement": "2BaUjaUZwhQ5MWeup00021jQ8",
+      "cities": 24,
+      "success": 24,
+      "median_ms": 854.5,
+      "p95_ms": 3468,
+      "failed": [],
+      "redirects": 0
     }
   },
   "alignment": [
@@ -241,6 +322,78 @@
       "lon": 116.46,
       "z": 17,
       "date": "2026-12-20"
+    },
+    {
+      "status": "pass",
+      "matches": 53,
+      "fit_inliers": 26,
+      "holdout": 27,
+      "within_3px": 1.0,
+      "median_residual_m": 1.957,
+      "p90_residual_m": 3.802,
+      "shift_east_m": -1.008,
+      "shift_north_m": 0.816,
+      "pixel_m": 4.085,
+      "reference": 215,
+      "moving": 216,
+      "lat": 31.2304,
+      "lon": 121.4737,
+      "z": 15,
+      "date": "2026-12-22"
+    },
+    {
+      "status": "pass",
+      "matches": 34,
+      "fit_inliers": 19,
+      "holdout": 14,
+      "within_3px": 1.0,
+      "median_residual_m": 3.53,
+      "p90_residual_m": 7.655,
+      "shift_east_m": -0.08,
+      "shift_north_m": 0.785,
+      "pixel_m": 4.085,
+      "reference": 215,
+      "moving": 219,
+      "lat": 31.2304,
+      "lon": 121.4737,
+      "z": 15,
+      "date": "2026-12-22"
+    },
+    {
+      "status": "pass",
+      "matches": 22,
+      "fit_inliers": 10,
+      "holdout": 11,
+      "within_3px": 0.9091,
+      "median_residual_m": 3.981,
+      "p90_residual_m": 9.521,
+      "shift_east_m": -0.273,
+      "shift_north_m": -0.482,
+      "pixel_m": 4.3933,
+      "reference": 215,
+      "moving": 216,
+      "lat": 23.1291,
+      "lon": 113.2644,
+      "z": 15,
+      "date": "2026-12-22"
+    },
+    {
+      "status": "pass",
+      "matches": 65,
+      "fit_inliers": 32,
+      "holdout": 31,
+      "within_3px": 1.0,
+      "median_residual_m": 2.875,
+      "p90_residual_m": 5.117,
+      "shift_east_m": 0.886,
+      "shift_north_m": 1.241,
+      "pixel_m": 4.3933,
+      "reference": 215,
+      "moving": 219,
+      "lat": 23.1291,
+      "lon": 113.2644,
+      "z": 15,
+      "date": "2026-12-22"
     }
   ],
   "qr_sha256": "1525007a913eb83e8da3f36b97311c68db309417e81a639941f7c12fb80ee759"

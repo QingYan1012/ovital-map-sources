@@ -28,7 +28,7 @@ window.atlas = (() => {
   let scope = '', cards = state.cards ?? matchMedia('(max-width:860px)').matches;
   let visible = [], limit = 24;
   const local = new Map();
-  const fields = ['routeFilter','catFilter','projFilter','originFilter','sortFilter','groupSelect','speed','reliable','zoomMin'];
+  const fields = ['routeFilter','catFilter','projFilter','originFilter','sortFilter','groupSelect','speed','reliable','zoomMin','gradeFilter','areaFilter'];
   const scheme = matchMedia('(prefers-color-scheme:light)');
   let tone = load('theme','auto');
   function paint() {
@@ -54,7 +54,6 @@ window.atlas = (() => {
   function updateStars() {
     save('favorites',[...stars]);
     groups();
-    shelf();
     render();
   }
   function star(id) {
@@ -93,7 +92,11 @@ window.atlas = (() => {
     $('dockQuery').value='';
     limit=24;
   }
+  function inArea(s){
+    return !$('areaFilter').value||s.region==='global'||s.region===$('areaFilter').value;
+  }
   function accept(s) {
+    if(!inArea(s)||($('gradeFilter').value&&quality(s.map_id)?.grade!==$('gradeFilter').value))return false;
     const id=s.map_id, r=quality(id), group=$('groupSelect').value;
     if (scope==='saved' && !stars.has(id) || scope==='recent' && !recent.includes(id)) return false;
     if (group && stars.get(id)!==group) return false;
@@ -115,6 +118,8 @@ window.atlas = (() => {
     tag.append(favorite);
     const head=node('strong',s.name);
     const stats=['Z'+s.min_zoom+'–'+s.max_zoom,'海外 '+(s.health.latency_ms==null?'未测':s.health.latency_ms+' ms')];
+    if(q?.grade)stats.push('等级 '+q.grade);
+    if(q?.detail_zoom)stats.push('北京细节候选 Z'+q.detail_zoom);
     if (q?.history!=null) stats.push('历史 '+(q.history*100).toFixed(1)+'%');
     if (local.has(id)) stats.push('本机 '+local.get(id)+' ms');
     const bar=node('div','','btn-row');
@@ -144,8 +149,8 @@ window.atlas = (() => {
     return item;
   }
   function featuredSources() {
-    const list=SOURCES.filter(s=>quality(s.map_id)?.recommended)
-      .sort((a,b)=>quality(b.map_id).score-quality(a.map_id).score);
+    const list=SOURCES.filter(s=>quality(s.map_id)?.recommended&&inArea(s)&&(!$('routeFilter').value||s.network_route===$('routeFilter').value))
+      .sort((a,b)=>(local.get(a.map_id)??Infinity)-(local.get(b.map_id)??Infinity)||quality(b.map_id).score-quality(a.map_id).score);
     const picks=[];
     for (const match of [
       s=>!s.is_satellite&&s.network_route==='china-direct',
@@ -176,7 +181,10 @@ window.atlas = (() => {
     $('nextCards').hidden=!cards||limit>=visible.length;
   }
   $('nextCards').onclick=()=>{limit+=24;showCards();};
+  let lastShelf='';
   function draw(rows) {
+    const signature=[$('routeFilter').value,$('areaFilter').value,JSON.stringify([...local]),JSON.stringify([...stars])].join('|');
+    if(signature!==lastShelf){shelf();lastShelf=signature;}
     visible=rows;
     $('dockQuery').value=$('q').value;
     $('catalog').querySelector('.table-wrap').hidden=cards;
@@ -256,7 +264,8 @@ window.atlas = (() => {
     const values={x,y,z,'y!':flip,'x/16':Math.floor(x/16),'y!/16':Math.floor(flip/16),serverpart:s.serverpart[0]||'0'};
     const url=s.ovital_url.replaceAll('{$x}{$y}{$z}{4}',quad)
       .replace(/\{\$([^}]+)\}/g,(match,k)=>values[k]??match);
-    return /[{}]/.test(url)?'':previewURL(url);
+    const secure=url.replace(/^http:\/\/(webst01|webrd01)\.is\.autonavi\.com\//,'https://$1.is.autonavi.com/');
+    return /[{}]/.test(secure)?'':previewURL(secure);
   }
   const pane=$('mapPane');
   let lng=116.4074,lat=39.9042,z=12,low=1,high=19,revision=0,drag=null;
@@ -275,19 +284,57 @@ window.atlas = (() => {
   function compatible(a,b){
     return a.projection_code===b.projection_code && Math.max(a.min_zoom,b.min_zoom)<=Math.min(a.max_zoom,b.max_zoom);
   }
+  let four=false;
+  const fingers=new Map();
+  let span=0;
+  function setFour(on){
+    four=on;
+    pane.classList.toggle('quad',on);
+    $('quad').textContent=on?'返回双图':'四图同屏';
+    for(const key of ['baseC','baseD'])$(key).parentElement.hidden=!on;
+    for(const key of ['road','split','opacity'])$(key).parentElement.hidden=on;
+  }
+  function syncExtras(){
+    const chosen=[layer('baseA'),layer('baseB')].filter(Boolean);
+    for(const key of ['baseC','baseD']){
+      const list=SOURCES.filter(s=>mappable(s)&&!s.is_overlay&&!chosen.includes(s)&&chosen.every(x=>compatible(s,x)));
+      choose(key,list,'',layer(key)?.map_id);
+      if(layer(key))chosen.push(layer(key));
+    }
+    $('quad').disabled=chosen.length!==4;
+    if(four&&chosen.length!==4)setFour(false);
+    $('timeline').max=Math.max(1,$('dates').options.length-1);
+    $('timeline').parentElement.hidden=$('dates').options.length<2;
+    $('timeline').value=Math.max(1,$('dates').selectedIndex);
+  }
+  $('quad').onclick=()=>{setFour(!four);drawMap();};
+  $('wide').onclick=()=>{
+    $('wide').textContent=$('mapBox').classList.toggle('wide')?'还原窗口':'铺满屏幕';
+    drawMap();
+  };
+  $('baseC').onchange=()=>{syncExtras();drawMap();};
+  $('baseD').onchange=drawMap;
+  $('timeline').oninput=()=>{
+    $('dates').selectedIndex=Number($('timeline').value);
+    $('dates').onchange();
+  };
   function baseOptions(otherId){
     const a=layer('baseA');
-    const bases=SOURCES.filter(s=>!s.is_overlay&&s!==a&&compatible(a,s));
+    const bases=SOURCES.filter(s=>mappable(s)&&!s.is_overlay&&s!==a&&compatible(a,s));
     choose('baseB',bases,'不对比',otherId);
     const times=bases.filter(s=>s.category==='historical-imagery').sort((a,b)=>b.name.localeCompare(a.name));
     choose('dates',times,'按日期选图',otherId);
     roadOptions();
   }
   function roadOptions(){
+    syncExtras();
     const a=layer('baseA'),b=layer('baseB');
-    choose('road',SOURCES.filter(s=>s.is_overlay&&compatible(a,s)&&(!b||compatible(b,s))),'不叠加',layer('road')?.map_id);
+    choose('road',SOURCES.filter(s=>s.is_overlay&&[a,b].filter(Boolean).every(x=>compatible(x,s)&&['global',x.region].includes(s.region))),'不叠加',layer('road')?.map_id);
   }
   function splitMap(){
+    $('mapB').style.clipPath='none';
+    $('divider').hidden=true;
+    if(four)return;
     const pos=$('split').value+'%';
     $('mapB').style.background=layer('baseB')?'var(--surface-2)':'transparent';
     $('mapB').style.clipPath='inset(0 0 0 '+pos+')';
@@ -299,7 +346,7 @@ window.atlas = (() => {
   }
   function drawMap(){
     if(!$('mapBox').open)return;
-    const items=[layer('baseA'),layer('baseB'),layer('road')];
+    const items=[layer('baseA'),layer('baseB'),four?layer('baseC'):null,four?layer('baseD'):null,four?null:layer('road')];
     const active=items.filter(Boolean);
     low=Math.max(...active.map(s=>s.min_zoom));
     high=Math.min(...active.map(s=>s.max_zoom));
@@ -307,18 +354,20 @@ window.atlas = (() => {
     $('level').textContent='Z'+z;
     $('lon').value=lng.toFixed(5);$('lat').value=lat.toFixed(5);
     $('minus').disabled=z<=low;$('plus').disabled=z>=high;
-    const [cx,cy]=center(),left=cx-pane.clientWidth/2,top=cy-pane.clientHeight/2,n=2**z;
+    const width=pane.clientWidth/(four?2:1),height=pane.clientHeight/(four?2:1);
+    const [cx,cy]=center(),left=cx-width/2,top=cy-height/2,n=2**z;
     const version=++revision;
     let total=0,ok=0,failed=0;
     const status=()=> {
       $('mapState').textContent=items[0].projection+' · 已载入 '+ok+'/'+total+(failed?' · 未载入 '+failed+' 块，请检查图源覆盖或网络':'');
     };
-    ['mapA','mapB','mapRoad'].forEach((key,i)=>{
+    ['mapA','mapB','mapC','mapD','mapRoad'].forEach((key,i)=>{
       const box=$(key),s=items[i];
+      box.hidden=!s;box.dataset.label=s?'ABCD'[i]+' · '+s.map_id:'';
       box.style.transform='';box.replaceChildren();
       if(!s)return;
-      for(let x=Math.floor(left/256);x<Math.ceil((left+pane.clientWidth)/256);x++){
-        for(let y=Math.max(0,Math.floor(top/256));y<Math.min(n,Math.ceil((top+pane.clientHeight)/256));y++){
+      for(let x=Math.floor(left/256);x<Math.ceil((left+width)/256);x++){
+        for(let y=Math.max(0,Math.floor(top/256));y<Math.min(n,Math.ceil((top+height)/256));y++){
           const url=tileURL(s,((x%n)+n)%n,y,z);
           total++;
           if(!url){failed++;continue;}
@@ -347,7 +396,7 @@ window.atlas = (() => {
     $('mapBox').showModal();drawMap();
   }
   $('mapBox').onclose=()=>{
-    revision++;drag=null;
+    revision++;drag=null;fingers.clear();setFour(false);
     for(const el of pane.querySelectorAll('div'))el.replaceChildren();
   };
   $('baseA').onchange=()=>{remember(layer('baseA').map_id);baseOptions(layer('baseB')?.map_id);drawMap();};
@@ -368,21 +417,32 @@ window.atlas = (() => {
   let timer;
   pane.onwheel=e=>{e.preventDefault();clearTimeout(timer);timer=setTimeout(()=>zoom(e.deltaY<0?1:-1),125);};
   pane.onpointerdown=e=>{
-    if(!e.isPrimary)return;
+    fingers.set(e.pointerId,[e.clientX,e.clientY]);
+    if(fingers.size>1){
+      drag=null;span=0;pane.setPointerCapture(e.pointerId);return;
+    }
     pane.setPointerCapture(e.pointerId);drag=[e.clientX,e.clientY,e.pointerId];
   };
   pane.onpointermove=e=>{
+    if(fingers.has(e.pointerId))fingers.set(e.pointerId,[e.clientX,e.clientY]);
+    if(fingers.size===2){
+      const [a,b]=fingers.values(),dist=Math.hypot(a[0]-b[0],a[1]-b[1]);
+      if(!span)span=dist;
+      if(dist>span*1.4||dist<span/1.4){zoom(dist>span?1:-1);span=dist;}
+      return;
+    }
     if(!drag||drag[2]!==e.pointerId)return;
     for(const el of pane.querySelectorAll('div'))el.style.transform='translate('+(e.clientX-drag[0])+'px,'+(e.clientY-drag[1])+'px)';
   };
   pane.onpointerup=e=>{
+    fingers.delete(e.pointerId);
     if(!drag||drag[2]!==e.pointerId)return;
     const [cx,cy]=center(),w=world();
     lng=(((cx-e.clientX+drag[0])/w%1)+1)%1*360-180;
     lat=Math.atan(Math.sinh(Math.PI*(1-2*clamp((cy-e.clientY+drag[1])/w,0,1))))*180/Math.PI;
     drag=null;drawMap();
   };
-  pane.onpointercancel=()=>{drag=null;drawMap();};
+  pane.onpointercancel=()=>{fingers.clear();drag=null;drawMap();};
   addEventListener('resize',()=>{if($('mapBox').open){clearTimeout(timer);timer=setTimeout(drawMap,160);}});
 
   // Time actual image loads. Successful decodes do not establish geographic coverage.
@@ -431,7 +491,7 @@ window.atlas = (() => {
       const best=[...local].sort((a,b)=>a[1]-b[1])[0];
       msg.replaceChildren(node('strong',best?'本轮最快 · '+source(best[0]).name+'（'+best[1]+' ms）':'无足够的成功样本，请检查浏览器及网络'));
       reports.forEach(t=>msg.append(node('div',t)));
-      shelf();render();
+      render();
     }finally{$('bench').disabled=$('benchPick').disabled=false;}
   }
   $('bench').onclick=$('benchPick').onclick=runTest;
@@ -447,7 +507,6 @@ window.atlas = (() => {
     if(!local.size && $('sortFilter').value==='device')$('sortFilter').value='default';
     if([...document.querySelectorAll('#quickTabs button')].some(b=>b.dataset.preset===state.preset))setPreset(state.preset);
   }
-  shelf();
   return {draw,sort,accept,reset,remember,mappable,isStar:id=>stars.has(id)};
 })();
 render();

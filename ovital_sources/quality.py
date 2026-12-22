@@ -36,7 +36,7 @@ def issues(src, index):
         warnings.append("图源名称标明偏移风险")
     if src.host.lower().endswith((".autonavi.com", ".map.gtimg.com")) and src.projection != 1:
         warnings.append("国内图源坐标系待复核")
-    for mid in (src.overlay_id_1, src.overlay_id_2):
+    for mid in dict.fromkeys((src.overlay_id_1, src.overlay_id_2)):
         if not mid:
             continue
         ov = index.get(mid)
@@ -44,6 +44,8 @@ def issues(src, index):
             warnings.append(f"叠加层 {mid} 缺失或类型错误")
         elif ov.projection != src.projection:
             warnings.append(f"叠加层 {mid} 坐标系不同")
+        elif ov.region not in ("", "global", src.region):
+            warnings.append(f"叠加层 {mid} 覆盖区域不符")
         elif max(src.min_zoom, ov.min_zoom) > min(src.max_zoom, ov.max_zoom):
             warnings.append(f"叠加层 {mid} 无共同层级")
     return warnings
@@ -112,7 +114,7 @@ def score(history, local, cloud=None):
     return round(100*sum(w*v for w,v in parts.values())/sum(w for w,v in parts.values()), 1)
 
 
-def generate(root, sources, data, local=None, controls=None, label="", point=None, folder=None, *, subscription=None, render_page=True):
+def generate(root, sources, data, local=None, controls=None, label="", point=None, folder=None, *, subscription=None, render_page=True, intake=None):
     folder = folder or root/"dist"
     packs = folder/"ovmap"
     packs.mkdir(parents=True, exist_ok=True)
@@ -194,6 +196,8 @@ def generate(root, sources, data, local=None, controls=None, label="", point=Non
         path.unlink(missing_ok=True)
         qr_path.unlink(missing_ok=True)
     report = dict(qr_matches_tested=tested, network=label, base_count=sum(counts.values()), pack_count=len(chosen), rows=rows)
+    from .reliability import enrich
+    enrich(root, report, index, data, intake, local=folder == root / "local-quality")
     raw = json.dumps(report, ensure_ascii=False, indent=2)
     (folder/"quality.json").write_text(raw, encoding="utf-8")
     if render_page:

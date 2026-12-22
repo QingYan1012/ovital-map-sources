@@ -36,7 +36,62 @@
         116.4074
       ],
       "host": "webrd0{$serverpart}.is.autonavi.com",
-      "recommended": true
+      "recommended": true,
+      "grade": "A",
+      "region": "china",
+      "declared": 18,
+      "windows": {}
+    },
+    {
+      "id": 203,
+      "name": "腾讯卫星影像图",
+      "projection": "GCJ-02 (火星墨卡托)",
+      "group": "国内主流",
+      "satellite": true,
+      "overlay": false,
+      "score": 90.9,
+      "history": 1.0,
+      "samples": 22,
+      "local": null,
+      "cloud": {
+        "time": "2026-12-22T10:40:47.067Z",
+        "measurement": "2TPACrgBhDHQqfiXx00021jQ8",
+        "cities": 24,
+        "success": 24,
+        "median_ms": 132.0,
+        "p95_ms": 388,
+        "failed": [],
+        "redirects": 0,
+        "active": true
+      },
+      "regional": [],
+      "issues": [],
+      "offsets_m": [],
+      "zoom": 10,
+      "preview": "https://p0.map.gtimg.com/sateTiles/10/52/39/843_635.jpg",
+      "road": "http://webst01.is.autonavi.com/appmaptile?style=8&x=843&y=388&z=10",
+      "center": [
+        39.9042,
+        116.4074
+      ],
+      "host": "p{$serverpart}.map.gtimg.com",
+      "recommended": true,
+      "grade": "A",
+      "region": "china",
+      "declared": 18,
+      "windows": {},
+      "levels": {
+        "15": "image",
+        "16": "detail_candidate",
+        "17": "detail_candidate",
+        "18": "detail_candidate",
+        "19": "outside_range",
+        "20": "outside_range",
+        "21": "outside_range",
+        "22": "outside_range"
+      },
+      "checked": "2026-12-22",
+      "detail_zoom": 18
     },
     {
       "id": 200,
@@ -72,7 +127,23 @@
         116.4074
       ],
       "host": "webst0{$serverpart}.is.autonavi.com",
-      "recommended": true
+      "recommended": true,
+      "grade": "B",
+      "region": "china",
+      "declared": 18,
+      "windows": {},
+      "levels": {
+        "15": "image",
+        "16": "detail_candidate",
+        "17": "detail_candidate",
+        "18": "detail_candidate",
+        "19": "outside_range",
+        "20": "outside_range",
+        "21": "outside_range",
+        "22": "outside_range"
+      },
+      "checked": "2026-12-22",
+      "detail_zoom": 18
     },
     {
       "id": 215,
@@ -108,7 +179,232 @@
         116.4074
       ],
       "host": "server.arcgisonline.com",
-      "recommended": true
+      "recommended": true,
+      "grade": "A",
+      "region": "global",
+      "declared": 19,
+      "windows": {},
+      "levels": {
+        "15": "image",
+        "16": "detail_candidate",
+        "17": "detail_candidate",
+        "18": "detail_candidate",
+        "19": "detail_candidate",
+        "20": "outside_range",
+        "21": "outside_range",
+        "22": "outside_range"
+      },
+      "checked": "2026-12-22",
+      "detail_zoom": 19
+    },
+    {
+      "id": 350,
+      "name": "Esri 全球透明交通路网（透明叠加）",
+      "projection": "WGS84 (WebMercator)",
+      "group": "透明叠加",
+      "satellite": false,
+      "overlay": true,
+      "score": 78.5,
+      "history": 1.0,
+      "samples": 22,
+      "local": null,
+      "cloud": {
+        "time": "2026-12-22T10:40:53.868Z",
+        "measurement": "2BaUjaUZwhQ5MWeup00021jQ8",
+        "cities": 24,
+        "success": 24,
+        "median_ms": 854.5,
+        "p95_ms": 3468,
+        "failed": [],
+        "redirects": 0,
+        "active": true
+      },
+      "regional": [],
+      "issues": [],
+      "offsets_m": [],
+      "zoom": 10,
+      "preview": "https://server.arcgisonline.com/ArcGIS/rest/services/Reference/World_Transportation/MapServer/tile/10/388/843",
+      "road": null,
+      "center": [
+        39.9042,
+        116.4074
+      ],
+      "host": "server.arcgisonline.com",
+      "recommended": false,
+      "grade": "A",
+      "region": "global",
+      "declared": 19,
+      "windows": {}
+    },
+    {
+      "id": 219,
+      "name": "Bing 必应最新动态卫星影像（免版本号永不过期）",
+      "projection": "WGS84 (WebMercator)",
+      "group": "高清卫星",
+      "satellite": true,
+      "overlay": false,
+      "score": 77.7,
+      "history": 1.0,
+      "samples": 22,
+      "local": null,
+      "cloud": {
+        "time": "2026-12-22T10:41:05.622Z",
+        "measurement": "2zdoqkX8z7n6vRdR500021jQ9",
+        "cities": 24,
+        "success": 23,
+        "median_ms": 897,
+        "p95_ms": 5906,
+        "failed": [
+          "Guiyang"
+        ],
+        "redirects": 0,
+        "active": true
+      },
+      "regional": [
+        {
+          "status": "review",
+          "matches": 70,
+          "fit_inliers": 27,
+          "holdout": 34,
+          "within_3px": 0.7353,
+          "median_residual_m": 3.082,
+          "p90_residual_m": 21.221,
+          "pixel_m": 3.6648,
+          "reference": 215,
+          "moving": 219,
+          "lat": 39.9042,
+          "lon": 116.4074,
+          "z": 15,
+          "date": "2026-12-20"
+        },
+        {
+          "status": "pass",
+          "matches": 71,
+          "fit_inliers": 33,
+          "holdout": 36,
+          "within_3px": 0.9722,
+          "median_residual_m": 1.633,
+          "p90_residual_m": 4.733,
+          "shift_east_m": 1.227,
+          "shift_north_m": 0.637,
+          "pixel_m": 3.66,
+          "reference": 215,
+          "moving": 219,
+          "lat": 39.9928,
+          "lon": 116.3913,
+          "z": 15,
+          "date": "2026-12-20"
+        },
+        {
+          "status": "pass",
+          "matches": 34,
+          "fit_inliers": 17,
+          "holdout": 17,
+          "within_3px": 1.0,
+          "median_residual_m": 2.552,
+          "p90_residual_m": 5.959,
+          "shift_east_m": 1.194,
+          "shift_north_m": 1.791,
+          "pixel_m": 3.6645,
+          "reference": 215,
+          "moving": 219,
+          "lat": 39.91,
+          "lon": 116.46,
+          "z": 15,
+          "date": "2026-12-20"
+        },
+        {
+          "status": "inconsistent",
+          "reference": 215,
+          "moving": 219,
+          "lat": 39.9042,
+          "lon": 116.4074,
+          "z": 17,
+          "date": "2026-12-20"
+        },
+        {
+          "status": "inconsistent",
+          "reference": 215,
+          "moving": 219,
+          "lat": 39.9928,
+          "lon": 116.3913,
+          "z": 17,
+          "date": "2026-12-20"
+        },
+        {
+          "status": "insufficient",
+          "matches": 2,
+          "reference": 215,
+          "moving": 219,
+          "lat": 39.91,
+          "lon": 116.46,
+          "z": 17,
+          "date": "2026-12-20"
+        },
+        {
+          "status": "pass",
+          "matches": 34,
+          "fit_inliers": 19,
+          "holdout": 14,
+          "within_3px": 1.0,
+          "median_residual_m": 3.53,
+          "p90_residual_m": 7.655,
+          "shift_east_m": -0.08,
+          "shift_north_m": 0.785,
+          "pixel_m": 4.085,
+          "reference": 215,
+          "moving": 219,
+          "lat": 31.2304,
+          "lon": 121.4737,
+          "z": 15,
+          "date": "2026-12-22"
+        },
+        {
+          "status": "pass",
+          "matches": 65,
+          "fit_inliers": 32,
+          "holdout": 31,
+          "within_3px": 1.0,
+          "median_residual_m": 2.875,
+          "p90_residual_m": 5.117,
+          "shift_east_m": 0.886,
+          "shift_north_m": 1.241,
+          "pixel_m": 4.3933,
+          "reference": 215,
+          "moving": 219,
+          "lat": 23.1291,
+          "lon": 113.2644,
+          "z": 15,
+          "date": "2026-12-22"
+        }
+      ],
+      "issues": [],
+      "offsets_m": [],
+      "zoom": 10,
+      "preview": "https://t0.ssl.ak.dynamic.tiles.virtualearth.net/comp/ch/1321001211?mkt=zh-CN&it=A&n=z",
+      "road": "https://server.arcgisonline.com/ArcGIS/rest/services/Reference/World_Transportation/MapServer/tile/10/388/843",
+      "center": [
+        39.9042,
+        116.4074
+      ],
+      "host": "t{$serverpart}.ssl.ak.dynamic.tiles.virtualearth.net",
+      "recommended": true,
+      "grade": "A",
+      "region": "global",
+      "declared": 19,
+      "windows": {},
+      "levels": {
+        "15": "image",
+        "16": "detail_candidate",
+        "17": "detail_candidate",
+        "18": "detail_candidate",
+        "19": "detail_candidate",
+        "20": "outside_range",
+        "21": "outside_range",
+        "22": "outside_range"
+      },
+      "checked": "2026-12-22",
+      "detail_zoom": 19
     },
     {
       "id": 202,
@@ -133,32 +429,11 @@
         116.4074
       ],
       "host": "wprd0{$serverpart}.is.autonavi.com",
-      "recommended": true
-    },
-    {
-      "id": 203,
-      "name": "腾讯卫星影像图",
-      "projection": "GCJ-02 (火星墨卡托)",
-      "group": "国内主流",
-      "satellite": true,
-      "overlay": false,
-      "score": 95.8,
-      "history": 1.0,
-      "samples": 22,
-      "local": null,
-      "cloud": null,
-      "regional": [],
-      "issues": [],
-      "offsets_m": [],
-      "zoom": 10,
-      "preview": "https://p0.map.gtimg.com/sateTiles/10/52/39/843_635.jpg",
-      "road": "http://webst01.is.autonavi.com/appmaptile?style=8&x=843&y=388&z=10",
-      "center": [
-        39.9042,
-        116.4074
-      ],
-      "host": "p{$serverpart}.map.gtimg.com",
-      "recommended": true
+      "recommended": true,
+      "grade": "A",
+      "region": "china",
+      "declared": 18,
+      "windows": {}
     },
     {
       "id": 204,
@@ -183,7 +458,11 @@
         116.4074
       ],
       "host": "rt{$serverpart}.map.gtimg.com",
-      "recommended": true
+      "recommended": true,
+      "grade": "A",
+      "region": "china",
+      "declared": 18,
+      "windows": {}
     },
     {
       "id": 205,
@@ -208,7 +487,11 @@
         116.4074
       ],
       "host": "rt{$serverpart}.map.gtimg.com",
-      "recommended": true
+      "recommended": true,
+      "grade": "A",
+      "region": "china",
+      "declared": 18,
+      "windows": {}
     },
     {
       "id": 207,
@@ -233,7 +516,11 @@
         116.4074
       ],
       "host": "webrd01.is.autonavi.com",
-      "recommended": true
+      "recommended": true,
+      "grade": "A",
+      "region": "global",
+      "declared": 19,
+      "windows": {}
     },
     {
       "id": 209,
@@ -258,7 +545,11 @@
         116.4074
       ],
       "host": "rt{$serverpart}.map.gtimg.com",
-      "recommended": false
+      "recommended": false,
+      "grade": "A",
+      "region": "global",
+      "declared": 18,
+      "windows": {}
     },
     {
       "id": 210,
@@ -283,7 +574,23 @@
         116.4074
       ],
       "host": "mt{$serverpart}.google.com",
-      "recommended": true
+      "recommended": true,
+      "grade": "A",
+      "region": "global",
+      "declared": 21,
+      "windows": {},
+      "levels": {
+        "15": "image",
+        "16": "detail_candidate",
+        "17": "detail_candidate",
+        "18": "detail_candidate",
+        "19": "detail_candidate",
+        "20": "detail_candidate",
+        "21": "detail_candidate",
+        "22": "outside_range"
+      },
+      "checked": "2026-12-22",
+      "detail_zoom": 21
     },
     {
       "id": 211,
@@ -308,7 +615,11 @@
         116.4074
       ],
       "host": "mt{$serverpart}.google.com",
-      "recommended": true
+      "recommended": true,
+      "grade": "A",
+      "region": "global",
+      "declared": 21,
+      "windows": {}
     },
     {
       "id": 212,
@@ -333,7 +644,11 @@
         116.4074
       ],
       "host": "mt{$serverpart}.google.com",
-      "recommended": false
+      "recommended": false,
+      "grade": "A",
+      "region": "china",
+      "declared": 21,
+      "windows": {}
     },
     {
       "id": 214,
@@ -358,7 +673,11 @@
         116.4074
       ],
       "host": "mt{$serverpart}.google.com",
-      "recommended": false
+      "recommended": false,
+      "grade": "A",
+      "region": "china",
+      "declared": 21,
+      "windows": {}
     },
     {
       "id": 216,
@@ -371,7 +690,42 @@
       "history": 1.0,
       "samples": 22,
       "local": null,
-      "cloud": null,
+      "cloud": {
+        "time": "2026-12-22T10:40:37.285Z",
+        "measurement": "265RWFJnyw7iNIGTE00021jQ8",
+        "cities": 24,
+        "success": 0,
+        "median_ms": null,
+        "p95_ms": null,
+        "failed": [
+          "Beijing",
+          "Changsha",
+          "Chengdu",
+          "Chongqing",
+          "Dongguan",
+          "Guangzhou",
+          "Guilin",
+          "Guiyang",
+          "Hangzhou",
+          "Huzhou",
+          "Jiaxing",
+          "Jinan",
+          "Kunming",
+          "Nanchang",
+          "Nanjing",
+          "Nanning",
+          "Ningbo",
+          "Puyang",
+          "Shanghai",
+          "Shenzhen",
+          "Shiyan",
+          "Wuhan",
+          "Xi'an",
+          "Yangzhou"
+        ],
+        "redirects": 24,
+        "active": false
+      },
       "regional": [
         {
           "status": "pass",
@@ -463,6 +817,42 @@
           "lon": 116.46,
           "z": 17,
           "date": "2026-12-20"
+        },
+        {
+          "status": "pass",
+          "matches": 53,
+          "fit_inliers": 26,
+          "holdout": 27,
+          "within_3px": 1.0,
+          "median_residual_m": 1.957,
+          "p90_residual_m": 3.802,
+          "shift_east_m": -1.008,
+          "shift_north_m": 0.816,
+          "pixel_m": 4.085,
+          "reference": 215,
+          "moving": 216,
+          "lat": 31.2304,
+          "lon": 121.4737,
+          "z": 15,
+          "date": "2026-12-22"
+        },
+        {
+          "status": "pass",
+          "matches": 22,
+          "fit_inliers": 10,
+          "holdout": 11,
+          "within_3px": 0.9091,
+          "median_residual_m": 3.981,
+          "p90_residual_m": 9.521,
+          "shift_east_m": -0.273,
+          "shift_north_m": -0.482,
+          "pixel_m": 4.3933,
+          "reference": 215,
+          "moving": 216,
+          "lat": 23.1291,
+          "lon": 113.2644,
+          "z": 15,
+          "date": "2026-12-22"
         }
       ],
       "issues": [],
@@ -475,113 +865,23 @@
         116.4074
       ],
       "host": "clarity.maptiles.arcgis.com",
-      "recommended": true
-    },
-    {
-      "id": 219,
-      "name": "Bing 必应最新动态卫星影像（免版本号永不过期）",
-      "projection": "WGS84 (WebMercator)",
-      "group": "高清卫星",
-      "satellite": true,
-      "overlay": false,
-      "score": 95.8,
-      "history": 1.0,
-      "samples": 22,
-      "local": null,
-      "cloud": null,
-      "regional": [
-        {
-          "status": "review",
-          "matches": 70,
-          "fit_inliers": 27,
-          "holdout": 34,
-          "within_3px": 0.7353,
-          "median_residual_m": 3.082,
-          "p90_residual_m": 21.221,
-          "pixel_m": 3.6648,
-          "reference": 215,
-          "moving": 219,
-          "lat": 39.9042,
-          "lon": 116.4074,
-          "z": 15,
-          "date": "2026-12-20"
-        },
-        {
-          "status": "pass",
-          "matches": 71,
-          "fit_inliers": 33,
-          "holdout": 36,
-          "within_3px": 0.9722,
-          "median_residual_m": 1.633,
-          "p90_residual_m": 4.733,
-          "shift_east_m": 1.227,
-          "shift_north_m": 0.637,
-          "pixel_m": 3.66,
-          "reference": 215,
-          "moving": 219,
-          "lat": 39.9928,
-          "lon": 116.3913,
-          "z": 15,
-          "date": "2026-12-20"
-        },
-        {
-          "status": "pass",
-          "matches": 34,
-          "fit_inliers": 17,
-          "holdout": 17,
-          "within_3px": 1.0,
-          "median_residual_m": 2.552,
-          "p90_residual_m": 5.959,
-          "shift_east_m": 1.194,
-          "shift_north_m": 1.791,
-          "pixel_m": 3.6645,
-          "reference": 215,
-          "moving": 219,
-          "lat": 39.91,
-          "lon": 116.46,
-          "z": 15,
-          "date": "2026-12-20"
-        },
-        {
-          "status": "inconsistent",
-          "reference": 215,
-          "moving": 219,
-          "lat": 39.9042,
-          "lon": 116.4074,
-          "z": 17,
-          "date": "2026-12-20"
-        },
-        {
-          "status": "inconsistent",
-          "reference": 215,
-          "moving": 219,
-          "lat": 39.9928,
-          "lon": 116.3913,
-          "z": 17,
-          "date": "2026-12-20"
-        },
-        {
-          "status": "insufficient",
-          "matches": 2,
-          "reference": 215,
-          "moving": 219,
-          "lat": 39.91,
-          "lon": 116.46,
-          "z": 17,
-          "date": "2026-12-20"
-        }
-      ],
-      "issues": [],
-      "offsets_m": [],
-      "zoom": 10,
-      "preview": "https://t0.ssl.ak.dynamic.tiles.virtualearth.net/comp/ch/1321001211?mkt=zh-CN&it=A&n=z",
-      "road": "https://server.arcgisonline.com/ArcGIS/rest/services/Reference/World_Transportation/MapServer/tile/10/388/843",
-      "center": [
-        39.9042,
-        116.4074
-      ],
-      "host": "t{$serverpart}.ssl.ak.dynamic.tiles.virtualearth.net",
-      "recommended": true
+      "recommended": true,
+      "grade": "A",
+      "region": "global",
+      "declared": 19,
+      "windows": {},
+      "levels": {
+        "15": "image",
+        "16": "detail_candidate",
+        "17": "detail_candidate",
+        "18": "detail_candidate",
+        "19": "detail_candidate",
+        "20": "outside_range",
+        "21": "outside_range",
+        "22": "outside_range"
+      },
+      "checked": "2026-12-22",
+      "detail_zoom": 19
     },
     {
       "id": 220,
@@ -606,7 +906,11 @@
         116.4074
       ],
       "host": "t{$serverpart}.ssl.ak.dynamic.tiles.virtualearth.net",
-      "recommended": true
+      "recommended": true,
+      "grade": "A",
+      "region": "global",
+      "declared": 19,
+      "windows": {}
     },
     {
       "id": 221,
@@ -631,7 +935,11 @@
         116.4074
       ],
       "host": "tiles.maps.eox.at",
-      "recommended": true
+      "recommended": true,
+      "grade": "A",
+      "region": "global",
+      "declared": 15,
+      "windows": {}
     },
     {
       "id": 222,
@@ -656,7 +964,11 @@
         -77.0369
       ],
       "host": "basemap.nationalmap.gov",
-      "recommended": false
+      "recommended": false,
+      "grade": "A",
+      "region": "us",
+      "declared": 16,
+      "windows": {}
     },
     {
       "id": 224,
@@ -681,7 +993,11 @@
         16.3738
       ],
       "host": "mapsneu.wien.gv.at",
-      "recommended": false
+      "recommended": false,
+      "grade": "A",
+      "region": "global",
+      "declared": 21,
+      "windows": {}
     },
     {
       "id": 225,
@@ -706,7 +1022,11 @@
         116.4074
       ],
       "host": "wayback.maptiles.arcgis.com",
-      "recommended": false
+      "recommended": false,
+      "grade": "A",
+      "region": "global",
+      "declared": 19,
+      "windows": {}
     },
     {
       "id": 226,
@@ -731,7 +1051,11 @@
         116.4074
       ],
       "host": "wayback.maptiles.arcgis.com",
-      "recommended": false
+      "recommended": false,
+      "grade": "A",
+      "region": "global",
+      "declared": 19,
+      "windows": {}
     },
     {
       "id": 227,
@@ -756,7 +1080,11 @@
         116.4074
       ],
       "host": "wayback.maptiles.arcgis.com",
-      "recommended": false
+      "recommended": false,
+      "grade": "A",
+      "region": "global",
+      "declared": 19,
+      "windows": {}
     },
     {
       "id": 228,
@@ -781,7 +1109,11 @@
         7.161
       ],
       "host": "mapproxy.osm.ch",
-      "recommended": false
+      "recommended": false,
+      "grade": "A",
+      "region": "global",
+      "declared": 21,
+      "windows": {}
     },
     {
       "id": 231,
@@ -806,7 +1138,11 @@
         8.0442
       ],
       "host": "mapproxy.osm.ch",
-      "recommended": false
+      "recommended": false,
+      "grade": "A",
+      "region": "global",
+      "declared": 20,
+      "windows": {}
     },
     {
       "id": 232,
@@ -831,7 +1167,11 @@
         8.0442
       ],
       "host": "mapproxy.osm.ch",
-      "recommended": false
+      "recommended": false,
+      "grade": "A",
+      "region": "global",
+      "declared": 20,
+      "windows": {}
     },
     {
       "id": 233,
@@ -856,7 +1196,11 @@
         8.0442
       ],
       "host": "mapproxy.osm.ch",
-      "recommended": false
+      "recommended": false,
+      "grade": "A",
+      "region": "global",
+      "declared": 20,
+      "windows": {}
     },
     {
       "id": 234,
@@ -881,7 +1225,11 @@
         8.0442
       ],
       "host": "mapproxy.osm.ch",
-      "recommended": false
+      "recommended": false,
+      "grade": "A",
+      "region": "global",
+      "declared": 20,
+      "windows": {}
     },
     {
       "id": 235,
@@ -906,7 +1254,11 @@
         8.0442
       ],
       "host": "mapproxy.osm.ch",
-      "recommended": false
+      "recommended": false,
+      "grade": "A",
+      "region": "global",
+      "declared": 20,
+      "windows": {}
     },
     {
       "id": 236,
@@ -931,7 +1283,11 @@
         8.0442
       ],
       "host": "mapproxy.osm.ch",
-      "recommended": false
+      "recommended": false,
+      "grade": "A",
+      "region": "global",
+      "declared": 19,
+      "windows": {}
     },
     {
       "id": 237,
@@ -956,7 +1312,11 @@
         8.0442
       ],
       "host": "mapproxy.osm.ch",
-      "recommended": false
+      "recommended": false,
+      "grade": "A",
+      "region": "global",
+      "declared": 19,
+      "windows": {}
     },
     {
       "id": 238,
@@ -981,7 +1341,11 @@
         8.0442
       ],
       "host": "mapproxy.osm.ch",
-      "recommended": false
+      "recommended": false,
+      "grade": "A",
+      "region": "global",
+      "declared": 19,
+      "windows": {}
     },
     {
       "id": 239,
@@ -1006,7 +1370,11 @@
         8.0442
       ],
       "host": "mapproxy.osm.ch",
-      "recommended": false
+      "recommended": false,
+      "grade": "A",
+      "region": "global",
+      "declared": 19,
+      "windows": {}
     },
     {
       "id": 240,
@@ -1031,7 +1399,11 @@
         7.735
       ],
       "host": "mapproxy.osm.ch",
-      "recommended": false
+      "recommended": false,
+      "grade": "A",
+      "region": "global",
+      "declared": 21,
+      "windows": {}
     },
     {
       "id": 241,
@@ -1056,7 +1428,11 @@
         7.5886
       ],
       "host": "mapproxy.osm.ch",
-      "recommended": false
+      "recommended": false,
+      "grade": "A",
+      "region": "global",
+      "declared": 21,
+      "windows": {}
     },
     {
       "id": 242,
@@ -1081,7 +1457,11 @@
         7.5886
       ],
       "host": "mapproxy.osm.ch",
-      "recommended": false
+      "recommended": false,
+      "grade": "A",
+      "region": "global",
+      "declared": 21,
+      "windows": {}
     },
     {
       "id": 243,
@@ -1106,7 +1486,11 @@
         8.721
       ],
       "host": "mapproxy.osm.ch",
-      "recommended": false
+      "recommended": false,
+      "grade": "A",
+      "region": "global",
+      "declared": 21,
+      "windows": {}
     },
     {
       "id": 244,
@@ -1131,7 +1515,11 @@
         8.5417
       ],
       "host": "mapproxy.osm.ch",
-      "recommended": false
+      "recommended": false,
+      "grade": "A",
+      "region": "global",
+      "declared": 21,
+      "windows": {}
     },
     {
       "id": 245,
@@ -1156,7 +1544,11 @@
         13.405
       ],
       "host": "tiles.codefor.de",
-      "recommended": false
+      "recommended": false,
+      "grade": "A",
+      "region": "global",
+      "declared": 20,
+      "windows": {}
     },
     {
       "id": 246,
@@ -1181,7 +1573,11 @@
         13.405
       ],
       "host": "tiles.codefor.de",
-      "recommended": false
+      "recommended": false,
+      "grade": "A",
+      "region": "global",
+      "declared": 20,
+      "windows": {}
     },
     {
       "id": 247,
@@ -1206,7 +1602,11 @@
         13.405
       ],
       "host": "tiles.codefor.de",
-      "recommended": false
+      "recommended": false,
+      "grade": "A",
+      "region": "global",
+      "declared": 20,
+      "windows": {}
     },
     {
       "id": 248,
@@ -1231,7 +1631,11 @@
         13.405
       ],
       "host": "tiles.codefor.de",
-      "recommended": false
+      "recommended": false,
+      "grade": "A",
+      "region": "global",
+      "declared": 20,
+      "windows": {}
     },
     {
       "id": 249,
@@ -1256,7 +1660,11 @@
         13.405
       ],
       "host": "tiles.codefor.de",
-      "recommended": false
+      "recommended": false,
+      "grade": "A",
+      "region": "global",
+      "declared": 20,
+      "windows": {}
     },
     {
       "id": 250,
@@ -1281,7 +1689,11 @@
         13.405
       ],
       "host": "tiles.codefor.de",
-      "recommended": false
+      "recommended": false,
+      "grade": "A",
+      "region": "global",
+      "declared": 20,
+      "windows": {}
     },
     {
       "id": 251,
@@ -1306,7 +1718,11 @@
         13.405
       ],
       "host": "tiles.codefor.de",
-      "recommended": false
+      "recommended": false,
+      "grade": "A",
+      "region": "global",
+      "declared": 20,
+      "windows": {}
     },
     {
       "id": 252,
@@ -1331,7 +1747,11 @@
         13.405
       ],
       "host": "tiles.codefor.de",
-      "recommended": false
+      "recommended": false,
+      "grade": "A",
+      "region": "global",
+      "declared": 20,
+      "windows": {}
     },
     {
       "id": 253,
@@ -1356,7 +1776,11 @@
         13.405
       ],
       "host": "tiles.codefor.de",
-      "recommended": false
+      "recommended": false,
+      "grade": "A",
+      "region": "global",
+      "declared": 20,
+      "windows": {}
     },
     {
       "id": 254,
@@ -1381,7 +1805,11 @@
         13.405
       ],
       "host": "tiles.codefor.de",
-      "recommended": false
+      "recommended": false,
+      "grade": "A",
+      "region": "global",
+      "declared": 20,
+      "windows": {}
     },
     {
       "id": 255,
@@ -1406,7 +1834,11 @@
         13.405
       ],
       "host": "tiles.codefor.de",
-      "recommended": false
+      "recommended": false,
+      "grade": "A",
+      "region": "global",
+      "declared": 20,
+      "windows": {}
     },
     {
       "id": 256,
@@ -1431,7 +1863,11 @@
         13.405
       ],
       "host": "tiles.codefor.de",
-      "recommended": false
+      "recommended": false,
+      "grade": "A",
+      "region": "global",
+      "declared": 20,
+      "windows": {}
     },
     {
       "id": 259,
@@ -1456,7 +1892,11 @@
         116.4074
       ],
       "host": "ecn.dynamic.t{$serverpart}.tiles.virtualearth.net",
-      "recommended": true
+      "recommended": true,
+      "grade": "A",
+      "region": "global",
+      "declared": 18,
+      "windows": {}
     },
     {
       "id": 262,
@@ -1481,7 +1921,11 @@
         15.65
       ],
       "host": "server.arcgisonline.com",
-      "recommended": false
+      "recommended": false,
+      "grade": "A",
+      "region": "global",
+      "declared": 24,
+      "windows": {}
     },
     {
       "id": 264,
@@ -1506,7 +1950,11 @@
         116.4074
       ],
       "host": "mt1.google.com",
-      "recommended": false
+      "recommended": false,
+      "grade": "A",
+      "region": "global",
+      "declared": 20,
+      "windows": {}
     },
     {
       "id": 265,
@@ -1531,32 +1979,11 @@
         116.4074
       ],
       "host": "mt1.google.com",
-      "recommended": false
-    },
-    {
-      "id": 266,
-      "name": "Google_TMS_11",
-      "projection": "GCJ-02 (火星墨卡托)",
-      "group": "Google",
-      "satellite": true,
-      "overlay": false,
-      "score": 95.8,
-      "history": 1.0,
-      "samples": 22,
-      "local": null,
-      "cloud": null,
-      "regional": [],
-      "issues": [],
-      "offsets_m": [],
-      "zoom": 10,
-      "preview": "https://www.google.cn/maps/vt?lyrs=s@189&gl=cn&x=843&y=388&z=10",
-      "road": "http://webst01.is.autonavi.com/appmaptile?style=8&x=843&y=388&z=10",
-      "center": [
-        39.9042,
-        116.4074
-      ],
-      "host": "www.google.cn",
-      "recommended": false
+      "recommended": false,
+      "grade": "A",
+      "region": "global",
+      "declared": 19,
+      "windows": {}
     },
     {
       "id": 267,
@@ -1581,7 +2008,11 @@
         116.4074
       ],
       "host": "www.google.cn",
-      "recommended": false
+      "recommended": false,
+      "grade": "A",
+      "region": "global",
+      "declared": 18,
+      "windows": {}
     },
     {
       "id": 268,
@@ -1606,7 +2037,11 @@
         116.4074
       ],
       "host": "gibs.earthdata.nasa.gov",
-      "recommended": false
+      "recommended": false,
+      "grade": "A",
+      "region": "global",
+      "declared": 8,
+      "windows": {}
     },
     {
       "id": 269,
@@ -1631,7 +2066,11 @@
         0.0
       ],
       "host": "gibs.earthdata.nasa.gov",
-      "recommended": false
+      "recommended": false,
+      "grade": "A",
+      "region": "global",
+      "declared": 4,
+      "windows": {}
     },
     {
       "id": 274,
@@ -1656,7 +2095,11 @@
         116.4074
       ],
       "host": "gibs.earthdata.nasa.gov",
-      "recommended": false
+      "recommended": false,
+      "grade": "A",
+      "region": "global",
+      "declared": 9,
+      "windows": {}
     },
     {
       "id": 275,
@@ -1681,7 +2124,11 @@
         4.9041
       ],
       "host": "service.pdok.nl",
-      "recommended": false
+      "recommended": false,
+      "grade": "A",
+      "region": "global",
+      "declared": 18,
+      "windows": {}
     },
     {
       "id": 277,
@@ -1706,7 +2153,11 @@
         116.4074
       ],
       "host": "p{$serverpart}.map.gtimg.com",
-      "recommended": false
+      "recommended": false,
+      "grade": "A",
+      "region": "china",
+      "declared": 14,
+      "windows": {}
     },
     {
       "id": 278,
@@ -1731,7 +2182,11 @@
         116.4074
       ],
       "host": "mt{$serverpart}.google.com",
-      "recommended": false
+      "recommended": false,
+      "grade": "A",
+      "region": "global",
+      "declared": 16,
+      "windows": {}
     },
     {
       "id": 279,
@@ -1756,7 +2211,11 @@
         116.4074
       ],
       "host": "{$serverpart}.tile.opentopomap.org",
-      "recommended": false
+      "recommended": false,
+      "grade": "A",
+      "region": "global",
+      "declared": 17,
+      "windows": {}
     },
     {
       "id": 280,
@@ -1781,7 +2240,11 @@
         116.4074
       ],
       "host": "{$serverpart}.tile-cyclosm.openstreetmap.fr",
-      "recommended": false
+      "recommended": false,
+      "grade": "A",
+      "region": "global",
+      "declared": 20,
+      "windows": {}
     },
     {
       "id": 281,
@@ -1806,7 +2269,11 @@
         116.4074
       ],
       "host": "server.arcgisonline.com",
-      "recommended": false
+      "recommended": false,
+      "grade": "A",
+      "region": "global",
+      "declared": 19,
+      "windows": {}
     },
     {
       "id": 282,
@@ -1831,7 +2298,11 @@
         116.4074
       ],
       "host": "server.arcgisonline.com",
-      "recommended": false
+      "recommended": false,
+      "grade": "A",
+      "region": "global",
+      "declared": 16,
+      "windows": {}
     },
     {
       "id": 283,
@@ -1856,7 +2327,11 @@
         116.4074
       ],
       "host": "server.arcgisonline.com",
-      "recommended": false
+      "recommended": false,
+      "grade": "A",
+      "region": "global",
+      "declared": 16,
+      "windows": {}
     },
     {
       "id": 284,
@@ -1881,7 +2356,11 @@
         -77.0369
       ],
       "host": "basemap.nationalmap.gov",
-      "recommended": false
+      "recommended": false,
+      "grade": "A",
+      "region": "us",
+      "declared": 16,
+      "windows": {}
     },
     {
       "id": 285,
@@ -1906,7 +2385,11 @@
         8.0442
       ],
       "host": "mapproxy.osm.ch",
-      "recommended": false
+      "recommended": false,
+      "grade": "A",
+      "region": "global",
+      "declared": 19,
+      "windows": {}
     },
     {
       "id": 286,
@@ -1931,7 +2414,11 @@
         116.4074
       ],
       "host": "api.thunderforest.com",
-      "recommended": false
+      "recommended": false,
+      "grade": "A",
+      "region": "global",
+      "declared": 18,
+      "windows": {}
     },
     {
       "id": 287,
@@ -1956,7 +2443,11 @@
         116.4074
       ],
       "host": "api.thunderforest.com",
-      "recommended": false
+      "recommended": false,
+      "grade": "A",
+      "region": "global",
+      "declared": 18,
+      "windows": {}
     },
     {
       "id": 289,
@@ -1981,7 +2472,11 @@
         147.3272
       ],
       "host": "services.thelist.tas.gov.au",
-      "recommended": false
+      "recommended": false,
+      "grade": "A",
+      "region": "global",
+      "declared": 19,
+      "windows": {}
     },
     {
       "id": 290,
@@ -2006,7 +2501,11 @@
         116.4074
       ],
       "host": "t.ssl.ak.dynamic.tiles.virtualearth.net",
-      "recommended": false
+      "recommended": false,
+      "grade": "A",
+      "region": "global",
+      "declared": 18,
+      "windows": {}
     },
     {
       "id": 291,
@@ -2031,7 +2530,11 @@
         116.4074
       ],
       "host": "services.arcgisonline.com",
-      "recommended": false
+      "recommended": false,
+      "grade": "A",
+      "region": "global",
+      "declared": 19,
+      "windows": {}
     },
     {
       "id": 292,
@@ -2056,7 +2559,11 @@
         116.4074
       ],
       "host": "outdoor.tiles.freemap.sk",
-      "recommended": false
+      "recommended": false,
+      "grade": "A",
+      "region": "global",
+      "declared": 19,
+      "windows": {}
     },
     {
       "id": 293,
@@ -2081,7 +2588,11 @@
         116.4074
       ],
       "host": "gibs.earthdata.nasa.gov",
-      "recommended": false
+      "recommended": false,
+      "grade": "A",
+      "region": "global",
+      "declared": 12,
+      "windows": {}
     },
     {
       "id": 294,
@@ -2106,7 +2617,11 @@
         116.4074
       ],
       "host": "geoservices.un.org",
-      "recommended": false
+      "recommended": false,
+      "grade": "A",
+      "region": "global",
+      "declared": 18,
+      "windows": {}
     },
     {
       "id": 295,
@@ -2131,7 +2646,11 @@
         116.4074
       ],
       "host": "thematic.geoq.cn",
-      "recommended": false
+      "recommended": false,
+      "grade": "A",
+      "region": "global",
+      "declared": 10,
+      "windows": {}
     },
     {
       "id": 297,
@@ -2156,7 +2675,11 @@
         116.4074
       ],
       "host": "mt{$serverpart}.google.com",
-      "recommended": false
+      "recommended": false,
+      "grade": "A",
+      "region": "global",
+      "declared": 21,
+      "windows": {}
     },
     {
       "id": 298,
@@ -2181,7 +2704,11 @@
         116.4074
       ],
       "host": "mt{$serverpart}.google.com",
-      "recommended": false
+      "recommended": false,
+      "grade": "A",
+      "region": "global",
+      "declared": 21,
+      "windows": {}
     },
     {
       "id": 299,
@@ -2206,7 +2733,11 @@
         116.4074
       ],
       "host": "t{$serverpart}.ssl.ak.dynamic.tiles.virtualearth.net",
-      "recommended": false
+      "recommended": false,
+      "grade": "A",
+      "region": "global",
+      "declared": 19,
+      "windows": {}
     },
     {
       "id": 300,
@@ -2231,7 +2762,11 @@
         116.4074
       ],
       "host": "t{$serverpart}.ssl.ak.dynamic.tiles.virtualearth.net",
-      "recommended": false
+      "recommended": false,
+      "grade": "A",
+      "region": "global",
+      "declared": 19,
+      "windows": {}
     },
     {
       "id": 301,
@@ -2256,7 +2791,11 @@
         116.4074
       ],
       "host": "t{$serverpart}.ssl.ak.dynamic.tiles.virtualearth.net",
-      "recommended": false
+      "recommended": false,
+      "grade": "A",
+      "region": "global",
+      "declared": 19,
+      "windows": {}
     },
     {
       "id": 303,
@@ -2281,7 +2820,11 @@
         116.4074
       ],
       "host": "tile.openstreetmap.org",
-      "recommended": false
+      "recommended": false,
+      "grade": "A",
+      "region": "global",
+      "declared": 19,
+      "windows": {}
     },
     {
       "id": 304,
@@ -2306,7 +2849,11 @@
         116.4074
       ],
       "host": "{$serverpart}.tile.openstreetmap.fr",
-      "recommended": false
+      "recommended": false,
+      "grade": "A",
+      "region": "global",
+      "declared": 19,
+      "windows": {}
     },
     {
       "id": 305,
@@ -2331,7 +2878,11 @@
         116.4074
       ],
       "host": "{$serverpart}.basemaps.cartocdn.com",
-      "recommended": false
+      "recommended": false,
+      "grade": "A",
+      "region": "global",
+      "declared": 20,
+      "windows": {}
     },
     {
       "id": 306,
@@ -2356,7 +2907,11 @@
         116.4074
       ],
       "host": "{$serverpart}.basemaps.cartocdn.com",
-      "recommended": false
+      "recommended": false,
+      "grade": "A",
+      "region": "global",
+      "declared": 20,
+      "windows": {}
     },
     {
       "id": 307,
@@ -2381,7 +2936,11 @@
         116.4074
       ],
       "host": "{$serverpart}.basemaps.cartocdn.com",
-      "recommended": false
+      "recommended": false,
+      "grade": "A",
+      "region": "global",
+      "declared": 20,
+      "windows": {}
     },
     {
       "id": 308,
@@ -2406,7 +2965,11 @@
         16.3738
       ],
       "host": "mapsneu.wien.gv.at",
-      "recommended": false
+      "recommended": false,
+      "grade": "A",
+      "region": "global",
+      "declared": 19,
+      "windows": {}
     },
     {
       "id": 309,
@@ -2431,7 +2994,11 @@
         8.5417
       ],
       "host": "mapproxy.osm.ch",
-      "recommended": false
+      "recommended": false,
+      "grade": "A",
+      "region": "global",
+      "declared": 21,
+      "windows": {}
     },
     {
       "id": 310,
@@ -2456,7 +3023,11 @@
         13.405
       ],
       "host": "mapproxy.codefor.de",
-      "recommended": false
+      "recommended": false,
+      "grade": "A",
+      "region": "global",
+      "declared": 21,
+      "windows": {}
     },
     {
       "id": 311,
@@ -2481,7 +3052,11 @@
         13.405
       ],
       "host": "mapproxy.codefor.de",
-      "recommended": false
+      "recommended": false,
+      "grade": "A",
+      "region": "global",
+      "declared": 21,
+      "windows": {}
     },
     {
       "id": 312,
@@ -2506,7 +3081,11 @@
         13.405
       ],
       "host": "mapproxy.codefor.de",
-      "recommended": false
+      "recommended": false,
+      "grade": "A",
+      "region": "global",
+      "declared": 21,
+      "windows": {}
     },
     {
       "id": 313,
@@ -2531,7 +3110,11 @@
         11.4012
       ],
       "host": "www.orka-mv.de",
-      "recommended": false
+      "recommended": false,
+      "grade": "A",
+      "region": "global",
+      "declared": 19,
+      "windows": {}
     },
     {
       "id": 314,
@@ -2556,7 +3139,11 @@
         116.4074
       ],
       "host": "api.thunderforest.com",
-      "recommended": false
+      "recommended": false,
+      "grade": "A",
+      "region": "global",
+      "declared": 18,
+      "windows": {}
     },
     {
       "id": 315,
@@ -2581,7 +3168,11 @@
         116.4074
       ],
       "host": "api.thunderforest.com",
-      "recommended": false
+      "recommended": false,
+      "grade": "A",
+      "region": "global",
+      "declared": 18,
+      "windows": {}
     },
     {
       "id": 316,
@@ -2606,7 +3197,11 @@
         116.4074
       ],
       "host": "ecn.dynamic.t0.tiles.virtualearth.net",
-      "recommended": false
+      "recommended": false,
+      "grade": "A",
+      "region": "global",
+      "declared": 19,
+      "windows": {}
     },
     {
       "id": 317,
@@ -2631,7 +3226,11 @@
         116.4074
       ],
       "host": "t.ssl.ak.dynamic.tiles.virtualearth.net",
-      "recommended": false
+      "recommended": false,
+      "grade": "A",
+      "region": "global",
+      "declared": 18,
+      "windows": {}
     },
     {
       "id": 318,
@@ -2656,7 +3255,11 @@
         116.4074
       ],
       "host": "services.arcgisonline.com",
-      "recommended": false
+      "recommended": false,
+      "grade": "A",
+      "region": "global",
+      "declared": 16,
+      "windows": {}
     },
     {
       "id": 319,
@@ -2681,7 +3284,11 @@
         116.4074
       ],
       "host": "services.arcgisonline.com",
-      "recommended": false
+      "recommended": false,
+      "grade": "A",
+      "region": "global",
+      "declared": 20,
+      "windows": {}
     },
     {
       "id": 320,
@@ -2706,7 +3313,11 @@
         15.65
       ],
       "host": "server.arcgisonline.com",
-      "recommended": false
+      "recommended": false,
+      "grade": "A",
+      "region": "global",
+      "declared": 24,
+      "windows": {}
     },
     {
       "id": 321,
@@ -2731,7 +3342,11 @@
         116.4074
       ],
       "host": "{$serverpart}.freemap.sk",
-      "recommended": false
+      "recommended": false,
+      "grade": "A",
+      "region": "global",
+      "declared": 18,
+      "windows": {}
     },
     {
       "id": 322,
@@ -2756,7 +3371,11 @@
         116.4074
       ],
       "host": "www.google.cn",
-      "recommended": false
+      "recommended": false,
+      "grade": "A",
+      "region": "global",
+      "declared": 18,
+      "windows": {}
     },
     {
       "id": 323,
@@ -2781,7 +3400,11 @@
         13.405
       ],
       "host": "wms.openstreetmap.de",
-      "recommended": false
+      "recommended": false,
+      "grade": "A",
+      "region": "global",
+      "declared": 19,
+      "windows": {}
     },
     {
       "id": 324,
@@ -2806,7 +3429,11 @@
         116.4074
       ],
       "host": "map.atownsend.org.uk",
-      "recommended": false
+      "recommended": false,
+      "grade": "A",
+      "region": "global",
+      "declared": 18,
+      "windows": {}
     },
     {
       "id": 325,
@@ -2831,7 +3458,11 @@
         116.4074
       ],
       "host": "cartocdn-gusc.global.ssl.fastly.net",
-      "recommended": false
+      "recommended": false,
+      "grade": "A",
+      "region": "global",
+      "declared": 19,
+      "windows": {}
     },
     {
       "id": 326,
@@ -2856,7 +3487,11 @@
         116.4074
       ],
       "host": "tile.osmz.ru",
-      "recommended": false
+      "recommended": false,
+      "grade": "A",
+      "region": "global",
+      "declared": 15,
+      "windows": {}
     },
     {
       "id": 328,
@@ -2881,7 +3516,11 @@
         116.4074
       ],
       "host": "tile.memomaps.de",
-      "recommended": false
+      "recommended": false,
+      "grade": "A",
+      "region": "global",
+      "declared": 18,
+      "windows": {}
     },
     {
       "id": 330,
@@ -2906,7 +3545,11 @@
         116.4074
       ],
       "host": "tile.openstreetmap.be",
-      "recommended": false
+      "recommended": false,
+      "grade": "A",
+      "region": "global",
+      "declared": 18,
+      "windows": {}
     },
     {
       "id": 332,
@@ -2931,7 +3574,11 @@
         116.4074
       ],
       "host": "tile.openstreetmap.bzh",
-      "recommended": false
+      "recommended": false,
+      "grade": "A",
+      "region": "global",
+      "declared": 18,
+      "windows": {}
     },
     {
       "id": 333,
@@ -2956,7 +3603,11 @@
         116.4074
       ],
       "host": "tile.openstreetmap.bzh",
-      "recommended": false
+      "recommended": false,
+      "grade": "A",
+      "region": "global",
+      "declared": 18,
+      "windows": {}
     },
     {
       "id": 334,
@@ -2981,7 +3632,11 @@
         13.405
       ],
       "host": "tile.openstreetmap.de",
-      "recommended": false
+      "recommended": false,
+      "grade": "A",
+      "region": "global",
+      "declared": 18,
+      "windows": {}
     },
     {
       "id": 336,
@@ -3006,7 +3661,11 @@
         7.4474
       ],
       "host": "tile.osm.ch",
-      "recommended": false
+      "recommended": false,
+      "grade": "A",
+      "region": "global",
+      "declared": 18,
+      "windows": {}
     },
     {
       "id": 337,
@@ -3031,7 +3690,11 @@
         7.4474
       ],
       "host": "tile.osm.ch",
-      "recommended": false
+      "recommended": false,
+      "grade": "A",
+      "region": "global",
+      "declared": 18,
+      "windows": {}
     },
     {
       "id": 338,
@@ -3056,7 +3719,11 @@
         116.4074
       ],
       "host": "tileserver.memomaps.de",
-      "recommended": false
+      "recommended": false,
+      "grade": "A",
+      "region": "global",
+      "declared": 18,
+      "windows": {}
     },
     {
       "id": 339,
@@ -3081,7 +3748,11 @@
         116.4074
       ],
       "host": "thematic.geoq.cn",
-      "recommended": false
+      "recommended": false,
+      "grade": "A",
+      "region": "global",
+      "declared": 18,
+      "windows": {}
     },
     {
       "id": 340,
@@ -3106,7 +3777,11 @@
         139.6503
       ],
       "host": "boiledorange73.sakura.ne.jp",
-      "recommended": false
+      "recommended": false,
+      "grade": "A",
+      "region": "global",
+      "declared": 17,
+      "windows": {}
     },
     {
       "id": 341,
@@ -3131,7 +3806,11 @@
         139.6503
       ],
       "host": "boiledorange73.sakura.ne.jp",
-      "recommended": false
+      "recommended": false,
+      "grade": "A",
+      "region": "global",
+      "declared": 17,
+      "windows": {}
     },
     {
       "id": 343,
@@ -3156,7 +3835,11 @@
         116.4074
       ],
       "host": "rt{$serverpart}.map.gtimg.com",
-      "recommended": false
+      "recommended": false,
+      "grade": "A",
+      "region": "china",
+      "declared": 18,
+      "windows": {}
     },
     {
       "id": 344,
@@ -3181,7 +3864,11 @@
         116.4074
       ],
       "host": "rt{$serverpart}.map.gtimg.com",
-      "recommended": false
+      "recommended": false,
+      "grade": "A",
+      "region": "china",
+      "declared": 18,
+      "windows": {}
     },
     {
       "id": 345,
@@ -3206,7 +3893,11 @@
         116.4074
       ],
       "host": "mt{$serverpart}.google.com",
-      "recommended": false
+      "recommended": false,
+      "grade": "A",
+      "region": "china",
+      "declared": 20,
+      "windows": {}
     },
     {
       "id": 346,
@@ -3231,7 +3922,11 @@
         116.4074
       ],
       "host": "mt{$serverpart}.google.com",
-      "recommended": false
+      "recommended": false,
+      "grade": "A",
+      "region": "global",
+      "declared": 20,
+      "windows": {}
     },
     {
       "id": 347,
@@ -3256,7 +3951,11 @@
         116.4074
       ],
       "host": "{$serverpart}.basemaps.cartocdn.com",
-      "recommended": false
+      "recommended": false,
+      "grade": "A",
+      "region": "global",
+      "declared": 20,
+      "windows": {}
     },
     {
       "id": 348,
@@ -3281,7 +3980,11 @@
         116.4074
       ],
       "host": "{$serverpart}.basemaps.cartocdn.com",
-      "recommended": false
+      "recommended": false,
+      "grade": "A",
+      "region": "global",
+      "declared": 20,
+      "windows": {}
     },
     {
       "id": 349,
@@ -3306,32 +4009,11 @@
         116.4074
       ],
       "host": "server.arcgisonline.com",
-      "recommended": false
-    },
-    {
-      "id": 350,
-      "name": "Esri 全球透明交通路网（透明叠加）",
-      "projection": "WGS84 (WebMercator)",
-      "group": "透明叠加",
-      "satellite": false,
-      "overlay": true,
-      "score": 95.8,
-      "history": 1.0,
-      "samples": 22,
-      "local": null,
-      "cloud": null,
-      "regional": [],
-      "issues": [],
-      "offsets_m": [],
-      "zoom": 10,
-      "preview": "https://server.arcgisonline.com/ArcGIS/rest/services/Reference/World_Transportation/MapServer/tile/10/388/843",
-      "road": null,
-      "center": [
-        39.9042,
-        116.4074
-      ],
-      "host": "server.arcgisonline.com",
-      "recommended": false
+      "recommended": false,
+      "grade": "A",
+      "region": "global",
+      "declared": 19,
+      "windows": {}
     },
     {
       "id": 351,
@@ -3356,7 +4038,11 @@
         116.4074
       ],
       "host": "tiles.openseamap.org",
-      "recommended": false
+      "recommended": false,
+      "grade": "A",
+      "region": "global",
+      "declared": 18,
+      "windows": {}
     },
     {
       "id": 352,
@@ -3381,7 +4067,11 @@
         116.4074
       ],
       "host": "tile.waymarkedtrails.org",
-      "recommended": false
+      "recommended": false,
+      "grade": "A",
+      "region": "global",
+      "declared": 18,
+      "windows": {}
     },
     {
       "id": 355,
@@ -3406,7 +4096,11 @@
         116.4074
       ],
       "host": "tile.waymarkedtrails.org",
-      "recommended": false
+      "recommended": false,
+      "grade": "A",
+      "region": "global",
+      "declared": 18,
+      "windows": {}
     },
     {
       "id": 357,
@@ -3431,7 +4125,11 @@
         121.5654
       ],
       "host": "wmts.nlsc.gov.tw",
-      "recommended": false
+      "recommended": false,
+      "grade": "A",
+      "region": "asia-pacific",
+      "declared": 20,
+      "windows": {}
     },
     {
       "id": 358,
@@ -3456,7 +4154,11 @@
         16.3738
       ],
       "host": "mapsneu.wien.gv.at",
-      "recommended": false
+      "recommended": false,
+      "grade": "A",
+      "region": "global",
+      "declared": 19,
+      "windows": {}
     },
     {
       "id": 359,
@@ -3481,7 +4183,11 @@
         7.4474
       ],
       "host": "tile.osm.ch",
-      "recommended": false
+      "recommended": false,
+      "grade": "A",
+      "region": "global",
+      "declared": 18,
+      "windows": {}
     },
     {
       "id": 360,
@@ -3506,7 +4212,11 @@
         15.65
       ],
       "host": "server.arcgisonline.com",
-      "recommended": false
+      "recommended": false,
+      "grade": "A",
+      "region": "global",
+      "declared": 24,
+      "windows": {}
     },
     {
       "id": 361,
@@ -3531,7 +4241,11 @@
         116.4074
       ],
       "host": "mt1.google.com",
-      "recommended": false
+      "recommended": false,
+      "grade": "A",
+      "region": "global",
+      "declared": 19,
+      "windows": {}
     },
     {
       "id": 362,
@@ -3556,7 +4270,11 @@
         116.4074
       ],
       "host": "heatmap-external-a.strava.com",
-      "recommended": false
+      "recommended": false,
+      "grade": "A",
+      "region": "global",
+      "declared": 15,
+      "windows": {}
     },
     {
       "id": 363,
@@ -3581,7 +4299,11 @@
         116.4074
       ],
       "host": "heatmap-external-a.strava.com",
-      "recommended": false
+      "recommended": false,
+      "grade": "A",
+      "region": "global",
+      "declared": 15,
+      "windows": {}
     },
     {
       "id": 364,
@@ -3606,7 +4328,11 @@
         116.4074
       ],
       "host": "heatmap-external-a.strava.com",
-      "recommended": false
+      "recommended": false,
+      "grade": "A",
+      "region": "global",
+      "declared": 15,
+      "windows": {}
     },
     {
       "id": 365,
@@ -3631,7 +4357,11 @@
         116.4074
       ],
       "host": "heatmap-external-a.strava.com",
-      "recommended": false
+      "recommended": false,
+      "grade": "A",
+      "region": "global",
+      "declared": 15,
+      "windows": {}
     },
     {
       "id": 366,
@@ -3656,7 +4386,11 @@
         116.4074
       ],
       "host": "heatmap-external-a.strava.com",
-      "recommended": false
+      "recommended": false,
+      "grade": "A",
+      "region": "global",
+      "declared": 15,
+      "windows": {}
     },
     {
       "id": 367,
@@ -3681,7 +4415,11 @@
         116.4074
       ],
       "host": "tile.waymarkedtrails.org",
-      "recommended": false
+      "recommended": false,
+      "grade": "A",
+      "region": "global",
+      "declared": 18,
+      "windows": {}
     },
     {
       "id": 368,
@@ -3706,7 +4444,11 @@
         116.4074
       ],
       "host": "thematic.geoq.cn",
-      "recommended": false
+      "recommended": false,
+      "grade": "A",
+      "region": "global",
+      "declared": 10,
+      "windows": {}
     },
     {
       "id": 369,
@@ -3731,7 +4473,11 @@
         116.4074
       ],
       "host": "thematic.geoq.cn",
-      "recommended": false
+      "recommended": false,
+      "grade": "A",
+      "region": "global",
+      "declared": 10,
+      "windows": {}
     },
     {
       "id": 370,
@@ -3756,7 +4502,11 @@
         116.4074
       ],
       "host": "thematic.geoq.cn",
-      "recommended": false
+      "recommended": false,
+      "grade": "A",
+      "region": "global",
+      "declared": 10,
+      "windows": {}
     },
     {
       "id": 371,
@@ -3781,7 +4531,11 @@
         116.4074
       ],
       "host": "thematic.geoq.cn",
-      "recommended": false
+      "recommended": false,
+      "grade": "A",
+      "region": "global",
+      "declared": 10,
+      "windows": {}
     },
     {
       "id": 372,
@@ -3806,7 +4560,11 @@
         116.4074
       ],
       "host": "thematic.geoq.cn",
-      "recommended": false
+      "recommended": false,
+      "grade": "A",
+      "region": "global",
+      "declared": 10,
+      "windows": {}
     },
     {
       "id": 373,
@@ -3831,7 +4589,11 @@
         116.4074
       ],
       "host": "rt{$serverpart}.map.gtimg.com",
-      "recommended": false
+      "recommended": false,
+      "grade": "A",
+      "region": "global",
+      "declared": 18,
+      "windows": {}
     },
     {
       "id": 374,
@@ -3856,7 +4618,11 @@
         121.5654
       ],
       "host": "wmts.nlsc.gov.tw",
-      "recommended": false
+      "recommended": false,
+      "grade": "A",
+      "region": "asia-pacific",
+      "declared": 20,
+      "windows": {}
     },
     {
       "id": 378,
@@ -3881,7 +4647,11 @@
         139.6503
       ],
       "host": "cyberjapandata.gsi.go.jp",
-      "recommended": false
+      "recommended": false,
+      "grade": "A",
+      "region": "asia-pacific",
+      "declared": 18,
+      "windows": {}
     },
     {
       "id": 379,
@@ -3906,7 +4676,11 @@
         139.6503
       ],
       "host": "cyberjapandata.gsi.go.jp",
-      "recommended": false
+      "recommended": false,
+      "grade": "A",
+      "region": "asia-pacific",
+      "declared": 18,
+      "windows": {}
     },
     {
       "id": 380,
@@ -3931,7 +4705,11 @@
         139.6503
       ],
       "host": "cyberjapandata.gsi.go.jp",
-      "recommended": false
+      "recommended": false,
+      "grade": "A",
+      "region": "asia-pacific",
+      "declared": 16,
+      "windows": {}
     },
     {
       "id": 381,
@@ -3956,7 +4734,11 @@
         103.8198
       ],
       "host": "www.onemap.gov.sg",
-      "recommended": false
+      "recommended": false,
+      "grade": "A",
+      "region": "asia-pacific",
+      "declared": 19,
+      "windows": {}
     },
     {
       "id": 382,
@@ -3981,7 +4763,11 @@
         7.4474
       ],
       "host": "wmts.geo.admin.ch",
-      "recommended": false
+      "recommended": false,
+      "grade": "A",
+      "region": "europe",
+      "declared": 18,
+      "windows": {}
     },
     {
       "id": 383,
@@ -4006,7 +4792,11 @@
         7.4474
       ],
       "host": "wmts.geo.admin.ch",
-      "recommended": false
+      "recommended": false,
+      "grade": "A",
+      "region": "europe",
+      "declared": 19,
+      "windows": {}
     },
     {
       "id": 385,
@@ -4031,7 +4821,11 @@
         16.3738
       ],
       "host": "mapsneu.wien.gv.at",
-      "recommended": false
+      "recommended": false,
+      "grade": "A",
+      "region": "global",
+      "declared": 20,
+      "windows": {}
     },
     {
       "id": 386,
@@ -4056,7 +4850,11 @@
         16.3738
       ],
       "host": "mapsneu.wien.gv.at",
-      "recommended": false
+      "recommended": false,
+      "grade": "A",
+      "region": "global",
+      "declared": 20,
+      "windows": {}
     },
     {
       "id": 387,
@@ -4081,7 +4879,11 @@
         16.3738
       ],
       "host": "mapsneu.wien.gv.at",
-      "recommended": false
+      "recommended": false,
+      "grade": "A",
+      "region": "global",
+      "declared": 20,
+      "windows": {}
     },
     {
       "id": 388,
@@ -4106,7 +4908,11 @@
         16.3738
       ],
       "host": "mapsneu.wien.gv.at",
-      "recommended": false
+      "recommended": false,
+      "grade": "A",
+      "region": "global",
+      "declared": 19,
+      "windows": {}
     },
     {
       "id": 389,
@@ -4131,7 +4937,11 @@
         16.3738
       ],
       "host": "mapsneu.wien.gv.at",
-      "recommended": false
+      "recommended": false,
+      "grade": "A",
+      "region": "global",
+      "declared": 19,
+      "windows": {}
     },
     {
       "id": 390,
@@ -4156,7 +4966,11 @@
         7.4474
       ],
       "host": "wmts.geo.admin.ch",
-      "recommended": false
+      "recommended": false,
+      "grade": "A",
+      "region": "global",
+      "declared": 18,
+      "windows": {}
     },
     {
       "id": 391,
@@ -4181,7 +4995,11 @@
         7.4474
       ],
       "host": "wmts.geo.admin.ch",
-      "recommended": false
+      "recommended": false,
+      "grade": "A",
+      "region": "global",
+      "declared": 18,
+      "windows": {}
     },
     {
       "id": 392,
@@ -4206,7 +5024,11 @@
         139.6503
       ],
       "host": "cyberjapandata.gsi.go.jp",
-      "recommended": false
+      "recommended": false,
+      "grade": "A",
+      "region": "global",
+      "declared": 18,
+      "windows": {}
     },
     {
       "id": 393,
@@ -4231,7 +5053,11 @@
         139.6503
       ],
       "host": "cyberjapandata.gsi.go.jp",
-      "recommended": false
+      "recommended": false,
+      "grade": "A",
+      "region": "global",
+      "declared": 18,
+      "windows": {}
     },
     {
       "id": 394,
@@ -4256,7 +5082,11 @@
         103.8198
       ],
       "host": "www.onemap.gov.sg",
-      "recommended": false
+      "recommended": false,
+      "grade": "A",
+      "region": "global",
+      "declared": 18,
+      "windows": {}
     },
     {
       "id": 395,
@@ -4281,7 +5111,11 @@
         121.5654
       ],
       "host": "wmts.nlsc.gov.tw",
-      "recommended": false
+      "recommended": false,
+      "grade": "A",
+      "region": "global",
+      "declared": 15,
+      "windows": {}
     },
     {
       "id": 396,
@@ -4306,7 +5140,11 @@
         121.5654
       ],
       "host": "wmts.nlsc.gov.tw",
-      "recommended": false
+      "recommended": false,
+      "grade": "A",
+      "region": "global",
+      "declared": 15,
+      "windows": {}
     },
     {
       "id": 397,
@@ -4331,7 +5169,11 @@
         7.4474
       ],
       "host": "wmts.geo.admin.ch",
-      "recommended": false
+      "recommended": false,
+      "grade": "A",
+      "region": "global",
+      "declared": 18,
+      "windows": {}
     },
     {
       "id": 398,
@@ -4356,7 +5198,11 @@
         7.4474
       ],
       "host": "wmts.geo.admin.ch",
-      "recommended": false
+      "recommended": false,
+      "grade": "A",
+      "region": "global",
+      "declared": 18,
+      "windows": {}
     },
     {
       "id": 399,
@@ -4381,7 +5227,11 @@
         139.6503
       ],
       "host": "cyberjapandata.gsi.go.jp",
-      "recommended": false
+      "recommended": false,
+      "grade": "A",
+      "region": "global",
+      "declared": 11,
+      "windows": {}
     },
     {
       "id": 400,
@@ -4406,7 +5256,11 @@
         139.6503
       ],
       "host": "cyberjapandata.gsi.go.jp",
-      "recommended": false
+      "recommended": false,
+      "grade": "A",
+      "region": "global",
+      "declared": 14,
+      "windows": {}
     },
     {
       "id": 401,
@@ -4431,7 +5285,11 @@
         139.6503
       ],
       "host": "cyberjapandata.gsi.go.jp",
-      "recommended": false
+      "recommended": false,
+      "grade": "A",
+      "region": "global",
+      "declared": 18,
+      "windows": {}
     },
     {
       "id": 402,
@@ -4456,7 +5314,11 @@
         139.6503
       ],
       "host": "cyberjapandata.gsi.go.jp",
-      "recommended": false
+      "recommended": false,
+      "grade": "A",
+      "region": "global",
+      "declared": 14,
+      "windows": {}
     },
     {
       "id": 403,
@@ -4481,7 +5343,11 @@
         139.6503
       ],
       "host": "cyberjapandata.gsi.go.jp",
-      "recommended": false
+      "recommended": false,
+      "grade": "A",
+      "region": "global",
+      "declared": 18,
+      "windows": {}
     },
     {
       "id": 404,
@@ -4506,7 +5372,11 @@
         139.6503
       ],
       "host": "cyberjapandata.gsi.go.jp",
-      "recommended": false
+      "recommended": false,
+      "grade": "A",
+      "region": "global",
+      "declared": 17,
+      "windows": {}
     },
     {
       "id": 405,
@@ -4531,7 +5401,11 @@
         139.6503
       ],
       "host": "cyberjapandata.gsi.go.jp",
-      "recommended": false
+      "recommended": false,
+      "grade": "A",
+      "region": "global",
+      "declared": 17,
+      "windows": {}
     },
     {
       "id": 406,
@@ -4556,7 +5430,11 @@
         139.6503
       ],
       "host": "cyberjapandata.gsi.go.jp",
-      "recommended": false
+      "recommended": false,
+      "grade": "A",
+      "region": "global",
+      "declared": 17,
+      "windows": {}
     },
     {
       "id": 407,
@@ -4581,7 +5459,11 @@
         139.6503
       ],
       "host": "cyberjapandata.gsi.go.jp",
-      "recommended": false
+      "recommended": false,
+      "grade": "A",
+      "region": "global",
+      "declared": 17,
+      "windows": {}
     },
     {
       "id": 408,
@@ -4606,7 +5488,11 @@
         139.6503
       ],
       "host": "cyberjapandata.gsi.go.jp",
-      "recommended": false
+      "recommended": false,
+      "grade": "A",
+      "region": "global",
+      "declared": 17,
+      "windows": {}
     },
     {
       "id": 409,
@@ -4631,7 +5517,11 @@
         139.6503
       ],
       "host": "cyberjapandata.gsi.go.jp",
-      "recommended": false
+      "recommended": false,
+      "grade": "A",
+      "region": "global",
+      "declared": 17,
+      "windows": {}
     },
     {
       "id": 410,
@@ -4656,7 +5546,11 @@
         139.6503
       ],
       "host": "cyberjapandata.gsi.go.jp",
-      "recommended": false
+      "recommended": false,
+      "grade": "A",
+      "region": "global",
+      "declared": 18,
+      "windows": {}
     },
     {
       "id": 411,
@@ -4681,7 +5575,11 @@
         139.6503
       ],
       "host": "cyberjapandata.gsi.go.jp",
-      "recommended": false
+      "recommended": false,
+      "grade": "A",
+      "region": "global",
+      "declared": 15,
+      "windows": {}
     },
     {
       "id": 412,
@@ -4706,7 +5604,11 @@
         139.6503
       ],
       "host": "cyberjapandata.gsi.go.jp",
-      "recommended": false
+      "recommended": false,
+      "grade": "A",
+      "region": "global",
+      "declared": 16,
+      "windows": {}
     },
     {
       "id": 462,
@@ -4731,7 +5633,11 @@
         116.4074
       ],
       "host": "services.arcgisonline.com",
-      "recommended": false
+      "recommended": false,
+      "grade": "A",
+      "region": "global",
+      "declared": 12,
+      "windows": {}
     },
     {
       "id": 463,
@@ -4756,7 +5662,11 @@
         116.4074
       ],
       "host": "services.arcgisonline.com",
-      "recommended": false
+      "recommended": false,
+      "grade": "A",
+      "region": "global",
+      "declared": 16,
+      "windows": {}
     },
     {
       "id": 464,
@@ -4781,7 +5691,11 @@
         116.4074
       ],
       "host": "services.arcgisonline.com",
-      "recommended": false
+      "recommended": false,
+      "grade": "A",
+      "region": "global",
+      "declared": 16,
+      "windows": {}
     },
     {
       "id": 467,
@@ -4806,7 +5720,11 @@
         116.4074
       ],
       "host": "fly.maptiles.arcgis.com",
-      "recommended": false
+      "recommended": false,
+      "grade": "A",
+      "region": "global",
+      "declared": 12,
+      "windows": {}
     },
     {
       "id": 468,
@@ -4831,7 +5749,11 @@
         116.4074
       ],
       "host": "wayback.maptiles.arcgis.com",
-      "recommended": false
+      "recommended": false,
+      "grade": "A",
+      "region": "global",
+      "declared": 20,
+      "windows": {}
     },
     {
       "id": 476,
@@ -4856,7 +5778,11 @@
         116.4074
       ],
       "host": "server.arcgisonline.com",
-      "recommended": false
+      "recommended": false,
+      "grade": "A",
+      "region": "global",
+      "declared": 22,
+      "windows": {}
     },
     {
       "id": 478,
@@ -4881,7 +5807,11 @@
         116.4074
       ],
       "host": "services.arcgisonline.com",
-      "recommended": false
+      "recommended": false,
+      "grade": "A",
+      "region": "global",
+      "declared": 18,
+      "windows": {}
     },
     {
       "id": 480,
@@ -4906,7 +5836,11 @@
         116.4074
       ],
       "host": "services.arcgisonline.com",
-      "recommended": false
+      "recommended": false,
+      "grade": "A",
+      "region": "global",
+      "declared": 18,
+      "windows": {}
     },
     {
       "id": 485,
@@ -4931,7 +5865,11 @@
         116.4074
       ],
       "host": "services.arcgisonline.com",
-      "recommended": false
+      "recommended": false,
+      "grade": "A",
+      "region": "global",
+      "declared": 12,
+      "windows": {}
     },
     {
       "id": 487,
@@ -4956,7 +5894,11 @@
         116.4074
       ],
       "host": "services.arcgisonline.com",
-      "recommended": false
+      "recommended": false,
+      "grade": "A",
+      "region": "global",
+      "declared": 13,
+      "windows": {}
     },
     {
       "id": 490,
@@ -4981,7 +5923,11 @@
         116.4074
       ],
       "host": "services.arcgisonline.com",
-      "recommended": false
+      "recommended": false,
+      "grade": "A",
+      "region": "global",
+      "declared": 8,
+      "windows": {}
     },
     {
       "id": 491,
@@ -5006,7 +5952,11 @@
         116.4074
       ],
       "host": "services.arcgisonline.com",
-      "recommended": false
+      "recommended": false,
+      "grade": "A",
+      "region": "global",
+      "declared": 8,
+      "windows": {}
     },
     {
       "id": 492,
@@ -5031,7 +5981,11 @@
         116.4074
       ],
       "host": "services.arcgisonline.com",
-      "recommended": false
+      "recommended": false,
+      "grade": "A",
+      "region": "global",
+      "declared": 13,
+      "windows": {}
     },
     {
       "id": 353,
@@ -5056,7 +6010,11 @@
         116.4074
       ],
       "host": "tiles.globalforestwatch.org",
-      "recommended": false
+      "recommended": false,
+      "grade": "A",
+      "region": "global",
+      "declared": 12,
+      "windows": {}
     },
     {
       "id": 354,
@@ -5081,7 +6039,11 @@
         2.3522
       ],
       "host": "nwy-tiles-api.prod.newaydata.com",
-      "recommended": false
+      "recommended": false,
+      "grade": "A",
+      "region": "europe",
+      "declared": 14,
+      "windows": {}
     },
     {
       "id": 356,
@@ -5106,7 +6068,11 @@
         116.4074
       ],
       "host": "data-gis.unep-wcmc.org",
-      "recommended": false
+      "recommended": false,
+      "grade": "A",
+      "region": "global",
+      "declared": 14,
+      "windows": {}
     },
     {
       "id": 213,
@@ -5131,7 +6097,11 @@
         116.4074
       ],
       "host": "khms{$serverpart}.google.com",
-      "recommended": false
+      "recommended": false,
+      "grade": "A",
+      "region": "global",
+      "declared": 21,
+      "windows": {}
     },
     {
       "id": 276,
@@ -5156,7 +6126,11 @@
         116.4074
       ],
       "host": "thematic.geoq.cn",
-      "recommended": false
+      "recommended": false,
+      "grade": "A",
+      "region": "global",
+      "declared": 15,
+      "windows": {}
     },
     {
       "id": 217,
@@ -5181,7 +6155,11 @@
         116.4074
       ],
       "host": "ecn.t{$serverpart}.tiles.virtualearth.net",
-      "recommended": false
+      "recommended": false,
+      "grade": "A",
+      "region": "global",
+      "declared": 19,
+      "windows": {}
     },
     {
       "id": 218,
@@ -5206,7 +6184,11 @@
         116.4074
       ],
       "host": "ecn.t{$serverpart}.tiles.virtualearth.net",
-      "recommended": false
+      "recommended": false,
+      "grade": "A",
+      "region": "global",
+      "declared": 19,
+      "windows": {}
     },
     {
       "id": 257,
@@ -5231,7 +6213,11 @@
         116.4074
       ],
       "host": "t0.tiles.virtualearth.net",
-      "recommended": false
+      "recommended": false,
+      "grade": "A",
+      "region": "global",
+      "declared": 19,
+      "windows": {}
     },
     {
       "id": 302,
@@ -5256,7 +6242,11 @@
         116.4074
       ],
       "host": "ecn.t{$serverpart}.tiles.virtualearth.net",
-      "recommended": false
+      "recommended": false,
+      "grade": "A",
+      "region": "global",
+      "declared": 19,
+      "windows": {}
     },
     {
       "id": 532,
@@ -5281,7 +6271,11 @@
         116.4074
       ],
       "host": "wayback.maptiles.arcgis.com",
-      "recommended": false
+      "recommended": false,
+      "grade": "A",
+      "region": "global",
+      "declared": 19,
+      "windows": {}
     },
     {
       "id": 288,
@@ -5306,7 +6300,11 @@
         116.4074
       ],
       "host": "wms.ign.gob.ar",
-      "recommended": false
+      "recommended": false,
+      "grade": "A",
+      "region": "global",
+      "declared": 19,
+      "windows": {}
     },
     {
       "id": 335,
@@ -5331,7 +6329,11 @@
         116.4074
       ],
       "host": "{$serverpart}.tile.openstreetmap.fr",
-      "recommended": false
+      "recommended": false,
+      "grade": "A",
+      "region": "global",
+      "declared": 18,
+      "windows": {}
     },
     {
       "id": 342,
@@ -5356,7 +6358,11 @@
         116.4074
       ],
       "host": "wprd0{$serverpart}.is.autonavi.com",
-      "recommended": false
+      "recommended": false,
+      "grade": "A",
+      "region": "china",
+      "declared": 18,
+      "windows": {}
     },
     {
       "id": 533,
@@ -5381,7 +6387,11 @@
         116.4074
       ],
       "host": "prod-data.nimbo.earth",
-      "recommended": false
+      "recommended": false,
+      "grade": "A",
+      "region": "global",
+      "declared": 19,
+      "windows": {}
     },
     {
       "id": 534,
@@ -5406,7 +6416,11 @@
         116.4074
       ],
       "host": "wayback.maptiles.arcgis.com",
-      "recommended": false
+      "recommended": false,
+      "grade": "A",
+      "region": "global",
+      "declared": 19,
+      "windows": {}
     },
     {
       "id": 535,
@@ -5431,7 +6445,11 @@
         116.4074
       ],
       "host": "wayback.maptiles.arcgis.com",
-      "recommended": false
+      "recommended": false,
+      "grade": "A",
+      "region": "global",
+      "declared": 19,
+      "windows": {}
     },
     {
       "id": 536,
@@ -5456,7 +6474,11 @@
         116.4074
       ],
       "host": "wayback.maptiles.arcgis.com",
-      "recommended": false
+      "recommended": false,
+      "grade": "A",
+      "region": "global",
+      "declared": 19,
+      "windows": {}
     },
     {
       "id": 537,
@@ -5481,7 +6503,11 @@
         116.4074
       ],
       "host": "wayback.maptiles.arcgis.com",
-      "recommended": false
+      "recommended": false,
+      "grade": "A",
+      "region": "global",
+      "declared": 19,
+      "windows": {}
     },
     {
       "id": 538,
@@ -5506,7 +6532,11 @@
         116.4074
       ],
       "host": "wayback.maptiles.arcgis.com",
-      "recommended": false
+      "recommended": false,
+      "grade": "A",
+      "region": "global",
+      "declared": 19,
+      "windows": {}
     },
     {
       "id": 539,
@@ -5531,7 +6561,11 @@
         116.4074
       ],
       "host": "wayback.maptiles.arcgis.com",
-      "recommended": false
+      "recommended": false,
+      "grade": "A",
+      "region": "global",
+      "declared": 19,
+      "windows": {}
     },
     {
       "id": 540,
@@ -5556,7 +6590,11 @@
         116.4074
       ],
       "host": "wayback.maptiles.arcgis.com",
-      "recommended": false
+      "recommended": false,
+      "grade": "A",
+      "region": "global",
+      "declared": 19,
+      "windows": {}
     },
     {
       "id": 541,
@@ -5581,7 +6619,11 @@
         116.4074
       ],
       "host": "wayback.maptiles.arcgis.com",
-      "recommended": false
+      "recommended": false,
+      "grade": "A",
+      "region": "global",
+      "declared": 19,
+      "windows": {}
     },
     {
       "id": 542,
@@ -5606,7 +6648,11 @@
         116.4074
       ],
       "host": "wayback.maptiles.arcgis.com",
-      "recommended": false
+      "recommended": false,
+      "grade": "A",
+      "region": "global",
+      "declared": 19,
+      "windows": {}
     },
     {
       "id": 543,
@@ -5631,7 +6677,11 @@
         116.4074
       ],
       "host": "wayback.maptiles.arcgis.com",
-      "recommended": false
+      "recommended": false,
+      "grade": "A",
+      "region": "global",
+      "declared": 19,
+      "windows": {}
     },
     {
       "id": 544,
@@ -5656,7 +6706,11 @@
         116.4074
       ],
       "host": "wayback.maptiles.arcgis.com",
-      "recommended": false
+      "recommended": false,
+      "grade": "A",
+      "region": "global",
+      "declared": 19,
+      "windows": {}
     },
     {
       "id": 545,
@@ -5681,7 +6735,11 @@
         116.4074
       ],
       "host": "wayback.maptiles.arcgis.com",
-      "recommended": false
+      "recommended": false,
+      "grade": "A",
+      "region": "global",
+      "declared": 19,
+      "windows": {}
     },
     {
       "id": 229,
@@ -5706,7 +6764,11 @@
         7.4474
       ],
       "host": "imagico.de",
-      "recommended": false
+      "recommended": false,
+      "grade": "B",
+      "region": "global",
+      "declared": 13,
+      "windows": {}
     },
     {
       "id": 230,
@@ -5731,7 +6793,11 @@
         7.4474
       ],
       "host": "imagico.de",
-      "recommended": false
+      "recommended": false,
+      "grade": "B",
+      "region": "global",
+      "declared": 13,
+      "windows": {}
     },
     {
       "id": 531,
@@ -5756,7 +6822,11 @@
         116.4074
       ],
       "host": "webst0{$serverpart}.is.autonavi.com",
-      "recommended": false
+      "recommended": false,
+      "grade": "B",
+      "region": "global",
+      "declared": 18,
+      "windows": {}
     },
     {
       "id": 546,
@@ -5781,7 +6851,11 @@
         116.4074
       ],
       "host": "gibs.earthdata.nasa.gov",
-      "recommended": false
+      "recommended": false,
+      "grade": "待验证",
+      "region": "global",
+      "declared": 8,
+      "windows": {}
     },
     {
       "id": 547,
@@ -5806,7 +6880,11 @@
         116.4074
       ],
       "host": "gibs.earthdata.nasa.gov",
-      "recommended": false
+      "recommended": false,
+      "grade": "待验证",
+      "region": "global",
+      "declared": 8,
+      "windows": {}
     },
     {
       "id": 548,
@@ -5831,7 +6909,11 @@
         116.4074
       ],
       "host": "gibs.earthdata.nasa.gov",
-      "recommended": false
+      "recommended": false,
+      "grade": "待验证",
+      "region": "global",
+      "declared": 12,
+      "windows": {}
     },
     {
       "id": 549,
@@ -5856,7 +6938,11 @@
         116.4074
       ],
       "host": "gibs.earthdata.nasa.gov",
-      "recommended": false
+      "recommended": false,
+      "grade": "待验证",
+      "region": "global",
+      "declared": 12,
+      "windows": {}
     },
     {
       "id": 550,
@@ -5881,7 +6967,11 @@
         116.4074
       ],
       "host": "mt1.google.com",
-      "recommended": false
+      "recommended": false,
+      "grade": "待验证",
+      "region": "global",
+      "declared": 19,
+      "windows": {}
     },
     {
       "id": 551,
@@ -5906,7 +6996,11 @@
         116.4074
       ],
       "host": "mt1.google.com",
-      "recommended": false
+      "recommended": false,
+      "grade": "待验证",
+      "region": "global",
+      "declared": 19,
+      "windows": {}
     },
     {
       "id": 552,
@@ -5931,7 +7025,11 @@
         116.4074
       ],
       "host": "tile.opentopomap.org",
-      "recommended": false
+      "recommended": false,
+      "grade": "待验证",
+      "region": "global",
+      "declared": 17,
+      "windows": {}
     },
     {
       "id": 553,
@@ -5956,7 +7054,11 @@
         116.4074
       ],
       "host": "basemaps.cartocdn.com",
-      "recommended": false
+      "recommended": false,
+      "grade": "待验证",
+      "region": "global",
+      "declared": 20,
+      "windows": {}
     },
     {
       "id": 554,
@@ -5981,7 +7083,11 @@
         116.4074
       ],
       "host": "basemaps.cartocdn.com",
-      "recommended": false
+      "recommended": false,
+      "grade": "待验证",
+      "region": "global",
+      "declared": 20,
+      "windows": {}
     },
     {
       "id": 555,
@@ -6006,7 +7112,11 @@
         116.4074
       ],
       "host": "mt1.google.com",
-      "recommended": false
+      "recommended": false,
+      "grade": "待验证",
+      "region": "global",
+      "declared": 19,
+      "windows": {}
     },
     {
       "id": 556,
@@ -6031,7 +7141,11 @@
         116.4074
       ],
       "host": "basemaps.cartocdn.com",
-      "recommended": false
+      "recommended": false,
+      "grade": "待验证",
+      "region": "global",
+      "declared": 20,
+      "windows": {}
     },
     {
       "id": 557,
@@ -6056,7 +7170,11 @@
         116.4074
       ],
       "host": "basemaps.cartocdn.com",
-      "recommended": false
+      "recommended": false,
+      "grade": "待验证",
+      "region": "global",
+      "declared": 20,
+      "windows": {}
     },
     {
       "id": 558,
@@ -6081,7 +7199,11 @@
         116.4074
       ],
       "host": "heatmap-external-b.strava.com",
-      "recommended": false
+      "recommended": false,
+      "grade": "待验证",
+      "region": "global",
+      "declared": 15,
+      "windows": {}
     },
     {
       "id": 559,
@@ -6106,7 +7228,11 @@
         116.4074
       ],
       "host": "heatmap-external-b.strava.com",
-      "recommended": false
+      "recommended": false,
+      "grade": "待验证",
+      "region": "global",
+      "declared": 15,
+      "windows": {}
     },
     {
       "id": 223,
@@ -6131,7 +7257,11 @@
         11.4041
       ],
       "host": "imagico.de",
-      "recommended": false
+      "recommended": false,
+      "grade": "C",
+      "region": "global",
+      "declared": 13,
+      "windows": {}
     },
     {
       "id": 331,
@@ -6156,7 +7286,11 @@
         116.4074
       ],
       "host": "webst0{$serverpart}.is.autonavi.com",
-      "recommended": false
+      "recommended": false,
+      "grade": "C",
+      "region": "china",
+      "declared": 18,
+      "windows": {}
     },
     {
       "id": 560,
@@ -6181,7 +7315,11 @@
         0.0
       ],
       "host": "gibs.earthdata.nasa.gov",
-      "recommended": false
+      "recommended": false,
+      "grade": "C",
+      "region": "global",
+      "declared": 5,
+      "windows": {}
     },
     {
       "id": 561,
@@ -6206,7 +7344,11 @@
         -40.0
       ],
       "host": "gibs.earthdata.nasa.gov",
-      "recommended": false
+      "recommended": false,
+      "grade": "C",
+      "region": "global",
+      "declared": 5,
+      "windows": {}
     },
     {
       "id": 562,
@@ -6231,7 +7373,11 @@
         0.0
       ],
       "host": "gibs.earthdata.nasa.gov",
-      "recommended": false
+      "recommended": false,
+      "grade": "C",
+      "region": "global",
+      "declared": 5,
+      "windows": {}
     },
     {
       "id": 563,
@@ -6256,7 +7402,11 @@
         -40.0
       ],
       "host": "gibs.earthdata.nasa.gov",
-      "recommended": false
+      "recommended": false,
+      "grade": "C",
+      "region": "global",
+      "declared": 5,
+      "windows": {}
     },
     {
       "id": 564,
@@ -6281,7 +7431,11 @@
         139.6503
       ],
       "host": "ktgis.net",
-      "recommended": false
+      "recommended": false,
+      "grade": "C",
+      "region": "global",
+      "declared": 16,
+      "windows": {}
     },
     {
       "id": 565,
@@ -6306,7 +7460,11 @@
         139.6503
       ],
       "host": "ktgis.net",
-      "recommended": false
+      "recommended": false,
+      "grade": "C",
+      "region": "global",
+      "declared": 16,
+      "windows": {}
     },
     {
       "id": 566,
@@ -6331,7 +7489,11 @@
         139.6503
       ],
       "host": "ktgis.net",
-      "recommended": false
+      "recommended": false,
+      "grade": "C",
+      "region": "global",
+      "declared": 16,
+      "windows": {}
     },
     {
       "id": 567,
@@ -6356,7 +7518,11 @@
         139.6503
       ],
       "host": "ktgis.net",
-      "recommended": false
+      "recommended": false,
+      "grade": "C",
+      "region": "global",
+      "declared": 16,
+      "windows": {}
     },
     {
       "id": 568,
@@ -6381,7 +7547,11 @@
         139.6503
       ],
       "host": "ktgis.net",
-      "recommended": false
+      "recommended": false,
+      "grade": "C",
+      "region": "global",
+      "declared": 16,
+      "windows": {}
     },
     {
       "id": 569,
@@ -6406,7 +7576,11 @@
         139.6503
       ],
       "host": "ktgis.net",
-      "recommended": false
+      "recommended": false,
+      "grade": "C",
+      "region": "global",
+      "declared": 16,
+      "windows": {}
     },
     {
       "id": 570,
@@ -6431,7 +7605,11 @@
         139.6503
       ],
       "host": "ktgis.net",
-      "recommended": false
+      "recommended": false,
+      "grade": "C",
+      "region": "global",
+      "declared": 16,
+      "windows": {}
     },
     {
       "id": 571,
@@ -6456,7 +7634,11 @@
         139.6503
       ],
       "host": "ktgis.net",
-      "recommended": false
+      "recommended": false,
+      "grade": "C",
+      "region": "global",
+      "declared": 16,
+      "windows": {}
     },
     {
       "id": 572,
@@ -6481,7 +7663,11 @@
         139.6503
       ],
       "host": "ktgis.net",
-      "recommended": false
+      "recommended": false,
+      "grade": "C",
+      "region": "global",
+      "declared": 16,
+      "windows": {}
     },
     {
       "id": 573,
@@ -6506,7 +7692,11 @@
         6.1432
       ],
       "host": "raster.sitg.ge.ch",
-      "recommended": false
+      "recommended": false,
+      "grade": "C",
+      "region": "global",
+      "declared": 18,
+      "windows": {}
     },
     {
       "id": 574,
@@ -6531,7 +7721,11 @@
         6.1432
       ],
       "host": "raster.sitg.ge.ch",
-      "recommended": false
+      "recommended": false,
+      "grade": "C",
+      "region": "global",
+      "declared": 18,
+      "windows": {}
     },
     {
       "id": 575,
@@ -6556,7 +7750,11 @@
         6.1432
       ],
       "host": "raster.sitg.ge.ch",
-      "recommended": false
+      "recommended": false,
+      "grade": "C",
+      "region": "global",
+      "declared": 18,
+      "windows": {}
     },
     {
       "id": 576,
@@ -6581,7 +7779,11 @@
         6.1432
       ],
       "host": "raster.sitg.ge.ch",
-      "recommended": false
+      "recommended": false,
+      "grade": "C",
+      "region": "global",
+      "declared": 18,
+      "windows": {}
     },
     {
       "id": 577,
@@ -6606,7 +7808,11 @@
         6.1432
       ],
       "host": "raster.sitg.ge.ch",
-      "recommended": false
+      "recommended": false,
+      "grade": "C",
+      "region": "global",
+      "declared": 18,
+      "windows": {}
     },
     {
       "id": 578,
@@ -6631,7 +7837,11 @@
         6.1432
       ],
       "host": "raster.sitg.ge.ch",
-      "recommended": false
+      "recommended": false,
+      "grade": "C",
+      "region": "global",
+      "declared": 18,
+      "windows": {}
     },
     {
       "id": 579,
@@ -6656,7 +7866,11 @@
         6.1432
       ],
       "host": "raster.sitg.ge.ch",
-      "recommended": false
+      "recommended": false,
+      "grade": "C",
+      "region": "global",
+      "declared": 18,
+      "windows": {}
     },
     {
       "id": 580,
@@ -6681,7 +7895,11 @@
         139.6503
       ],
       "host": "nyampire.conohawing.com",
-      "recommended": false
+      "recommended": false,
+      "grade": "C",
+      "region": "global",
+      "declared": 19,
+      "windows": {}
     },
     {
       "id": 258,
@@ -6708,7 +7926,11 @@
         116.4074
       ],
       "host": "t.ssl.ak.dynamic.tiles.virtualearth.net",
-      "recommended": false
+      "recommended": false,
+      "grade": "异常",
+      "region": "global",
+      "declared": 18,
+      "windows": {}
     },
     {
       "id": 260,
@@ -6735,7 +7957,11 @@
         116.4074
       ],
       "host": "t.ssl.ak.dynamic.tiles.virtualearth.net",
-      "recommended": false
+      "recommended": false,
+      "grade": "异常",
+      "region": "global",
+      "declared": 18,
+      "windows": {}
     },
     {
       "id": 261,
@@ -6762,7 +7988,123 @@
         116.4074
       ],
       "host": "ecn.dynamic.t{$serverpart}.tiles.virtualearth.net",
-      "recommended": false
+      "recommended": false,
+      "grade": "异常",
+      "region": "global",
+      "declared": 18,
+      "windows": {}
+    },
+    {
+      "id": 266,
+      "name": "Google_TMS_11",
+      "projection": "GCJ-02 (火星墨卡托)",
+      "group": "Google",
+      "satellite": true,
+      "overlay": false,
+      "score": 95.8,
+      "history": 1.0,
+      "samples": 22,
+      "local": null,
+      "cloud": null,
+      "regional": [],
+      "issues": [
+        "叠加层 331 覆盖区域不符"
+      ],
+      "offsets_m": [],
+      "zoom": 10,
+      "preview": "https://www.google.cn/maps/vt?lyrs=s@189&gl=cn&x=843&y=388&z=10",
+      "road": null,
+      "center": [
+        39.9042,
+        116.4074
+      ],
+      "host": "www.google.cn",
+      "recommended": false,
+      "grade": "异常",
+      "region": "global",
+      "declared": 18,
+      "windows": {}
+    }
+  ],
+  "grades": {
+    "A": 217,
+    "B": 4,
+    "待验证": 14,
+    "C": 23,
+    "异常": 4
+  },
+  "feeds": [
+    {
+      "name": "previous_live_pool",
+      "passed": 179,
+      "tested": 180,
+      "rate": 0.9944
+    },
+    {
+      "name": "curated_2026",
+      "passed": 62,
+      "tested": 68,
+      "rate": 0.9118
+    },
+    {
+      "name": "github:geopandas/xyzservices",
+      "passed": 4,
+      "tested": 7,
+      "rate": 0.5714
+    },
+    {
+      "name": "discover:osmlab-editor-layer-index",
+      "passed": 8,
+      "tested": 26,
+      "rate": 0.3077
+    },
+    {
+      "name": "discover:github:kobiwa/QGIS_XYZTiles",
+      "passed": 9,
+      "tested": 41,
+      "rate": 0.2195
+    },
+    {
+      "name": "github:soneverdance/ovital",
+      "passed": 0,
+      "tested": 104,
+      "rate": 0.0
+    },
+    {
+      "name": "discover:osm-wiki-raster-tiles",
+      "passed": 0,
+      "tested": 33,
+      "rate": 0.0
+    },
+    {
+      "name": "discover:github:japan-road-jp/KonjyakuMap_TileMap_for_QGIS",
+      "passed": 0,
+      "tested": 31,
+      "rate": 0.0
+    },
+    {
+      "name": "discover:nextgis-quickmapservices",
+      "passed": 0,
+      "tested": 10,
+      "rate": 0.0
+    },
+    {
+      "name": "github:htoooth/Leaflet.ChineseTmsProviders",
+      "passed": 0,
+      "tested": 5,
+      "rate": 0.0
+    },
+    {
+      "name": "discover:github:htoooth/Leaflet.ChineseTmsProviders",
+      "passed": 0,
+      "tested": 3,
+      "rate": 0.0
+    },
+    {
+      "name": "discover:leaflet-extras-providers",
+      "passed": 0,
+      "tested": 1,
+      "rate": 0.0
     }
   ]
 }

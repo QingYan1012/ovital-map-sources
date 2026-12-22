@@ -117,7 +117,10 @@ def reconcile_health(
         streak_fail = int(rec.get("streak_fail", 0))
         avg_ms = rec.get("avg_ms")
 
+        from .reliability import record_day
+        record_day(rec, iso, src.alive)
         if src.alive:
+            rec.pop("last_error", None)
             ok_cnt += 1
             streak_ok += 1
             streak_fail = 0
@@ -143,6 +146,7 @@ def reconcile_health(
             live.append(src)
             continue
 
+        rec["last_error"] = src.probe_error or ""
         # Probe failed
         fail_cnt += 1
         streak_fail += 1
@@ -206,7 +210,7 @@ def reconcile_health(
 
 def should_defer_probe(entry: dict[str, Any], *, fail_threshold: int = 3,
                        now: datetime | None = None) -> bool:
-    """Retry chronic failures after 48 hours, independently of build frequency."""
+    """Retry chronic failures according to their last error, independently of build frequency."""
     if entry.get("streak_ok") or int(entry.get("streak_fail", 0)) < fail_threshold:
         return False
     try:
@@ -214,7 +218,15 @@ def should_defer_probe(entry: dict[str, Any], *, fail_threshold: int = 3,
     except (KeyError, TypeError, ValueError):
         return False
     elapsed = (now or datetime.now(timezone.utc)) - last
-    return timedelta(0) <= elapsed < timedelta(hours=48)
+    error = str(entry.get("last_error", "")).lower()
+    hours = 48
+    if any(code in error for code in ("401", "410")):
+        hours = 168
+    elif any(code in error for code in ("403", "404")):
+        hours = 96
+    elif any(code in error for code in ("timeout", "timed out", "500", "502", "503", "504")):
+        hours = 24
+    return timedelta(0) <= elapsed < timedelta(hours=hours)
 
 
 def partition_probe_targets(

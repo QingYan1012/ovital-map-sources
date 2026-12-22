@@ -19,6 +19,8 @@
     </div>
   </details>
   <div class="controls">
+    <select id="gradeFilter" aria-label="稳定等级"><option value="">所有等级</option><option>S</option><option>A</option><option>B</option><option>C</option><option>待验证</option><option>异常</option></select>
+    <select id="areaFilter" aria-label="图源适用区域"><option value="">所有区域</option><option value="china">中国及全球源</option><option value="asia-pacific">亚太及全球源</option><option value="europe">欧洲及全球源</option><option value="us">美国及全球源</option><option value="global">仅全球源</option></select>
     <select id="groupSelect" aria-label="按收藏分组筛选"><option value="">所有分组</option></select>
     <select id="speed" aria-label="速度筛选"><option value="">不限速度</option><option value="500">海外 ≤ 500 ms</option><option value="1000">海外 ≤ 1 秒</option><option value="local">本机已测成功</option></select>
     <select id="reliable" aria-label="历史可用率"><option value="">不限稳定性</option><option value="0.9">历史 ≥ 90%（至少 5 次）</option><option value="0.98">历史 ≥ 98%（至少 5 次）</option></select>
