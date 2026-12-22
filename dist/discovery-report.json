@@ -11,10 +11,10 @@
       "retained": 68,
       "duplicates": 0,
       "excluded": 0,
-      "new": 3,
-      "passed": 62,
-      "failed": 6,
-      "deferred": 0,
+      "new": 6,
+      "passed": 60,
+      "failed": 5,
+      "deferred": 3,
       "not_tested": 0
     },
     "discover:esri-wayback-latest": {
@@ -47,16 +47,12 @@
       "deferred": 0,
       "not_tested": 0
     },
-    "discover:github:darkwater/ovmap": {
+    "discover:github:Australes-Inc/rgb-weaver": {
       "parsed": 0,
       "collected": 0,
       "rejected": 0,
-      "events": {
-        "no_matching_files": 1
-      },
-      "reasons": {
-        "no_matching_files": 1
-      },
+      "events": {},
+      "reasons": {},
       "retained": 0,
       "duplicates": 0,
       "excluded": 0,
@@ -80,8 +76,8 @@
       "excluded": 0,
       "new": 3,
       "passed": 0,
-      "failed": 3,
-      "deferred": 0,
+      "failed": 0,
+      "deferred": 3,
       "not_tested": 0
     },
     "discover:github:japan-road-jp/KonjyakuMap_TileMap_for_QGIS": {
@@ -95,8 +91,8 @@
       "excluded": 0,
       "new": 31,
       "passed": 0,
-      "failed": 31,
-      "deferred": 0,
+      "failed": 0,
+      "deferred": 31,
       "not_tested": 0
     },
     "discover:github:kobiwa/QGIS_XYZTiles": {
@@ -105,69 +101,23 @@
       "rejected": 0,
       "events": {},
       "reasons": {},
-      "retained": 41,
-      "duplicates": 17,
+      "retained": 32,
+      "duplicates": 26,
       "excluded": 0,
-      "new": 41,
-      "passed": 9,
-      "failed": 32,
-      "deferred": 0,
-      "not_tested": 0
-    },
-    "discover:github:mwifxe/ovmapainfografico": {
-      "parsed": 0,
-      "collected": 0,
-      "rejected": 0,
-      "events": {},
-      "reasons": {},
-      "retained": 0,
-      "duplicates": 0,
-      "excluded": 0,
-      "new": 0,
+      "new": 32,
       "passed": 0,
       "failed": 0,
-      "deferred": 0,
+      "deferred": 32,
       "not_tested": 0
     },
-    "discover:github:mwifxe/ovmapainfograficob1": {
+    "discover:github:ralscha/tileserver-go": {
       "parsed": 0,
-      "collected": 0,
-      "rejected": 0,
+      "collected": 3,
+      "rejected": 3,
       "events": {},
-      "reasons": {},
-      "retained": 0,
-      "duplicates": 0,
-      "excluded": 0,
-      "new": 0,
-      "passed": 0,
-      "failed": 0,
-      "deferred": 0,
-      "not_tested": 0
-    },
-    "discover:github:mwifxe/ovmapainfograficoo": {
-      "parsed": 0,
-      "collected": 0,
-      "rejected": 0,
-      "events": {},
-      "reasons": {},
-      "retained": 0,
-      "duplicates": 0,
-      "excluded": 0,
-      "new": 0,
-      "passed": 0,
-      "failed": 0,
-      "deferred": 0,
-      "not_tested": 0
-    },
-    "discover:github:onebom/Sollang_OVMap": {
-      "parsed": 0,
-      "collected": 0,
-      "rejected": 0,
-      "events": {
-        "no_matching_files": 1
-      },
       "reasons": {
-        "no_matching_files": 1
+        "non_public_host": 1,
+        "vector_tile": 2
       },
       "retained": 0,
       "duplicates": 0,
@@ -178,12 +128,14 @@
       "deferred": 0,
       "not_tested": 0
     },
-    "discover:github:paulwongkwan/ovmap-privacy": {
+    "discover:github:reyemtm/wmts-server": {
       "parsed": 0,
-      "collected": 0,
-      "rejected": 0,
+      "collected": 1,
+      "rejected": 1,
       "events": {},
-      "reasons": {},
+      "reasons": {
+        "unsupported_template": 1
+      },
       "retained": 0,
       "duplicates": 0,
       "excluded": 0,
@@ -193,7 +145,7 @@
       "deferred": 0,
       "not_tested": 0
     },
-    "discover:github:xiaox1234/ovmap-tool": {
+    "discover:github:rowanwins/mapbox-gl-arcgis-featureserver": {
       "parsed": 0,
       "collected": 0,
       "rejected": 0,
@@ -217,13 +169,13 @@
         "key_or_placeholder": 7,
         "unsupported_template": 19
       },
-      "retained": 1,
-      "duplicates": 17,
+      "retained": 2,
+      "duplicates": 16,
       "excluded": 0,
-      "new": 1,
-      "passed": 0,
-      "failed": 1,
-      "deferred": 0,
+      "new": 2,
+      "passed": 1,
+      "failed": 0,
+      "deferred": 1,
       "not_tested": 0
     },
     "discover:nasa-gibs-mercator": {
@@ -254,8 +206,8 @@
       "excluded": 0,
       "new": 10,
       "passed": 0,
-      "failed": 10,
-      "deferred": 0,
+      "failed": 1,
+      "deferred": 9,
       "not_tested": 0
     },
     "discover:opengeos-leafmap-basemaps": {
@@ -287,8 +239,8 @@
       "excluded": 0,
       "new": 33,
       "passed": 0,
-      "failed": 33,
-      "deferred": 0,
+      "failed": 0,
+      "deferred": 33,
       "not_tested": 0
     },
     "discover:osmlab-editor-layer-index": {
@@ -297,13 +249,13 @@
       "rejected": 0,
       "events": {},
       "reasons": {},
-      "retained": 26,
-      "duplicates": 54,
+      "retained": 18,
+      "duplicates": 62,
       "excluded": 0,
-      "new": 26,
-      "passed": 8,
-      "failed": 18,
-      "deferred": 0,
+      "new": 18,
+      "passed": 0,
+      "failed": 0,
+      "deferred": 18,
       "not_tested": 0
     },
     "discover:qgis-china-xyz-gist": {
@@ -331,11 +283,11 @@
       "reasons": {
         "requires_key": 13
       },
-      "retained": 10,
-      "duplicates": 19,
+      "retained": 6,
+      "duplicates": 23,
       "excluded": 0,
-      "new": 10,
-      "passed": 4,
+      "new": 6,
+      "passed": 0,
       "failed": 3,
       "deferred": 3,
       "not_tested": 0
@@ -354,8 +306,8 @@
       "excluded": 0,
       "new": 5,
       "passed": 0,
-      "failed": 5,
-      "deferred": 0,
+      "failed": 0,
+      "deferred": 5,
       "not_tested": 0
     },
     "github:soneverdance/ovital": {
@@ -369,26 +321,26 @@
       "excluded": 103,
       "new": 104,
       "passed": 0,
-      "failed": 104,
-      "deferred": 0,
+      "failed": 0,
+      "deferred": 104,
       "not_tested": 0
     },
     "previous_live_pool": {
-      "parsed": 245,
-      "collected": 245,
+      "parsed": 262,
+      "collected": 262,
       "rejected": 0,
       "events": {},
       "reasons": {},
-      "retained": 180,
-      "duplicates": 65,
+      "retained": 200,
+      "duplicates": 62,
       "excluded": 0,
       "new": 0,
-      "passed": 179,
-      "failed": 1,
+      "passed": 189,
+      "failed": 11,
       "deferred": 0,
       "not_tested": 0
     }
   },
   "mode": "live",
-  "generated_at": "2026-12-22T07:36:08Z"
+  "generated_at": "2026-12-22T20:01:59Z"
 }

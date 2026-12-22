@@ -11,9 +11,9 @@
       "group": "国内主流",
       "satellite": false,
       "overlay": false,
-      "score": 95.0,
+      "score": 95.1,
       "history": 1.0,
-      "samples": 22,
+      "samples": 23,
       "local": null,
       "cloud": {
         "time": "2026-12-20T03:20:53.100Z",
@@ -40,7 +40,18 @@
       "grade": "A",
       "region": "china",
       "declared": 18,
-      "windows": {}
+      "windows": {
+        "7": {
+          "days": 1,
+          "samples": 1,
+          "rate": 1.0
+        },
+        "30": {
+          "days": 1,
+          "samples": 1,
+          "rate": 1.0
+        }
+      }
     },
     {
       "id": 203,
@@ -49,9 +60,9 @@
       "group": "国内主流",
       "satellite": true,
       "overlay": false,
-      "score": 90.9,
+      "score": 91.0,
       "history": 1.0,
-      "samples": 22,
+      "samples": 23,
       "local": null,
       "cloud": {
         "time": "2026-12-22T10:40:47.067Z",
@@ -79,59 +90,18 @@
       "grade": "A",
       "region": "china",
       "declared": 18,
-      "windows": {},
-      "levels": {
-        "15": "image",
-        "16": "detail_candidate",
-        "17": "detail_candidate",
-        "18": "detail_candidate",
-        "19": "outside_range",
-        "20": "outside_range",
-        "21": "outside_range",
-        "22": "outside_range"
+      "windows": {
+        "7": {
+          "days": 1,
+          "samples": 1,
+          "rate": 1.0
+        },
+        "30": {
+          "days": 1,
+          "samples": 1,
+          "rate": 1.0
+        }
       },
-      "checked": "2026-12-22",
-      "detail_zoom": 18
-    },
-    {
-      "id": 200,
-      "name": "高德卫星影像图",
-      "projection": "GCJ-02 (火星墨卡托)",
-      "group": "国内主流",
-      "satellite": true,
-      "overlay": false,
-      "score": 83.9,
-      "history": 0.8636,
-      "samples": 22,
-      "local": null,
-      "cloud": {
-        "time": "2026-12-20T03:20:33.617Z",
-        "measurement": "26ZkzSS57mLAbS0gD00021iYa",
-        "cities": 24,
-        "success": 23,
-        "median_ms": 62,
-        "p95_ms": 241,
-        "failed": [
-          "Fuzhou"
-        ],
-        "active": true
-      },
-      "regional": [],
-      "issues": [],
-      "offsets_m": [],
-      "zoom": 10,
-      "preview": "http://webst01.is.autonavi.com/appmaptile?style=6&x=843&y=388&z=10",
-      "road": "http://webst01.is.autonavi.com/appmaptile?style=8&x=843&y=388&z=10",
-      "center": [
-        39.9042,
-        116.4074
-      ],
-      "host": "webst0{$serverpart}.is.autonavi.com",
-      "recommended": true,
-      "grade": "B",
-      "region": "china",
-      "declared": 18,
-      "windows": {},
       "levels": {
         "15": "image",
         "16": "detail_candidate",
@@ -152,9 +122,9 @@
       "group": "高清卫星",
       "satellite": true,
       "overlay": false,
-      "score": 79.5,
+      "score": 79.7,
       "history": 1.0,
-      "samples": 22,
+      "samples": 23,
       "local": null,
       "cloud": {
         "time": "2026-12-20T03:20:13.690Z",
@@ -183,7 +153,18 @@
       "grade": "A",
       "region": "global",
       "declared": 19,
-      "windows": {},
+      "windows": {
+        "7": {
+          "days": 1,
+          "samples": 1,
+          "rate": 1.0
+        },
+        "30": {
+          "days": 1,
+          "samples": 1,
+          "rate": 1.0
+        }
+      },
       "levels": {
         "15": "image",
         "16": "detail_candidate",
@@ -204,9 +185,9 @@
       "group": "透明叠加",
       "satellite": false,
       "overlay": true,
-      "score": 78.5,
+      "score": 78.6,
       "history": 1.0,
-      "samples": 22,
+      "samples": 23,
       "local": null,
       "cloud": {
         "time": "2026-12-22T10:40:53.868Z",
@@ -234,7 +215,18 @@
       "grade": "A",
       "region": "global",
       "declared": 19,
-      "windows": {}
+      "windows": {
+        "7": {
+          "days": 1,
+          "samples": 1,
+          "rate": 1.0
+        },
+        "30": {
+          "days": 1,
+          "samples": 1,
+          "rate": 1.0
+        }
+      }
     },
     {
       "id": 219,
@@ -243,9 +235,9 @@
       "group": "高清卫星",
       "satellite": true,
       "overlay": false,
-      "score": 77.7,
+      "score": 77.9,
       "history": 1.0,
-      "samples": 22,
+      "samples": 23,
       "local": null,
       "cloud": {
         "time": "2026-12-22T10:41:05.622Z",
@@ -392,7 +384,18 @@
       "grade": "A",
       "region": "global",
       "declared": 19,
-      "windows": {},
+      "windows": {
+        "7": {
+          "days": 1,
+          "samples": 1,
+          "rate": 1.0
+        },
+        "30": {
+          "days": 1,
+          "samples": 1,
+          "rate": 1.0
+        }
+      },
       "levels": {
         "15": "image",
         "16": "detail_candidate",
@@ -413,9 +416,9 @@
       "group": "国内主流",
       "satellite": false,
       "overlay": false,
-      "score": 95.8,
+      "score": 96.0,
       "history": 1.0,
-      "samples": 22,
+      "samples": 23,
       "local": null,
       "cloud": null,
       "regional": [],
@@ -433,7 +436,18 @@
       "grade": "A",
       "region": "china",
       "declared": 18,
-      "windows": {}
+      "windows": {
+        "7": {
+          "days": 1,
+          "samples": 1,
+          "rate": 1.0
+        },
+        "30": {
+          "days": 1,
+          "samples": 1,
+          "rate": 1.0
+        }
+      }
     },
     {
       "id": 204,
@@ -442,9 +456,9 @@
       "group": "国内主流",
       "satellite": false,
       "overlay": false,
-      "score": 95.8,
+      "score": 96.0,
       "history": 1.0,
-      "samples": 22,
+      "samples": 23,
       "local": null,
       "cloud": null,
       "regional": [],
@@ -462,7 +476,18 @@
       "grade": "A",
       "region": "china",
       "declared": 18,
-      "windows": {}
+      "windows": {
+        "7": {
+          "days": 1,
+          "samples": 1,
+          "rate": 1.0
+        },
+        "30": {
+          "days": 1,
+          "samples": 1,
+          "rate": 1.0
+        }
+      }
     },
     {
       "id": 205,
@@ -471,9 +496,9 @@
       "group": "国内主流",
       "satellite": false,
       "overlay": false,
-      "score": 95.8,
+      "score": 96.0,
       "history": 1.0,
-      "samples": 22,
+      "samples": 23,
       "local": null,
       "cloud": null,
       "regional": [],
@@ -491,7 +516,18 @@
       "grade": "A",
       "region": "china",
       "declared": 18,
-      "windows": {}
+      "windows": {
+        "7": {
+          "days": 1,
+          "samples": 1,
+          "rate": 1.0
+        },
+        "30": {
+          "days": 1,
+          "samples": 1,
+          "rate": 1.0
+        }
+      }
     },
     {
       "id": 207,
@@ -500,9 +536,9 @@
       "group": "Gaode",
       "satellite": false,
       "overlay": false,
-      "score": 95.8,
+      "score": 96.0,
       "history": 1.0,
-      "samples": 22,
+      "samples": 23,
       "local": null,
       "cloud": null,
       "regional": [],
@@ -520,7 +556,18 @@
       "grade": "A",
       "region": "global",
       "declared": 19,
-      "windows": {}
+      "windows": {
+        "7": {
+          "days": 1,
+          "samples": 1,
+          "rate": 1.0
+        },
+        "30": {
+          "days": 1,
+          "samples": 1,
+          "rate": 1.0
+        }
+      }
     },
     {
       "id": 209,
@@ -529,9 +576,9 @@
       "group": "腾讯系列",
       "satellite": false,
       "overlay": false,
-      "score": 95.8,
+      "score": 96.0,
       "history": 1.0,
-      "samples": 22,
+      "samples": 23,
       "local": null,
       "cloud": null,
       "regional": [],
@@ -549,7 +596,18 @@
       "grade": "A",
       "region": "global",
       "declared": 18,
-      "windows": {}
+      "windows": {
+        "7": {
+          "days": 1,
+          "samples": 1,
+          "rate": 1.0
+        },
+        "30": {
+          "days": 1,
+          "samples": 1,
+          "rate": 1.0
+        }
+      }
     },
     {
       "id": 210,
@@ -558,9 +616,9 @@
       "group": "高清卫星",
       "satellite": true,
       "overlay": false,
-      "score": 95.8,
+      "score": 96.0,
       "history": 1.0,
-      "samples": 22,
+      "samples": 23,
       "local": null,
       "cloud": null,
       "regional": [],
@@ -578,7 +636,18 @@
       "grade": "A",
       "region": "global",
       "declared": 21,
-      "windows": {},
+      "windows": {
+        "7": {
+          "days": 1,
+          "samples": 1,
+          "rate": 1.0
+        },
+        "30": {
+          "days": 1,
+          "samples": 1,
+          "rate": 1.0
+        }
+      },
       "levels": {
         "15": "image",
         "16": "detail_candidate",
@@ -599,9 +668,9 @@
       "group": "高清卫星",
       "satellite": true,
       "overlay": false,
-      "score": 95.8,
+      "score": 96.0,
       "history": 1.0,
-      "samples": 22,
+      "samples": 23,
       "local": null,
       "cloud": null,
       "regional": [],
@@ -619,7 +688,18 @@
       "grade": "A",
       "region": "global",
       "declared": 21,
-      "windows": {}
+      "windows": {
+        "7": {
+          "days": 1,
+          "samples": 1,
+          "rate": 1.0
+        },
+        "30": {
+          "days": 1,
+          "samples": 1,
+          "rate": 1.0
+        }
+      }
     },
     {
       "id": 212,
@@ -628,9 +708,9 @@
       "group": "高清卫星",
       "satellite": true,
       "overlay": false,
-      "score": 95.8,
+      "score": 96.0,
       "history": 1.0,
-      "samples": 22,
+      "samples": 23,
       "local": null,
       "cloud": null,
       "regional": [],
@@ -648,7 +728,18 @@
       "grade": "A",
       "region": "china",
       "declared": 21,
-      "windows": {}
+      "windows": {
+        "7": {
+          "days": 1,
+          "samples": 1,
+          "rate": 1.0
+        },
+        "30": {
+          "days": 1,
+          "samples": 1,
+          "rate": 1.0
+        }
+      }
     },
     {
       "id": 214,
@@ -657,9 +748,9 @@
       "group": "高清卫星",
       "satellite": true,
       "overlay": false,
-      "score": 95.8,
+      "score": 96.0,
       "history": 1.0,
-      "samples": 22,
+      "samples": 23,
       "local": null,
       "cloud": null,
       "regional": [],
@@ -677,7 +768,18 @@
       "grade": "A",
       "region": "china",
       "declared": 21,
-      "windows": {}
+      "windows": {
+        "7": {
+          "days": 1,
+          "samples": 1,
+          "rate": 1.0
+        },
+        "30": {
+          "days": 1,
+          "samples": 1,
+          "rate": 1.0
+        }
+      }
     },
     {
       "id": 216,
@@ -686,9 +788,9 @@
       "group": "高清卫星",
       "satellite": true,
       "overlay": false,
-      "score": 95.8,
+      "score": 96.0,
       "history": 1.0,
-      "samples": 22,
+      "samples": 23,
       "local": null,
       "cloud": {
         "time": "2026-12-22T10:40:37.285Z",
@@ -869,7 +971,18 @@
       "grade": "A",
       "region": "global",
       "declared": 19,
-      "windows": {},
+      "windows": {
+        "7": {
+          "days": 1,
+          "samples": 1,
+          "rate": 1.0
+        },
+        "30": {
+          "days": 1,
+          "samples": 1,
+          "rate": 1.0
+        }
+      },
       "levels": {
         "15": "image",
         "16": "detail_candidate",
@@ -890,9 +1003,9 @@
       "group": "高清卫星",
       "satellite": true,
       "overlay": false,
-      "score": 95.8,
+      "score": 96.0,
       "history": 1.0,
-      "samples": 22,
+      "samples": 23,
       "local": null,
       "cloud": null,
       "regional": [],
@@ -910,7 +1023,18 @@
       "grade": "A",
       "region": "global",
       "declared": 19,
-      "windows": {}
+      "windows": {
+        "7": {
+          "days": 1,
+          "samples": 1,
+          "rate": 1.0
+        },
+        "30": {
+          "days": 1,
+          "samples": 1,
+          "rate": 1.0
+        }
+      }
     },
     {
       "id": 221,
@@ -919,9 +1043,9 @@
       "group": "高清卫星",
       "satellite": true,
       "overlay": false,
-      "score": 95.8,
+      "score": 96.0,
       "history": 1.0,
-      "samples": 22,
+      "samples": 23,
       "local": null,
       "cloud": null,
       "regional": [],
@@ -939,7 +1063,18 @@
       "grade": "A",
       "region": "global",
       "declared": 15,
-      "windows": {}
+      "windows": {
+        "7": {
+          "days": 1,
+          "samples": 1,
+          "rate": 1.0
+        },
+        "30": {
+          "days": 1,
+          "samples": 1,
+          "rate": 1.0
+        }
+      }
     },
     {
       "id": 222,
@@ -948,9 +1083,9 @@
       "group": "高清卫星",
       "satellite": true,
       "overlay": false,
-      "score": 95.8,
+      "score": 96.0,
       "history": 1.0,
-      "samples": 22,
+      "samples": 23,
       "local": null,
       "cloud": null,
       "regional": [],
@@ -968,7 +1103,18 @@
       "grade": "A",
       "region": "us",
       "declared": 16,
-      "windows": {}
+      "windows": {
+        "7": {
+          "days": 1,
+          "samples": 1,
+          "rate": 1.0
+        },
+        "30": {
+          "days": 1,
+          "samples": 1,
+          "rate": 1.0
+        }
+      }
     },
     {
       "id": 224,
@@ -977,9 +1123,9 @@
       "group": "OSM-ELI·AT",
       "satellite": true,
       "overlay": false,
-      "score": 95.8,
+      "score": 96.0,
       "history": 1.0,
-      "samples": 22,
+      "samples": 23,
       "local": null,
       "cloud": null,
       "regional": [],
@@ -997,7 +1143,18 @@
       "grade": "A",
       "region": "global",
       "declared": 21,
-      "windows": {}
+      "windows": {
+        "7": {
+          "days": 1,
+          "samples": 1,
+          "rate": 1.0
+        },
+        "30": {
+          "days": 1,
+          "samples": 1,
+          "rate": 1.0
+        }
+      }
     },
     {
       "id": 225,
@@ -1006,9 +1163,9 @@
       "group": "历史影像",
       "satellite": true,
       "overlay": false,
-      "score": 95.8,
+      "score": 96.0,
       "history": 1.0,
-      "samples": 22,
+      "samples": 23,
       "local": null,
       "cloud": null,
       "regional": [],
@@ -1026,7 +1183,18 @@
       "grade": "A",
       "region": "global",
       "declared": 19,
-      "windows": {}
+      "windows": {
+        "7": {
+          "days": 1,
+          "samples": 1,
+          "rate": 1.0
+        },
+        "30": {
+          "days": 1,
+          "samples": 1,
+          "rate": 1.0
+        }
+      }
     },
     {
       "id": 226,
@@ -1035,9 +1203,9 @@
       "group": "历史影像",
       "satellite": true,
       "overlay": false,
-      "score": 95.8,
+      "score": 96.0,
       "history": 1.0,
-      "samples": 22,
+      "samples": 23,
       "local": null,
       "cloud": null,
       "regional": [],
@@ -1055,7 +1223,18 @@
       "grade": "A",
       "region": "global",
       "declared": 19,
-      "windows": {}
+      "windows": {
+        "7": {
+          "days": 1,
+          "samples": 1,
+          "rate": 1.0
+        },
+        "30": {
+          "days": 1,
+          "samples": 1,
+          "rate": 1.0
+        }
+      }
     },
     {
       "id": 227,
@@ -1064,9 +1243,9 @@
       "group": "历史影像",
       "satellite": true,
       "overlay": false,
-      "score": 95.8,
+      "score": 96.0,
       "history": 1.0,
-      "samples": 22,
+      "samples": 23,
       "local": null,
       "cloud": null,
       "regional": [],
@@ -1084,7 +1263,18 @@
       "grade": "A",
       "region": "global",
       "declared": 19,
-      "windows": {}
+      "windows": {
+        "7": {
+          "days": 1,
+          "samples": 1,
+          "rate": 1.0
+        },
+        "30": {
+          "days": 1,
+          "samples": 1,
+          "rate": 1.0
+        }
+      }
     },
     {
       "id": 228,
@@ -1093,9 +1283,9 @@
       "group": "OSM-ELI·CH",
       "satellite": true,
       "overlay": false,
-      "score": 95.8,
+      "score": 96.0,
       "history": 1.0,
-      "samples": 22,
+      "samples": 23,
       "local": null,
       "cloud": null,
       "regional": [],
@@ -1113,7 +1303,18 @@
       "grade": "A",
       "region": "global",
       "declared": 21,
-      "windows": {}
+      "windows": {
+        "7": {
+          "days": 1,
+          "samples": 1,
+          "rate": 1.0
+        },
+        "30": {
+          "days": 1,
+          "samples": 1,
+          "rate": 1.0
+        }
+      }
     },
     {
       "id": 231,
@@ -1122,9 +1323,9 @@
       "group": "OSM-ELI·CH",
       "satellite": true,
       "overlay": false,
-      "score": 95.8,
+      "score": 96.0,
       "history": 1.0,
-      "samples": 22,
+      "samples": 23,
       "local": null,
       "cloud": null,
       "regional": [],
@@ -1142,7 +1343,18 @@
       "grade": "A",
       "region": "global",
       "declared": 20,
-      "windows": {}
+      "windows": {
+        "7": {
+          "days": 1,
+          "samples": 1,
+          "rate": 1.0
+        },
+        "30": {
+          "days": 1,
+          "samples": 1,
+          "rate": 1.0
+        }
+      }
     },
     {
       "id": 232,
@@ -1151,9 +1363,9 @@
       "group": "OSM-ELI·CH",
       "satellite": true,
       "overlay": false,
-      "score": 95.8,
+      "score": 96.0,
       "history": 1.0,
-      "samples": 22,
+      "samples": 23,
       "local": null,
       "cloud": null,
       "regional": [],
@@ -1171,7 +1383,18 @@
       "grade": "A",
       "region": "global",
       "declared": 20,
-      "windows": {}
+      "windows": {
+        "7": {
+          "days": 1,
+          "samples": 1,
+          "rate": 1.0
+        },
+        "30": {
+          "days": 1,
+          "samples": 1,
+          "rate": 1.0
+        }
+      }
     },
     {
       "id": 233,
@@ -1180,9 +1403,9 @@
       "group": "OSM-ELI·CH",
       "satellite": true,
       "overlay": false,
-      "score": 95.8,
+      "score": 96.0,
       "history": 1.0,
-      "samples": 22,
+      "samples": 23,
       "local": null,
       "cloud": null,
       "regional": [],
@@ -1200,7 +1423,18 @@
       "grade": "A",
       "region": "global",
       "declared": 20,
-      "windows": {}
+      "windows": {
+        "7": {
+          "days": 1,
+          "samples": 1,
+          "rate": 1.0
+        },
+        "30": {
+          "days": 1,
+          "samples": 1,
+          "rate": 1.0
+        }
+      }
     },
     {
       "id": 234,
@@ -1209,9 +1443,9 @@
       "group": "OSM-ELI·CH",
       "satellite": true,
       "overlay": false,
-      "score": 95.8,
+      "score": 96.0,
       "history": 1.0,
-      "samples": 22,
+      "samples": 23,
       "local": null,
       "cloud": null,
       "regional": [],
@@ -1229,7 +1463,18 @@
       "grade": "A",
       "region": "global",
       "declared": 20,
-      "windows": {}
+      "windows": {
+        "7": {
+          "days": 1,
+          "samples": 1,
+          "rate": 1.0
+        },
+        "30": {
+          "days": 1,
+          "samples": 1,
+          "rate": 1.0
+        }
+      }
     },
     {
       "id": 235,
@@ -1238,9 +1483,9 @@
       "group": "OSM-ELI·CH",
       "satellite": true,
       "overlay": false,
-      "score": 95.8,
+      "score": 96.0,
       "history": 1.0,
-      "samples": 22,
+      "samples": 23,
       "local": null,
       "cloud": null,
       "regional": [],
@@ -1258,7 +1503,18 @@
       "grade": "A",
       "region": "global",
       "declared": 20,
-      "windows": {}
+      "windows": {
+        "7": {
+          "days": 1,
+          "samples": 1,
+          "rate": 1.0
+        },
+        "30": {
+          "days": 1,
+          "samples": 1,
+          "rate": 1.0
+        }
+      }
     },
     {
       "id": 236,
@@ -1267,9 +1523,9 @@
       "group": "OSM-ELI·CH",
       "satellite": true,
       "overlay": false,
-      "score": 95.8,
+      "score": 96.0,
       "history": 1.0,
-      "samples": 22,
+      "samples": 23,
       "local": null,
       "cloud": null,
       "regional": [],
@@ -1287,7 +1543,18 @@
       "grade": "A",
       "region": "global",
       "declared": 19,
-      "windows": {}
+      "windows": {
+        "7": {
+          "days": 1,
+          "samples": 1,
+          "rate": 1.0
+        },
+        "30": {
+          "days": 1,
+          "samples": 1,
+          "rate": 1.0
+        }
+      }
     },
     {
       "id": 237,
@@ -1296,9 +1563,9 @@
       "group": "OSM-ELI·CH",
       "satellite": true,
       "overlay": false,
-      "score": 95.8,
+      "score": 96.0,
       "history": 1.0,
-      "samples": 22,
+      "samples": 23,
       "local": null,
       "cloud": null,
       "regional": [],
@@ -1316,7 +1583,18 @@
       "grade": "A",
       "region": "global",
       "declared": 19,
-      "windows": {}
+      "windows": {
+        "7": {
+          "days": 1,
+          "samples": 1,
+          "rate": 1.0
+        },
+        "30": {
+          "days": 1,
+          "samples": 1,
+          "rate": 1.0
+        }
+      }
     },
     {
       "id": 238,
@@ -1325,9 +1603,9 @@
       "group": "OSM-ELI·CH",
       "satellite": true,
       "overlay": false,
-      "score": 95.8,
+      "score": 96.0,
       "history": 1.0,
-      "samples": 22,
+      "samples": 23,
       "local": null,
       "cloud": null,
       "regional": [],
@@ -1345,7 +1623,18 @@
       "grade": "A",
       "region": "global",
       "declared": 19,
-      "windows": {}
+      "windows": {
+        "7": {
+          "days": 1,
+          "samples": 1,
+          "rate": 1.0
+        },
+        "30": {
+          "days": 1,
+          "samples": 1,
+          "rate": 1.0
+        }
+      }
     },
     {
       "id": 239,
@@ -1354,9 +1643,9 @@
       "group": "OSM-ELI·CH",
       "satellite": true,
       "overlay": false,
-      "score": 95.8,
+      "score": 96.0,
       "history": 1.0,
-      "samples": 22,
+      "samples": 23,
       "local": null,
       "cloud": null,
       "regional": [],
@@ -1374,7 +1663,18 @@
       "grade": "A",
       "region": "global",
       "declared": 19,
-      "windows": {}
+      "windows": {
+        "7": {
+          "days": 1,
+          "samples": 1,
+          "rate": 1.0
+        },
+        "30": {
+          "days": 1,
+          "samples": 1,
+          "rate": 1.0
+        }
+      }
     },
     {
       "id": 240,
@@ -1383,9 +1683,9 @@
       "group": "OSM-ELI·CH",
       "satellite": true,
       "overlay": false,
-      "score": 95.8,
+      "score": 96.0,
       "history": 1.0,
-      "samples": 22,
+      "samples": 23,
       "local": null,
       "cloud": null,
       "regional": [],
@@ -1403,7 +1703,18 @@
       "grade": "A",
       "region": "global",
       "declared": 21,
-      "windows": {}
+      "windows": {
+        "7": {
+          "days": 1,
+          "samples": 1,
+          "rate": 1.0
+        },
+        "30": {
+          "days": 1,
+          "samples": 1,
+          "rate": 1.0
+        }
+      }
     },
     {
       "id": 241,
@@ -1412,9 +1723,9 @@
       "group": "OSM-ELI·CH",
       "satellite": true,
       "overlay": false,
-      "score": 95.8,
+      "score": 96.0,
       "history": 1.0,
-      "samples": 22,
+      "samples": 23,
       "local": null,
       "cloud": null,
       "regional": [],
@@ -1432,7 +1743,18 @@
       "grade": "A",
       "region": "global",
       "declared": 21,
-      "windows": {}
+      "windows": {
+        "7": {
+          "days": 1,
+          "samples": 1,
+          "rate": 1.0
+        },
+        "30": {
+          "days": 1,
+          "samples": 1,
+          "rate": 1.0
+        }
+      }
     },
     {
       "id": 242,
@@ -1441,9 +1763,9 @@
       "group": "OSM-ELI·CH",
       "satellite": true,
       "overlay": false,
-      "score": 95.8,
+      "score": 96.0,
       "history": 1.0,
-      "samples": 22,
+      "samples": 23,
       "local": null,
       "cloud": null,
       "regional": [],
@@ -1461,7 +1783,18 @@
       "grade": "A",
       "region": "global",
       "declared": 21,
-      "windows": {}
+      "windows": {
+        "7": {
+          "days": 1,
+          "samples": 1,
+          "rate": 1.0
+        },
+        "30": {
+          "days": 1,
+          "samples": 1,
+          "rate": 1.0
+        }
+      }
     },
     {
       "id": 243,
@@ -1470,9 +1803,9 @@
       "group": "OSM-ELI·CH",
       "satellite": true,
       "overlay": false,
-      "score": 95.8,
+      "score": 96.0,
       "history": 1.0,
-      "samples": 22,
+      "samples": 23,
       "local": null,
       "cloud": null,
       "regional": [],
@@ -1490,7 +1823,18 @@
       "grade": "A",
       "region": "global",
       "declared": 21,
-      "windows": {}
+      "windows": {
+        "7": {
+          "days": 1,
+          "samples": 1,
+          "rate": 1.0
+        },
+        "30": {
+          "days": 1,
+          "samples": 1,
+          "rate": 1.0
+        }
+      }
     },
     {
       "id": 244,
@@ -1499,9 +1843,9 @@
       "group": "OSM-ELI·CH",
       "satellite": true,
       "overlay": false,
-      "score": 95.8,
+      "score": 96.0,
       "history": 1.0,
-      "samples": 22,
+      "samples": 23,
       "local": null,
       "cloud": null,
       "regional": [],
@@ -1519,7 +1863,18 @@
       "grade": "A",
       "region": "global",
       "declared": 21,
-      "windows": {}
+      "windows": {
+        "7": {
+          "days": 1,
+          "samples": 1,
+          "rate": 1.0
+        },
+        "30": {
+          "days": 1,
+          "samples": 1,
+          "rate": 1.0
+        }
+      }
     },
     {
       "id": 245,
@@ -1528,9 +1883,9 @@
       "group": "OSM-ELI·DE",
       "satellite": true,
       "overlay": false,
-      "score": 95.8,
+      "score": 96.0,
       "history": 1.0,
-      "samples": 22,
+      "samples": 23,
       "local": null,
       "cloud": null,
       "regional": [],
@@ -1548,7 +1903,18 @@
       "grade": "A",
       "region": "global",
       "declared": 20,
-      "windows": {}
+      "windows": {
+        "7": {
+          "days": 1,
+          "samples": 1,
+          "rate": 1.0
+        },
+        "30": {
+          "days": 1,
+          "samples": 1,
+          "rate": 1.0
+        }
+      }
     },
     {
       "id": 246,
@@ -1557,9 +1923,9 @@
       "group": "OSM-ELI·DE",
       "satellite": true,
       "overlay": false,
-      "score": 95.8,
+      "score": 96.0,
       "history": 1.0,
-      "samples": 22,
+      "samples": 23,
       "local": null,
       "cloud": null,
       "regional": [],
@@ -1577,7 +1943,18 @@
       "grade": "A",
       "region": "global",
       "declared": 20,
-      "windows": {}
+      "windows": {
+        "7": {
+          "days": 1,
+          "samples": 1,
+          "rate": 1.0
+        },
+        "30": {
+          "days": 1,
+          "samples": 1,
+          "rate": 1.0
+        }
+      }
     },
     {
       "id": 247,
@@ -1586,9 +1963,9 @@
       "group": "OSM-ELI·DE",
       "satellite": true,
       "overlay": false,
-      "score": 95.8,
+      "score": 96.0,
       "history": 1.0,
-      "samples": 22,
+      "samples": 23,
       "local": null,
       "cloud": null,
       "regional": [],
@@ -1606,7 +1983,18 @@
       "grade": "A",
       "region": "global",
       "declared": 20,
-      "windows": {}
+      "windows": {
+        "7": {
+          "days": 1,
+          "samples": 1,
+          "rate": 1.0
+        },
+        "30": {
+          "days": 1,
+          "samples": 1,
+          "rate": 1.0
+        }
+      }
     },
     {
       "id": 248,
@@ -1615,9 +2003,9 @@
       "group": "OSM-ELI·DE",
       "satellite": true,
       "overlay": false,
-      "score": 95.8,
+      "score": 96.0,
       "history": 1.0,
-      "samples": 22,
+      "samples": 23,
       "local": null,
       "cloud": null,
       "regional": [],
@@ -1635,7 +2023,18 @@
       "grade": "A",
       "region": "global",
       "declared": 20,
-      "windows": {}
+      "windows": {
+        "7": {
+          "days": 1,
+          "samples": 1,
+          "rate": 1.0
+        },
+        "30": {
+          "days": 1,
+          "samples": 1,
+          "rate": 1.0
+        }
+      }
     },
     {
       "id": 249,
@@ -1644,9 +2043,9 @@
       "group": "OSM-ELI·DE",
       "satellite": true,
       "overlay": false,
-      "score": 95.8,
+      "score": 96.0,
       "history": 1.0,
-      "samples": 22,
+      "samples": 23,
       "local": null,
       "cloud": null,
       "regional": [],
@@ -1664,7 +2063,18 @@
       "grade": "A",
       "region": "global",
       "declared": 20,
-      "windows": {}
+      "windows": {
+        "7": {
+          "days": 1,
+          "samples": 1,
+          "rate": 1.0
+        },
+        "30": {
+          "days": 1,
+          "samples": 1,
+          "rate": 1.0
+        }
+      }
     },
     {
       "id": 250,
@@ -1673,9 +2083,9 @@
       "group": "OSM-ELI·DE",
       "satellite": true,
       "overlay": false,
-      "score": 95.8,
+      "score": 96.0,
       "history": 1.0,
-      "samples": 22,
+      "samples": 23,
       "local": null,
       "cloud": null,
       "regional": [],
@@ -1693,7 +2103,18 @@
       "grade": "A",
       "region": "global",
       "declared": 20,
-      "windows": {}
+      "windows": {
+        "7": {
+          "days": 1,
+          "samples": 1,
+          "rate": 1.0
+        },
+        "30": {
+          "days": 1,
+          "samples": 1,
+          "rate": 1.0
+        }
+      }
     },
     {
       "id": 251,
@@ -1702,9 +2123,9 @@
       "group": "OSM-ELI·DE",
       "satellite": true,
       "overlay": false,
-      "score": 95.8,
+      "score": 96.0,
       "history": 1.0,
-      "samples": 22,
+      "samples": 23,
       "local": null,
       "cloud": null,
       "regional": [],
@@ -1722,7 +2143,18 @@
       "grade": "A",
       "region": "global",
       "declared": 20,
-      "windows": {}
+      "windows": {
+        "7": {
+          "days": 1,
+          "samples": 1,
+          "rate": 1.0
+        },
+        "30": {
+          "days": 1,
+          "samples": 1,
+          "rate": 1.0
+        }
+      }
     },
     {
       "id": 252,
@@ -1731,9 +2163,9 @@
       "group": "OSM-ELI·DE",
       "satellite": true,
       "overlay": false,
-      "score": 95.8,
+      "score": 96.0,
       "history": 1.0,
-      "samples": 22,
+      "samples": 23,
       "local": null,
       "cloud": null,
       "regional": [],
@@ -1751,7 +2183,18 @@
       "grade": "A",
       "region": "global",
       "declared": 20,
-      "windows": {}
+      "windows": {
+        "7": {
+          "days": 1,
+          "samples": 1,
+          "rate": 1.0
+        },
+        "30": {
+          "days": 1,
+          "samples": 1,
+          "rate": 1.0
+        }
+      }
     },
     {
       "id": 253,
@@ -1760,9 +2203,9 @@
       "group": "OSM-ELI·DE",
       "satellite": true,
       "overlay": false,
-      "score": 95.8,
+      "score": 96.0,
       "history": 1.0,
-      "samples": 22,
+      "samples": 23,
       "local": null,
       "cloud": null,
       "regional": [],
@@ -1780,7 +2223,18 @@
       "grade": "A",
       "region": "global",
       "declared": 20,
-      "windows": {}
+      "windows": {
+        "7": {
+          "days": 1,
+          "samples": 1,
+          "rate": 1.0
+        },
+        "30": {
+          "days": 1,
+          "samples": 1,
+          "rate": 1.0
+        }
+      }
     },
     {
       "id": 254,
@@ -1789,9 +2243,9 @@
       "group": "OSM-ELI·DE",
       "satellite": true,
       "overlay": false,
-      "score": 95.8,
+      "score": 96.0,
       "history": 1.0,
-      "samples": 22,
+      "samples": 23,
       "local": null,
       "cloud": null,
       "regional": [],
@@ -1809,7 +2263,18 @@
       "grade": "A",
       "region": "global",
       "declared": 20,
-      "windows": {}
+      "windows": {
+        "7": {
+          "days": 1,
+          "samples": 1,
+          "rate": 1.0
+        },
+        "30": {
+          "days": 1,
+          "samples": 1,
+          "rate": 1.0
+        }
+      }
     },
     {
       "id": 255,
@@ -1818,9 +2283,9 @@
       "group": "OSM-ELI·DE",
       "satellite": true,
       "overlay": false,
-      "score": 95.8,
+      "score": 96.0,
       "history": 1.0,
-      "samples": 22,
+      "samples": 23,
       "local": null,
       "cloud": null,
       "regional": [],
@@ -1838,7 +2303,18 @@
       "grade": "A",
       "region": "global",
       "declared": 20,
-      "windows": {}
+      "windows": {
+        "7": {
+          "days": 1,
+          "samples": 1,
+          "rate": 1.0
+        },
+        "30": {
+          "days": 1,
+          "samples": 1,
+          "rate": 1.0
+        }
+      }
     },
     {
       "id": 256,
@@ -1847,9 +2323,9 @@
       "group": "OSM-ELI·DE",
       "satellite": true,
       "overlay": false,
-      "score": 95.8,
+      "score": 96.0,
       "history": 1.0,
-      "samples": 22,
+      "samples": 23,
       "local": null,
       "cloud": null,
       "regional": [],
@@ -1867,7 +2343,18 @@
       "grade": "A",
       "region": "global",
       "declared": 20,
-      "windows": {}
+      "windows": {
+        "7": {
+          "days": 1,
+          "samples": 1,
+          "rate": 1.0
+        },
+        "30": {
+          "days": 1,
+          "samples": 1,
+          "rate": 1.0
+        }
+      }
     },
     {
       "id": 259,
@@ -1876,9 +2363,9 @@
       "group": "Bing系列",
       "satellite": true,
       "overlay": false,
-      "score": 95.8,
+      "score": 96.0,
       "history": 1.0,
-      "samples": 22,
+      "samples": 23,
       "local": null,
       "cloud": null,
       "regional": [],
@@ -1896,7 +2383,18 @@
       "grade": "A",
       "region": "global",
       "declared": 18,
-      "windows": {}
+      "windows": {
+        "7": {
+          "days": 1,
+          "samples": 1,
+          "rate": 1.0
+        },
+        "30": {
+          "days": 1,
+          "samples": 1,
+          "rate": 1.0
+        }
+      }
     },
     {
       "id": 262,
@@ -1905,9 +2403,9 @@
       "group": "Esri",
       "satellite": true,
       "overlay": false,
-      "score": 95.8,
+      "score": 96.0,
       "history": 1.0,
-      "samples": 22,
+      "samples": 23,
       "local": null,
       "cloud": null,
       "regional": [],
@@ -1921,11 +2419,22 @@
         15.65
       ],
       "host": "server.arcgisonline.com",
-      "recommended": false,
+      "recommended": true,
       "grade": "A",
       "region": "global",
       "declared": 24,
-      "windows": {}
+      "windows": {
+        "7": {
+          "days": 1,
+          "samples": 1,
+          "rate": 1.0
+        },
+        "30": {
+          "days": 1,
+          "samples": 1,
+          "rate": 1.0
+        }
+      }
     },
     {
       "id": 264,
@@ -1934,9 +2443,9 @@
       "group": "NextGIS-QMS",
       "satellite": true,
       "overlay": false,
-      "score": 95.8,
+      "score": 96.0,
       "history": 1.0,
-      "samples": 22,
+      "samples": 23,
       "local": null,
       "cloud": null,
       "regional": [],
@@ -1954,7 +2463,18 @@
       "grade": "A",
       "region": "global",
       "declared": 20,
-      "windows": {}
+      "windows": {
+        "7": {
+          "days": 1,
+          "samples": 1,
+          "rate": 1.0
+        },
+        "30": {
+          "days": 1,
+          "samples": 1,
+          "rate": 1.0
+        }
+      }
     },
     {
       "id": 265,
@@ -1963,9 +2483,9 @@
       "group": "NextGIS-QMS",
       "satellite": true,
       "overlay": false,
-      "score": 95.8,
+      "score": 96.0,
       "history": 1.0,
-      "samples": 22,
+      "samples": 23,
       "local": null,
       "cloud": null,
       "regional": [],
@@ -1983,7 +2503,18 @@
       "grade": "A",
       "region": "global",
       "declared": 19,
-      "windows": {}
+      "windows": {
+        "7": {
+          "days": 1,
+          "samples": 1,
+          "rate": 1.0
+        },
+        "30": {
+          "days": 1,
+          "samples": 1,
+          "rate": 1.0
+        }
+      }
     },
     {
       "id": 267,
@@ -1992,9 +2523,9 @@
       "group": "Google",
       "satellite": true,
       "overlay": false,
-      "score": 95.8,
+      "score": 96.0,
       "history": 1.0,
-      "samples": 22,
+      "samples": 23,
       "local": null,
       "cloud": null,
       "regional": [],
@@ -2012,7 +2543,18 @@
       "grade": "A",
       "region": "global",
       "declared": 18,
-      "windows": {}
+      "windows": {
+        "7": {
+          "days": 1,
+          "samples": 1,
+          "rate": 1.0
+        },
+        "30": {
+          "days": 1,
+          "samples": 1,
+          "rate": 1.0
+        }
+      }
     },
     {
       "id": 268,
@@ -2021,9 +2563,9 @@
       "group": "NASAGIBS",
       "satellite": true,
       "overlay": false,
-      "score": 95.8,
+      "score": 96.0,
       "history": 1.0,
-      "samples": 22,
+      "samples": 23,
       "local": null,
       "cloud": null,
       "regional": [],
@@ -2041,7 +2583,18 @@
       "grade": "A",
       "region": "global",
       "declared": 8,
-      "windows": {}
+      "windows": {
+        "7": {
+          "days": 1,
+          "samples": 1,
+          "rate": 1.0
+        },
+        "30": {
+          "days": 1,
+          "samples": 1,
+          "rate": 1.0
+        }
+      }
     },
     {
       "id": 269,
@@ -2050,9 +2603,9 @@
       "group": "NASAGIBS",
       "satellite": true,
       "overlay": false,
-      "score": 95.8,
+      "score": 96.0,
       "history": 1.0,
-      "samples": 22,
+      "samples": 23,
       "local": null,
       "cloud": null,
       "regional": [],
@@ -2070,7 +2623,18 @@
       "grade": "A",
       "region": "global",
       "declared": 4,
-      "windows": {}
+      "windows": {
+        "7": {
+          "days": 1,
+          "samples": 1,
+          "rate": 1.0
+        },
+        "30": {
+          "days": 1,
+          "samples": 1,
+          "rate": 1.0
+        }
+      }
     },
     {
       "id": 274,
@@ -2079,9 +2643,9 @@
       "group": "NASAGIBS",
       "satellite": true,
       "overlay": false,
-      "score": 95.8,
+      "score": 96.0,
       "history": 1.0,
-      "samples": 22,
+      "samples": 23,
       "local": null,
       "cloud": null,
       "regional": [],
@@ -2099,7 +2663,18 @@
       "grade": "A",
       "region": "global",
       "declared": 9,
-      "windows": {}
+      "windows": {
+        "7": {
+          "days": 1,
+          "samples": 1,
+          "rate": 1.0
+        },
+        "30": {
+          "days": 1,
+          "samples": 1,
+          "rate": 1.0
+        }
+      }
     },
     {
       "id": 275,
@@ -2108,9 +2683,9 @@
       "group": "自动发现·SERVICE",
       "satellite": true,
       "overlay": false,
-      "score": 95.8,
+      "score": 96.0,
       "history": 1.0,
-      "samples": 22,
+      "samples": 23,
       "local": null,
       "cloud": null,
       "regional": [],
@@ -2128,7 +2703,18 @@
       "grade": "A",
       "region": "global",
       "declared": 18,
-      "windows": {}
+      "windows": {
+        "7": {
+          "days": 1,
+          "samples": 1,
+          "rate": 1.0
+        },
+        "30": {
+          "days": 1,
+          "samples": 1,
+          "rate": 1.0
+        }
+      }
     },
     {
       "id": 277,
@@ -2137,9 +2723,9 @@
       "group": "户外地形",
       "satellite": false,
       "overlay": false,
-      "score": 95.8,
+      "score": 96.0,
       "history": 1.0,
-      "samples": 22,
+      "samples": 23,
       "local": null,
       "cloud": null,
       "regional": [],
@@ -2157,7 +2743,18 @@
       "grade": "A",
       "region": "china",
       "declared": 14,
-      "windows": {}
+      "windows": {
+        "7": {
+          "days": 1,
+          "samples": 1,
+          "rate": 1.0
+        },
+        "30": {
+          "days": 1,
+          "samples": 1,
+          "rate": 1.0
+        }
+      }
     },
     {
       "id": 278,
@@ -2166,9 +2763,9 @@
       "group": "户外地形",
       "satellite": false,
       "overlay": false,
-      "score": 95.8,
+      "score": 96.0,
       "history": 1.0,
-      "samples": 22,
+      "samples": 23,
       "local": null,
       "cloud": null,
       "regional": [],
@@ -2186,7 +2783,18 @@
       "grade": "A",
       "region": "global",
       "declared": 16,
-      "windows": {}
+      "windows": {
+        "7": {
+          "days": 1,
+          "samples": 1,
+          "rate": 1.0
+        },
+        "30": {
+          "days": 1,
+          "samples": 1,
+          "rate": 1.0
+        }
+      }
     },
     {
       "id": 279,
@@ -2195,9 +2803,9 @@
       "group": "户外地形",
       "satellite": false,
       "overlay": false,
-      "score": 95.8,
+      "score": 96.0,
       "history": 1.0,
-      "samples": 22,
+      "samples": 23,
       "local": null,
       "cloud": null,
       "regional": [],
@@ -2215,7 +2823,18 @@
       "grade": "A",
       "region": "global",
       "declared": 17,
-      "windows": {}
+      "windows": {
+        "7": {
+          "days": 1,
+          "samples": 1,
+          "rate": 1.0
+        },
+        "30": {
+          "days": 1,
+          "samples": 1,
+          "rate": 1.0
+        }
+      }
     },
     {
       "id": 280,
@@ -2224,9 +2843,9 @@
       "group": "户外地形",
       "satellite": false,
       "overlay": false,
-      "score": 95.8,
+      "score": 96.0,
       "history": 1.0,
-      "samples": 22,
+      "samples": 23,
       "local": null,
       "cloud": null,
       "regional": [],
@@ -2244,7 +2863,18 @@
       "grade": "A",
       "region": "global",
       "declared": 20,
-      "windows": {}
+      "windows": {
+        "7": {
+          "days": 1,
+          "samples": 1,
+          "rate": 1.0
+        },
+        "30": {
+          "days": 1,
+          "samples": 1,
+          "rate": 1.0
+        }
+      }
     },
     {
       "id": 281,
@@ -2253,9 +2883,9 @@
       "group": "户外地形",
       "satellite": false,
       "overlay": false,
-      "score": 95.8,
+      "score": 96.0,
       "history": 1.0,
-      "samples": 22,
+      "samples": 23,
       "local": null,
       "cloud": null,
       "regional": [],
@@ -2273,7 +2903,18 @@
       "grade": "A",
       "region": "global",
       "declared": 19,
-      "windows": {}
+      "windows": {
+        "7": {
+          "days": 1,
+          "samples": 1,
+          "rate": 1.0
+        },
+        "30": {
+          "days": 1,
+          "samples": 1,
+          "rate": 1.0
+        }
+      }
     },
     {
       "id": 282,
@@ -2282,9 +2923,9 @@
       "group": "户外地形",
       "satellite": false,
       "overlay": false,
-      "score": 95.8,
+      "score": 96.0,
       "history": 1.0,
-      "samples": 22,
+      "samples": 23,
       "local": null,
       "cloud": null,
       "regional": [],
@@ -2302,7 +2943,18 @@
       "grade": "A",
       "region": "global",
       "declared": 16,
-      "windows": {}
+      "windows": {
+        "7": {
+          "days": 1,
+          "samples": 1,
+          "rate": 1.0
+        },
+        "30": {
+          "days": 1,
+          "samples": 1,
+          "rate": 1.0
+        }
+      }
     },
     {
       "id": 283,
@@ -2311,9 +2963,9 @@
       "group": "户外地形",
       "satellite": false,
       "overlay": false,
-      "score": 95.8,
+      "score": 96.0,
       "history": 1.0,
-      "samples": 22,
+      "samples": 23,
       "local": null,
       "cloud": null,
       "regional": [],
@@ -2331,7 +2983,18 @@
       "grade": "A",
       "region": "global",
       "declared": 16,
-      "windows": {}
+      "windows": {
+        "7": {
+          "days": 1,
+          "samples": 1,
+          "rate": 1.0
+        },
+        "30": {
+          "days": 1,
+          "samples": 1,
+          "rate": 1.0
+        }
+      }
     },
     {
       "id": 284,
@@ -2340,9 +3003,9 @@
       "group": "户外地形",
       "satellite": false,
       "overlay": false,
-      "score": 95.8,
+      "score": 96.0,
       "history": 1.0,
-      "samples": 22,
+      "samples": 23,
       "local": null,
       "cloud": null,
       "regional": [],
@@ -2360,7 +3023,18 @@
       "grade": "A",
       "region": "us",
       "declared": 16,
-      "windows": {}
+      "windows": {
+        "7": {
+          "days": 1,
+          "samples": 1,
+          "rate": 1.0
+        },
+        "30": {
+          "days": 1,
+          "samples": 1,
+          "rate": 1.0
+        }
+      }
     },
     {
       "id": 285,
@@ -2369,9 +3043,9 @@
       "group": "OSM-ELI·CH",
       "satellite": true,
       "overlay": false,
-      "score": 95.8,
+      "score": 96.0,
       "history": 1.0,
-      "samples": 22,
+      "samples": 23,
       "local": null,
       "cloud": null,
       "regional": [],
@@ -2389,7 +3063,18 @@
       "grade": "A",
       "region": "global",
       "declared": 19,
-      "windows": {}
+      "windows": {
+        "7": {
+          "days": 1,
+          "samples": 1,
+          "rate": 1.0
+        },
+        "30": {
+          "days": 1,
+          "samples": 1,
+          "rate": 1.0
+        }
+      }
     },
     {
       "id": 286,
@@ -2398,9 +3083,9 @@
       "group": "自动发现·API",
       "satellite": false,
       "overlay": false,
-      "score": 95.8,
+      "score": 96.0,
       "history": 1.0,
-      "samples": 22,
+      "samples": 23,
       "local": null,
       "cloud": null,
       "regional": [],
@@ -2418,7 +3103,18 @@
       "grade": "A",
       "region": "global",
       "declared": 18,
-      "windows": {}
+      "windows": {
+        "7": {
+          "days": 1,
+          "samples": 1,
+          "rate": 1.0
+        },
+        "30": {
+          "days": 1,
+          "samples": 1,
+          "rate": 1.0
+        }
+      }
     },
     {
       "id": 287,
@@ -2427,9 +3123,9 @@
       "group": "自动发现·API",
       "satellite": false,
       "overlay": false,
-      "score": 95.8,
+      "score": 96.0,
       "history": 1.0,
-      "samples": 22,
+      "samples": 23,
       "local": null,
       "cloud": null,
       "regional": [],
@@ -2447,7 +3143,18 @@
       "grade": "A",
       "region": "global",
       "declared": 18,
-      "windows": {}
+      "windows": {
+        "7": {
+          "days": 1,
+          "samples": 1,
+          "rate": 1.0
+        },
+        "30": {
+          "days": 1,
+          "samples": 1,
+          "rate": 1.0
+        }
+      }
     },
     {
       "id": 289,
@@ -2456,9 +3163,9 @@
       "group": "NextGIS-QMS",
       "satellite": false,
       "overlay": false,
-      "score": 95.8,
+      "score": 96.0,
       "history": 1.0,
-      "samples": 22,
+      "samples": 23,
       "local": null,
       "cloud": null,
       "regional": [],
@@ -2476,7 +3183,18 @@
       "grade": "A",
       "region": "global",
       "declared": 19,
-      "windows": {}
+      "windows": {
+        "7": {
+          "days": 1,
+          "samples": 1,
+          "rate": 1.0
+        },
+        "30": {
+          "days": 1,
+          "samples": 1,
+          "rate": 1.0
+        }
+      }
     },
     {
       "id": 290,
@@ -2485,9 +3203,9 @@
       "group": "Bing系列",
       "satellite": false,
       "overlay": true,
-      "score": 95.8,
+      "score": 96.0,
       "history": 1.0,
-      "samples": 22,
+      "samples": 23,
       "local": null,
       "cloud": null,
       "regional": [],
@@ -2505,7 +3223,18 @@
       "grade": "A",
       "region": "global",
       "declared": 18,
-      "windows": {}
+      "windows": {
+        "7": {
+          "days": 1,
+          "samples": 1,
+          "rate": 1.0
+        },
+        "30": {
+          "days": 1,
+          "samples": 1,
+          "rate": 1.0
+        }
+      }
     },
     {
       "id": 291,
@@ -2514,9 +3243,9 @@
       "group": "NextGIS-QMS",
       "satellite": false,
       "overlay": false,
-      "score": 95.8,
+      "score": 96.0,
       "history": 1.0,
-      "samples": 22,
+      "samples": 23,
       "local": null,
       "cloud": null,
       "regional": [],
@@ -2534,7 +3263,18 @@
       "grade": "A",
       "region": "global",
       "declared": 19,
-      "windows": {}
+      "windows": {
+        "7": {
+          "days": 1,
+          "samples": 1,
+          "rate": 1.0
+        },
+        "30": {
+          "days": 1,
+          "samples": 1,
+          "rate": 1.0
+        }
+      }
     },
     {
       "id": 292,
@@ -2543,9 +3283,9 @@
       "group": "NextGIS-QMS",
       "satellite": false,
       "overlay": false,
-      "score": 95.8,
+      "score": 96.0,
       "history": 1.0,
-      "samples": 22,
+      "samples": 23,
       "local": null,
       "cloud": null,
       "regional": [],
@@ -2563,7 +3303,18 @@
       "grade": "A",
       "region": "global",
       "declared": 19,
-      "windows": {}
+      "windows": {
+        "7": {
+          "days": 1,
+          "samples": 1,
+          "rate": 1.0
+        },
+        "30": {
+          "days": 1,
+          "samples": 1,
+          "rate": 1.0
+        }
+      }
     },
     {
       "id": 293,
@@ -2572,9 +3323,9 @@
       "group": "NASAGIBS",
       "satellite": false,
       "overlay": false,
-      "score": 95.8,
+      "score": 96.0,
       "history": 1.0,
-      "samples": 22,
+      "samples": 23,
       "local": null,
       "cloud": null,
       "regional": [],
@@ -2592,7 +3343,18 @@
       "grade": "A",
       "region": "global",
       "declared": 12,
-      "windows": {}
+      "windows": {
+        "7": {
+          "days": 1,
+          "samples": 1,
+          "rate": 1.0
+        },
+        "30": {
+          "days": 1,
+          "samples": 1,
+          "rate": 1.0
+        }
+      }
     },
     {
       "id": 294,
@@ -2601,9 +3363,9 @@
       "group": "UN",
       "satellite": false,
       "overlay": false,
-      "score": 95.8,
+      "score": 96.0,
       "history": 1.0,
-      "samples": 22,
+      "samples": 23,
       "local": null,
       "cloud": null,
       "regional": [],
@@ -2621,7 +3383,18 @@
       "grade": "A",
       "region": "global",
       "declared": 18,
-      "windows": {}
+      "windows": {
+        "7": {
+          "days": 1,
+          "samples": 1,
+          "rate": 1.0
+        },
+        "30": {
+          "days": 1,
+          "samples": 1,
+          "rate": 1.0
+        }
+      }
     },
     {
       "id": 295,
@@ -2630,9 +3403,9 @@
       "group": "智图系列",
       "satellite": false,
       "overlay": true,
-      "score": 95.8,
+      "score": 96.0,
       "history": 1.0,
-      "samples": 22,
+      "samples": 23,
       "local": null,
       "cloud": null,
       "regional": [],
@@ -2650,7 +3423,18 @@
       "grade": "A",
       "region": "global",
       "declared": 10,
-      "windows": {}
+      "windows": {
+        "7": {
+          "days": 1,
+          "samples": 1,
+          "rate": 1.0
+        },
+        "30": {
+          "days": 1,
+          "samples": 1,
+          "rate": 1.0
+        }
+      }
     },
     {
       "id": 297,
@@ -2659,9 +3443,9 @@
       "group": "全球矢量",
       "satellite": false,
       "overlay": false,
-      "score": 95.8,
+      "score": 96.0,
       "history": 1.0,
-      "samples": 22,
+      "samples": 23,
       "local": null,
       "cloud": null,
       "regional": [],
@@ -2679,7 +3463,18 @@
       "grade": "A",
       "region": "global",
       "declared": 21,
-      "windows": {}
+      "windows": {
+        "7": {
+          "days": 1,
+          "samples": 1,
+          "rate": 1.0
+        },
+        "30": {
+          "days": 1,
+          "samples": 1,
+          "rate": 1.0
+        }
+      }
     },
     {
       "id": 298,
@@ -2688,9 +3483,9 @@
       "group": "全球矢量",
       "satellite": false,
       "overlay": false,
-      "score": 95.8,
+      "score": 96.0,
       "history": 1.0,
-      "samples": 22,
+      "samples": 23,
       "local": null,
       "cloud": null,
       "regional": [],
@@ -2708,7 +3503,18 @@
       "grade": "A",
       "region": "global",
       "declared": 21,
-      "windows": {}
+      "windows": {
+        "7": {
+          "days": 1,
+          "samples": 1,
+          "rate": 1.0
+        },
+        "30": {
+          "days": 1,
+          "samples": 1,
+          "rate": 1.0
+        }
+      }
     },
     {
       "id": 299,
@@ -2717,9 +3523,9 @@
       "group": "全球矢量",
       "satellite": false,
       "overlay": false,
-      "score": 95.8,
+      "score": 96.0,
       "history": 1.0,
-      "samples": 22,
+      "samples": 23,
       "local": null,
       "cloud": null,
       "regional": [],
@@ -2737,7 +3543,18 @@
       "grade": "A",
       "region": "global",
       "declared": 19,
-      "windows": {}
+      "windows": {
+        "7": {
+          "days": 1,
+          "samples": 1,
+          "rate": 1.0
+        },
+        "30": {
+          "days": 1,
+          "samples": 1,
+          "rate": 1.0
+        }
+      }
     },
     {
       "id": 300,
@@ -2746,9 +3563,9 @@
       "group": "全球矢量",
       "satellite": false,
       "overlay": false,
-      "score": 95.8,
+      "score": 96.0,
       "history": 1.0,
-      "samples": 22,
+      "samples": 23,
       "local": null,
       "cloud": null,
       "regional": [],
@@ -2766,7 +3583,18 @@
       "grade": "A",
       "region": "global",
       "declared": 19,
-      "windows": {}
+      "windows": {
+        "7": {
+          "days": 1,
+          "samples": 1,
+          "rate": 1.0
+        },
+        "30": {
+          "days": 1,
+          "samples": 1,
+          "rate": 1.0
+        }
+      }
     },
     {
       "id": 301,
@@ -2775,9 +3603,9 @@
       "group": "全球矢量",
       "satellite": false,
       "overlay": false,
-      "score": 95.8,
+      "score": 96.0,
       "history": 1.0,
-      "samples": 22,
+      "samples": 23,
       "local": null,
       "cloud": null,
       "regional": [],
@@ -2795,7 +3623,18 @@
       "grade": "A",
       "region": "global",
       "declared": 19,
-      "windows": {}
+      "windows": {
+        "7": {
+          "days": 1,
+          "samples": 1,
+          "rate": 1.0
+        },
+        "30": {
+          "days": 1,
+          "samples": 1,
+          "rate": 1.0
+        }
+      }
     },
     {
       "id": 303,
@@ -2804,9 +3643,9 @@
       "group": "全球矢量",
       "satellite": false,
       "overlay": false,
-      "score": 95.8,
+      "score": 96.0,
       "history": 1.0,
-      "samples": 22,
+      "samples": 23,
       "local": null,
       "cloud": null,
       "regional": [],
@@ -2824,7 +3663,18 @@
       "grade": "A",
       "region": "global",
       "declared": 19,
-      "windows": {}
+      "windows": {
+        "7": {
+          "days": 1,
+          "samples": 1,
+          "rate": 1.0
+        },
+        "30": {
+          "days": 1,
+          "samples": 1,
+          "rate": 1.0
+        }
+      }
     },
     {
       "id": 304,
@@ -2833,9 +3683,9 @@
       "group": "全球矢量",
       "satellite": false,
       "overlay": false,
-      "score": 95.8,
+      "score": 96.0,
       "history": 1.0,
-      "samples": 22,
+      "samples": 23,
       "local": null,
       "cloud": null,
       "regional": [],
@@ -2853,7 +3703,18 @@
       "grade": "A",
       "region": "global",
       "declared": 19,
-      "windows": {}
+      "windows": {
+        "7": {
+          "days": 1,
+          "samples": 1,
+          "rate": 1.0
+        },
+        "30": {
+          "days": 1,
+          "samples": 1,
+          "rate": 1.0
+        }
+      }
     },
     {
       "id": 305,
@@ -2862,9 +3723,9 @@
       "group": "全球矢量",
       "satellite": false,
       "overlay": false,
-      "score": 95.8,
+      "score": 96.0,
       "history": 1.0,
-      "samples": 22,
+      "samples": 23,
       "local": null,
       "cloud": null,
       "regional": [],
@@ -2882,7 +3743,18 @@
       "grade": "A",
       "region": "global",
       "declared": 20,
-      "windows": {}
+      "windows": {
+        "7": {
+          "days": 1,
+          "samples": 1,
+          "rate": 1.0
+        },
+        "30": {
+          "days": 1,
+          "samples": 1,
+          "rate": 1.0
+        }
+      }
     },
     {
       "id": 306,
@@ -2891,9 +3763,9 @@
       "group": "全球矢量",
       "satellite": false,
       "overlay": false,
-      "score": 95.8,
+      "score": 96.0,
       "history": 1.0,
-      "samples": 22,
+      "samples": 23,
       "local": null,
       "cloud": null,
       "regional": [],
@@ -2911,7 +3783,18 @@
       "grade": "A",
       "region": "global",
       "declared": 20,
-      "windows": {}
+      "windows": {
+        "7": {
+          "days": 1,
+          "samples": 1,
+          "rate": 1.0
+        },
+        "30": {
+          "days": 1,
+          "samples": 1,
+          "rate": 1.0
+        }
+      }
     },
     {
       "id": 307,
@@ -2920,9 +3803,9 @@
       "group": "全球矢量",
       "satellite": false,
       "overlay": false,
-      "score": 95.8,
+      "score": 96.0,
       "history": 1.0,
-      "samples": 22,
+      "samples": 23,
       "local": null,
       "cloud": null,
       "regional": [],
@@ -2940,7 +3823,18 @@
       "grade": "A",
       "region": "global",
       "declared": 20,
-      "windows": {}
+      "windows": {
+        "7": {
+          "days": 1,
+          "samples": 1,
+          "rate": 1.0
+        },
+        "30": {
+          "days": 1,
+          "samples": 1,
+          "rate": 1.0
+        }
+      }
     },
     {
       "id": 308,
@@ -2949,9 +3843,9 @@
       "group": "OSM-ELI·AT",
       "satellite": false,
       "overlay": false,
-      "score": 95.8,
+      "score": 96.0,
       "history": 1.0,
-      "samples": 22,
+      "samples": 23,
       "local": null,
       "cloud": null,
       "regional": [],
@@ -2969,7 +3863,18 @@
       "grade": "A",
       "region": "global",
       "declared": 19,
-      "windows": {}
+      "windows": {
+        "7": {
+          "days": 1,
+          "samples": 1,
+          "rate": 1.0
+        },
+        "30": {
+          "days": 1,
+          "samples": 1,
+          "rate": 1.0
+        }
+      }
     },
     {
       "id": 309,
@@ -2978,9 +3883,9 @@
       "group": "OSM-ELI·CH",
       "satellite": false,
       "overlay": false,
-      "score": 95.8,
+      "score": 96.0,
       "history": 1.0,
-      "samples": 22,
+      "samples": 23,
       "local": null,
       "cloud": null,
       "regional": [],
@@ -2998,7 +3903,18 @@
       "grade": "A",
       "region": "global",
       "declared": 21,
-      "windows": {}
+      "windows": {
+        "7": {
+          "days": 1,
+          "samples": 1,
+          "rate": 1.0
+        },
+        "30": {
+          "days": 1,
+          "samples": 1,
+          "rate": 1.0
+        }
+      }
     },
     {
       "id": 310,
@@ -3007,9 +3923,9 @@
       "group": "OSM-ELI·DE",
       "satellite": false,
       "overlay": false,
-      "score": 95.8,
+      "score": 96.0,
       "history": 1.0,
-      "samples": 22,
+      "samples": 23,
       "local": null,
       "cloud": null,
       "regional": [],
@@ -3027,7 +3943,18 @@
       "grade": "A",
       "region": "global",
       "declared": 21,
-      "windows": {}
+      "windows": {
+        "7": {
+          "days": 1,
+          "samples": 1,
+          "rate": 1.0
+        },
+        "30": {
+          "days": 1,
+          "samples": 1,
+          "rate": 1.0
+        }
+      }
     },
     {
       "id": 311,
@@ -3036,9 +3963,9 @@
       "group": "OSM-ELI·DE",
       "satellite": false,
       "overlay": false,
-      "score": 95.8,
+      "score": 96.0,
       "history": 1.0,
-      "samples": 22,
+      "samples": 23,
       "local": null,
       "cloud": null,
       "regional": [],
@@ -3056,7 +3983,18 @@
       "grade": "A",
       "region": "global",
       "declared": 21,
-      "windows": {}
+      "windows": {
+        "7": {
+          "days": 1,
+          "samples": 1,
+          "rate": 1.0
+        },
+        "30": {
+          "days": 1,
+          "samples": 1,
+          "rate": 1.0
+        }
+      }
     },
     {
       "id": 312,
@@ -3065,9 +4003,9 @@
       "group": "OSM-ELI·DE",
       "satellite": false,
       "overlay": false,
-      "score": 95.8,
+      "score": 96.0,
       "history": 1.0,
-      "samples": 22,
+      "samples": 23,
       "local": null,
       "cloud": null,
       "regional": [],
@@ -3085,7 +4023,18 @@
       "grade": "A",
       "region": "global",
       "declared": 21,
-      "windows": {}
+      "windows": {
+        "7": {
+          "days": 1,
+          "samples": 1,
+          "rate": 1.0
+        },
+        "30": {
+          "days": 1,
+          "samples": 1,
+          "rate": 1.0
+        }
+      }
     },
     {
       "id": 313,
@@ -3094,9 +4043,9 @@
       "group": "OSM-ELI·DE",
       "satellite": false,
       "overlay": false,
-      "score": 95.8,
+      "score": 96.0,
       "history": 1.0,
-      "samples": 22,
+      "samples": 23,
       "local": null,
       "cloud": null,
       "regional": [],
@@ -3114,7 +4063,18 @@
       "grade": "A",
       "region": "global",
       "declared": 19,
-      "windows": {}
+      "windows": {
+        "7": {
+          "days": 1,
+          "samples": 1,
+          "rate": 1.0
+        },
+        "30": {
+          "days": 1,
+          "samples": 1,
+          "rate": 1.0
+        }
+      }
     },
     {
       "id": 314,
@@ -3123,9 +4083,9 @@
       "group": "自动发现·API",
       "satellite": false,
       "overlay": false,
-      "score": 95.8,
+      "score": 96.0,
       "history": 1.0,
-      "samples": 22,
+      "samples": 23,
       "local": null,
       "cloud": null,
       "regional": [],
@@ -3143,7 +4103,18 @@
       "grade": "A",
       "region": "global",
       "declared": 18,
-      "windows": {}
+      "windows": {
+        "7": {
+          "days": 1,
+          "samples": 1,
+          "rate": 1.0
+        },
+        "30": {
+          "days": 1,
+          "samples": 1,
+          "rate": 1.0
+        }
+      }
     },
     {
       "id": 315,
@@ -3152,9 +4123,9 @@
       "group": "自动发现·API",
       "satellite": false,
       "overlay": false,
-      "score": 95.8,
+      "score": 96.0,
       "history": 1.0,
-      "samples": 22,
+      "samples": 23,
       "local": null,
       "cloud": null,
       "regional": [],
@@ -3172,7 +4143,18 @@
       "grade": "A",
       "region": "global",
       "declared": 18,
-      "windows": {}
+      "windows": {
+        "7": {
+          "days": 1,
+          "samples": 1,
+          "rate": 1.0
+        },
+        "30": {
+          "days": 1,
+          "samples": 1,
+          "rate": 1.0
+        }
+      }
     },
     {
       "id": 316,
@@ -3181,9 +4163,9 @@
       "group": "NextGIS-QMS",
       "satellite": false,
       "overlay": false,
-      "score": 95.8,
+      "score": 96.0,
       "history": 1.0,
-      "samples": 22,
+      "samples": 23,
       "local": null,
       "cloud": null,
       "regional": [],
@@ -3201,7 +4183,18 @@
       "grade": "A",
       "region": "global",
       "declared": 19,
-      "windows": {}
+      "windows": {
+        "7": {
+          "days": 1,
+          "samples": 1,
+          "rate": 1.0
+        },
+        "30": {
+          "days": 1,
+          "samples": 1,
+          "rate": 1.0
+        }
+      }
     },
     {
       "id": 317,
@@ -3210,9 +4203,9 @@
       "group": "Bing系列",
       "satellite": false,
       "overlay": true,
-      "score": 95.8,
+      "score": 96.0,
       "history": 1.0,
-      "samples": 22,
+      "samples": 23,
       "local": null,
       "cloud": null,
       "regional": [],
@@ -3230,7 +4223,18 @@
       "grade": "A",
       "region": "global",
       "declared": 18,
-      "windows": {}
+      "windows": {
+        "7": {
+          "days": 1,
+          "samples": 1,
+          "rate": 1.0
+        },
+        "30": {
+          "days": 1,
+          "samples": 1,
+          "rate": 1.0
+        }
+      }
     },
     {
       "id": 318,
@@ -3239,9 +4243,9 @@
       "group": "NextGIS-QMS",
       "satellite": false,
       "overlay": false,
-      "score": 95.8,
+      "score": 96.0,
       "history": 1.0,
-      "samples": 22,
+      "samples": 23,
       "local": null,
       "cloud": null,
       "regional": [],
@@ -3259,7 +4263,18 @@
       "grade": "A",
       "region": "global",
       "declared": 16,
-      "windows": {}
+      "windows": {
+        "7": {
+          "days": 1,
+          "samples": 1,
+          "rate": 1.0
+        },
+        "30": {
+          "days": 1,
+          "samples": 1,
+          "rate": 1.0
+        }
+      }
     },
     {
       "id": 319,
@@ -3268,9 +4283,9 @@
       "group": "NextGIS-QMS",
       "satellite": false,
       "overlay": false,
-      "score": 95.8,
+      "score": 96.0,
       "history": 1.0,
-      "samples": 22,
+      "samples": 23,
       "local": null,
       "cloud": null,
       "regional": [],
@@ -3288,7 +4303,18 @@
       "grade": "A",
       "region": "global",
       "declared": 20,
-      "windows": {}
+      "windows": {
+        "7": {
+          "days": 1,
+          "samples": 1,
+          "rate": 1.0
+        },
+        "30": {
+          "days": 1,
+          "samples": 1,
+          "rate": 1.0
+        }
+      }
     },
     {
       "id": 320,
@@ -3297,9 +4323,9 @@
       "group": "Esri",
       "satellite": false,
       "overlay": false,
-      "score": 95.8,
+      "score": 96.0,
       "history": 1.0,
-      "samples": 22,
+      "samples": 23,
       "local": null,
       "cloud": null,
       "regional": [],
@@ -3317,7 +4343,18 @@
       "grade": "A",
       "region": "global",
       "declared": 24,
-      "windows": {}
+      "windows": {
+        "7": {
+          "days": 1,
+          "samples": 1,
+          "rate": 1.0
+        },
+        "30": {
+          "days": 1,
+          "samples": 1,
+          "rate": 1.0
+        }
+      }
     },
     {
       "id": 321,
@@ -3326,9 +4363,9 @@
       "group": "自动发现·FREEMAP",
       "satellite": false,
       "overlay": false,
-      "score": 95.8,
+      "score": 96.0,
       "history": 1.0,
-      "samples": 22,
+      "samples": 23,
       "local": null,
       "cloud": null,
       "regional": [],
@@ -3346,7 +4383,18 @@
       "grade": "A",
       "region": "global",
       "declared": 18,
-      "windows": {}
+      "windows": {
+        "7": {
+          "days": 1,
+          "samples": 1,
+          "rate": 1.0
+        },
+        "30": {
+          "days": 1,
+          "samples": 1,
+          "rate": 1.0
+        }
+      }
     },
     {
       "id": 322,
@@ -3355,9 +4403,9 @@
       "group": "Google",
       "satellite": false,
       "overlay": false,
-      "score": 95.8,
+      "score": 96.0,
       "history": 1.0,
-      "samples": 22,
+      "samples": 23,
       "local": null,
       "cloud": null,
       "regional": [],
@@ -3375,7 +4423,18 @@
       "grade": "A",
       "region": "global",
       "declared": 18,
-      "windows": {}
+      "windows": {
+        "7": {
+          "days": 1,
+          "samples": 1,
+          "rate": 1.0
+        },
+        "30": {
+          "days": 1,
+          "samples": 1,
+          "rate": 1.0
+        }
+      }
     },
     {
       "id": 323,
@@ -3384,9 +4443,9 @@
       "group": "NextGIS-QMS",
       "satellite": false,
       "overlay": false,
-      "score": 95.8,
+      "score": 96.0,
       "history": 1.0,
-      "samples": 22,
+      "samples": 23,
       "local": null,
       "cloud": null,
       "regional": [],
@@ -3404,7 +4463,18 @@
       "grade": "A",
       "region": "global",
       "declared": 19,
-      "windows": {}
+      "windows": {
+        "7": {
+          "days": 1,
+          "samples": 1,
+          "rate": 1.0
+        },
+        "30": {
+          "days": 1,
+          "samples": 1,
+          "rate": 1.0
+        }
+      }
     },
     {
       "id": 324,
@@ -3413,9 +4483,9 @@
       "group": "自动发现·MAP",
       "satellite": false,
       "overlay": false,
-      "score": 95.8,
+      "score": 96.0,
       "history": 1.0,
-      "samples": 22,
+      "samples": 23,
       "local": null,
       "cloud": null,
       "regional": [],
@@ -3433,7 +4503,18 @@
       "grade": "A",
       "region": "global",
       "declared": 18,
-      "windows": {}
+      "windows": {
+        "7": {
+          "days": 1,
+          "samples": 1,
+          "rate": 1.0
+        },
+        "30": {
+          "days": 1,
+          "samples": 1,
+          "rate": 1.0
+        }
+      }
     },
     {
       "id": 325,
@@ -3442,9 +4523,9 @@
       "group": "NextGIS-QMS",
       "satellite": false,
       "overlay": false,
-      "score": 95.8,
+      "score": 96.0,
       "history": 1.0,
-      "samples": 22,
+      "samples": 23,
       "local": null,
       "cloud": null,
       "regional": [],
@@ -3462,7 +4543,18 @@
       "grade": "A",
       "region": "global",
       "declared": 19,
-      "windows": {}
+      "windows": {
+        "7": {
+          "days": 1,
+          "samples": 1,
+          "rate": 1.0
+        },
+        "30": {
+          "days": 1,
+          "samples": 1,
+          "rate": 1.0
+        }
+      }
     },
     {
       "id": 326,
@@ -3471,9 +4563,9 @@
       "group": "NextGIS-QMS",
       "satellite": false,
       "overlay": false,
-      "score": 95.8,
+      "score": 96.0,
       "history": 1.0,
-      "samples": 22,
+      "samples": 23,
       "local": null,
       "cloud": null,
       "regional": [],
@@ -3491,7 +4583,18 @@
       "grade": "A",
       "region": "global",
       "declared": 15,
-      "windows": {}
+      "windows": {
+        "7": {
+          "days": 1,
+          "samples": 1,
+          "rate": 1.0
+        },
+        "30": {
+          "days": 1,
+          "samples": 1,
+          "rate": 1.0
+        }
+      }
     },
     {
       "id": 328,
@@ -3500,9 +4603,9 @@
       "group": "自动发现·TILE",
       "satellite": false,
       "overlay": false,
-      "score": 95.8,
+      "score": 96.0,
       "history": 1.0,
-      "samples": 22,
+      "samples": 23,
       "local": null,
       "cloud": null,
       "regional": [],
@@ -3520,7 +4623,18 @@
       "grade": "A",
       "region": "global",
       "declared": 18,
-      "windows": {}
+      "windows": {
+        "7": {
+          "days": 1,
+          "samples": 1,
+          "rate": 1.0
+        },
+        "30": {
+          "days": 1,
+          "samples": 1,
+          "rate": 1.0
+        }
+      }
     },
     {
       "id": 330,
@@ -3529,9 +4643,9 @@
       "group": "自动发现·TILE",
       "satellite": false,
       "overlay": false,
-      "score": 95.8,
+      "score": 96.0,
       "history": 1.0,
-      "samples": 22,
+      "samples": 23,
       "local": null,
       "cloud": null,
       "regional": [],
@@ -3549,7 +4663,18 @@
       "grade": "A",
       "region": "global",
       "declared": 18,
-      "windows": {}
+      "windows": {
+        "7": {
+          "days": 1,
+          "samples": 1,
+          "rate": 1.0
+        },
+        "30": {
+          "days": 1,
+          "samples": 1,
+          "rate": 1.0
+        }
+      }
     },
     {
       "id": 332,
@@ -3558,9 +4683,9 @@
       "group": "自动发现·TILE",
       "satellite": false,
       "overlay": false,
-      "score": 95.8,
+      "score": 96.0,
       "history": 1.0,
-      "samples": 22,
+      "samples": 23,
       "local": null,
       "cloud": null,
       "regional": [],
@@ -3578,7 +4703,18 @@
       "grade": "A",
       "region": "global",
       "declared": 18,
-      "windows": {}
+      "windows": {
+        "7": {
+          "days": 1,
+          "samples": 1,
+          "rate": 1.0
+        },
+        "30": {
+          "days": 1,
+          "samples": 1,
+          "rate": 1.0
+        }
+      }
     },
     {
       "id": 333,
@@ -3587,9 +4723,9 @@
       "group": "自动发现·TILE",
       "satellite": false,
       "overlay": false,
-      "score": 95.8,
+      "score": 96.0,
       "history": 1.0,
-      "samples": 22,
+      "samples": 23,
       "local": null,
       "cloud": null,
       "regional": [],
@@ -3607,7 +4743,18 @@
       "grade": "A",
       "region": "global",
       "declared": 18,
-      "windows": {}
+      "windows": {
+        "7": {
+          "days": 1,
+          "samples": 1,
+          "rate": 1.0
+        },
+        "30": {
+          "days": 1,
+          "samples": 1,
+          "rate": 1.0
+        }
+      }
     },
     {
       "id": 334,
@@ -3616,9 +4763,9 @@
       "group": "自动发现·TILE",
       "satellite": false,
       "overlay": false,
-      "score": 95.8,
+      "score": 96.0,
       "history": 1.0,
-      "samples": 22,
+      "samples": 23,
       "local": null,
       "cloud": null,
       "regional": [],
@@ -3636,7 +4783,18 @@
       "grade": "A",
       "region": "global",
       "declared": 18,
-      "windows": {}
+      "windows": {
+        "7": {
+          "days": 1,
+          "samples": 1,
+          "rate": 1.0
+        },
+        "30": {
+          "days": 1,
+          "samples": 1,
+          "rate": 1.0
+        }
+      }
     },
     {
       "id": 336,
@@ -3645,9 +4803,9 @@
       "group": "自动发现·TILE",
       "satellite": false,
       "overlay": false,
-      "score": 95.8,
+      "score": 96.0,
       "history": 1.0,
-      "samples": 22,
+      "samples": 23,
       "local": null,
       "cloud": null,
       "regional": [],
@@ -3665,7 +4823,18 @@
       "grade": "A",
       "region": "global",
       "declared": 18,
-      "windows": {}
+      "windows": {
+        "7": {
+          "days": 1,
+          "samples": 1,
+          "rate": 1.0
+        },
+        "30": {
+          "days": 1,
+          "samples": 1,
+          "rate": 1.0
+        }
+      }
     },
     {
       "id": 337,
@@ -3674,9 +4843,9 @@
       "group": "自动发现·TILE",
       "satellite": false,
       "overlay": false,
-      "score": 95.8,
+      "score": 96.0,
       "history": 1.0,
-      "samples": 22,
+      "samples": 23,
       "local": null,
       "cloud": null,
       "regional": [],
@@ -3694,7 +4863,18 @@
       "grade": "A",
       "region": "global",
       "declared": 18,
-      "windows": {}
+      "windows": {
+        "7": {
+          "days": 1,
+          "samples": 1,
+          "rate": 1.0
+        },
+        "30": {
+          "days": 1,
+          "samples": 1,
+          "rate": 1.0
+        }
+      }
     },
     {
       "id": 338,
@@ -3703,9 +4883,9 @@
       "group": "自动发现·TILESERVER",
       "satellite": false,
       "overlay": false,
-      "score": 95.8,
+      "score": 96.0,
       "history": 1.0,
-      "samples": 22,
+      "samples": 23,
       "local": null,
       "cloud": null,
       "regional": [],
@@ -3723,7 +4903,18 @@
       "grade": "A",
       "region": "global",
       "declared": 18,
-      "windows": {}
+      "windows": {
+        "7": {
+          "days": 1,
+          "samples": 1,
+          "rate": 1.0
+        },
+        "30": {
+          "days": 1,
+          "samples": 1,
+          "rate": 1.0
+        }
+      }
     },
     {
       "id": 339,
@@ -3732,9 +4923,9 @@
       "group": "智图GeoQ",
       "satellite": false,
       "overlay": false,
-      "score": 95.8,
+      "score": 96.0,
       "history": 1.0,
-      "samples": 22,
+      "samples": 23,
       "local": null,
       "cloud": null,
       "regional": [],
@@ -3752,7 +4943,18 @@
       "grade": "A",
       "region": "global",
       "declared": 18,
-      "windows": {}
+      "windows": {
+        "7": {
+          "days": 1,
+          "samples": 1,
+          "rate": 1.0
+        },
+        "30": {
+          "days": 1,
+          "samples": 1,
+          "rate": 1.0
+        }
+      }
     },
     {
       "id": 340,
@@ -3761,9 +4963,9 @@
       "group": "自动发现·BOILEDORANGE73",
       "satellite": false,
       "overlay": false,
-      "score": 95.8,
+      "score": 96.0,
       "history": 1.0,
-      "samples": 22,
+      "samples": 23,
       "local": null,
       "cloud": null,
       "regional": [],
@@ -3781,7 +4983,18 @@
       "grade": "A",
       "region": "global",
       "declared": 17,
-      "windows": {}
+      "windows": {
+        "7": {
+          "days": 1,
+          "samples": 1,
+          "rate": 1.0
+        },
+        "30": {
+          "days": 1,
+          "samples": 1,
+          "rate": 1.0
+        }
+      }
     },
     {
       "id": 341,
@@ -3790,9 +5003,9 @@
       "group": "自动发现·BOILEDORANGE73",
       "satellite": false,
       "overlay": false,
-      "score": 95.8,
+      "score": 96.0,
       "history": 1.0,
-      "samples": 22,
+      "samples": 23,
       "local": null,
       "cloud": null,
       "regional": [],
@@ -3810,7 +5023,18 @@
       "grade": "A",
       "region": "global",
       "declared": 17,
-      "windows": {}
+      "windows": {
+        "7": {
+          "days": 1,
+          "samples": 1,
+          "rate": 1.0
+        },
+        "30": {
+          "days": 1,
+          "samples": 1,
+          "rate": 1.0
+        }
+      }
     },
     {
       "id": 343,
@@ -3819,9 +5043,9 @@
       "group": "透明叠加",
       "satellite": false,
       "overlay": true,
-      "score": 95.8,
+      "score": 96.0,
       "history": 1.0,
-      "samples": 22,
+      "samples": 23,
       "local": null,
       "cloud": null,
       "regional": [],
@@ -3839,7 +5063,18 @@
       "grade": "A",
       "region": "china",
       "declared": 18,
-      "windows": {}
+      "windows": {
+        "7": {
+          "days": 1,
+          "samples": 1,
+          "rate": 1.0
+        },
+        "30": {
+          "days": 1,
+          "samples": 1,
+          "rate": 1.0
+        }
+      }
     },
     {
       "id": 344,
@@ -3848,9 +5083,9 @@
       "group": "透明叠加",
       "satellite": false,
       "overlay": true,
-      "score": 95.8,
+      "score": 96.0,
       "history": 1.0,
-      "samples": 22,
+      "samples": 23,
       "local": null,
       "cloud": null,
       "regional": [],
@@ -3868,7 +5103,18 @@
       "grade": "A",
       "region": "china",
       "declared": 18,
-      "windows": {}
+      "windows": {
+        "7": {
+          "days": 1,
+          "samples": 1,
+          "rate": 1.0
+        },
+        "30": {
+          "days": 1,
+          "samples": 1,
+          "rate": 1.0
+        }
+      }
     },
     {
       "id": 345,
@@ -3877,9 +5123,9 @@
       "group": "透明叠加",
       "satellite": false,
       "overlay": true,
-      "score": 95.8,
+      "score": 96.0,
       "history": 1.0,
-      "samples": 22,
+      "samples": 23,
       "local": null,
       "cloud": null,
       "regional": [],
@@ -3897,7 +5143,18 @@
       "grade": "A",
       "region": "china",
       "declared": 20,
-      "windows": {}
+      "windows": {
+        "7": {
+          "days": 1,
+          "samples": 1,
+          "rate": 1.0
+        },
+        "30": {
+          "days": 1,
+          "samples": 1,
+          "rate": 1.0
+        }
+      }
     },
     {
       "id": 346,
@@ -3906,9 +5163,9 @@
       "group": "透明叠加",
       "satellite": false,
       "overlay": true,
-      "score": 95.8,
+      "score": 96.0,
       "history": 1.0,
-      "samples": 22,
+      "samples": 23,
       "local": null,
       "cloud": null,
       "regional": [],
@@ -3926,7 +5183,18 @@
       "grade": "A",
       "region": "global",
       "declared": 20,
-      "windows": {}
+      "windows": {
+        "7": {
+          "days": 1,
+          "samples": 1,
+          "rate": 1.0
+        },
+        "30": {
+          "days": 1,
+          "samples": 1,
+          "rate": 1.0
+        }
+      }
     },
     {
       "id": 347,
@@ -3935,9 +5203,9 @@
       "group": "透明叠加",
       "satellite": false,
       "overlay": true,
-      "score": 95.8,
+      "score": 96.0,
       "history": 1.0,
-      "samples": 22,
+      "samples": 23,
       "local": null,
       "cloud": null,
       "regional": [],
@@ -3955,7 +5223,18 @@
       "grade": "A",
       "region": "global",
       "declared": 20,
-      "windows": {}
+      "windows": {
+        "7": {
+          "days": 1,
+          "samples": 1,
+          "rate": 1.0
+        },
+        "30": {
+          "days": 1,
+          "samples": 1,
+          "rate": 1.0
+        }
+      }
     },
     {
       "id": 348,
@@ -3964,9 +5243,9 @@
       "group": "透明叠加",
       "satellite": false,
       "overlay": true,
-      "score": 95.8,
+      "score": 96.0,
       "history": 1.0,
-      "samples": 22,
+      "samples": 23,
       "local": null,
       "cloud": null,
       "regional": [],
@@ -3984,7 +5263,18 @@
       "grade": "A",
       "region": "global",
       "declared": 20,
-      "windows": {}
+      "windows": {
+        "7": {
+          "days": 1,
+          "samples": 1,
+          "rate": 1.0
+        },
+        "30": {
+          "days": 1,
+          "samples": 1,
+          "rate": 1.0
+        }
+      }
     },
     {
       "id": 349,
@@ -3993,9 +5283,9 @@
       "group": "透明叠加",
       "satellite": false,
       "overlay": true,
-      "score": 95.8,
+      "score": 96.0,
       "history": 1.0,
-      "samples": 22,
+      "samples": 23,
       "local": null,
       "cloud": null,
       "regional": [],
@@ -4013,7 +5303,18 @@
       "grade": "A",
       "region": "global",
       "declared": 19,
-      "windows": {}
+      "windows": {
+        "7": {
+          "days": 1,
+          "samples": 1,
+          "rate": 1.0
+        },
+        "30": {
+          "days": 1,
+          "samples": 1,
+          "rate": 1.0
+        }
+      }
     },
     {
       "id": 351,
@@ -4022,9 +5323,9 @@
       "group": "透明叠加",
       "satellite": false,
       "overlay": true,
-      "score": 95.8,
+      "score": 96.0,
       "history": 1.0,
-      "samples": 22,
+      "samples": 23,
       "local": null,
       "cloud": null,
       "regional": [],
@@ -4042,7 +5343,18 @@
       "grade": "A",
       "region": "global",
       "declared": 18,
-      "windows": {}
+      "windows": {
+        "7": {
+          "days": 1,
+          "samples": 1,
+          "rate": 1.0
+        },
+        "30": {
+          "days": 1,
+          "samples": 1,
+          "rate": 1.0
+        }
+      }
     },
     {
       "id": 352,
@@ -4051,9 +5363,9 @@
       "group": "透明叠加",
       "satellite": false,
       "overlay": true,
-      "score": 95.8,
+      "score": 96.0,
       "history": 1.0,
-      "samples": 22,
+      "samples": 23,
       "local": null,
       "cloud": null,
       "regional": [],
@@ -4071,7 +5383,18 @@
       "grade": "A",
       "region": "global",
       "declared": 18,
-      "windows": {}
+      "windows": {
+        "7": {
+          "days": 1,
+          "samples": 1,
+          "rate": 1.0
+        },
+        "30": {
+          "days": 1,
+          "samples": 1,
+          "rate": 1.0
+        }
+      }
     },
     {
       "id": 355,
@@ -4080,9 +5403,9 @@
       "group": "透明叠加",
       "satellite": false,
       "overlay": true,
-      "score": 95.8,
+      "score": 96.0,
       "history": 1.0,
-      "samples": 22,
+      "samples": 23,
       "local": null,
       "cloud": null,
       "regional": [],
@@ -4100,7 +5423,18 @@
       "grade": "A",
       "region": "global",
       "declared": 18,
-      "windows": {}
+      "windows": {
+        "7": {
+          "days": 1,
+          "samples": 1,
+          "rate": 1.0
+        },
+        "30": {
+          "days": 1,
+          "samples": 1,
+          "rate": 1.0
+        }
+      }
     },
     {
       "id": 357,
@@ -4109,9 +5443,9 @@
       "group": "港澳台与亚太",
       "satellite": false,
       "overlay": false,
-      "score": 95.8,
+      "score": 96.0,
       "history": 1.0,
-      "samples": 22,
+      "samples": 23,
       "local": null,
       "cloud": null,
       "regional": [],
@@ -4129,7 +5463,18 @@
       "grade": "A",
       "region": "asia-pacific",
       "declared": 20,
-      "windows": {}
+      "windows": {
+        "7": {
+          "days": 1,
+          "samples": 1,
+          "rate": 1.0
+        },
+        "30": {
+          "days": 1,
+          "samples": 1,
+          "rate": 1.0
+        }
+      }
     },
     {
       "id": 358,
@@ -4138,9 +5483,9 @@
       "group": "OSM-ELI·AT",
       "satellite": false,
       "overlay": true,
-      "score": 95.8,
+      "score": 96.0,
       "history": 1.0,
-      "samples": 22,
+      "samples": 23,
       "local": null,
       "cloud": null,
       "regional": [],
@@ -4158,7 +5503,18 @@
       "grade": "A",
       "region": "global",
       "declared": 19,
-      "windows": {}
+      "windows": {
+        "7": {
+          "days": 1,
+          "samples": 1,
+          "rate": 1.0
+        },
+        "30": {
+          "days": 1,
+          "samples": 1,
+          "rate": 1.0
+        }
+      }
     },
     {
       "id": 359,
@@ -4167,9 +5523,9 @@
       "group": "OSM-ELI·CH",
       "satellite": false,
       "overlay": true,
-      "score": 95.8,
+      "score": 96.0,
       "history": 1.0,
-      "samples": 22,
+      "samples": 23,
       "local": null,
       "cloud": null,
       "regional": [],
@@ -4187,7 +5543,18 @@
       "grade": "A",
       "region": "global",
       "declared": 18,
-      "windows": {}
+      "windows": {
+        "7": {
+          "days": 1,
+          "samples": 1,
+          "rate": 1.0
+        },
+        "30": {
+          "days": 1,
+          "samples": 1,
+          "rate": 1.0
+        }
+      }
     },
     {
       "id": 360,
@@ -4196,9 +5563,9 @@
       "group": "Esri",
       "satellite": false,
       "overlay": true,
-      "score": 95.8,
+      "score": 96.0,
       "history": 1.0,
-      "samples": 22,
+      "samples": 23,
       "local": null,
       "cloud": null,
       "regional": [],
@@ -4216,7 +5583,18 @@
       "grade": "A",
       "region": "global",
       "declared": 24,
-      "windows": {}
+      "windows": {
+        "7": {
+          "days": 1,
+          "samples": 1,
+          "rate": 1.0
+        },
+        "30": {
+          "days": 1,
+          "samples": 1,
+          "rate": 1.0
+        }
+      }
     },
     {
       "id": 361,
@@ -4225,9 +5603,9 @@
       "group": "NextGIS-QMS",
       "satellite": false,
       "overlay": true,
-      "score": 95.8,
+      "score": 96.0,
       "history": 1.0,
-      "samples": 22,
+      "samples": 23,
       "local": null,
       "cloud": null,
       "regional": [],
@@ -4245,7 +5623,18 @@
       "grade": "A",
       "region": "global",
       "declared": 19,
-      "windows": {}
+      "windows": {
+        "7": {
+          "days": 1,
+          "samples": 1,
+          "rate": 1.0
+        },
+        "30": {
+          "days": 1,
+          "samples": 1,
+          "rate": 1.0
+        }
+      }
     },
     {
       "id": 362,
@@ -4254,9 +5643,9 @@
       "group": "Strava",
       "satellite": false,
       "overlay": false,
-      "score": 95.8,
+      "score": 96.0,
       "history": 1.0,
-      "samples": 22,
+      "samples": 23,
       "local": null,
       "cloud": null,
       "regional": [],
@@ -4274,7 +5663,18 @@
       "grade": "A",
       "region": "global",
       "declared": 15,
-      "windows": {}
+      "windows": {
+        "7": {
+          "days": 1,
+          "samples": 1,
+          "rate": 1.0
+        },
+        "30": {
+          "days": 1,
+          "samples": 1,
+          "rate": 1.0
+        }
+      }
     },
     {
       "id": 363,
@@ -4283,9 +5683,9 @@
       "group": "Strava",
       "satellite": false,
       "overlay": false,
-      "score": 95.8,
+      "score": 96.0,
       "history": 1.0,
-      "samples": 22,
+      "samples": 23,
       "local": null,
       "cloud": null,
       "regional": [],
@@ -4303,7 +5703,18 @@
       "grade": "A",
       "region": "global",
       "declared": 15,
-      "windows": {}
+      "windows": {
+        "7": {
+          "days": 1,
+          "samples": 1,
+          "rate": 1.0
+        },
+        "30": {
+          "days": 1,
+          "samples": 1,
+          "rate": 1.0
+        }
+      }
     },
     {
       "id": 364,
@@ -4312,9 +5723,9 @@
       "group": "Strava",
       "satellite": false,
       "overlay": false,
-      "score": 95.8,
+      "score": 96.0,
       "history": 1.0,
-      "samples": 22,
+      "samples": 23,
       "local": null,
       "cloud": null,
       "regional": [],
@@ -4332,7 +5743,18 @@
       "grade": "A",
       "region": "global",
       "declared": 15,
-      "windows": {}
+      "windows": {
+        "7": {
+          "days": 1,
+          "samples": 1,
+          "rate": 1.0
+        },
+        "30": {
+          "days": 1,
+          "samples": 1,
+          "rate": 1.0
+        }
+      }
     },
     {
       "id": 365,
@@ -4341,9 +5763,9 @@
       "group": "Strava",
       "satellite": false,
       "overlay": false,
-      "score": 95.8,
+      "score": 96.0,
       "history": 1.0,
-      "samples": 22,
+      "samples": 23,
       "local": null,
       "cloud": null,
       "regional": [],
@@ -4361,7 +5783,18 @@
       "grade": "A",
       "region": "global",
       "declared": 15,
-      "windows": {}
+      "windows": {
+        "7": {
+          "days": 1,
+          "samples": 1,
+          "rate": 1.0
+        },
+        "30": {
+          "days": 1,
+          "samples": 1,
+          "rate": 1.0
+        }
+      }
     },
     {
       "id": 366,
@@ -4370,9 +5803,9 @@
       "group": "Strava",
       "satellite": false,
       "overlay": false,
-      "score": 95.8,
+      "score": 96.0,
       "history": 1.0,
-      "samples": 22,
+      "samples": 23,
       "local": null,
       "cloud": null,
       "regional": [],
@@ -4390,7 +5823,18 @@
       "grade": "A",
       "region": "global",
       "declared": 15,
-      "windows": {}
+      "windows": {
+        "7": {
+          "days": 1,
+          "samples": 1,
+          "rate": 1.0
+        },
+        "30": {
+          "days": 1,
+          "samples": 1,
+          "rate": 1.0
+        }
+      }
     },
     {
       "id": 367,
@@ -4399,9 +5843,9 @@
       "group": "自动发现·TILE",
       "satellite": false,
       "overlay": true,
-      "score": 95.8,
+      "score": 96.0,
       "history": 1.0,
-      "samples": 22,
+      "samples": 23,
       "local": null,
       "cloud": null,
       "regional": [],
@@ -4419,7 +5863,18 @@
       "grade": "A",
       "region": "global",
       "declared": 18,
-      "windows": {}
+      "windows": {
+        "7": {
+          "days": 1,
+          "samples": 1,
+          "rate": 1.0
+        },
+        "30": {
+          "days": 1,
+          "samples": 1,
+          "rate": 1.0
+        }
+      }
     },
     {
       "id": 368,
@@ -4428,9 +5883,9 @@
       "group": "智图系列",
       "satellite": true,
       "overlay": false,
-      "score": 95.8,
+      "score": 96.0,
       "history": 1.0,
-      "samples": 22,
+      "samples": 23,
       "local": null,
       "cloud": null,
       "regional": [],
@@ -4448,7 +5903,18 @@
       "grade": "A",
       "region": "global",
       "declared": 10,
-      "windows": {}
+      "windows": {
+        "7": {
+          "days": 1,
+          "samples": 1,
+          "rate": 1.0
+        },
+        "30": {
+          "days": 1,
+          "samples": 1,
+          "rate": 1.0
+        }
+      }
     },
     {
       "id": 369,
@@ -4457,9 +5923,9 @@
       "group": "智图系列",
       "satellite": false,
       "overlay": true,
-      "score": 95.8,
+      "score": 96.0,
       "history": 1.0,
-      "samples": 22,
+      "samples": 23,
       "local": null,
       "cloud": null,
       "regional": [],
@@ -4477,7 +5943,18 @@
       "grade": "A",
       "region": "global",
       "declared": 10,
-      "windows": {}
+      "windows": {
+        "7": {
+          "days": 1,
+          "samples": 1,
+          "rate": 1.0
+        },
+        "30": {
+          "days": 1,
+          "samples": 1,
+          "rate": 1.0
+        }
+      }
     },
     {
       "id": 370,
@@ -4486,9 +5963,9 @@
       "group": "智图系列",
       "satellite": false,
       "overlay": true,
-      "score": 95.8,
+      "score": 96.0,
       "history": 1.0,
-      "samples": 22,
+      "samples": 23,
       "local": null,
       "cloud": null,
       "regional": [],
@@ -4506,7 +5983,18 @@
       "grade": "A",
       "region": "global",
       "declared": 10,
-      "windows": {}
+      "windows": {
+        "7": {
+          "days": 1,
+          "samples": 1,
+          "rate": 1.0
+        },
+        "30": {
+          "days": 1,
+          "samples": 1,
+          "rate": 1.0
+        }
+      }
     },
     {
       "id": 371,
@@ -4515,9 +6003,9 @@
       "group": "智图系列",
       "satellite": false,
       "overlay": true,
-      "score": 95.8,
+      "score": 96.0,
       "history": 1.0,
-      "samples": 22,
+      "samples": 23,
       "local": null,
       "cloud": null,
       "regional": [],
@@ -4535,7 +6023,18 @@
       "grade": "A",
       "region": "global",
       "declared": 10,
-      "windows": {}
+      "windows": {
+        "7": {
+          "days": 1,
+          "samples": 1,
+          "rate": 1.0
+        },
+        "30": {
+          "days": 1,
+          "samples": 1,
+          "rate": 1.0
+        }
+      }
     },
     {
       "id": 372,
@@ -4544,9 +6043,9 @@
       "group": "智图系列",
       "satellite": false,
       "overlay": true,
-      "score": 95.8,
+      "score": 96.0,
       "history": 1.0,
-      "samples": 22,
+      "samples": 23,
       "local": null,
       "cloud": null,
       "regional": [],
@@ -4564,7 +6063,18 @@
       "grade": "A",
       "region": "global",
       "declared": 10,
-      "windows": {}
+      "windows": {
+        "7": {
+          "days": 1,
+          "samples": 1,
+          "rate": 1.0
+        },
+        "30": {
+          "days": 1,
+          "samples": 1,
+          "rate": 1.0
+        }
+      }
     },
     {
       "id": 373,
@@ -4573,9 +6083,9 @@
       "group": "腾讯系列",
       "satellite": false,
       "overlay": true,
-      "score": 95.8,
+      "score": 96.0,
       "history": 1.0,
-      "samples": 22,
+      "samples": 23,
       "local": null,
       "cloud": null,
       "regional": [],
@@ -4593,7 +6103,18 @@
       "grade": "A",
       "region": "global",
       "declared": 18,
-      "windows": {}
+      "windows": {
+        "7": {
+          "days": 1,
+          "samples": 1,
+          "rate": 1.0
+        },
+        "30": {
+          "days": 1,
+          "samples": 1,
+          "rate": 1.0
+        }
+      }
     },
     {
       "id": 374,
@@ -4602,9 +6123,9 @@
       "group": "港澳台与亚太",
       "satellite": true,
       "overlay": false,
-      "score": 95.8,
+      "score": 96.0,
       "history": 1.0,
-      "samples": 22,
+      "samples": 23,
       "local": null,
       "cloud": null,
       "regional": [],
@@ -4622,7 +6143,18 @@
       "grade": "A",
       "region": "asia-pacific",
       "declared": 20,
-      "windows": {}
+      "windows": {
+        "7": {
+          "days": 1,
+          "samples": 1,
+          "rate": 1.0
+        },
+        "30": {
+          "days": 1,
+          "samples": 1,
+          "rate": 1.0
+        }
+      }
     },
     {
       "id": 378,
@@ -4631,9 +6163,9 @@
       "group": "港澳台与亚太",
       "satellite": false,
       "overlay": false,
-      "score": 95.8,
+      "score": 96.0,
       "history": 1.0,
-      "samples": 22,
+      "samples": 23,
       "local": null,
       "cloud": null,
       "regional": [],
@@ -4651,7 +6183,18 @@
       "grade": "A",
       "region": "asia-pacific",
       "declared": 18,
-      "windows": {}
+      "windows": {
+        "7": {
+          "days": 1,
+          "samples": 1,
+          "rate": 1.0
+        },
+        "30": {
+          "days": 1,
+          "samples": 1,
+          "rate": 1.0
+        }
+      }
     },
     {
       "id": 379,
@@ -4660,9 +6203,9 @@
       "group": "港澳台与亚太",
       "satellite": true,
       "overlay": false,
-      "score": 95.8,
+      "score": 96.0,
       "history": 1.0,
-      "samples": 22,
+      "samples": 23,
       "local": null,
       "cloud": null,
       "regional": [],
@@ -4680,7 +6223,18 @@
       "grade": "A",
       "region": "asia-pacific",
       "declared": 18,
-      "windows": {}
+      "windows": {
+        "7": {
+          "days": 1,
+          "samples": 1,
+          "rate": 1.0
+        },
+        "30": {
+          "days": 1,
+          "samples": 1,
+          "rate": 1.0
+        }
+      }
     },
     {
       "id": 380,
@@ -4689,9 +6243,9 @@
       "group": "港澳台与亚太",
       "satellite": false,
       "overlay": false,
-      "score": 95.8,
+      "score": 96.0,
       "history": 1.0,
-      "samples": 22,
+      "samples": 23,
       "local": null,
       "cloud": null,
       "regional": [],
@@ -4709,7 +6263,18 @@
       "grade": "A",
       "region": "asia-pacific",
       "declared": 16,
-      "windows": {}
+      "windows": {
+        "7": {
+          "days": 1,
+          "samples": 1,
+          "rate": 1.0
+        },
+        "30": {
+          "days": 1,
+          "samples": 1,
+          "rate": 1.0
+        }
+      }
     },
     {
       "id": 381,
@@ -4718,9 +6283,9 @@
       "group": "港澳台与亚太",
       "satellite": false,
       "overlay": false,
-      "score": 95.8,
+      "score": 96.0,
       "history": 1.0,
-      "samples": 22,
+      "samples": 23,
       "local": null,
       "cloud": null,
       "regional": [],
@@ -4738,7 +6303,18 @@
       "grade": "A",
       "region": "asia-pacific",
       "declared": 19,
-      "windows": {}
+      "windows": {
+        "7": {
+          "days": 1,
+          "samples": 1,
+          "rate": 1.0
+        },
+        "30": {
+          "days": 1,
+          "samples": 1,
+          "rate": 1.0
+        }
+      }
     },
     {
       "id": 382,
@@ -4747,9 +6323,9 @@
       "group": "港澳台与亚太",
       "satellite": false,
       "overlay": false,
-      "score": 95.8,
+      "score": 96.0,
       "history": 1.0,
-      "samples": 22,
+      "samples": 23,
       "local": null,
       "cloud": null,
       "regional": [],
@@ -4767,7 +6343,18 @@
       "grade": "A",
       "region": "europe",
       "declared": 18,
-      "windows": {}
+      "windows": {
+        "7": {
+          "days": 1,
+          "samples": 1,
+          "rate": 1.0
+        },
+        "30": {
+          "days": 1,
+          "samples": 1,
+          "rate": 1.0
+        }
+      }
     },
     {
       "id": 383,
@@ -4776,9 +6363,9 @@
       "group": "港澳台与亚太",
       "satellite": true,
       "overlay": false,
-      "score": 95.8,
+      "score": 96.0,
       "history": 1.0,
-      "samples": 22,
+      "samples": 23,
       "local": null,
       "cloud": null,
       "regional": [],
@@ -4796,7 +6383,18 @@
       "grade": "A",
       "region": "europe",
       "declared": 19,
-      "windows": {}
+      "windows": {
+        "7": {
+          "days": 1,
+          "samples": 1,
+          "rate": 1.0
+        },
+        "30": {
+          "days": 1,
+          "samples": 1,
+          "rate": 1.0
+        }
+      }
     },
     {
       "id": 385,
@@ -4805,9 +6403,9 @@
       "group": "OSM-ELI·AT",
       "satellite": false,
       "overlay": false,
-      "score": 95.8,
+      "score": 96.0,
       "history": 1.0,
-      "samples": 22,
+      "samples": 23,
       "local": null,
       "cloud": null,
       "regional": [],
@@ -4825,7 +6423,18 @@
       "grade": "A",
       "region": "global",
       "declared": 20,
-      "windows": {}
+      "windows": {
+        "7": {
+          "days": 1,
+          "samples": 1,
+          "rate": 1.0
+        },
+        "30": {
+          "days": 1,
+          "samples": 1,
+          "rate": 1.0
+        }
+      }
     },
     {
       "id": 386,
@@ -4834,9 +6443,9 @@
       "group": "OSM-ELI·AT",
       "satellite": true,
       "overlay": false,
-      "score": 95.8,
+      "score": 96.0,
       "history": 1.0,
-      "samples": 22,
+      "samples": 23,
       "local": null,
       "cloud": null,
       "regional": [],
@@ -4854,7 +6463,18 @@
       "grade": "A",
       "region": "global",
       "declared": 20,
-      "windows": {}
+      "windows": {
+        "7": {
+          "days": 1,
+          "samples": 1,
+          "rate": 1.0
+        },
+        "30": {
+          "days": 1,
+          "samples": 1,
+          "rate": 1.0
+        }
+      }
     },
     {
       "id": 387,
@@ -4863,9 +6483,9 @@
       "group": "OSM-ELI·AT",
       "satellite": false,
       "overlay": true,
-      "score": 95.8,
+      "score": 96.0,
       "history": 1.0,
-      "samples": 22,
+      "samples": 23,
       "local": null,
       "cloud": null,
       "regional": [],
@@ -4883,7 +6503,18 @@
       "grade": "A",
       "region": "global",
       "declared": 20,
-      "windows": {}
+      "windows": {
+        "7": {
+          "days": 1,
+          "samples": 1,
+          "rate": 1.0
+        },
+        "30": {
+          "days": 1,
+          "samples": 1,
+          "rate": 1.0
+        }
+      }
     },
     {
       "id": 388,
@@ -4892,9 +6523,9 @@
       "group": "OSM-ELI·AT",
       "satellite": false,
       "overlay": false,
-      "score": 95.8,
+      "score": 96.0,
       "history": 1.0,
-      "samples": 22,
+      "samples": 23,
       "local": null,
       "cloud": null,
       "regional": [],
@@ -4912,7 +6543,18 @@
       "grade": "A",
       "region": "global",
       "declared": 19,
-      "windows": {}
+      "windows": {
+        "7": {
+          "days": 1,
+          "samples": 1,
+          "rate": 1.0
+        },
+        "30": {
+          "days": 1,
+          "samples": 1,
+          "rate": 1.0
+        }
+      }
     },
     {
       "id": 389,
@@ -4921,9 +6563,9 @@
       "group": "OSM-ELI·AT",
       "satellite": false,
       "overlay": false,
-      "score": 95.8,
+      "score": 96.0,
       "history": 1.0,
-      "samples": 22,
+      "samples": 23,
       "local": null,
       "cloud": null,
       "regional": [],
@@ -4941,7 +6583,18 @@
       "grade": "A",
       "region": "global",
       "declared": 19,
-      "windows": {}
+      "windows": {
+        "7": {
+          "days": 1,
+          "samples": 1,
+          "rate": 1.0
+        },
+        "30": {
+          "days": 1,
+          "samples": 1,
+          "rate": 1.0
+        }
+      }
     },
     {
       "id": 390,
@@ -4950,9 +6603,9 @@
       "group": "OSM-ELI·CH",
       "satellite": false,
       "overlay": false,
-      "score": 95.8,
+      "score": 96.0,
       "history": 1.0,
-      "samples": 22,
+      "samples": 23,
       "local": null,
       "cloud": null,
       "regional": [],
@@ -4970,7 +6623,18 @@
       "grade": "A",
       "region": "global",
       "declared": 18,
-      "windows": {}
+      "windows": {
+        "7": {
+          "days": 1,
+          "samples": 1,
+          "rate": 1.0
+        },
+        "30": {
+          "days": 1,
+          "samples": 1,
+          "rate": 1.0
+        }
+      }
     },
     {
       "id": 391,
@@ -4979,9 +6643,9 @@
       "group": "OSM-ELI·CH",
       "satellite": false,
       "overlay": false,
-      "score": 95.8,
+      "score": 96.0,
       "history": 1.0,
-      "samples": 22,
+      "samples": 23,
       "local": null,
       "cloud": null,
       "regional": [],
@@ -4999,7 +6663,18 @@
       "grade": "A",
       "region": "global",
       "declared": 18,
-      "windows": {}
+      "windows": {
+        "7": {
+          "days": 1,
+          "samples": 1,
+          "rate": 1.0
+        },
+        "30": {
+          "days": 1,
+          "samples": 1,
+          "rate": 1.0
+        }
+      }
     },
     {
       "id": 392,
@@ -5008,9 +6683,9 @@
       "group": "OSM-ELI·JP",
       "satellite": true,
       "overlay": false,
-      "score": 95.8,
+      "score": 96.0,
       "history": 1.0,
-      "samples": 22,
+      "samples": 23,
       "local": null,
       "cloud": null,
       "regional": [],
@@ -5028,7 +6703,18 @@
       "grade": "A",
       "region": "global",
       "declared": 18,
-      "windows": {}
+      "windows": {
+        "7": {
+          "days": 1,
+          "samples": 1,
+          "rate": 1.0
+        },
+        "30": {
+          "days": 1,
+          "samples": 1,
+          "rate": 1.0
+        }
+      }
     },
     {
       "id": 393,
@@ -5037,9 +6723,9 @@
       "group": "OSM-ELI·JP",
       "satellite": true,
       "overlay": false,
-      "score": 95.8,
+      "score": 96.0,
       "history": 1.0,
-      "samples": 22,
+      "samples": 23,
       "local": null,
       "cloud": null,
       "regional": [],
@@ -5057,7 +6743,18 @@
       "grade": "A",
       "region": "global",
       "declared": 18,
-      "windows": {}
+      "windows": {
+        "7": {
+          "days": 1,
+          "samples": 1,
+          "rate": 1.0
+        },
+        "30": {
+          "days": 1,
+          "samples": 1,
+          "rate": 1.0
+        }
+      }
     },
     {
       "id": 394,
@@ -5066,9 +6763,9 @@
       "group": "OSM-ELI·SG",
       "satellite": true,
       "overlay": false,
-      "score": 95.8,
+      "score": 96.0,
       "history": 1.0,
-      "samples": 22,
+      "samples": 23,
       "local": null,
       "cloud": null,
       "regional": [],
@@ -5086,7 +6783,18 @@
       "grade": "A",
       "region": "global",
       "declared": 18,
-      "windows": {}
+      "windows": {
+        "7": {
+          "days": 1,
+          "samples": 1,
+          "rate": 1.0
+        },
+        "30": {
+          "days": 1,
+          "samples": 1,
+          "rate": 1.0
+        }
+      }
     },
     {
       "id": 395,
@@ -5095,9 +6803,9 @@
       "group": "OSM-ELI·TW",
       "satellite": false,
       "overlay": false,
-      "score": 95.8,
+      "score": 96.0,
       "history": 1.0,
-      "samples": 22,
+      "samples": 23,
       "local": null,
       "cloud": null,
       "regional": [],
@@ -5115,7 +6823,18 @@
       "grade": "A",
       "region": "global",
       "declared": 15,
-      "windows": {}
+      "windows": {
+        "7": {
+          "days": 1,
+          "samples": 1,
+          "rate": 1.0
+        },
+        "30": {
+          "days": 1,
+          "samples": 1,
+          "rate": 1.0
+        }
+      }
     },
     {
       "id": 396,
@@ -5124,9 +6843,9 @@
       "group": "OSM-ELI·TW",
       "satellite": false,
       "overlay": false,
-      "score": 95.8,
+      "score": 96.0,
       "history": 1.0,
-      "samples": 22,
+      "samples": 23,
       "local": null,
       "cloud": null,
       "regional": [],
@@ -5144,7 +6863,18 @@
       "grade": "A",
       "region": "global",
       "declared": 15,
-      "windows": {}
+      "windows": {
+        "7": {
+          "days": 1,
+          "samples": 1,
+          "rate": 1.0
+        },
+        "30": {
+          "days": 1,
+          "samples": 1,
+          "rate": 1.0
+        }
+      }
     },
     {
       "id": 397,
@@ -5153,9 +6883,9 @@
       "group": "SwissFederalGeoportal",
       "satellite": true,
       "overlay": false,
-      "score": 95.8,
+      "score": 96.0,
       "history": 1.0,
-      "samples": 22,
+      "samples": 23,
       "local": null,
       "cloud": null,
       "regional": [],
@@ -5173,7 +6903,18 @@
       "grade": "A",
       "region": "global",
       "declared": 18,
-      "windows": {}
+      "windows": {
+        "7": {
+          "days": 1,
+          "samples": 1,
+          "rate": 1.0
+        },
+        "30": {
+          "days": 1,
+          "samples": 1,
+          "rate": 1.0
+        }
+      }
     },
     {
       "id": 398,
@@ -5182,9 +6923,9 @@
       "group": "SwissFederalGeoportal",
       "satellite": false,
       "overlay": false,
-      "score": 95.8,
+      "score": 96.0,
       "history": 1.0,
-      "samples": 22,
+      "samples": 23,
       "local": null,
       "cloud": null,
       "regional": [],
@@ -5202,7 +6943,18 @@
       "grade": "A",
       "region": "global",
       "declared": 18,
-      "windows": {}
+      "windows": {
+        "7": {
+          "days": 1,
+          "samples": 1,
+          "rate": 1.0
+        },
+        "30": {
+          "days": 1,
+          "samples": 1,
+          "rate": 1.0
+        }
+      }
     },
     {
       "id": 399,
@@ -5211,9 +6963,9 @@
       "group": "自动发现·CYBERJAPANDATA",
       "satellite": false,
       "overlay": false,
-      "score": 95.8,
+      "score": 96.0,
       "history": 1.0,
-      "samples": 22,
+      "samples": 23,
       "local": null,
       "cloud": null,
       "regional": [],
@@ -5231,7 +6983,18 @@
       "grade": "A",
       "region": "global",
       "declared": 11,
-      "windows": {}
+      "windows": {
+        "7": {
+          "days": 1,
+          "samples": 1,
+          "rate": 1.0
+        },
+        "30": {
+          "days": 1,
+          "samples": 1,
+          "rate": 1.0
+        }
+      }
     },
     {
       "id": 400,
@@ -5240,9 +7003,9 @@
       "group": "自动发现·CYBERJAPANDATA",
       "satellite": false,
       "overlay": false,
-      "score": 95.8,
+      "score": 96.0,
       "history": 1.0,
-      "samples": 22,
+      "samples": 23,
       "local": null,
       "cloud": null,
       "regional": [],
@@ -5260,7 +7023,18 @@
       "grade": "A",
       "region": "global",
       "declared": 14,
-      "windows": {}
+      "windows": {
+        "7": {
+          "days": 1,
+          "samples": 1,
+          "rate": 1.0
+        },
+        "30": {
+          "days": 1,
+          "samples": 1,
+          "rate": 1.0
+        }
+      }
     },
     {
       "id": 401,
@@ -5269,9 +7043,9 @@
       "group": "自动发现·CYBERJAPANDATA",
       "satellite": false,
       "overlay": false,
-      "score": 95.8,
+      "score": 96.0,
       "history": 1.0,
-      "samples": 22,
+      "samples": 23,
       "local": null,
       "cloud": null,
       "regional": [],
@@ -5289,7 +7063,18 @@
       "grade": "A",
       "region": "global",
       "declared": 18,
-      "windows": {}
+      "windows": {
+        "7": {
+          "days": 1,
+          "samples": 1,
+          "rate": 1.0
+        },
+        "30": {
+          "days": 1,
+          "samples": 1,
+          "rate": 1.0
+        }
+      }
     },
     {
       "id": 402,
@@ -5298,9 +7083,9 @@
       "group": "自动发现·CYBERJAPANDATA",
       "satellite": false,
       "overlay": false,
-      "score": 95.8,
+      "score": 96.0,
       "history": 1.0,
-      "samples": 22,
+      "samples": 23,
       "local": null,
       "cloud": null,
       "regional": [],
@@ -5318,7 +7103,18 @@
       "grade": "A",
       "region": "global",
       "declared": 14,
-      "windows": {}
+      "windows": {
+        "7": {
+          "days": 1,
+          "samples": 1,
+          "rate": 1.0
+        },
+        "30": {
+          "days": 1,
+          "samples": 1,
+          "rate": 1.0
+        }
+      }
     },
     {
       "id": 403,
@@ -5327,9 +7123,9 @@
       "group": "自动发现·CYBERJAPANDATA",
       "satellite": true,
       "overlay": false,
-      "score": 95.8,
+      "score": 96.0,
       "history": 1.0,
-      "samples": 22,
+      "samples": 23,
       "local": null,
       "cloud": null,
       "regional": [],
@@ -5347,7 +7143,18 @@
       "grade": "A",
       "region": "global",
       "declared": 18,
-      "windows": {}
+      "windows": {
+        "7": {
+          "days": 1,
+          "samples": 1,
+          "rate": 1.0
+        },
+        "30": {
+          "days": 1,
+          "samples": 1,
+          "rate": 1.0
+        }
+      }
     },
     {
       "id": 404,
@@ -5356,9 +7163,9 @@
       "group": "自动发现·CYBERJAPANDATA",
       "satellite": true,
       "overlay": false,
-      "score": 95.8,
+      "score": 96.0,
       "history": 1.0,
-      "samples": 22,
+      "samples": 23,
       "local": null,
       "cloud": null,
       "regional": [],
@@ -5376,7 +7183,18 @@
       "grade": "A",
       "region": "global",
       "declared": 17,
-      "windows": {}
+      "windows": {
+        "7": {
+          "days": 1,
+          "samples": 1,
+          "rate": 1.0
+        },
+        "30": {
+          "days": 1,
+          "samples": 1,
+          "rate": 1.0
+        }
+      }
     },
     {
       "id": 405,
@@ -5385,9 +7203,9 @@
       "group": "自动发现·CYBERJAPANDATA",
       "satellite": true,
       "overlay": false,
-      "score": 95.8,
+      "score": 96.0,
       "history": 1.0,
-      "samples": 22,
+      "samples": 23,
       "local": null,
       "cloud": null,
       "regional": [],
@@ -5405,7 +7223,18 @@
       "grade": "A",
       "region": "global",
       "declared": 17,
-      "windows": {}
+      "windows": {
+        "7": {
+          "days": 1,
+          "samples": 1,
+          "rate": 1.0
+        },
+        "30": {
+          "days": 1,
+          "samples": 1,
+          "rate": 1.0
+        }
+      }
     },
     {
       "id": 406,
@@ -5414,9 +7243,9 @@
       "group": "自动发现·CYBERJAPANDATA",
       "satellite": true,
       "overlay": false,
-      "score": 95.8,
+      "score": 96.0,
       "history": 1.0,
-      "samples": 22,
+      "samples": 23,
       "local": null,
       "cloud": null,
       "regional": [],
@@ -5434,7 +7263,18 @@
       "grade": "A",
       "region": "global",
       "declared": 17,
-      "windows": {}
+      "windows": {
+        "7": {
+          "days": 1,
+          "samples": 1,
+          "rate": 1.0
+        },
+        "30": {
+          "days": 1,
+          "samples": 1,
+          "rate": 1.0
+        }
+      }
     },
     {
       "id": 407,
@@ -5443,9 +7283,9 @@
       "group": "自动发现·CYBERJAPANDATA",
       "satellite": true,
       "overlay": false,
-      "score": 95.8,
+      "score": 96.0,
       "history": 1.0,
-      "samples": 22,
+      "samples": 23,
       "local": null,
       "cloud": null,
       "regional": [],
@@ -5463,7 +7303,18 @@
       "grade": "A",
       "region": "global",
       "declared": 17,
-      "windows": {}
+      "windows": {
+        "7": {
+          "days": 1,
+          "samples": 1,
+          "rate": 1.0
+        },
+        "30": {
+          "days": 1,
+          "samples": 1,
+          "rate": 1.0
+        }
+      }
     },
     {
       "id": 408,
@@ -5472,9 +7323,9 @@
       "group": "自动发现·CYBERJAPANDATA",
       "satellite": true,
       "overlay": false,
-      "score": 95.8,
+      "score": 96.0,
       "history": 1.0,
-      "samples": 22,
+      "samples": 23,
       "local": null,
       "cloud": null,
       "regional": [],
@@ -5492,7 +7343,18 @@
       "grade": "A",
       "region": "global",
       "declared": 17,
-      "windows": {}
+      "windows": {
+        "7": {
+          "days": 1,
+          "samples": 1,
+          "rate": 1.0
+        },
+        "30": {
+          "days": 1,
+          "samples": 1,
+          "rate": 1.0
+        }
+      }
     },
     {
       "id": 409,
@@ -5501,9 +7363,9 @@
       "group": "自动发现·CYBERJAPANDATA",
       "satellite": true,
       "overlay": false,
-      "score": 95.8,
+      "score": 96.0,
       "history": 1.0,
-      "samples": 22,
+      "samples": 23,
       "local": null,
       "cloud": null,
       "regional": [],
@@ -5521,7 +7383,18 @@
       "grade": "A",
       "region": "global",
       "declared": 17,
-      "windows": {}
+      "windows": {
+        "7": {
+          "days": 1,
+          "samples": 1,
+          "rate": 1.0
+        },
+        "30": {
+          "days": 1,
+          "samples": 1,
+          "rate": 1.0
+        }
+      }
     },
     {
       "id": 410,
@@ -5530,9 +7403,9 @@
       "group": "自动发现·CYBERJAPANDATA",
       "satellite": true,
       "overlay": false,
-      "score": 95.8,
+      "score": 96.0,
       "history": 1.0,
-      "samples": 22,
+      "samples": 23,
       "local": null,
       "cloud": null,
       "regional": [],
@@ -5550,7 +7423,18 @@
       "grade": "A",
       "region": "global",
       "declared": 18,
-      "windows": {}
+      "windows": {
+        "7": {
+          "days": 1,
+          "samples": 1,
+          "rate": 1.0
+        },
+        "30": {
+          "days": 1,
+          "samples": 1,
+          "rate": 1.0
+        }
+      }
     },
     {
       "id": 411,
@@ -5559,9 +7443,9 @@
       "group": "自动发现·CYBERJAPANDATA",
       "satellite": false,
       "overlay": false,
-      "score": 95.8,
+      "score": 96.0,
       "history": 1.0,
-      "samples": 22,
+      "samples": 23,
       "local": null,
       "cloud": null,
       "regional": [],
@@ -5579,7 +7463,18 @@
       "grade": "A",
       "region": "global",
       "declared": 15,
-      "windows": {}
+      "windows": {
+        "7": {
+          "days": 1,
+          "samples": 1,
+          "rate": 1.0
+        },
+        "30": {
+          "days": 1,
+          "samples": 1,
+          "rate": 1.0
+        }
+      }
     },
     {
       "id": 412,
@@ -5588,9 +7483,9 @@
       "group": "自动发现·CYBERJAPANDATA",
       "satellite": false,
       "overlay": false,
-      "score": 95.8,
+      "score": 96.0,
       "history": 1.0,
-      "samples": 22,
+      "samples": 23,
       "local": null,
       "cloud": null,
       "regional": [],
@@ -5608,7 +7503,18 @@
       "grade": "A",
       "region": "global",
       "declared": 16,
-      "windows": {}
+      "windows": {
+        "7": {
+          "days": 1,
+          "samples": 1,
+          "rate": 1.0
+        },
+        "30": {
+          "days": 1,
+          "samples": 1,
+          "rate": 1.0
+        }
+      }
     },
     {
       "id": 462,
@@ -5617,9 +7523,9 @@
       "group": "Arcgis系列",
       "satellite": false,
       "overlay": true,
-      "score": 95.8,
+      "score": 96.0,
       "history": 1.0,
-      "samples": 22,
+      "samples": 23,
       "local": null,
       "cloud": null,
       "regional": [],
@@ -5637,7 +7543,18 @@
       "grade": "A",
       "region": "global",
       "declared": 12,
-      "windows": {}
+      "windows": {
+        "7": {
+          "days": 1,
+          "samples": 1,
+          "rate": 1.0
+        },
+        "30": {
+          "days": 1,
+          "samples": 1,
+          "rate": 1.0
+        }
+      }
     },
     {
       "id": 463,
@@ -5646,9 +7563,9 @@
       "group": "Arcgis系列",
       "satellite": true,
       "overlay": false,
-      "score": 95.8,
+      "score": 96.0,
       "history": 1.0,
-      "samples": 22,
+      "samples": 23,
       "local": null,
       "cloud": null,
       "regional": [],
@@ -5666,7 +7583,18 @@
       "grade": "A",
       "region": "global",
       "declared": 16,
-      "windows": {}
+      "windows": {
+        "7": {
+          "days": 1,
+          "samples": 1,
+          "rate": 1.0
+        },
+        "30": {
+          "days": 1,
+          "samples": 1,
+          "rate": 1.0
+        }
+      }
     },
     {
       "id": 464,
@@ -5675,9 +7603,9 @@
       "group": "Arcgis系列",
       "satellite": false,
       "overlay": true,
-      "score": 95.8,
+      "score": 96.0,
       "history": 1.0,
-      "samples": 22,
+      "samples": 23,
       "local": null,
       "cloud": null,
       "regional": [],
@@ -5695,7 +7623,18 @@
       "grade": "A",
       "region": "global",
       "declared": 16,
-      "windows": {}
+      "windows": {
+        "7": {
+          "days": 1,
+          "samples": 1,
+          "rate": 1.0
+        },
+        "30": {
+          "days": 1,
+          "samples": 1,
+          "rate": 1.0
+        }
+      }
     },
     {
       "id": 467,
@@ -5704,9 +7643,9 @@
       "group": "Arcgis系列",
       "satellite": true,
       "overlay": false,
-      "score": 95.8,
+      "score": 96.0,
       "history": 1.0,
-      "samples": 22,
+      "samples": 23,
       "local": null,
       "cloud": null,
       "regional": [],
@@ -5724,7 +7663,18 @@
       "grade": "A",
       "region": "global",
       "declared": 12,
-      "windows": {}
+      "windows": {
+        "7": {
+          "days": 1,
+          "samples": 1,
+          "rate": 1.0
+        },
+        "30": {
+          "days": 1,
+          "samples": 1,
+          "rate": 1.0
+        }
+      }
     },
     {
       "id": 468,
@@ -5733,9 +7683,9 @@
       "group": "Arcgis系列",
       "satellite": true,
       "overlay": false,
-      "score": 95.8,
+      "score": 96.0,
       "history": 1.0,
-      "samples": 22,
+      "samples": 23,
       "local": null,
       "cloud": null,
       "regional": [],
@@ -5753,7 +7703,18 @@
       "grade": "A",
       "region": "global",
       "declared": 20,
-      "windows": {}
+      "windows": {
+        "7": {
+          "days": 1,
+          "samples": 1,
+          "rate": 1.0
+        },
+        "30": {
+          "days": 1,
+          "samples": 1,
+          "rate": 1.0
+        }
+      }
     },
     {
       "id": 476,
@@ -5762,9 +7723,9 @@
       "group": "Arcgis系列",
       "satellite": false,
       "overlay": false,
-      "score": 95.8,
+      "score": 96.0,
       "history": 1.0,
-      "samples": 22,
+      "samples": 23,
       "local": null,
       "cloud": null,
       "regional": [],
@@ -5782,7 +7743,18 @@
       "grade": "A",
       "region": "global",
       "declared": 22,
-      "windows": {}
+      "windows": {
+        "7": {
+          "days": 1,
+          "samples": 1,
+          "rate": 1.0
+        },
+        "30": {
+          "days": 1,
+          "samples": 1,
+          "rate": 1.0
+        }
+      }
     },
     {
       "id": 478,
@@ -5791,9 +7763,9 @@
       "group": "Arcgis系列",
       "satellite": false,
       "overlay": true,
-      "score": 95.8,
+      "score": 96.0,
       "history": 1.0,
-      "samples": 22,
+      "samples": 23,
       "local": null,
       "cloud": null,
       "regional": [],
@@ -5811,7 +7783,18 @@
       "grade": "A",
       "region": "global",
       "declared": 18,
-      "windows": {}
+      "windows": {
+        "7": {
+          "days": 1,
+          "samples": 1,
+          "rate": 1.0
+        },
+        "30": {
+          "days": 1,
+          "samples": 1,
+          "rate": 1.0
+        }
+      }
     },
     {
       "id": 480,
@@ -5820,9 +7803,9 @@
       "group": "Arcgis系列",
       "satellite": false,
       "overlay": true,
-      "score": 95.8,
+      "score": 96.0,
       "history": 1.0,
-      "samples": 22,
+      "samples": 23,
       "local": null,
       "cloud": null,
       "regional": [],
@@ -5840,7 +7823,18 @@
       "grade": "A",
       "region": "global",
       "declared": 18,
-      "windows": {}
+      "windows": {
+        "7": {
+          "days": 1,
+          "samples": 1,
+          "rate": 1.0
+        },
+        "30": {
+          "days": 1,
+          "samples": 1,
+          "rate": 1.0
+        }
+      }
     },
     {
       "id": 485,
@@ -5849,9 +7843,9 @@
       "group": "Arcgis系列",
       "satellite": false,
       "overlay": true,
-      "score": 95.8,
+      "score": 96.0,
       "history": 1.0,
-      "samples": 22,
+      "samples": 23,
       "local": null,
       "cloud": null,
       "regional": [],
@@ -5869,7 +7863,18 @@
       "grade": "A",
       "region": "global",
       "declared": 12,
-      "windows": {}
+      "windows": {
+        "7": {
+          "days": 1,
+          "samples": 1,
+          "rate": 1.0
+        },
+        "30": {
+          "days": 1,
+          "samples": 1,
+          "rate": 1.0
+        }
+      }
     },
     {
       "id": 487,
@@ -5878,9 +7883,9 @@
       "group": "Arcgis系列",
       "satellite": false,
       "overlay": true,
-      "score": 95.8,
+      "score": 96.0,
       "history": 1.0,
-      "samples": 22,
+      "samples": 23,
       "local": null,
       "cloud": null,
       "regional": [],
@@ -5898,7 +7903,18 @@
       "grade": "A",
       "region": "global",
       "declared": 13,
-      "windows": {}
+      "windows": {
+        "7": {
+          "days": 1,
+          "samples": 1,
+          "rate": 1.0
+        },
+        "30": {
+          "days": 1,
+          "samples": 1,
+          "rate": 1.0
+        }
+      }
     },
     {
       "id": 490,
@@ -5907,9 +7923,9 @@
       "group": "Arcgis系列",
       "satellite": true,
       "overlay": false,
-      "score": 95.8,
+      "score": 96.0,
       "history": 1.0,
-      "samples": 22,
+      "samples": 23,
       "local": null,
       "cloud": null,
       "regional": [],
@@ -5927,7 +7943,18 @@
       "grade": "A",
       "region": "global",
       "declared": 8,
-      "windows": {}
+      "windows": {
+        "7": {
+          "days": 1,
+          "samples": 1,
+          "rate": 1.0
+        },
+        "30": {
+          "days": 1,
+          "samples": 1,
+          "rate": 1.0
+        }
+      }
     },
     {
       "id": 491,
@@ -5936,9 +7963,9 @@
       "group": "Arcgis系列",
       "satellite": true,
       "overlay": false,
-      "score": 95.8,
+      "score": 96.0,
       "history": 1.0,
-      "samples": 22,
+      "samples": 23,
       "local": null,
       "cloud": null,
       "regional": [],
@@ -5956,7 +7983,18 @@
       "grade": "A",
       "region": "global",
       "declared": 8,
-      "windows": {}
+      "windows": {
+        "7": {
+          "days": 1,
+          "samples": 1,
+          "rate": 1.0
+        },
+        "30": {
+          "days": 1,
+          "samples": 1,
+          "rate": 1.0
+        }
+      }
     },
     {
       "id": 492,
@@ -5965,9 +8003,9 @@
       "group": "Arcgis系列",
       "satellite": true,
       "overlay": false,
-      "score": 95.8,
+      "score": 96.0,
       "history": 1.0,
-      "samples": 22,
+      "samples": 23,
       "local": null,
       "cloud": null,
       "regional": [],
@@ -5985,7 +8023,18 @@
       "grade": "A",
       "region": "global",
       "declared": 13,
-      "windows": {}
+      "windows": {
+        "7": {
+          "days": 1,
+          "samples": 1,
+          "rate": 1.0
+        },
+        "30": {
+          "days": 1,
+          "samples": 1,
+          "rate": 1.0
+        }
+      }
     },
     {
       "id": 353,
@@ -5994,9 +8043,9 @@
       "group": "生态与空域",
       "satellite": false,
       "overlay": true,
-      "score": 95.7,
+      "score": 95.8,
       "history": 1.0,
-      "samples": 21,
+      "samples": 22,
       "local": null,
       "cloud": null,
       "regional": [],
@@ -6014,7 +8063,18 @@
       "grade": "A",
       "region": "global",
       "declared": 12,
-      "windows": {}
+      "windows": {
+        "7": {
+          "days": 1,
+          "samples": 1,
+          "rate": 1.0
+        },
+        "30": {
+          "days": 1,
+          "samples": 1,
+          "rate": 1.0
+        }
+      }
     },
     {
       "id": 354,
@@ -6023,9 +8083,9 @@
       "group": "生态与空域",
       "satellite": false,
       "overlay": true,
-      "score": 95.7,
+      "score": 95.8,
       "history": 1.0,
-      "samples": 21,
+      "samples": 22,
       "local": null,
       "cloud": null,
       "regional": [],
@@ -6043,7 +8103,18 @@
       "grade": "A",
       "region": "europe",
       "declared": 14,
-      "windows": {}
+      "windows": {
+        "7": {
+          "days": 1,
+          "samples": 1,
+          "rate": 1.0
+        },
+        "30": {
+          "days": 1,
+          "samples": 1,
+          "rate": 1.0
+        }
+      }
     },
     {
       "id": 356,
@@ -6052,9 +8123,9 @@
       "group": "生态与空域",
       "satellite": false,
       "overlay": true,
-      "score": 95.7,
+      "score": 95.8,
       "history": 1.0,
-      "samples": 21,
+      "samples": 22,
       "local": null,
       "cloud": null,
       "regional": [],
@@ -6072,7 +8143,18 @@
       "grade": "A",
       "region": "global",
       "declared": 14,
-      "windows": {}
+      "windows": {
+        "7": {
+          "days": 1,
+          "samples": 1,
+          "rate": 1.0
+        },
+        "30": {
+          "days": 1,
+          "samples": 1,
+          "rate": 1.0
+        }
+      }
     },
     {
       "id": 213,
@@ -6081,9 +8163,9 @@
       "group": "高清卫星",
       "satellite": true,
       "overlay": false,
-      "score": 95.5,
+      "score": 95.7,
       "history": 1.0,
-      "samples": 20,
+      "samples": 21,
       "local": null,
       "cloud": null,
       "regional": [],
@@ -6101,7 +8183,18 @@
       "grade": "A",
       "region": "global",
       "declared": 21,
-      "windows": {}
+      "windows": {
+        "7": {
+          "days": 1,
+          "samples": 1,
+          "rate": 1.0
+        },
+        "30": {
+          "days": 1,
+          "samples": 1,
+          "rate": 1.0
+        }
+      }
     },
     {
       "id": 276,
@@ -6110,9 +8203,9 @@
       "group": "智图系列",
       "satellite": true,
       "overlay": false,
-      "score": 95.5,
+      "score": 95.7,
       "history": 1.0,
-      "samples": 20,
+      "samples": 21,
       "local": null,
       "cloud": null,
       "regional": [],
@@ -6130,7 +8223,18 @@
       "grade": "A",
       "region": "global",
       "declared": 15,
-      "windows": {}
+      "windows": {
+        "7": {
+          "days": 1,
+          "samples": 1,
+          "rate": 1.0
+        },
+        "30": {
+          "days": 1,
+          "samples": 1,
+          "rate": 1.0
+        }
+      }
     },
     {
       "id": 217,
@@ -6139,9 +8243,9 @@
       "group": "高清卫星",
       "satellite": true,
       "overlay": false,
-      "score": 95.0,
+      "score": 95.2,
       "history": 1.0,
-      "samples": 18,
+      "samples": 19,
       "local": null,
       "cloud": null,
       "regional": [],
@@ -6159,7 +8263,18 @@
       "grade": "A",
       "region": "global",
       "declared": 19,
-      "windows": {}
+      "windows": {
+        "7": {
+          "days": 1,
+          "samples": 1,
+          "rate": 1.0
+        },
+        "30": {
+          "days": 1,
+          "samples": 1,
+          "rate": 1.0
+        }
+      }
     },
     {
       "id": 218,
@@ -6168,9 +8283,9 @@
       "group": "高清卫星",
       "satellite": true,
       "overlay": false,
-      "score": 95.0,
+      "score": 95.2,
       "history": 1.0,
-      "samples": 18,
+      "samples": 19,
       "local": null,
       "cloud": null,
       "regional": [],
@@ -6188,7 +8303,18 @@
       "grade": "A",
       "region": "global",
       "declared": 19,
-      "windows": {}
+      "windows": {
+        "7": {
+          "days": 1,
+          "samples": 1,
+          "rate": 1.0
+        },
+        "30": {
+          "days": 1,
+          "samples": 1,
+          "rate": 1.0
+        }
+      }
     },
     {
       "id": 257,
@@ -6197,9 +8323,9 @@
       "group": "NextGIS-QMS",
       "satellite": true,
       "overlay": false,
-      "score": 95.0,
+      "score": 95.2,
       "history": 1.0,
-      "samples": 18,
+      "samples": 19,
       "local": null,
       "cloud": null,
       "regional": [],
@@ -6217,7 +8343,18 @@
       "grade": "A",
       "region": "global",
       "declared": 19,
-      "windows": {}
+      "windows": {
+        "7": {
+          "days": 1,
+          "samples": 1,
+          "rate": 1.0
+        },
+        "30": {
+          "days": 1,
+          "samples": 1,
+          "rate": 1.0
+        }
+      }
     },
     {
       "id": 302,
@@ -6226,9 +8363,9 @@
       "group": "全球矢量",
       "satellite": false,
       "overlay": false,
-      "score": 95.0,
+      "score": 95.2,
       "history": 1.0,
-      "samples": 18,
+      "samples": 19,
       "local": null,
       "cloud": null,
       "regional": [],
@@ -6246,7 +8383,18 @@
       "grade": "A",
       "region": "global",
       "declared": 19,
-      "windows": {}
+      "windows": {
+        "7": {
+          "days": 1,
+          "samples": 1,
+          "rate": 1.0
+        },
+        "30": {
+          "days": 1,
+          "samples": 1,
+          "rate": 1.0
+        }
+      }
     },
     {
       "id": 532,
@@ -6255,9 +8403,9 @@
       "group": "高清卫星",
       "satellite": true,
       "overlay": false,
-      "score": 92.3,
+      "score": 92.9,
       "history": 1.0,
-      "samples": 11,
+      "samples": 12,
       "local": null,
       "cloud": null,
       "regional": [],
@@ -6275,7 +8423,18 @@
       "grade": "A",
       "region": "global",
       "declared": 19,
-      "windows": {}
+      "windows": {
+        "7": {
+          "days": 1,
+          "samples": 1,
+          "rate": 1.0
+        },
+        "30": {
+          "days": 1,
+          "samples": 1,
+          "rate": 1.0
+        }
+      }
     },
     {
       "id": 288,
@@ -6284,9 +8443,9 @@
       "group": "NextGIS-QMS",
       "satellite": false,
       "overlay": false,
-      "score": 91.7,
-      "history": 0.9545,
-      "samples": 22,
+      "score": 92.0,
+      "history": 0.9565,
+      "samples": 23,
       "local": null,
       "cloud": null,
       "regional": [],
@@ -6304,7 +8463,18 @@
       "grade": "A",
       "region": "global",
       "declared": 19,
-      "windows": {}
+      "windows": {
+        "7": {
+          "days": 1,
+          "samples": 1,
+          "rate": 1.0
+        },
+        "30": {
+          "days": 1,
+          "samples": 1,
+          "rate": 1.0
+        }
+      }
     },
     {
       "id": 335,
@@ -6313,9 +8483,9 @@
       "group": "自动发现·TILE",
       "satellite": false,
       "overlay": false,
-      "score": 91.7,
-      "history": 0.9545,
-      "samples": 22,
+      "score": 92.0,
+      "history": 0.9565,
+      "samples": 23,
       "local": null,
       "cloud": null,
       "regional": [],
@@ -6333,36 +8503,18 @@
       "grade": "A",
       "region": "global",
       "declared": 18,
-      "windows": {}
-    },
-    {
-      "id": 342,
-      "name": "高德纯路网无文字（透明叠加）",
-      "projection": "GCJ-02 (火星墨卡托)",
-      "group": "透明叠加",
-      "satellite": false,
-      "overlay": true,
-      "score": 91.7,
-      "history": 0.9545,
-      "samples": 22,
-      "local": null,
-      "cloud": null,
-      "regional": [],
-      "issues": [],
-      "offsets_m": [],
-      "zoom": 10,
-      "preview": "http://wprd01.is.autonavi.com/appmaptile?x=843&y=388&z=10&lang=zh_cn&size=1&scl=2&style=8",
-      "road": null,
-      "center": [
-        39.9042,
-        116.4074
-      ],
-      "host": "wprd0{$serverpart}.is.autonavi.com",
-      "recommended": false,
-      "grade": "A",
-      "region": "china",
-      "declared": 18,
-      "windows": {}
+      "windows": {
+        "7": {
+          "days": 1,
+          "samples": 1,
+          "rate": 1.0
+        },
+        "30": {
+          "days": 1,
+          "samples": 1,
+          "rate": 1.0
+        }
+      }
     },
     {
       "id": 533,
@@ -6371,9 +8523,9 @@
       "group": "NextGIS-QMS",
       "satellite": true,
       "overlay": false,
-      "score": 88.9,
+      "score": 90.0,
       "history": 1.0,
-      "samples": 7,
+      "samples": 8,
       "local": null,
       "cloud": null,
       "regional": [],
@@ -6391,7 +8543,18 @@
       "grade": "A",
       "region": "global",
       "declared": 19,
-      "windows": {}
+      "windows": {
+        "7": {
+          "days": 1,
+          "samples": 1,
+          "rate": 1.0
+        },
+        "30": {
+          "days": 1,
+          "samples": 1,
+          "rate": 1.0
+        }
+      }
     },
     {
       "id": 534,
@@ -6400,9 +8563,9 @@
       "group": "历史影像",
       "satellite": true,
       "overlay": false,
-      "score": 88.9,
+      "score": 90.0,
       "history": 1.0,
-      "samples": 7,
+      "samples": 8,
       "local": null,
       "cloud": null,
       "regional": [],
@@ -6420,7 +8583,18 @@
       "grade": "A",
       "region": "global",
       "declared": 19,
-      "windows": {}
+      "windows": {
+        "7": {
+          "days": 1,
+          "samples": 1,
+          "rate": 1.0
+        },
+        "30": {
+          "days": 1,
+          "samples": 1,
+          "rate": 1.0
+        }
+      }
     },
     {
       "id": 535,
@@ -6429,9 +8603,9 @@
       "group": "历史影像",
       "satellite": true,
       "overlay": false,
-      "score": 88.9,
+      "score": 90.0,
       "history": 1.0,
-      "samples": 7,
+      "samples": 8,
       "local": null,
       "cloud": null,
       "regional": [],
@@ -6449,7 +8623,18 @@
       "grade": "A",
       "region": "global",
       "declared": 19,
-      "windows": {}
+      "windows": {
+        "7": {
+          "days": 1,
+          "samples": 1,
+          "rate": 1.0
+        },
+        "30": {
+          "days": 1,
+          "samples": 1,
+          "rate": 1.0
+        }
+      }
     },
     {
       "id": 536,
@@ -6458,9 +8643,9 @@
       "group": "历史影像",
       "satellite": true,
       "overlay": false,
-      "score": 88.9,
+      "score": 90.0,
       "history": 1.0,
-      "samples": 7,
+      "samples": 8,
       "local": null,
       "cloud": null,
       "regional": [],
@@ -6478,7 +8663,18 @@
       "grade": "A",
       "region": "global",
       "declared": 19,
-      "windows": {}
+      "windows": {
+        "7": {
+          "days": 1,
+          "samples": 1,
+          "rate": 1.0
+        },
+        "30": {
+          "days": 1,
+          "samples": 1,
+          "rate": 1.0
+        }
+      }
     },
     {
       "id": 537,
@@ -6487,9 +8683,9 @@
       "group": "历史影像",
       "satellite": true,
       "overlay": false,
-      "score": 88.9,
+      "score": 90.0,
       "history": 1.0,
-      "samples": 7,
+      "samples": 8,
       "local": null,
       "cloud": null,
       "regional": [],
@@ -6507,7 +8703,18 @@
       "grade": "A",
       "region": "global",
       "declared": 19,
-      "windows": {}
+      "windows": {
+        "7": {
+          "days": 1,
+          "samples": 1,
+          "rate": 1.0
+        },
+        "30": {
+          "days": 1,
+          "samples": 1,
+          "rate": 1.0
+        }
+      }
     },
     {
       "id": 538,
@@ -6516,9 +8723,9 @@
       "group": "历史影像",
       "satellite": true,
       "overlay": false,
-      "score": 88.9,
+      "score": 90.0,
       "history": 1.0,
-      "samples": 7,
+      "samples": 8,
       "local": null,
       "cloud": null,
       "regional": [],
@@ -6536,7 +8743,18 @@
       "grade": "A",
       "region": "global",
       "declared": 19,
-      "windows": {}
+      "windows": {
+        "7": {
+          "days": 1,
+          "samples": 1,
+          "rate": 1.0
+        },
+        "30": {
+          "days": 1,
+          "samples": 1,
+          "rate": 1.0
+        }
+      }
     },
     {
       "id": 539,
@@ -6545,9 +8763,9 @@
       "group": "历史影像",
       "satellite": true,
       "overlay": false,
-      "score": 88.9,
+      "score": 90.0,
       "history": 1.0,
-      "samples": 7,
+      "samples": 8,
       "local": null,
       "cloud": null,
       "regional": [],
@@ -6565,7 +8783,18 @@
       "grade": "A",
       "region": "global",
       "declared": 19,
-      "windows": {}
+      "windows": {
+        "7": {
+          "days": 1,
+          "samples": 1,
+          "rate": 1.0
+        },
+        "30": {
+          "days": 1,
+          "samples": 1,
+          "rate": 1.0
+        }
+      }
     },
     {
       "id": 540,
@@ -6574,9 +8803,9 @@
       "group": "历史影像",
       "satellite": true,
       "overlay": false,
-      "score": 88.9,
+      "score": 90.0,
       "history": 1.0,
-      "samples": 7,
+      "samples": 8,
       "local": null,
       "cloud": null,
       "regional": [],
@@ -6594,7 +8823,18 @@
       "grade": "A",
       "region": "global",
       "declared": 19,
-      "windows": {}
+      "windows": {
+        "7": {
+          "days": 1,
+          "samples": 1,
+          "rate": 1.0
+        },
+        "30": {
+          "days": 1,
+          "samples": 1,
+          "rate": 1.0
+        }
+      }
     },
     {
       "id": 541,
@@ -6603,9 +8843,9 @@
       "group": "历史影像",
       "satellite": true,
       "overlay": false,
-      "score": 88.9,
+      "score": 90.0,
       "history": 1.0,
-      "samples": 7,
+      "samples": 8,
       "local": null,
       "cloud": null,
       "regional": [],
@@ -6623,7 +8863,18 @@
       "grade": "A",
       "region": "global",
       "declared": 19,
-      "windows": {}
+      "windows": {
+        "7": {
+          "days": 1,
+          "samples": 1,
+          "rate": 1.0
+        },
+        "30": {
+          "days": 1,
+          "samples": 1,
+          "rate": 1.0
+        }
+      }
     },
     {
       "id": 542,
@@ -6632,9 +8883,9 @@
       "group": "历史影像",
       "satellite": true,
       "overlay": false,
-      "score": 88.9,
+      "score": 90.0,
       "history": 1.0,
-      "samples": 7,
+      "samples": 8,
       "local": null,
       "cloud": null,
       "regional": [],
@@ -6652,7 +8903,18 @@
       "grade": "A",
       "region": "global",
       "declared": 19,
-      "windows": {}
+      "windows": {
+        "7": {
+          "days": 1,
+          "samples": 1,
+          "rate": 1.0
+        },
+        "30": {
+          "days": 1,
+          "samples": 1,
+          "rate": 1.0
+        }
+      }
     },
     {
       "id": 543,
@@ -6661,9 +8923,9 @@
       "group": "历史影像",
       "satellite": true,
       "overlay": false,
-      "score": 88.9,
+      "score": 90.0,
       "history": 1.0,
-      "samples": 7,
+      "samples": 8,
       "local": null,
       "cloud": null,
       "regional": [],
@@ -6681,7 +8943,18 @@
       "grade": "A",
       "region": "global",
       "declared": 19,
-      "windows": {}
+      "windows": {
+        "7": {
+          "days": 1,
+          "samples": 1,
+          "rate": 1.0
+        },
+        "30": {
+          "days": 1,
+          "samples": 1,
+          "rate": 1.0
+        }
+      }
     },
     {
       "id": 544,
@@ -6690,9 +8963,9 @@
       "group": "历史影像",
       "satellite": true,
       "overlay": false,
-      "score": 88.9,
+      "score": 90.0,
       "history": 1.0,
-      "samples": 7,
+      "samples": 8,
       "local": null,
       "cloud": null,
       "regional": [],
@@ -6710,7 +8983,18 @@
       "grade": "A",
       "region": "global",
       "declared": 19,
-      "windows": {}
+      "windows": {
+        "7": {
+          "days": 1,
+          "samples": 1,
+          "rate": 1.0
+        },
+        "30": {
+          "days": 1,
+          "samples": 1,
+          "rate": 1.0
+        }
+      }
     },
     {
       "id": 545,
@@ -6719,9 +9003,9 @@
       "group": "历史影像",
       "satellite": true,
       "overlay": false,
-      "score": 88.9,
+      "score": 90.0,
       "history": 1.0,
-      "samples": 7,
+      "samples": 8,
       "local": null,
       "cloud": null,
       "regional": [],
@@ -6739,94 +9023,18 @@
       "grade": "A",
       "region": "global",
       "declared": 19,
-      "windows": {}
-    },
-    {
-      "id": 229,
-      "name": "[CH] imagico.de: Central Alps in late September 2016",
-      "projection": "WGS84 (WebMercator)",
-      "group": "OSM-ELI·CH",
-      "satellite": true,
-      "overlay": false,
-      "score": 87.5,
-      "history": 0.9091,
-      "samples": 22,
-      "local": null,
-      "cloud": null,
-      "regional": [],
-      "issues": [],
-      "offsets_m": [],
-      "zoom": 12,
-      "preview": "https://imagico.de/map/osmim_tiles.php?layer=S2A_R065_N47_20160929T102022&z=12&x=2132&y=2654",
-      "road": "https://server.arcgisonline.com/ArcGIS/rest/services/Reference/World_Transportation/MapServer/tile/12/1441/2132",
-      "center": [
-        46.948,
-        7.4474
-      ],
-      "host": "imagico.de",
-      "recommended": false,
-      "grade": "B",
-      "region": "global",
-      "declared": 13,
-      "windows": {}
-    },
-    {
-      "id": 230,
-      "name": "[CH] imagico.de: Western Alps autumn colors 2017",
-      "projection": "WGS84 (WebMercator)",
-      "group": "OSM-ELI·CH",
-      "satellite": true,
-      "overlay": false,
-      "score": 83.3,
-      "history": 0.8636,
-      "samples": 22,
-      "local": null,
-      "cloud": null,
-      "regional": [],
-      "issues": [],
-      "offsets_m": [],
-      "zoom": 12,
-      "preview": "https://imagico.de/map/osmim_tiles.php?layer=walps_autumn_2017&z=12&x=2132&y=2654",
-      "road": "https://server.arcgisonline.com/ArcGIS/rest/services/Reference/World_Transportation/MapServer/tile/12/1441/2132",
-      "center": [
-        46.948,
-        7.4474
-      ],
-      "host": "imagico.de",
-      "recommended": false,
-      "grade": "B",
-      "region": "global",
-      "declared": 13,
-      "windows": {}
-    },
-    {
-      "id": 531,
-      "name": "高德地图大字体（老版）",
-      "projection": "GCJ-02 (火星墨卡托)",
-      "group": "高德系列",
-      "satellite": false,
-      "overlay": false,
-      "score": 83.3,
-      "history": 0.8636,
-      "samples": 22,
-      "local": null,
-      "cloud": null,
-      "regional": [],
-      "issues": [],
-      "offsets_m": [],
-      "zoom": 10,
-      "preview": "http://webst01.is.autonavi.com/appmaptile?style=7&x=843&y=388&z=10",
-      "road": null,
-      "center": [
-        39.9042,
-        116.4074
-      ],
-      "host": "webst0{$serverpart}.is.autonavi.com",
-      "recommended": false,
-      "grade": "B",
-      "region": "global",
-      "declared": 18,
-      "windows": {}
+      "windows": {
+        "7": {
+          "days": 1,
+          "samples": 1,
+          "rate": 1.0
+        },
+        "30": {
+          "days": 1,
+          "samples": 1,
+          "rate": 1.0
+        }
+      }
     },
     {
       "id": 546,
@@ -6835,9 +9043,9 @@
       "group": "自动发现·GIBS",
       "satellite": true,
       "overlay": false,
-      "score": 83.3,
+      "score": 85.7,
       "history": 1.0,
-      "samples": 4,
+      "samples": 5,
       "local": null,
       "cloud": null,
       "regional": [],
@@ -6852,10 +9060,21 @@
       ],
       "host": "gibs.earthdata.nasa.gov",
       "recommended": false,
-      "grade": "待验证",
+      "grade": "A",
       "region": "global",
       "declared": 8,
-      "windows": {}
+      "windows": {
+        "7": {
+          "days": 1,
+          "samples": 1,
+          "rate": 1.0
+        },
+        "30": {
+          "days": 1,
+          "samples": 1,
+          "rate": 1.0
+        }
+      }
     },
     {
       "id": 547,
@@ -6864,9 +9083,9 @@
       "group": "自动发现·GIBS",
       "satellite": true,
       "overlay": false,
-      "score": 83.3,
+      "score": 85.7,
       "history": 1.0,
-      "samples": 4,
+      "samples": 5,
       "local": null,
       "cloud": null,
       "regional": [],
@@ -6881,10 +9100,21 @@
       ],
       "host": "gibs.earthdata.nasa.gov",
       "recommended": false,
-      "grade": "待验证",
+      "grade": "A",
       "region": "global",
       "declared": 8,
-      "windows": {}
+      "windows": {
+        "7": {
+          "days": 1,
+          "samples": 1,
+          "rate": 1.0
+        },
+        "30": {
+          "days": 1,
+          "samples": 1,
+          "rate": 1.0
+        }
+      }
     },
     {
       "id": 548,
@@ -6893,9 +9123,9 @@
       "group": "自动发现·GIBS",
       "satellite": true,
       "overlay": false,
-      "score": 83.3,
+      "score": 85.7,
       "history": 1.0,
-      "samples": 4,
+      "samples": 5,
       "local": null,
       "cloud": null,
       "regional": [],
@@ -6910,10 +9140,21 @@
       ],
       "host": "gibs.earthdata.nasa.gov",
       "recommended": false,
-      "grade": "待验证",
+      "grade": "A",
       "region": "global",
       "declared": 12,
-      "windows": {}
+      "windows": {
+        "7": {
+          "days": 1,
+          "samples": 1,
+          "rate": 1.0
+        },
+        "30": {
+          "days": 1,
+          "samples": 1,
+          "rate": 1.0
+        }
+      }
     },
     {
       "id": 549,
@@ -6922,9 +9163,9 @@
       "group": "自动发现·GIBS",
       "satellite": false,
       "overlay": false,
-      "score": 83.3,
+      "score": 85.7,
       "history": 1.0,
-      "samples": 4,
+      "samples": 5,
       "local": null,
       "cloud": null,
       "regional": [],
@@ -6939,10 +9180,21 @@
       ],
       "host": "gibs.earthdata.nasa.gov",
       "recommended": false,
-      "grade": "待验证",
+      "grade": "A",
       "region": "global",
       "declared": 12,
-      "windows": {}
+      "windows": {
+        "7": {
+          "days": 1,
+          "samples": 1,
+          "rate": 1.0
+        },
+        "30": {
+          "days": 1,
+          "samples": 1,
+          "rate": 1.0
+        }
+      }
     },
     {
       "id": 550,
@@ -6951,9 +9203,9 @@
       "group": "自动发现·MT1",
       "satellite": false,
       "overlay": false,
-      "score": 83.3,
+      "score": 85.7,
       "history": 1.0,
-      "samples": 4,
+      "samples": 5,
       "local": null,
       "cloud": null,
       "regional": [],
@@ -6968,10 +9220,21 @@
       ],
       "host": "mt1.google.com",
       "recommended": false,
-      "grade": "待验证",
+      "grade": "A",
       "region": "global",
       "declared": 19,
-      "windows": {}
+      "windows": {
+        "7": {
+          "days": 1,
+          "samples": 1,
+          "rate": 1.0
+        },
+        "30": {
+          "days": 1,
+          "samples": 1,
+          "rate": 1.0
+        }
+      }
     },
     {
       "id": 551,
@@ -6980,9 +9243,9 @@
       "group": "自动发现·MT1",
       "satellite": true,
       "overlay": false,
-      "score": 83.3,
+      "score": 85.7,
       "history": 1.0,
-      "samples": 4,
+      "samples": 5,
       "local": null,
       "cloud": null,
       "regional": [],
@@ -6997,10 +9260,21 @@
       ],
       "host": "mt1.google.com",
       "recommended": false,
-      "grade": "待验证",
+      "grade": "A",
       "region": "global",
       "declared": 19,
-      "windows": {}
+      "windows": {
+        "7": {
+          "days": 1,
+          "samples": 1,
+          "rate": 1.0
+        },
+        "30": {
+          "days": 1,
+          "samples": 1,
+          "rate": 1.0
+        }
+      }
     },
     {
       "id": 552,
@@ -7009,9 +9283,9 @@
       "group": "自动发现·TILE",
       "satellite": false,
       "overlay": false,
-      "score": 83.3,
+      "score": 85.7,
       "history": 1.0,
-      "samples": 4,
+      "samples": 5,
       "local": null,
       "cloud": null,
       "regional": [],
@@ -7026,10 +9300,21 @@
       ],
       "host": "tile.opentopomap.org",
       "recommended": false,
-      "grade": "待验证",
+      "grade": "A",
       "region": "global",
       "declared": 17,
-      "windows": {}
+      "windows": {
+        "7": {
+          "days": 1,
+          "samples": 1,
+          "rate": 1.0
+        },
+        "30": {
+          "days": 1,
+          "samples": 1,
+          "rate": 1.0
+        }
+      }
     },
     {
       "id": 553,
@@ -7038,9 +9323,9 @@
       "group": "自动发现·BASEMAPS",
       "satellite": false,
       "overlay": false,
-      "score": 83.3,
+      "score": 85.7,
       "history": 1.0,
-      "samples": 4,
+      "samples": 5,
       "local": null,
       "cloud": null,
       "regional": [],
@@ -7055,10 +9340,21 @@
       ],
       "host": "basemaps.cartocdn.com",
       "recommended": false,
-      "grade": "待验证",
+      "grade": "A",
       "region": "global",
       "declared": 20,
-      "windows": {}
+      "windows": {
+        "7": {
+          "days": 1,
+          "samples": 1,
+          "rate": 1.0
+        },
+        "30": {
+          "days": 1,
+          "samples": 1,
+          "rate": 1.0
+        }
+      }
     },
     {
       "id": 554,
@@ -7067,9 +9363,9 @@
       "group": "自动发现·BASEMAPS",
       "satellite": false,
       "overlay": false,
-      "score": 83.3,
+      "score": 85.7,
       "history": 1.0,
-      "samples": 4,
+      "samples": 5,
       "local": null,
       "cloud": null,
       "regional": [],
@@ -7084,10 +9380,21 @@
       ],
       "host": "basemaps.cartocdn.com",
       "recommended": false,
-      "grade": "待验证",
+      "grade": "A",
       "region": "global",
       "declared": 20,
-      "windows": {}
+      "windows": {
+        "7": {
+          "days": 1,
+          "samples": 1,
+          "rate": 1.0
+        },
+        "30": {
+          "days": 1,
+          "samples": 1,
+          "rate": 1.0
+        }
+      }
     },
     {
       "id": 555,
@@ -7096,9 +9403,9 @@
       "group": "自动发现·MT1",
       "satellite": false,
       "overlay": false,
-      "score": 83.3,
+      "score": 85.7,
       "history": 1.0,
-      "samples": 4,
+      "samples": 5,
       "local": null,
       "cloud": null,
       "regional": [],
@@ -7113,10 +9420,21 @@
       ],
       "host": "mt1.google.com",
       "recommended": false,
-      "grade": "待验证",
+      "grade": "A",
       "region": "global",
       "declared": 19,
-      "windows": {}
+      "windows": {
+        "7": {
+          "days": 1,
+          "samples": 1,
+          "rate": 1.0
+        },
+        "30": {
+          "days": 1,
+          "samples": 1,
+          "rate": 1.0
+        }
+      }
     },
     {
       "id": 556,
@@ -7125,9 +9443,9 @@
       "group": "自动发现·BASEMAPS",
       "satellite": false,
       "overlay": true,
-      "score": 83.3,
+      "score": 85.7,
       "history": 1.0,
-      "samples": 4,
+      "samples": 5,
       "local": null,
       "cloud": null,
       "regional": [],
@@ -7142,10 +9460,21 @@
       ],
       "host": "basemaps.cartocdn.com",
       "recommended": false,
-      "grade": "待验证",
+      "grade": "A",
       "region": "global",
       "declared": 20,
-      "windows": {}
+      "windows": {
+        "7": {
+          "days": 1,
+          "samples": 1,
+          "rate": 1.0
+        },
+        "30": {
+          "days": 1,
+          "samples": 1,
+          "rate": 1.0
+        }
+      }
     },
     {
       "id": 557,
@@ -7154,9 +9483,9 @@
       "group": "自动发现·BASEMAPS",
       "satellite": false,
       "overlay": true,
-      "score": 83.3,
+      "score": 85.7,
       "history": 1.0,
-      "samples": 4,
+      "samples": 5,
       "local": null,
       "cloud": null,
       "regional": [],
@@ -7171,10 +9500,21 @@
       ],
       "host": "basemaps.cartocdn.com",
       "recommended": false,
-      "grade": "待验证",
+      "grade": "A",
       "region": "global",
       "declared": 20,
-      "windows": {}
+      "windows": {
+        "7": {
+          "days": 1,
+          "samples": 1,
+          "rate": 1.0
+        },
+        "30": {
+          "days": 1,
+          "samples": 1,
+          "rate": 1.0
+        }
+      }
     },
     {
       "id": 558,
@@ -7183,9 +9523,9 @@
       "group": "自动发现·HEATMAP-EXTERNAL-B",
       "satellite": false,
       "overlay": false,
-      "score": 83.3,
+      "score": 85.7,
       "history": 1.0,
-      "samples": 4,
+      "samples": 5,
       "local": null,
       "cloud": null,
       "regional": [],
@@ -7200,10 +9540,21 @@
       ],
       "host": "heatmap-external-b.strava.com",
       "recommended": false,
-      "grade": "待验证",
+      "grade": "A",
       "region": "global",
       "declared": 15,
-      "windows": {}
+      "windows": {
+        "7": {
+          "days": 1,
+          "samples": 1,
+          "rate": 1.0
+        },
+        "30": {
+          "days": 1,
+          "samples": 1,
+          "rate": 1.0
+        }
+      }
     },
     {
       "id": 559,
@@ -7212,9 +9563,9 @@
       "group": "自动发现·HEATMAP-EXTERNAL-B",
       "satellite": false,
       "overlay": false,
-      "score": 83.3,
+      "score": 85.7,
       "history": 1.0,
-      "samples": 4,
+      "samples": 5,
       "local": null,
       "cloud": null,
       "regional": [],
@@ -7229,39 +9580,21 @@
       ],
       "host": "heatmap-external-b.strava.com",
       "recommended": false,
-      "grade": "待验证",
+      "grade": "A",
       "region": "global",
       "declared": 15,
-      "windows": {}
-    },
-    {
-      "id": 223,
-      "name": "[AT] imagico.de: Eastern Alps autumn colors 2019",
-      "projection": "WGS84 (WebMercator)",
-      "group": "OSM-ELI·AT",
-      "satellite": true,
-      "overlay": false,
-      "score": 79.2,
-      "history": 0.8182,
-      "samples": 22,
-      "local": null,
-      "cloud": null,
-      "regional": [],
-      "issues": [],
-      "offsets_m": [],
-      "zoom": 11,
-      "preview": "https://imagico.de/map/osmim_tiles.php?layer=S2B_R022_N47_20191026T101029&z=11&x=1088&y=1329",
-      "road": "https://server.arcgisonline.com/ArcGIS/rest/services/Reference/World_Transportation/MapServer/tile/11/718/1088",
-      "center": [
-        47.2692,
-        11.4041
-      ],
-      "host": "imagico.de",
-      "recommended": false,
-      "grade": "C",
-      "region": "global",
-      "declared": 13,
-      "windows": {}
+      "windows": {
+        "7": {
+          "days": 1,
+          "samples": 1,
+          "rate": 1.0
+        },
+        "30": {
+          "days": 1,
+          "samples": 1,
+          "rate": 1.0
+        }
+      }
     },
     {
       "id": 331,
@@ -7270,9 +9603,9 @@
       "group": "透明叠加",
       "satellite": false,
       "overlay": true,
-      "score": 79.2,
-      "history": 0.8182,
-      "samples": 22,
+      "score": 80.0,
+      "history": 0.8261,
+      "samples": 23,
       "local": null,
       "cloud": null,
       "regional": [],
@@ -7290,7 +9623,58 @@
       "grade": "C",
       "region": "china",
       "declared": 18,
-      "windows": {}
+      "windows": {
+        "7": {
+          "days": 1,
+          "samples": 1,
+          "rate": 1.0
+        },
+        "30": {
+          "days": 1,
+          "samples": 1,
+          "rate": 1.0
+        }
+      }
+    },
+    {
+      "id": 329,
+      "name": "tile.mtbmap.cz / mtbmap_tiles",
+      "projection": "WGS84 (WebMercator)",
+      "group": "自动发现·TILE",
+      "satellite": false,
+      "overlay": false,
+      "score": 52.2,
+      "history": 0.5238,
+      "samples": 21,
+      "local": null,
+      "cloud": null,
+      "regional": [],
+      "issues": [],
+      "offsets_m": [],
+      "zoom": 10,
+      "preview": "http://tile.mtbmap.cz/mtbmap_tiles/10/843/388.png",
+      "road": null,
+      "center": [
+        39.9042,
+        116.4074
+      ],
+      "host": "tile.mtbmap.cz",
+      "recommended": false,
+      "grade": "C",
+      "region": "global",
+      "declared": 18,
+      "windows": {
+        "7": {
+          "days": 1,
+          "samples": 1,
+          "rate": 1.0
+        },
+        "30": {
+          "days": 1,
+          "samples": 1,
+          "rate": 1.0
+        }
+      }
     },
     {
       "id": 560,
@@ -7299,9 +9683,9 @@
       "group": "NASAGIBS",
       "satellite": true,
       "overlay": false,
-      "score": 11.8,
-      "history": 0.0667,
-      "samples": 15,
+      "score": 16.7,
+      "history": 0.125,
+      "samples": 16,
       "local": null,
       "cloud": null,
       "regional": [],
@@ -7319,7 +9703,18 @@
       "grade": "C",
       "region": "global",
       "declared": 5,
-      "windows": {}
+      "windows": {
+        "7": {
+          "days": 1,
+          "samples": 1,
+          "rate": 1.0
+        },
+        "30": {
+          "days": 1,
+          "samples": 1,
+          "rate": 1.0
+        }
+      }
     },
     {
       "id": 561,
@@ -7328,9 +9723,9 @@
       "group": "NASAGIBS",
       "satellite": true,
       "overlay": false,
-      "score": 11.8,
-      "history": 0.0667,
-      "samples": 15,
+      "score": 16.7,
+      "history": 0.125,
+      "samples": 16,
       "local": null,
       "cloud": null,
       "regional": [],
@@ -7348,7 +9743,18 @@
       "grade": "C",
       "region": "global",
       "declared": 5,
-      "windows": {}
+      "windows": {
+        "7": {
+          "days": 1,
+          "samples": 1,
+          "rate": 1.0
+        },
+        "30": {
+          "days": 1,
+          "samples": 1,
+          "rate": 1.0
+        }
+      }
     },
     {
       "id": 562,
@@ -7357,9 +9763,9 @@
       "group": "NASAGIBS",
       "satellite": true,
       "overlay": false,
-      "score": 11.8,
-      "history": 0.0667,
-      "samples": 15,
+      "score": 16.7,
+      "history": 0.125,
+      "samples": 16,
       "local": null,
       "cloud": null,
       "regional": [],
@@ -7377,7 +9783,18 @@
       "grade": "C",
       "region": "global",
       "declared": 5,
-      "windows": {}
+      "windows": {
+        "7": {
+          "days": 1,
+          "samples": 1,
+          "rate": 1.0
+        },
+        "30": {
+          "days": 1,
+          "samples": 1,
+          "rate": 1.0
+        }
+      }
     },
     {
       "id": 563,
@@ -7386,9 +9803,9 @@
       "group": "NASAGIBS",
       "satellite": true,
       "overlay": false,
-      "score": 11.8,
-      "history": 0.0667,
-      "samples": 15,
+      "score": 16.7,
+      "history": 0.125,
+      "samples": 16,
       "local": null,
       "cloud": null,
       "regional": [],
@@ -7406,7 +9823,18 @@
       "grade": "C",
       "region": "global",
       "declared": 5,
-      "windows": {}
+      "windows": {
+        "7": {
+          "days": 1,
+          "samples": 1,
+          "rate": 1.0
+        },
+        "30": {
+          "days": 1,
+          "samples": 1,
+          "rate": 1.0
+        }
+      }
     },
     {
       "id": 564,
@@ -7415,9 +9843,9 @@
       "group": "自动发现·KTGIS",
       "satellite": false,
       "overlay": false,
-      "score": 11.8,
-      "history": 0.0667,
-      "samples": 15,
+      "score": 16.7,
+      "history": 0.125,
+      "samples": 16,
       "local": null,
       "cloud": null,
       "regional": [],
@@ -7435,7 +9863,18 @@
       "grade": "C",
       "region": "global",
       "declared": 16,
-      "windows": {}
+      "windows": {
+        "7": {
+          "days": 1,
+          "samples": 1,
+          "rate": 1.0
+        },
+        "30": {
+          "days": 1,
+          "samples": 1,
+          "rate": 1.0
+        }
+      }
     },
     {
       "id": 565,
@@ -7444,9 +9883,9 @@
       "group": "自动发现·KTGIS",
       "satellite": false,
       "overlay": false,
-      "score": 11.8,
-      "history": 0.0667,
-      "samples": 15,
+      "score": 16.7,
+      "history": 0.125,
+      "samples": 16,
       "local": null,
       "cloud": null,
       "regional": [],
@@ -7464,7 +9903,18 @@
       "grade": "C",
       "region": "global",
       "declared": 16,
-      "windows": {}
+      "windows": {
+        "7": {
+          "days": 1,
+          "samples": 1,
+          "rate": 1.0
+        },
+        "30": {
+          "days": 1,
+          "samples": 1,
+          "rate": 1.0
+        }
+      }
     },
     {
       "id": 566,
@@ -7473,9 +9923,9 @@
       "group": "自动发现·KTGIS",
       "satellite": false,
       "overlay": false,
-      "score": 11.8,
-      "history": 0.0667,
-      "samples": 15,
+      "score": 16.7,
+      "history": 0.125,
+      "samples": 16,
       "local": null,
       "cloud": null,
       "regional": [],
@@ -7493,7 +9943,18 @@
       "grade": "C",
       "region": "global",
       "declared": 16,
-      "windows": {}
+      "windows": {
+        "7": {
+          "days": 1,
+          "samples": 1,
+          "rate": 1.0
+        },
+        "30": {
+          "days": 1,
+          "samples": 1,
+          "rate": 1.0
+        }
+      }
     },
     {
       "id": 567,
@@ -7502,9 +9963,9 @@
       "group": "自动发现·KTGIS",
       "satellite": false,
       "overlay": false,
-      "score": 11.8,
-      "history": 0.0667,
-      "samples": 15,
+      "score": 16.7,
+      "history": 0.125,
+      "samples": 16,
       "local": null,
       "cloud": null,
       "regional": [],
@@ -7522,7 +9983,18 @@
       "grade": "C",
       "region": "global",
       "declared": 16,
-      "windows": {}
+      "windows": {
+        "7": {
+          "days": 1,
+          "samples": 1,
+          "rate": 1.0
+        },
+        "30": {
+          "days": 1,
+          "samples": 1,
+          "rate": 1.0
+        }
+      }
     },
     {
       "id": 568,
@@ -7531,9 +10003,9 @@
       "group": "自动发现·KTGIS",
       "satellite": false,
       "overlay": false,
-      "score": 11.8,
-      "history": 0.0667,
-      "samples": 15,
+      "score": 16.7,
+      "history": 0.125,
+      "samples": 16,
       "local": null,
       "cloud": null,
       "regional": [],
@@ -7551,7 +10023,18 @@
       "grade": "C",
       "region": "global",
       "declared": 16,
-      "windows": {}
+      "windows": {
+        "7": {
+          "days": 1,
+          "samples": 1,
+          "rate": 1.0
+        },
+        "30": {
+          "days": 1,
+          "samples": 1,
+          "rate": 1.0
+        }
+      }
     },
     {
       "id": 569,
@@ -7560,9 +10043,9 @@
       "group": "自动发现·KTGIS",
       "satellite": false,
       "overlay": false,
-      "score": 11.8,
-      "history": 0.0667,
-      "samples": 15,
+      "score": 16.7,
+      "history": 0.125,
+      "samples": 16,
       "local": null,
       "cloud": null,
       "regional": [],
@@ -7580,7 +10063,18 @@
       "grade": "C",
       "region": "global",
       "declared": 16,
-      "windows": {}
+      "windows": {
+        "7": {
+          "days": 1,
+          "samples": 1,
+          "rate": 1.0
+        },
+        "30": {
+          "days": 1,
+          "samples": 1,
+          "rate": 1.0
+        }
+      }
     },
     {
       "id": 570,
@@ -7589,9 +10083,9 @@
       "group": "自动发现·KTGIS",
       "satellite": false,
       "overlay": false,
-      "score": 11.8,
-      "history": 0.0667,
-      "samples": 15,
+      "score": 16.7,
+      "history": 0.125,
+      "samples": 16,
       "local": null,
       "cloud": null,
       "regional": [],
@@ -7609,7 +10103,18 @@
       "grade": "C",
       "region": "global",
       "declared": 16,
-      "windows": {}
+      "windows": {
+        "7": {
+          "days": 1,
+          "samples": 1,
+          "rate": 1.0
+        },
+        "30": {
+          "days": 1,
+          "samples": 1,
+          "rate": 1.0
+        }
+      }
     },
     {
       "id": 571,
@@ -7618,9 +10123,9 @@
       "group": "自动发现·KTGIS",
       "satellite": false,
       "overlay": false,
-      "score": 11.8,
-      "history": 0.0667,
-      "samples": 15,
+      "score": 16.7,
+      "history": 0.125,
+      "samples": 16,
       "local": null,
       "cloud": null,
       "regional": [],
@@ -7638,7 +10143,18 @@
       "grade": "C",
       "region": "global",
       "declared": 16,
-      "windows": {}
+      "windows": {
+        "7": {
+          "days": 1,
+          "samples": 1,
+          "rate": 1.0
+        },
+        "30": {
+          "days": 1,
+          "samples": 1,
+          "rate": 1.0
+        }
+      }
     },
     {
       "id": 572,
@@ -7647,9 +10163,9 @@
       "group": "自动发现·KTGIS",
       "satellite": false,
       "overlay": false,
-      "score": 11.8,
-      "history": 0.0667,
-      "samples": 15,
+      "score": 16.7,
+      "history": 0.125,
+      "samples": 16,
       "local": null,
       "cloud": null,
       "regional": [],
@@ -7667,210 +10183,18 @@
       "grade": "C",
       "region": "global",
       "declared": 16,
-      "windows": {}
-    },
-    {
-      "id": 573,
-      "name": "[CH] Canton de Genève, Orthophoto 2016 (5cm) (SITG)",
-      "projection": "WGS84 (WebMercator)",
-      "group": "OSM-ELI·CH",
-      "satellite": true,
-      "overlay": false,
-      "score": 11.8,
-      "history": 0.0667,
-      "samples": 15,
-      "local": null,
-      "cloud": null,
-      "regional": [],
-      "issues": [],
-      "offsets_m": [],
-      "zoom": 12,
-      "preview": "https://raster.sitg.ge.ch/arcgis/rest/services/ORTHOPHOTOS_2016_EPSG3857/MapServer/tile/12/1453/2117",
-      "road": "https://server.arcgisonline.com/ArcGIS/rest/services/Reference/World_Transportation/MapServer/tile/12/1453/2117",
-      "center": [
-        46.2044,
-        6.1432
-      ],
-      "host": "raster.sitg.ge.ch",
-      "recommended": false,
-      "grade": "C",
-      "region": "global",
-      "declared": 18,
-      "windows": {}
-    },
-    {
-      "id": 574,
-      "name": "[CH] Canton de Genève, Orthophoto 2018 (20cm) (SITG)",
-      "projection": "WGS84 (WebMercator)",
-      "group": "OSM-ELI·CH",
-      "satellite": true,
-      "overlay": false,
-      "score": 11.8,
-      "history": 0.0667,
-      "samples": 15,
-      "local": null,
-      "cloud": null,
-      "regional": [],
-      "issues": [],
-      "offsets_m": [],
-      "zoom": 12,
-      "preview": "https://raster.sitg.ge.ch/arcgis/rest/services/ORTHOPHOTOS_2018_EPSG3857/MapServer/tile/12/1453/2117",
-      "road": "https://server.arcgisonline.com/ArcGIS/rest/services/Reference/World_Transportation/MapServer/tile/12/1453/2117",
-      "center": [
-        46.2044,
-        6.1432
-      ],
-      "host": "raster.sitg.ge.ch",
-      "recommended": false,
-      "grade": "C",
-      "region": "global",
-      "declared": 18,
-      "windows": {}
-    },
-    {
-      "id": 575,
-      "name": "[CH] Canton de Genève, Orthophoto 2019 (5cm) (SITG)",
-      "projection": "WGS84 (WebMercator)",
-      "group": "OSM-ELI·CH",
-      "satellite": true,
-      "overlay": false,
-      "score": 11.8,
-      "history": 0.0667,
-      "samples": 15,
-      "local": null,
-      "cloud": null,
-      "regional": [],
-      "issues": [],
-      "offsets_m": [],
-      "zoom": 12,
-      "preview": "https://raster.sitg.ge.ch/arcgis/rest/services/ORTHOPHOTOS_2019_EPSG3857/MapServer/tile/12/1453/2117",
-      "road": "https://server.arcgisonline.com/ArcGIS/rest/services/Reference/World_Transportation/MapServer/tile/12/1453/2117",
-      "center": [
-        46.2044,
-        6.1432
-      ],
-      "host": "raster.sitg.ge.ch",
-      "recommended": false,
-      "grade": "C",
-      "region": "global",
-      "declared": 18,
-      "windows": {}
-    },
-    {
-      "id": 576,
-      "name": "[CH] Canton de Genève, Orthophoto 2020 (10cm) (SITG)",
-      "projection": "WGS84 (WebMercator)",
-      "group": "OSM-ELI·CH",
-      "satellite": true,
-      "overlay": false,
-      "score": 11.8,
-      "history": 0.0667,
-      "samples": 15,
-      "local": null,
-      "cloud": null,
-      "regional": [],
-      "issues": [],
-      "offsets_m": [],
-      "zoom": 12,
-      "preview": "https://raster.sitg.ge.ch/arcgis/rest/services/ORTHOPHOTOS_2020_EPSG3857/MapServer/tile/12/1453/2117",
-      "road": "https://server.arcgisonline.com/ArcGIS/rest/services/Reference/World_Transportation/MapServer/tile/12/1453/2117",
-      "center": [
-        46.2044,
-        6.1432
-      ],
-      "host": "raster.sitg.ge.ch",
-      "recommended": false,
-      "grade": "C",
-      "region": "global",
-      "declared": 18,
-      "windows": {}
-    },
-    {
-      "id": 577,
-      "name": "[CH] Canton de Genève, Orthophoto 2021 (20cm) (SITG)",
-      "projection": "WGS84 (WebMercator)",
-      "group": "OSM-ELI·CH",
-      "satellite": true,
-      "overlay": false,
-      "score": 11.8,
-      "history": 0.0667,
-      "samples": 15,
-      "local": null,
-      "cloud": null,
-      "regional": [],
-      "issues": [],
-      "offsets_m": [],
-      "zoom": 12,
-      "preview": "https://raster.sitg.ge.ch/arcgis/rest/services/ORTHOPHOTOS_2021_EPSG3857/MapServer/tile/12/1453/2117",
-      "road": "https://server.arcgisonline.com/ArcGIS/rest/services/Reference/World_Transportation/MapServer/tile/12/1453/2117",
-      "center": [
-        46.2044,
-        6.1432
-      ],
-      "host": "raster.sitg.ge.ch",
-      "recommended": false,
-      "grade": "C",
-      "region": "global",
-      "declared": 18,
-      "windows": {}
-    },
-    {
-      "id": 578,
-      "name": "[CH] Canton de Genève, Orthophoto 2023 (10cm) (SITG)",
-      "projection": "WGS84 (WebMercator)",
-      "group": "OSM-ELI·CH",
-      "satellite": true,
-      "overlay": false,
-      "score": 11.8,
-      "history": 0.0667,
-      "samples": 15,
-      "local": null,
-      "cloud": null,
-      "regional": [],
-      "issues": [],
-      "offsets_m": [],
-      "zoom": 12,
-      "preview": "https://raster.sitg.ge.ch/arcgis/rest/services/ORTHOPHOTOS_2023_EPSG3857/MapServer/tile/12/1453/2117",
-      "road": "https://server.arcgisonline.com/ArcGIS/rest/services/Reference/World_Transportation/MapServer/tile/12/1453/2117",
-      "center": [
-        46.2044,
-        6.1432
-      ],
-      "host": "raster.sitg.ge.ch",
-      "recommended": false,
-      "grade": "C",
-      "region": "global",
-      "declared": 18,
-      "windows": {}
-    },
-    {
-      "id": 579,
-      "name": "[CH] Canton de Genève, Orthophoto 2024 (4cm) (SITG)",
-      "projection": "WGS84 (WebMercator)",
-      "group": "OSM-ELI·CH",
-      "satellite": true,
-      "overlay": false,
-      "score": 11.8,
-      "history": 0.0667,
-      "samples": 15,
-      "local": null,
-      "cloud": null,
-      "regional": [],
-      "issues": [],
-      "offsets_m": [],
-      "zoom": 12,
-      "preview": "https://raster.sitg.ge.ch/arcgis/rest/services/ORTHOPHOTOS_2024_EPSG3857/MapServer/tile/12/1453/2117",
-      "road": "https://server.arcgisonline.com/ArcGIS/rest/services/Reference/World_Transportation/MapServer/tile/12/1453/2117",
-      "center": [
-        46.2044,
-        6.1432
-      ],
-      "host": "raster.sitg.ge.ch",
-      "recommended": false,
-      "grade": "C",
-      "region": "global",
-      "declared": 18,
-      "windows": {}
+      "windows": {
+        "7": {
+          "days": 1,
+          "samples": 1,
+          "rate": 1.0
+        },
+        "30": {
+          "days": 1,
+          "samples": 1,
+          "rate": 1.0
+        }
+      }
     },
     {
       "id": 580,
@@ -7879,9 +10203,9 @@
       "group": "OSM-ELI·JP",
       "satellite": true,
       "overlay": false,
-      "score": 11.8,
-      "history": 0.0667,
-      "samples": 15,
+      "score": 16.7,
+      "history": 0.125,
+      "samples": 16,
       "local": null,
       "cloud": null,
       "regional": [],
@@ -7899,7 +10223,83 @@
       "grade": "C",
       "region": "global",
       "declared": 19,
-      "windows": {}
+      "windows": {
+        "7": {
+          "days": 1,
+          "samples": 1,
+          "rate": 1.0
+        },
+        "30": {
+          "days": 1,
+          "samples": 1,
+          "rate": 1.0
+        }
+      }
+    },
+    {
+      "id": 200,
+      "name": "高德卫星影像图",
+      "projection": "GCJ-02 (火星墨卡托)",
+      "group": "国内主流",
+      "satellite": true,
+      "overlay": false,
+      "score": 81.5,
+      "history": 0.8261,
+      "samples": 23,
+      "local": null,
+      "cloud": {
+        "time": "2026-12-20T03:20:33.617Z",
+        "measurement": "26ZkzSS57mLAbS0gD00021iYa",
+        "cities": 24,
+        "success": 23,
+        "median_ms": 62,
+        "p95_ms": 241,
+        "failed": [
+          "Fuzhou"
+        ],
+        "active": true
+      },
+      "regional": [],
+      "issues": [
+        "未通过本轮独立验证"
+      ],
+      "offsets_m": [],
+      "zoom": 10,
+      "preview": "http://webst01.is.autonavi.com/appmaptile?style=6&x=843&y=388&z=10",
+      "road": "http://webst01.is.autonavi.com/appmaptile?style=8&x=843&y=388&z=10",
+      "center": [
+        39.9042,
+        116.4074
+      ],
+      "host": "webst0{$serverpart}.is.autonavi.com",
+      "recommended": false,
+      "grade": "异常",
+      "region": "china",
+      "declared": 18,
+      "windows": {
+        "7": {
+          "days": 1,
+          "samples": 1,
+          "rate": 0.0
+        },
+        "30": {
+          "days": 1,
+          "samples": 1,
+          "rate": 0.0
+        }
+      },
+      "levels": {
+        "15": "image",
+        "16": "detail_candidate",
+        "17": "detail_candidate",
+        "18": "detail_candidate",
+        "19": "outside_range",
+        "20": "outside_range",
+        "21": "outside_range",
+        "22": "outside_range"
+      },
+      "checked": "2026-12-22",
+      "detail_zoom": 18
     },
     {
       "id": 258,
@@ -7908,9 +10308,9 @@
       "group": "Bing系列",
       "satellite": true,
       "overlay": false,
-      "score": 95.8,
+      "score": 96.0,
       "history": 1.0,
-      "samples": 22,
+      "samples": 23,
       "local": null,
       "cloud": null,
       "regional": [],
@@ -7930,7 +10330,18 @@
       "grade": "异常",
       "region": "global",
       "declared": 18,
-      "windows": {}
+      "windows": {
+        "7": {
+          "days": 1,
+          "samples": 1,
+          "rate": 1.0
+        },
+        "30": {
+          "days": 1,
+          "samples": 1,
+          "rate": 1.0
+        }
+      }
     },
     {
       "id": 260,
@@ -7939,9 +10350,9 @@
       "group": "Bing系列",
       "satellite": true,
       "overlay": false,
-      "score": 95.8,
+      "score": 96.0,
       "history": 1.0,
-      "samples": 22,
+      "samples": 23,
       "local": null,
       "cloud": null,
       "regional": [],
@@ -7961,7 +10372,18 @@
       "grade": "异常",
       "region": "global",
       "declared": 18,
-      "windows": {}
+      "windows": {
+        "7": {
+          "days": 1,
+          "samples": 1,
+          "rate": 1.0
+        },
+        "30": {
+          "days": 1,
+          "samples": 1,
+          "rate": 1.0
+        }
+      }
     },
     {
       "id": 261,
@@ -7970,9 +10392,9 @@
       "group": "Bing系列",
       "satellite": true,
       "overlay": false,
-      "score": 95.8,
+      "score": 96.0,
       "history": 1.0,
-      "samples": 22,
+      "samples": 23,
       "local": null,
       "cloud": null,
       "regional": [],
@@ -7992,7 +10414,18 @@
       "grade": "异常",
       "region": "global",
       "declared": 18,
-      "windows": {}
+      "windows": {
+        "7": {
+          "days": 1,
+          "samples": 1,
+          "rate": 1.0
+        },
+        "30": {
+          "days": 1,
+          "samples": 1,
+          "rate": 1.0
+        }
+      }
     },
     {
       "id": 266,
@@ -8001,9 +10434,9 @@
       "group": "Google",
       "satellite": true,
       "overlay": false,
-      "score": 95.8,
+      "score": 96.0,
       "history": 1.0,
-      "samples": 22,
+      "samples": 23,
       "local": null,
       "cloud": null,
       "regional": [],
@@ -8023,85 +10456,262 @@
       "grade": "异常",
       "region": "global",
       "declared": 18,
-      "windows": {}
+      "windows": {
+        "7": {
+          "days": 1,
+          "samples": 1,
+          "rate": 1.0
+        },
+        "30": {
+          "days": 1,
+          "samples": 1,
+          "rate": 1.0
+        }
+      }
+    },
+    {
+      "id": 342,
+      "name": "高德纯路网无文字（透明叠加）",
+      "projection": "GCJ-02 (火星墨卡托)",
+      "group": "透明叠加",
+      "satellite": false,
+      "overlay": true,
+      "score": 88.0,
+      "history": 0.913,
+      "samples": 23,
+      "local": null,
+      "cloud": null,
+      "regional": [],
+      "issues": [
+        "未通过本轮独立验证"
+      ],
+      "offsets_m": [],
+      "zoom": 10,
+      "preview": "http://wprd01.is.autonavi.com/appmaptile?x=843&y=388&z=10&lang=zh_cn&size=1&scl=2&style=8",
+      "road": null,
+      "center": [
+        39.9042,
+        116.4074
+      ],
+      "host": "wprd0{$serverpart}.is.autonavi.com",
+      "recommended": false,
+      "grade": "异常",
+      "region": "china",
+      "declared": 18,
+      "windows": {
+        "7": {
+          "days": 1,
+          "samples": 1,
+          "rate": 0.0
+        },
+        "30": {
+          "days": 1,
+          "samples": 1,
+          "rate": 0.0
+        }
+      }
+    },
+    {
+      "id": 229,
+      "name": "[CH] imagico.de: Central Alps in late September 2016",
+      "projection": "WGS84 (WebMercator)",
+      "group": "OSM-ELI·CH",
+      "satellite": true,
+      "overlay": false,
+      "score": 84.0,
+      "history": 0.8696,
+      "samples": 23,
+      "local": null,
+      "cloud": null,
+      "regional": [],
+      "issues": [
+        "未通过本轮独立验证"
+      ],
+      "offsets_m": [],
+      "zoom": 12,
+      "preview": "https://imagico.de/map/osmim_tiles.php?layer=S2A_R065_N47_20160929T102022&z=12&x=2132&y=2654",
+      "road": "https://server.arcgisonline.com/ArcGIS/rest/services/Reference/World_Transportation/MapServer/tile/12/1441/2132",
+      "center": [
+        46.948,
+        7.4474
+      ],
+      "host": "imagico.de",
+      "recommended": false,
+      "grade": "异常",
+      "region": "global",
+      "declared": 13,
+      "windows": {
+        "7": {
+          "days": 1,
+          "samples": 1,
+          "rate": 0.0
+        },
+        "30": {
+          "days": 1,
+          "samples": 1,
+          "rate": 0.0
+        }
+      }
+    },
+    {
+      "id": 230,
+      "name": "[CH] imagico.de: Western Alps autumn colors 2017",
+      "projection": "WGS84 (WebMercator)",
+      "group": "OSM-ELI·CH",
+      "satellite": true,
+      "overlay": false,
+      "score": 80.0,
+      "history": 0.8261,
+      "samples": 23,
+      "local": null,
+      "cloud": null,
+      "regional": [],
+      "issues": [
+        "未通过本轮独立验证"
+      ],
+      "offsets_m": [],
+      "zoom": 12,
+      "preview": "https://imagico.de/map/osmim_tiles.php?layer=walps_autumn_2017&z=12&x=2132&y=2654",
+      "road": "https://server.arcgisonline.com/ArcGIS/rest/services/Reference/World_Transportation/MapServer/tile/12/1441/2132",
+      "center": [
+        46.948,
+        7.4474
+      ],
+      "host": "imagico.de",
+      "recommended": false,
+      "grade": "异常",
+      "region": "global",
+      "declared": 13,
+      "windows": {
+        "7": {
+          "days": 1,
+          "samples": 1,
+          "rate": 0.0
+        },
+        "30": {
+          "days": 1,
+          "samples": 1,
+          "rate": 0.0
+        }
+      }
+    },
+    {
+      "id": 531,
+      "name": "高德地图大字体（老版）",
+      "projection": "GCJ-02 (火星墨卡托)",
+      "group": "高德系列",
+      "satellite": false,
+      "overlay": false,
+      "score": 80.0,
+      "history": 0.8261,
+      "samples": 23,
+      "local": null,
+      "cloud": null,
+      "regional": [],
+      "issues": [
+        "未通过本轮独立验证"
+      ],
+      "offsets_m": [],
+      "zoom": 10,
+      "preview": "http://webst01.is.autonavi.com/appmaptile?style=7&x=843&y=388&z=10",
+      "road": null,
+      "center": [
+        39.9042,
+        116.4074
+      ],
+      "host": "webst0{$serverpart}.is.autonavi.com",
+      "recommended": false,
+      "grade": "异常",
+      "region": "global",
+      "declared": 18,
+      "windows": {
+        "7": {
+          "days": 1,
+          "samples": 1,
+          "rate": 0.0
+        },
+        "30": {
+          "days": 1,
+          "samples": 1,
+          "rate": 0.0
+        }
+      }
+    },
+    {
+      "id": 223,
+      "name": "[AT] imagico.de: Eastern Alps autumn colors 2019",
+      "projection": "WGS84 (WebMercator)",
+      "group": "OSM-ELI·AT",
+      "satellite": true,
+      "overlay": false,
+      "score": 76.0,
+      "history": 0.7826,
+      "samples": 23,
+      "local": null,
+      "cloud": null,
+      "regional": [],
+      "issues": [
+        "未通过本轮独立验证"
+      ],
+      "offsets_m": [],
+      "zoom": 11,
+      "preview": "https://imagico.de/map/osmim_tiles.php?layer=S2B_R022_N47_20191026T101029&z=11&x=1088&y=1329",
+      "road": "https://server.arcgisonline.com/ArcGIS/rest/services/Reference/World_Transportation/MapServer/tile/11/718/1088",
+      "center": [
+        47.2692,
+        11.4041
+      ],
+      "host": "imagico.de",
+      "recommended": false,
+      "grade": "异常",
+      "region": "global",
+      "declared": 13,
+      "windows": {
+        "7": {
+          "days": 1,
+          "samples": 1,
+          "rate": 0.0
+        },
+        "30": {
+          "days": 1,
+          "samples": 1,
+          "rate": 0.0
+        }
+      }
     }
   ],
   "grades": {
-    "A": 217,
-    "B": 4,
-    "待验证": 14,
-    "C": 23,
-    "异常": 4
+    "A": 230,
+    "C": 16,
+    "异常": 10
   },
   "feeds": [
     {
+      "name": "discover:leaflet-extras-providers",
+      "passed": 1,
+      "tested": 1,
+      "rate": 1.0
+    },
+    {
       "name": "previous_live_pool",
-      "passed": 179,
-      "tested": 180,
-      "rate": 0.9944
+      "passed": 189,
+      "tested": 200,
+      "rate": 0.945
     },
     {
       "name": "curated_2026",
-      "passed": 62,
-      "tested": 68,
-      "rate": 0.9118
+      "passed": 60,
+      "tested": 65,
+      "rate": 0.9231
     },
     {
       "name": "github:geopandas/xyzservices",
-      "passed": 4,
-      "tested": 7,
-      "rate": 0.5714
-    },
-    {
-      "name": "discover:osmlab-editor-layer-index",
-      "passed": 8,
-      "tested": 26,
-      "rate": 0.3077
-    },
-    {
-      "name": "discover:github:kobiwa/QGIS_XYZTiles",
-      "passed": 9,
-      "tested": 41,
-      "rate": 0.2195
-    },
-    {
-      "name": "github:soneverdance/ovital",
-      "passed": 0,
-      "tested": 104,
-      "rate": 0.0
-    },
-    {
-      "name": "discover:osm-wiki-raster-tiles",
-      "passed": 0,
-      "tested": 33,
-      "rate": 0.0
-    },
-    {
-      "name": "discover:github:japan-road-jp/KonjyakuMap_TileMap_for_QGIS",
-      "passed": 0,
-      "tested": 31,
-      "rate": 0.0
-    },
-    {
-      "name": "discover:nextgis-quickmapservices",
-      "passed": 0,
-      "tested": 10,
-      "rate": 0.0
-    },
-    {
-      "name": "github:htoooth/Leaflet.ChineseTmsProviders",
-      "passed": 0,
-      "tested": 5,
-      "rate": 0.0
-    },
-    {
-      "name": "discover:github:htoooth/Leaflet.ChineseTmsProviders",
       "passed": 0,
       "tested": 3,
       "rate": 0.0
     },
     {
-      "name": "discover:leaflet-extras-providers",
+      "name": "discover:nextgis-quickmapservices",
       "passed": 0,
       "tested": 1,
       "rate": 0.0
