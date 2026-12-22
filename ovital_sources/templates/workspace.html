@@ -22,6 +22,11 @@
     <label>底图 A <select id="baseA"></select></label>
     <label>底图 B <select id="baseB"></select></label>
     <label>历史影像 B <select id="dates"></select></label>
+    <label hidden>底图 C <select id="baseC"></select></label>
+    <label hidden>底图 D <select id="baseD"></select></label>
+    <label hidden>历史时间轴 <input id="timeline" type="range" min="1" value="1"></label>
+    <button class="btn" id="quad">四图同屏</button>
+    <button class="btn" id="wide">铺满屏幕</button>
     <label>路网 <select id="road"></select></label>
   </div>
   <div class="controls">
@@ -30,7 +35,7 @@
     <button class="btn primary" id="locate">定位</button>
     <button class="btn" id="minus" aria-label="缩小">−</button><strong id="level"></strong><button class="btn" id="plus" aria-label="放大">＋</button>
   </div>
-  <div id="mapPane" aria-label="拖动平移，滚轮缩放"><div id="mapA"></div><div id="mapB"></div><div id="mapRoad"></div><i id="divider"></i></div>
+  <div id="mapPane" aria-label="拖动平移，滚轮缩放"><div id="mapA"></div><div id="mapB"></div><div id="mapC"></div><div id="mapD"></div><div id="mapRoad"></div><i id="divider"></i></div>
   <div class="controls">
     <label>左右分割 <input id="split" type="range" value="50"></label>
     <label>路网透明度 <input id="opacity" type="range" value="20"></label>

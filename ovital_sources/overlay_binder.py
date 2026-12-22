@@ -218,6 +218,7 @@ def _overlay_rank(base: MapSource, ov: MapSource) -> tuple[int, int, int]:
 def select_best_road_overlay(base: MapSource, overlays: list[MapSource]) -> MapSource | None:
     """Return the highest-priority live transparent road overlay matching `base.projection`."""
     same_proj = [ov for ov in overlays if ov.projection == base.projection and ov.map_id != base.map_id
+                 and ov.region in ("", "global", base.region)
                  and ov.map_id > 0 and max(ov.min_zoom, base.min_zoom) <= min(ov.max_zoom, base.max_zoom)]
     if not same_proj:
         return None

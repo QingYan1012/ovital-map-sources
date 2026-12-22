@@ -291,8 +291,14 @@ def choose_probe_targets(src: MapSource) -> list[tuple[float, float, int]]:
             return _add_locations(locations, 8)
 
     # Non-regional: test Beijing first (covers China + Global), then London/Europe (covers EU/Global)
-    for lat, lon, zooms in DEFAULT_PROBE_COORDS:
-        for z in zooms:
+    locations = DEFAULT_PROBE_COORDS
+    if src.region == "china":
+        locations = [locations[0], (31.2304, 121.4737, (10, 6)), (23.1291, 113.2644, (10, 6))]
+    for level in range(max(len(zs) for _, _, zs in locations)):
+        for lat, lon, zooms in locations:
+            if level >= len(zooms):
+                continue
+            z = zooms[level]
             cz = _clamp_z(z)
             if (lat, lon, cz) not in targets:
                 targets.append((lat, lon, cz))
