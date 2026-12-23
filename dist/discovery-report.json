@@ -12,9 +12,9 @@
       "duplicates": 0,
       "excluded": 0,
       "new": 6,
-      "passed": 60,
-      "failed": 5,
-      "deferred": 3,
+      "passed": 62,
+      "failed": 0,
+      "deferred": 6,
       "not_tested": 0
     },
     "discover:esri-wayback-latest": {
@@ -47,12 +47,16 @@
       "deferred": 0,
       "not_tested": 0
     },
-    "discover:github:Australes-Inc/rgb-weaver": {
+    "discover:github:darkwater/ovmap": {
       "parsed": 0,
       "collected": 0,
       "rejected": 0,
-      "events": {},
-      "reasons": {},
+      "events": {
+        "no_matching_files": 1
+      },
+      "reasons": {
+        "no_matching_files": 1
+      },
       "retained": 0,
       "duplicates": 0,
       "excluded": 0,
@@ -110,14 +114,60 @@
       "deferred": 32,
       "not_tested": 0
     },
-    "discover:github:ralscha/tileserver-go": {
+    "discover:github:mwifxe/ovmapainfografico": {
       "parsed": 0,
-      "collected": 3,
-      "rejected": 3,
+      "collected": 0,
+      "rejected": 0,
       "events": {},
+      "reasons": {},
+      "retained": 0,
+      "duplicates": 0,
+      "excluded": 0,
+      "new": 0,
+      "passed": 0,
+      "failed": 0,
+      "deferred": 0,
+      "not_tested": 0
+    },
+    "discover:github:mwifxe/ovmapainfograficob1": {
+      "parsed": 0,
+      "collected": 0,
+      "rejected": 0,
+      "events": {},
+      "reasons": {},
+      "retained": 0,
+      "duplicates": 0,
+      "excluded": 0,
+      "new": 0,
+      "passed": 0,
+      "failed": 0,
+      "deferred": 0,
+      "not_tested": 0
+    },
+    "discover:github:mwifxe/ovmapainfograficoo": {
+      "parsed": 0,
+      "collected": 0,
+      "rejected": 0,
+      "events": {},
+      "reasons": {},
+      "retained": 0,
+      "duplicates": 0,
+      "excluded": 0,
+      "new": 0,
+      "passed": 0,
+      "failed": 0,
+      "deferred": 0,
+      "not_tested": 0
+    },
+    "discover:github:onebom/Sollang_OVMap": {
+      "parsed": 0,
+      "collected": 0,
+      "rejected": 0,
+      "events": {
+        "no_matching_files": 1
+      },
       "reasons": {
-        "non_public_host": 1,
-        "vector_tile": 2
+        "no_matching_files": 1
       },
       "retained": 0,
       "duplicates": 0,
@@ -128,14 +178,12 @@
       "deferred": 0,
       "not_tested": 0
     },
-    "discover:github:reyemtm/wmts-server": {
+    "discover:github:paulwongkwan/ovmap-privacy": {
       "parsed": 0,
-      "collected": 1,
-      "rejected": 1,
+      "collected": 0,
+      "rejected": 0,
       "events": {},
-      "reasons": {
-        "unsupported_template": 1
-      },
+      "reasons": {},
       "retained": 0,
       "duplicates": 0,
       "excluded": 0,
@@ -160,6 +208,21 @@
       "deferred": 0,
       "not_tested": 0
     },
+    "discover:github:xiaox1234/ovmap-tool": {
+      "parsed": 0,
+      "collected": 0,
+      "rejected": 0,
+      "events": {},
+      "reasons": {},
+      "retained": 0,
+      "duplicates": 0,
+      "excluded": 0,
+      "new": 0,
+      "passed": 0,
+      "failed": 0,
+      "deferred": 0,
+      "not_tested": 0
+    },
     "discover:leaflet-extras-providers": {
       "parsed": 18,
       "collected": 44,
@@ -169,11 +232,11 @@
         "key_or_placeholder": 7,
         "unsupported_template": 19
       },
-      "retained": 2,
-      "duplicates": 16,
+      "retained": 1,
+      "duplicates": 17,
       "excluded": 0,
-      "new": 2,
-      "passed": 1,
+      "new": 1,
+      "passed": 0,
       "failed": 0,
       "deferred": 1,
       "not_tested": 0
@@ -206,8 +269,8 @@
       "excluded": 0,
       "new": 10,
       "passed": 0,
-      "failed": 1,
-      "deferred": 9,
+      "failed": 0,
+      "deferred": 10,
       "not_tested": 0
     },
     "discover:opengeos-leafmap-basemaps": {
@@ -249,11 +312,11 @@
       "rejected": 0,
       "events": {},
       "reasons": {},
-      "retained": 18,
-      "duplicates": 62,
+      "retained": 25,
+      "duplicates": 55,
       "excluded": 0,
-      "new": 18,
-      "passed": 0,
+      "new": 25,
+      "passed": 7,
       "failed": 0,
       "deferred": 18,
       "not_tested": 0
@@ -288,8 +351,8 @@
       "excluded": 0,
       "new": 6,
       "passed": 0,
-      "failed": 3,
-      "deferred": 3,
+      "failed": 0,
+      "deferred": 6,
       "not_tested": 0
     },
     "github:htoooth/Leaflet.ChineseTmsProviders": {
@@ -326,21 +389,21 @@
       "not_tested": 0
     },
     "previous_live_pool": {
-      "parsed": 262,
-      "collected": 262,
+      "parsed": 256,
+      "collected": 256,
       "rejected": 0,
       "events": {},
       "reasons": {},
-      "retained": 200,
+      "retained": 194,
       "duplicates": 62,
       "excluded": 0,
       "new": 0,
-      "passed": 189,
-      "failed": 11,
+      "passed": 194,
+      "failed": 0,
       "deferred": 0,
       "not_tested": 0
     }
   },
   "mode": "live",
-  "generated_at": "2026-12-22T20:01:59Z"
+  "generated_at": "2026-12-23T07:17:13Z"
 }
