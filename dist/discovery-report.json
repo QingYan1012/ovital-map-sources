@@ -12,9 +12,9 @@
       "duplicates": 0,
       "excluded": 0,
       "new": 6,
-      "passed": 62,
-      "failed": 0,
-      "deferred": 6,
+      "passed": 60,
+      "failed": 4,
+      "deferred": 4,
       "not_tested": 0
     },
     "discover:esri-wayback-latest": {
@@ -47,40 +47,6 @@
       "deferred": 0,
       "not_tested": 0
     },
-    "discover:github:Australes-Inc/rgb-weaver": {
-      "parsed": 0,
-      "collected": 0,
-      "rejected": 0,
-      "events": {},
-      "reasons": {},
-      "retained": 0,
-      "duplicates": 0,
-      "excluded": 0,
-      "new": 0,
-      "passed": 0,
-      "failed": 0,
-      "deferred": 0,
-      "not_tested": 0
-    },
-    "discover:github:darkwater/ovmap": {
-      "parsed": 0,
-      "collected": 0,
-      "rejected": 0,
-      "events": {
-        "no_matching_files": 1
-      },
-      "reasons": {
-        "no_matching_files": 1
-      },
-      "retained": 0,
-      "duplicates": 0,
-      "excluded": 0,
-      "new": 0,
-      "passed": 0,
-      "failed": 0,
-      "deferred": 0,
-      "not_tested": 0
-    },
     "discover:github:htoooth/Leaflet.ChineseTmsProviders": {
       "parsed": 16,
       "collected": 24,
@@ -95,8 +61,8 @@
       "excluded": 0,
       "new": 3,
       "passed": 0,
-      "failed": 0,
-      "deferred": 3,
+      "failed": 3,
+      "deferred": 0,
       "not_tested": 0
     },
     "discover:github:japan-road-jp/KonjyakuMap_TileMap_for_QGIS": {
@@ -127,114 +93,6 @@
       "passed": 0,
       "failed": 0,
       "deferred": 32,
-      "not_tested": 0
-    },
-    "discover:github:mwifxe/ovmapainfografico": {
-      "parsed": 0,
-      "collected": 0,
-      "rejected": 0,
-      "events": {},
-      "reasons": {},
-      "retained": 0,
-      "duplicates": 0,
-      "excluded": 0,
-      "new": 0,
-      "passed": 0,
-      "failed": 0,
-      "deferred": 0,
-      "not_tested": 0
-    },
-    "discover:github:mwifxe/ovmapainfograficob1": {
-      "parsed": 0,
-      "collected": 0,
-      "rejected": 0,
-      "events": {},
-      "reasons": {},
-      "retained": 0,
-      "duplicates": 0,
-      "excluded": 0,
-      "new": 0,
-      "passed": 0,
-      "failed": 0,
-      "deferred": 0,
-      "not_tested": 0
-    },
-    "discover:github:mwifxe/ovmapainfograficoo": {
-      "parsed": 0,
-      "collected": 0,
-      "rejected": 0,
-      "events": {},
-      "reasons": {},
-      "retained": 0,
-      "duplicates": 0,
-      "excluded": 0,
-      "new": 0,
-      "passed": 0,
-      "failed": 0,
-      "deferred": 0,
-      "not_tested": 0
-    },
-    "discover:github:paulwongkwan/ovmap-privacy": {
-      "parsed": 0,
-      "collected": 0,
-      "rejected": 0,
-      "events": {},
-      "reasons": {},
-      "retained": 0,
-      "duplicates": 0,
-      "excluded": 0,
-      "new": 0,
-      "passed": 0,
-      "failed": 0,
-      "deferred": 0,
-      "not_tested": 0
-    },
-    "discover:github:ralscha/tileserver-go": {
-      "parsed": 0,
-      "collected": 3,
-      "rejected": 3,
-      "events": {},
-      "reasons": {
-        "non_public_host": 1,
-        "vector_tile": 2
-      },
-      "retained": 0,
-      "duplicates": 0,
-      "excluded": 0,
-      "new": 0,
-      "passed": 0,
-      "failed": 0,
-      "deferred": 0,
-      "not_tested": 0
-    },
-    "discover:github:rowanwins/mapbox-gl-arcgis-featureserver": {
-      "parsed": 0,
-      "collected": 0,
-      "rejected": 0,
-      "events": {},
-      "reasons": {},
-      "retained": 0,
-      "duplicates": 0,
-      "excluded": 0,
-      "new": 0,
-      "passed": 0,
-      "failed": 0,
-      "deferred": 0,
-      "not_tested": 0
-    },
-    "discover:github:xiaox1234/ovmap-tool": {
-      "parsed": 0,
-      "collected": 0,
-      "rejected": 0,
-      "events": {},
-      "reasons": {},
-      "retained": 0,
-      "duplicates": 0,
-      "excluded": 0,
-      "new": 0,
-      "passed": 0,
-      "failed": 0,
-      "deferred": 0,
       "not_tested": 0
     },
     "discover:leaflet-extras-providers": {
@@ -271,20 +129,20 @@
       "not_tested": 0
     },
     "discover:nextgis-quickmapservices": {
-      "parsed": 34,
+      "parsed": 33,
       "collected": 36,
-      "rejected": 2,
+      "rejected": 3,
       "events": {},
       "reasons": {
-        "key_or_placeholder": 2
+        "key_or_placeholder": 3
       },
       "retained": 10,
-      "duplicates": 24,
+      "duplicates": 23,
       "excluded": 0,
       "new": 10,
       "passed": 0,
-      "failed": 1,
-      "deferred": 9,
+      "failed": 5,
+      "deferred": 5,
       "not_tested": 0
     },
     "discover:opengeos-leafmap-basemaps": {
@@ -316,8 +174,8 @@
       "excluded": 0,
       "new": 33,
       "passed": 0,
-      "failed": 0,
-      "deferred": 33,
+      "failed": 3,
+      "deferred": 30,
       "not_tested": 0
     },
     "discover:osmlab-editor-layer-index": {
@@ -364,9 +222,9 @@
       "duplicates": 23,
       "excluded": 0,
       "new": 6,
-      "passed": 0,
+      "passed": 2,
       "failed": 0,
-      "deferred": 6,
+      "deferred": 4,
       "not_tested": 0
     },
     "github:htoooth/Leaflet.ChineseTmsProviders": {
@@ -383,8 +241,8 @@
       "excluded": 0,
       "new": 5,
       "passed": 0,
-      "failed": 0,
-      "deferred": 5,
+      "failed": 1,
+      "deferred": 4,
       "not_tested": 0
     },
     "github:soneverdance/ovital": {
@@ -398,8 +256,8 @@
       "excluded": 103,
       "new": 104,
       "passed": 0,
-      "failed": 0,
-      "deferred": 104,
+      "failed": 45,
+      "deferred": 59,
       "not_tested": 0
     },
     "previous_live_pool": {
@@ -412,12 +270,12 @@
       "duplicates": 62,
       "excluded": 0,
       "new": 0,
-      "passed": 194,
-      "failed": 0,
+      "passed": 190,
+      "failed": 4,
       "deferred": 0,
       "not_tested": 0
     }
   },
   "mode": "live",
-  "generated_at": "2026-12-24T07:27:43Z"
+  "generated_at": "2026-12-24T19:43:27Z"
 }
