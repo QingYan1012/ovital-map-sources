@@ -12,8 +12,8 @@
       "duplicates": 0,
       "excluded": 0,
       "new": 6,
-      "passed": 60,
-      "failed": 2,
+      "passed": 62,
+      "failed": 0,
       "deferred": 6,
       "not_tested": 0
     },
@@ -53,6 +53,25 @@
       "rejected": 0,
       "events": {},
       "reasons": {},
+      "retained": 0,
+      "duplicates": 0,
+      "excluded": 0,
+      "new": 0,
+      "passed": 0,
+      "failed": 0,
+      "deferred": 0,
+      "not_tested": 0
+    },
+    "discover:github:darkwater/ovmap": {
+      "parsed": 0,
+      "collected": 0,
+      "rejected": 0,
+      "events": {
+        "no_matching_files": 1
+      },
+      "reasons": {
+        "no_matching_files": 1
+      },
       "retained": 0,
       "duplicates": 0,
       "excluded": 0,
@@ -110,6 +129,66 @@
       "deferred": 32,
       "not_tested": 0
     },
+    "discover:github:mwifxe/ovmapainfografico": {
+      "parsed": 0,
+      "collected": 0,
+      "rejected": 0,
+      "events": {},
+      "reasons": {},
+      "retained": 0,
+      "duplicates": 0,
+      "excluded": 0,
+      "new": 0,
+      "passed": 0,
+      "failed": 0,
+      "deferred": 0,
+      "not_tested": 0
+    },
+    "discover:github:mwifxe/ovmapainfograficob1": {
+      "parsed": 0,
+      "collected": 0,
+      "rejected": 0,
+      "events": {},
+      "reasons": {},
+      "retained": 0,
+      "duplicates": 0,
+      "excluded": 0,
+      "new": 0,
+      "passed": 0,
+      "failed": 0,
+      "deferred": 0,
+      "not_tested": 0
+    },
+    "discover:github:mwifxe/ovmapainfograficoo": {
+      "parsed": 0,
+      "collected": 0,
+      "rejected": 0,
+      "events": {},
+      "reasons": {},
+      "retained": 0,
+      "duplicates": 0,
+      "excluded": 0,
+      "new": 0,
+      "passed": 0,
+      "failed": 0,
+      "deferred": 0,
+      "not_tested": 0
+    },
+    "discover:github:paulwongkwan/ovmap-privacy": {
+      "parsed": 0,
+      "collected": 0,
+      "rejected": 0,
+      "events": {},
+      "reasons": {},
+      "retained": 0,
+      "duplicates": 0,
+      "excluded": 0,
+      "new": 0,
+      "passed": 0,
+      "failed": 0,
+      "deferred": 0,
+      "not_tested": 0
+    },
     "discover:github:ralscha/tileserver-go": {
       "parsed": 0,
       "collected": 3,
@@ -128,14 +207,27 @@
       "deferred": 0,
       "not_tested": 0
     },
-    "discover:github:reyemtm/wmts-server": {
+    "discover:github:rowanwins/mapbox-gl-arcgis-featureserver": {
       "parsed": 0,
-      "collected": 1,
-      "rejected": 1,
+      "collected": 0,
+      "rejected": 0,
       "events": {},
-      "reasons": {
-        "unsupported_template": 1
-      },
+      "reasons": {},
+      "retained": 0,
+      "duplicates": 0,
+      "excluded": 0,
+      "new": 0,
+      "passed": 0,
+      "failed": 0,
+      "deferred": 0,
+      "not_tested": 0
+    },
+    "discover:github:xiaox1234/ovmap-tool": {
+      "parsed": 0,
+      "collected": 0,
+      "rejected": 0,
+      "events": {},
+      "reasons": {},
       "retained": 0,
       "duplicates": 0,
       "excluded": 0,
@@ -191,8 +283,8 @@
       "excluded": 0,
       "new": 10,
       "passed": 0,
-      "failed": 2,
-      "deferred": 8,
+      "failed": 1,
+      "deferred": 9,
       "not_tested": 0
     },
     "discover:opengeos-leafmap-basemaps": {
@@ -224,8 +316,8 @@
       "excluded": 0,
       "new": 33,
       "passed": 0,
-      "failed": 2,
-      "deferred": 31,
+      "failed": 0,
+      "deferred": 33,
       "not_tested": 0
     },
     "discover:osmlab-editor-layer-index": {
@@ -234,12 +326,12 @@
       "rejected": 0,
       "events": {},
       "reasons": {},
-      "retained": 18,
-      "duplicates": 62,
+      "retained": 25,
+      "duplicates": 55,
       "excluded": 0,
-      "new": 18,
+      "new": 25,
       "passed": 0,
-      "failed": 0,
+      "failed": 7,
       "deferred": 18,
       "not_tested": 0
     },
@@ -291,8 +383,8 @@
       "excluded": 0,
       "new": 5,
       "passed": 0,
-      "failed": 4,
-      "deferred": 1,
+      "failed": 0,
+      "deferred": 5,
       "not_tested": 0
     },
     "github:soneverdance/ovital": {
@@ -306,26 +398,26 @@
       "excluded": 103,
       "new": 104,
       "passed": 0,
-      "failed": 46,
-      "deferred": 58,
+      "failed": 0,
+      "deferred": 104,
       "not_tested": 0
     },
     "previous_live_pool": {
-      "parsed": 263,
-      "collected": 263,
+      "parsed": 256,
+      "collected": 256,
       "rejected": 0,
       "events": {},
       "reasons": {},
-      "retained": 201,
+      "retained": 194,
       "duplicates": 62,
       "excluded": 0,
       "new": 0,
-      "passed": 193,
-      "failed": 8,
+      "passed": 194,
+      "failed": 0,
       "deferred": 0,
       "not_tested": 0
     }
   },
   "mode": "live",
-  "generated_at": "2026-12-23T19:43:23Z"
+  "generated_at": "2026-12-24T07:27:43Z"
 }
