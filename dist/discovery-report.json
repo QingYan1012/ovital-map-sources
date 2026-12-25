@@ -11,10 +11,10 @@
       "retained": 68,
       "duplicates": 0,
       "excluded": 0,
-      "new": 6,
-      "passed": 60,
-      "failed": 4,
-      "deferred": 4,
+      "new": 8,
+      "passed": 62,
+      "failed": 0,
+      "deferred": 6,
       "not_tested": 0
     },
     "discover:esri-wayback-latest": {
@@ -47,21 +47,6 @@
       "deferred": 0,
       "not_tested": 0
     },
-    "discover:github:Australes-Inc/rgb-weaver": {
-      "parsed": 0,
-      "collected": 0,
-      "rejected": 0,
-      "events": {},
-      "reasons": {},
-      "retained": 0,
-      "duplicates": 0,
-      "excluded": 0,
-      "new": 0,
-      "passed": 0,
-      "failed": 0,
-      "deferred": 0,
-      "not_tested": 0
-    },
     "discover:github:darkwater/ovmap": {
       "parsed": 0,
       "collected": 0,
@@ -71,25 +56,6 @@
       },
       "reasons": {
         "no_matching_files": 1
-      },
-      "retained": 0,
-      "duplicates": 0,
-      "excluded": 0,
-      "new": 0,
-      "passed": 0,
-      "failed": 0,
-      "deferred": 0,
-      "not_tested": 0
-    },
-    "discover:github:ferhatduman700-creator/Balik": {
-      "parsed": 0,
-      "collected": 0,
-      "rejected": 0,
-      "events": {
-        "repository_tree_error": 1
-      },
-      "reasons": {
-        "repository_tree_error": 1
       },
       "retained": 0,
       "duplicates": 0,
@@ -148,6 +114,21 @@
       "deferred": 32,
       "not_tested": 0
     },
+    "discover:github:mwifxe/ovmapainfografico": {
+      "parsed": 0,
+      "collected": 0,
+      "rejected": 0,
+      "events": {},
+      "reasons": {},
+      "retained": 0,
+      "duplicates": 0,
+      "excluded": 0,
+      "new": 0,
+      "passed": 0,
+      "failed": 0,
+      "deferred": 0,
+      "not_tested": 0
+    },
     "discover:github:mwifxe/ovmapainfograficob1": {
       "parsed": 0,
       "collected": 0,
@@ -193,25 +174,7 @@
       "deferred": 0,
       "not_tested": 0
     },
-    "discover:github:ralscha/tileserver-go": {
-      "parsed": 0,
-      "collected": 3,
-      "rejected": 3,
-      "events": {},
-      "reasons": {
-        "non_public_host": 1,
-        "vector_tile": 2
-      },
-      "retained": 0,
-      "duplicates": 0,
-      "excluded": 0,
-      "new": 0,
-      "passed": 0,
-      "failed": 0,
-      "deferred": 0,
-      "not_tested": 0
-    },
-    "discover:github:rowanwins/mapbox-gl-arcgis-featureserver": {
+    "discover:github:xiaohesohandsome/DA-OVMap": {
       "parsed": 0,
       "collected": 0,
       "rejected": 0,
@@ -287,8 +250,8 @@
       "excluded": 0,
       "new": 10,
       "passed": 0,
-      "failed": 2,
-      "deferred": 8,
+      "failed": 0,
+      "deferred": 10,
       "not_tested": 0
     },
     "discover:opengeos-leafmap-basemaps": {
@@ -320,8 +283,8 @@
       "excluded": 0,
       "new": 33,
       "passed": 0,
-      "failed": 2,
-      "deferred": 31,
+      "failed": 0,
+      "deferred": 33,
       "not_tested": 0
     },
     "discover:osmlab-editor-layer-index": {
@@ -364,13 +327,13 @@
       "reasons": {
         "requires_key": 13
       },
-      "retained": 4,
-      "duplicates": 25,
+      "retained": 6,
+      "duplicates": 23,
       "excluded": 0,
-      "new": 4,
-      "passed": 0,
-      "failed": 3,
-      "deferred": 1,
+      "new": 6,
+      "passed": 2,
+      "failed": 0,
+      "deferred": 4,
       "not_tested": 0
     },
     "github:htoooth/Leaflet.ChineseTmsProviders": {
@@ -387,8 +350,8 @@
       "excluded": 0,
       "new": 5,
       "passed": 0,
-      "failed": 4,
-      "deferred": 1,
+      "failed": 0,
+      "deferred": 5,
       "not_tested": 0
     },
     "github:soneverdance/ovital": {
@@ -397,31 +360,31 @@
       "rejected": 0,
       "events": {},
       "reasons": {},
-      "retained": 104,
-      "duplicates": 62,
+      "retained": 105,
+      "duplicates": 61,
       "excluded": 103,
-      "new": 104,
-      "passed": 0,
-      "failed": 46,
-      "deferred": 58,
+      "new": 105,
+      "passed": 1,
+      "failed": 0,
+      "deferred": 104,
       "not_tested": 0
     },
     "previous_live_pool": {
-      "parsed": 258,
-      "collected": 258,
+      "parsed": 253,
+      "collected": 253,
       "rejected": 0,
       "events": {},
       "reasons": {},
-      "retained": 196,
-      "duplicates": 62,
+      "retained": 193,
+      "duplicates": 60,
       "excluded": 0,
       "new": 0,
       "passed": 193,
-      "failed": 3,
+      "failed": 0,
       "deferred": 0,
       "not_tested": 0
     }
   },
   "mode": "live",
-  "generated_at": "2026-12-25T07:41:54Z"
+  "generated_at": "2026-12-25T19:28:49Z"
 }
