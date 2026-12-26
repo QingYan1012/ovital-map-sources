@@ -268,12 +268,12 @@
       "rejected": 0,
       "events": {},
       "reasons": {},
-      "retained": 25,
-      "duplicates": 55,
+      "retained": 28,
+      "duplicates": 52,
       "excluded": 0,
-      "new": 25,
+      "new": 28,
       "passed": 0,
-      "failed": 0,
+      "failed": 3,
       "deferred": 25,
       "not_tested": 0
     },
@@ -345,17 +345,17 @@
       "not_tested": 0
     },
     "previous_live_pool": {
-      "parsed": 256,
-      "collected": 256,
+      "parsed": 253,
+      "collected": 253,
       "rejected": 0,
       "events": {},
       "reasons": {},
-      "retained": 194,
+      "retained": 191,
       "duplicates": 62,
       "excluded": 0,
       "new": 0,
       "passed": 190,
-      "failed": 4,
+      "failed": 1,
       "deferred": 0,
       "not_tested": 0
     }
@@ -404,26 +404,23 @@
         "passed": 23,
         "pending": 0,
         "isolated": 0
+      },
+      {
+        "time": "2026-12-26T05:30:43+00:00",
+        "tested": 29,
+        "passed": 23,
+        "pending": 0,
+        "isolated": 0
       }
     ],
     "counts": {
-      "宽限保留": 2,
       "常规测活": 216,
       "通过": 23,
       "存量待复核": 12,
-      "初检失败": 5
+      "初检失败": 6,
+      "宽限保留": 1
     },
     "rows": [
-      {
-        "id": 200,
-        "name": "高德卫星影像图",
-        "kind": "持续在线",
-        "status": "宽限保留",
-        "date_check": "未声明",
-        "reasons": [
-          "timeout"
-        ]
-      },
       {
         "id": 205,
         "name": "腾讯暗黑电子地图",
@@ -440,11 +437,13 @@
         "id": 531,
         "name": "高德地图大字体（老版）",
         "kind": "持续在线",
-        "status": "宽限保留",
+        "status": "通过",
+        "highest": 18,
+        "detail": "细节候选",
         "date_check": "未声明",
-        "reasons": [
-          "timeout"
-        ]
+        "checked": "2026-12-26",
+        "change": "无可比样本",
+        "reasons": []
       },
       {
         "id": 218,
@@ -805,8 +804,18 @@
         "detail": "细节候选",
         "date_check": "未声明",
         "checked": "2026-12-26",
-        "change": "样本未变",
+        "change": "像素已变化",
         "reasons": []
+      },
+      {
+        "id": null,
+        "name": "UN.ClearMap",
+        "kind": "持续在线",
+        "status": "初检失败",
+        "date_check": "未声明",
+        "reasons": [
+          "non_image_payload"
+        ]
       },
       {
         "id": 307,
@@ -888,13 +897,11 @@
         "id": 331,
         "name": "高德路网标注（透明叠加）",
         "kind": "持续在线",
-        "status": "通过",
-        "highest": 18,
-        "detail": "未验证",
+        "status": "宽限保留",
         "date_check": "未声明",
-        "checked": "2026-12-26",
-        "change": "样本未变",
-        "reasons": []
+        "reasons": [
+          "timeout"
+        ]
       },
       {
         "id": 478,
@@ -1029,7 +1036,7 @@
       {
         "id": null,
         "name": "[AT] imagico.de: Eastern Alps autumn colors 2019",
-        "kind": "持续在线",
+        "kind": "恢复候选",
         "status": "初检失败",
         "date_check": "历史日期可识别",
         "reasons": [
@@ -1039,7 +1046,7 @@
       {
         "id": null,
         "name": "[CH] imagico.de: Central Alps in late September 2016",
-        "kind": "持续在线",
+        "kind": "恢复候选",
         "status": "初检失败",
         "date_check": "历史日期可识别",
         "reasons": [
@@ -1049,7 +1056,7 @@
       {
         "id": null,
         "name": "[CH] imagico.de: Western Alps autumn colors 2017",
-        "kind": "持续在线",
+        "kind": "恢复候选",
         "status": "初检失败",
         "date_check": "历史日期可识别",
         "reasons": [
@@ -1109,5 +1116,5 @@
     ]
   },
   "mode": "live",
-  "generated_at": "2026-12-26T04:25:48Z"
+  "generated_at": "2026-12-26T05:30:52Z"
 }

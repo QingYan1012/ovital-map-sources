@@ -1,11 +1,11 @@
 {
   "mode": "live",
   "counts": {
-    "宽限保留": 2,
     "常规测活": 216,
     "通过": 23,
     "存量待复核": 12,
-    "初检失败": 5
+    "初检失败": 6,
+    "宽限保留": 1
   },
   "rows": [
     {
@@ -13,10 +13,8 @@
       "name": "高德卫星影像图",
       "projection": 1,
       "kind": "持续在线",
-      "status": "宽限保留",
-      "reasons": [
-        "timeout"
-      ],
+      "status": "常规测活",
+      "reasons": [],
       "date_check": "未声明",
       "duplicates": [],
       "id": 200
@@ -134,11 +132,52 @@
       "name": "高德地图大字体（老版）",
       "projection": 1,
       "kind": "持续在线",
-      "status": "宽限保留",
-      "reasons": [
-        "timeout"
-      ],
+      "status": "通过",
+      "reasons": [],
       "date_check": "未声明",
+      "samples": [
+        {
+          "x": 26979,
+          "y": 12416,
+          "z": 15,
+          "retry": "超时",
+          "size": 256,
+          "pixels": "3aff84a1f19a3dda78799ded6767cee9b49296afe1c92219d0715063826e9558"
+        },
+        {
+          "x": 27440,
+          "y": 13389,
+          "z": 15,
+          "size": 256,
+          "pixels": "390b53ff07ffd959f42c725a7982d36d0d44b598d2b30f02108010c212339977"
+        },
+        {
+          "x": 106774,
+          "y": 56876,
+          "z": 17,
+          "size": 256,
+          "pixels": "67dcab3a480d4a35e980854266ed1e820363faa9940dfe0f00b76021ceaebe16"
+        },
+        {
+          "x": 107918,
+          "y": 49666,
+          "z": 17,
+          "size": 256,
+          "pixels": "3638010ee31913df0ac729f4302505de3ff9b5b305059ec878b091e840cdf5a3"
+        },
+        {
+          "x": 215837,
+          "y": 99333,
+          "z": 18,
+          "size": 256,
+          "pixels": "ce8e12570f6a0812778c1dd13165fe7c55340ab57bfa05309c4cc71da992031b"
+        }
+      ],
+      "accepted": true,
+      "highest": 18,
+      "detail": "细节候选",
+      "checked": "2026-12-26",
+      "change": "无可比样本",
       "duplicates": [],
       "id": 531
     },
@@ -1381,7 +1420,7 @@
           "y": 340,
           "z": 10,
           "size": 256,
-          "pixels": "5b9aef1c5fbcb39e20d331bec57e6112b602b4a4a91a93e05ef16e6992d4427c"
+          "pixels": "d21b053a55a8ba777cbc168193338ccb90948032a4f01392ef741e8985957624"
         },
         {
           "x": 52,
@@ -1409,7 +1448,7 @@
       "highest": 19,
       "detail": "细节候选",
       "checked": "2026-12-26",
-      "change": "样本未变",
+      "change": "像素已变化",
       "duplicates": [],
       "id": 551
     },
@@ -1440,11 +1479,13 @@
       "name": "UN.ClearMap",
       "projection": 0,
       "kind": "持续在线",
-      "status": "常规测活",
-      "reasons": [],
+      "status": "初检失败",
+      "reasons": [
+        "non_image_payload"
+      ],
       "date_check": "未声明",
       "duplicates": [],
-      "id": 294
+      "id": null
     },
     {
       "key": "454c94431dda8999512a6439b4372c5712fee122918cbbd4c5754101a598272d",
@@ -2348,51 +2389,11 @@
       "name": "高德路网标注（透明叠加）",
       "projection": 1,
       "kind": "持续在线",
-      "status": "通过",
-      "reasons": [],
-      "date_check": "未声明",
-      "samples": [
-        {
-          "x": 26979,
-          "y": 12416,
-          "z": 15,
-          "size": 256,
-          "pixels": "510817fd8f5e7ecfb79f2cf921f484a62d91decc12a4fb6b22e5b0abc3ab3789"
-        },
-        {
-          "x": 27440,
-          "y": 13389,
-          "z": 15,
-          "size": 256,
-          "pixels": "b5479f00c9ea61376aadfd3d819c1f5e072f44c952d14c4eda3c46112f9e343a"
-        },
-        {
-          "x": 106774,
-          "y": 56876,
-          "z": 17,
-          "size": 256,
-          "pixels": "95f47132bfd6a06162af7a43c9c497400d7de16c4435239fe17bae29ee49b077"
-        },
-        {
-          "x": 107918,
-          "y": 49666,
-          "z": 17,
-          "size": 256,
-          "pixels": "c13e33ba3225f4b02a052b992d1cea4068f4c946c580913bd8942ee9c9de358f"
-        },
-        {
-          "x": 215837,
-          "y": 99333,
-          "z": 18,
-          "size": 256,
-          "pixels": "1f021f966119add4c7ce8c8e50bb4ebd6bfaba5a38817c42428ee7e1758e6856"
-        }
+      "status": "宽限保留",
+      "reasons": [
+        "timeout"
       ],
-      "accepted": true,
-      "highest": 18,
-      "detail": "未验证",
-      "checked": "2026-12-26",
-      "change": "样本未变",
+      "date_check": "未声明",
       "duplicates": [],
       "id": 331
     },
@@ -3655,7 +3656,7 @@
       "key": "52e4cd1e0c8d4b131cb6318c868af7a1be641b983783184f9ec2ca5a9d7a529d",
       "name": "[AT] imagico.de: Eastern Alps autumn colors 2019",
       "projection": 0,
-      "kind": "持续在线",
+      "kind": "恢复候选",
       "status": "初检失败",
       "reasons": [
         "http_415"
@@ -3679,7 +3680,7 @@
       "key": "6f9536af77e3841b8a845b29e42bd100f208ed51b8f243ed21bd9214c7b11525",
       "name": "[CH] imagico.de: Central Alps in late September 2016",
       "projection": 0,
-      "kind": "持续在线",
+      "kind": "恢复候选",
       "status": "初检失败",
       "reasons": [
         "http_415"
@@ -3692,7 +3693,7 @@
       "key": "ede70be95ed97882db124851f9095e106ab1f416a68120578ba97d869ba79556",
       "name": "[CH] imagico.de: Western Alps autumn colors 2017",
       "projection": 0,
-      "kind": "持续在线",
+      "kind": "恢复候选",
       "status": "初检失败",
       "reasons": [
         "http_415"
@@ -4283,6 +4284,13 @@
     },
     {
       "time": "2026-12-26T04:25:41+00:00",
+      "tested": 29,
+      "passed": 23,
+      "pending": 0,
+      "isolated": 0
+    },
+    {
+      "time": "2026-12-26T05:30:43+00:00",
       "tested": 29,
       "passed": 23,
       "pending": 0,

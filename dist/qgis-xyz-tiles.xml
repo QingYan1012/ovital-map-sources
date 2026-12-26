@@ -64,7 +64,6 @@
   <xyztiles name="[自动发现·MT1] Google Terrain Hybrid" url="https://mt1.google.com/vt/lyrs=p&amp;x={x}&amp;y={y}&amp;z={z}" zmin="0" zmax="19" tilePixelRatio="1" authcfg="" password="" referer="" username="" />
   <xyztiles name="[NASAGIBS] NASAGIBS.ASTER_GDEM_Greyscale_Shaded_Relief" url="https://gibs.earthdata.nasa.gov/wmts/epsg3857/best/ASTER_GDEM_Greyscale_Shaded_Relief/default/GoogleMapsCompatible_Level12/{z}/{y}/{x}.jpg" zmin="1" zmax="12" tilePixelRatio="1" authcfg="" password="" referer="" username="" />
   <xyztiles name="[自动发现·TILE] OpenTopoMap" url="https://tile.opentopomap.org/{z}/{x}/{y}.png" zmin="1" zmax="17" tilePixelRatio="1" authcfg="" password="" referer="" username="" />
-  <xyztiles name="[UN] UN.ClearMap" url="https://geoservices.un.org/arcgis/rest/services/ClearMap_WebTopo/MapServer/tile/{z}/{y}/{x}" zmin="1" zmax="18" tilePixelRatio="1" authcfg="" password="" referer="" username="" />
   <xyztiles name="[智图系列] 智图山体阴影专题图" url="http://thematic.geoq.cn/arcgis/rest/services/ThematicMaps/hillshade/MapServer/tile/{z}/{y}/{x}" zmin="1" zmax="10" tilePixelRatio="1" authcfg="" password="" referer="" username="" />
   <xyztiles name="[全球矢量] Google 电子路网地图（中文）" url="https://mt0.google.com/vt/lyrs=m&amp;hl=zh-CN&amp;x={x}&amp;y={y}&amp;z={z}" zmin="1" zmax="21" tilePixelRatio="1" authcfg="" password="" referer="" username="" />
   <xyztiles name="[全球矢量] Google 经典路网街道图（中文 lyrs=r）" url="https://mt0.google.com/vt/lyrs=r&amp;hl=zh-CN&amp;x={x}&amp;y={y}&amp;z={z}" zmin="1" zmax="21" tilePixelRatio="1" authcfg="" password="" referer="" username="" />
