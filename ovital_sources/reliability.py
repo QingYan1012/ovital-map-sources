@@ -109,7 +109,15 @@ def overview(report):
         return []
     from .readme_guide import safe_name
     rows = report["rows"]
-    lines = review_lines(report.get("admission")) + ["", "### 图源健康与影像细节", "",
+    extra = []
+    if report.get("special"):
+        extra = ["", "### 15 条图源专项复核（本地）", "",
+                 "本地结果单列，下方线上趋势仍使用上次自动检测记录。未改变订阅地址、声明层级或 MapID。", "",
+                 "| MapID | 专项结果 | 说明 |", "|---|---|---|"]
+        for item in report["special"]:
+            extra.append(f"| {item['id']} | {item['status']} | {item['note']} |")
+        extra += ["", "[查看专项采样明细](dist/review-15.json)", ""]
+    lines = extra + review_lines(report.get("admission")) + ["", "### 图源健康与影像细节", "",
              " · ".join(f"**{k}** {report['grades'].get(k, 0)}" for k in
                         ("S", "A", "B", "C", "待验证", "异常")), "",
              "海外累计通过率 A ≥ 95%，B ≥ 85%，其余为 C。少于 5 次待验证，有风险提示优先标为异常。"

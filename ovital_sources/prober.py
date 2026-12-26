@@ -263,6 +263,10 @@ def _is_overlay_like(src: MapSource) -> bool:
 
 def choose_probe_targets(src: MapSource) -> list[tuple[float, float, int]]:
     """Select (lat, lon, zoom) probe targets tailored to the source's coverage & zoom range."""
+    from .review_profiles import points
+    custom = points(src)
+    if custom:
+        return list(dict.fromkeys((a, b, max(src.min_zoom, min(z, src.max_zoom))) for a,b,z in custom))
     hay = _source_haystack(src)
     targets: list[tuple[float, float, int]] = []
 
@@ -365,7 +369,8 @@ def probe_source(
 
     for lat, lon, z in targets:
         x, y = latlon_to_xyz(lat, lon, z, src.projection)
-        url = render_tile_url(src, x, y, z)
+        from .review_profiles import secure_tile
+        url = secure_tile(render_tile_url(src, x, y, z))
         last_url = url
 
         headers = {

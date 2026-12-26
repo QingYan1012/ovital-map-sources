@@ -53,7 +53,8 @@ def issues(src, index):
 
 def tile(src, point, z):
     x, y = latlon_to_xyz(*point, z, src.projection)
-    return render_tile_url(src, x, y, z)
+    from .review_profiles import secure_tile
+    return secure_tile(render_tile_url(src, x, y, z))
 
 
 def fetch(url, timeout):
@@ -121,6 +122,8 @@ def generate(root, sources, data, local=None, controls=None, label="", point=Non
     index = {s.map_id:s for s in sources}
     cloud, regions = observations(root, sources, local=folder == root/"local-quality")
     rows = []
+    from .review_profiles import describe, polar
+    reviews = {r["id"]:r for r in (intake or {}).get("admission", {}).get("rows", []) if r.get("id")}
     flagged = {r["id"] for r in (intake or {}).get("admission", {}).get("rows", [])
                if r["status"] == "存量待复核"}
     for item in data:
@@ -130,7 +133,7 @@ def generate(root, sources, data, local=None, controls=None, label="", point=Non
         hist = health.get("historical_availability", {})
         result = (local or {}).get(mid)
         warnings = issues(src, index)
-        if mid in flagged:
+        if mid in flagged or polar(src):
             warnings.append("存量深检待复核")
         offsets = [offset_m(p) for p in (controls or {}).get(str(mid), [])]
         if offsets and max(offsets) > 20:
@@ -158,6 +161,7 @@ def generate(root, sources, data, local=None, controls=None, label="", point=Non
                          history=hist.get("rate"), samples=hist.get("samples",0), local=result,
                          cloud=sample, regional=regions.get(mid, []), issues=warnings, offsets_m=offsets, zoom=z, preview=tile(src, center, z),
                          road=overlay, center=center, host=src.host, recommended=False))
+        describe(src, rows[-1], reviews.get(mid))
     def rank(r):
         cohort = 0 if r["local"] else 1 if (r["cloud"] or {}).get("active") else 2
         return (bool(r["issues"]), cohort, -(r["score"] or 0), -r["samples"], r["id"])

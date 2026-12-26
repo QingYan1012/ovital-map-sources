@@ -1,0 +1,532 @@
+{
+  "mode": "local-review",
+  "base": "50eb001",
+  "rows": [
+    {
+      "samples": [],
+      "accepted": false,
+      "reasons": [
+        "极区投影 EPSG:3031 不支持"
+      ],
+      "highest": null,
+      "detail": "未验证",
+      "key": "237e8e4b98e93cfc7c0c4e9393855917366afb1ce78e0d938242c44a73fcd944",
+      "checked": "2026-12-26T02:52:43+00:00",
+      "id": 262,
+      "name": "Esri.AntarcticImagery",
+      "status": "待复核",
+      "note": "极区投影 EPSG:3031 不支持"
+    },
+    {
+      "samples": [],
+      "accepted": false,
+      "reasons": [
+        "极区投影 EPSG:3031 不支持"
+      ],
+      "highest": null,
+      "detail": "未验证",
+      "key": "37b91490810b71725b441b37d5a1b07c25dfa709b81fccc7859cf94bf2fe3fc5",
+      "checked": "2026-12-26T02:52:43+00:00",
+      "id": 560,
+      "name": "NASAGIBS.BlueMarble3031",
+      "status": "待复核",
+      "note": "极区投影 EPSG:3031 不支持"
+    },
+    {
+      "samples": [],
+      "accepted": false,
+      "reasons": [
+        "极区投影 EPSG:3413 不支持"
+      ],
+      "highest": null,
+      "detail": "未验证",
+      "key": "fee9c573ff3b42793e55eee30cf1ad5b18c11b100981108d3c162d05e9245f09",
+      "checked": "2026-12-26T02:52:43+00:00",
+      "id": 561,
+      "name": "NASAGIBS.BlueMarble3413",
+      "status": "待复核",
+      "note": "极区投影 EPSG:3413 不支持"
+    },
+    {
+      "samples": [],
+      "accepted": false,
+      "reasons": [
+        "极区投影 EPSG:3031 不支持"
+      ],
+      "highest": null,
+      "detail": "未验证",
+      "key": "72da71ccdf669af157e792690b940dd6588d148c894c3e59b3598c78a3e97424",
+      "checked": "2026-12-26T02:52:43+00:00",
+      "id": 562,
+      "name": "NASAGIBS.BlueMarbleBathymetry3031",
+      "status": "待复核",
+      "note": "极区投影 EPSG:3031 不支持"
+    },
+    {
+      "samples": [],
+      "accepted": false,
+      "reasons": [
+        "极区投影 EPSG:3413 不支持"
+      ],
+      "highest": null,
+      "detail": "未验证",
+      "key": "9023767b0f5bb45c9a94d26e3d92180fa804b439baaff466db1795f0696d6899",
+      "checked": "2026-12-26T02:52:43+00:00",
+      "id": 563,
+      "name": "NASAGIBS.BlueMarbleBathymetry3413",
+      "status": "待复核",
+      "note": "极区投影 EPSG:3413 不支持"
+    },
+    {
+      "samples": [],
+      "accepted": false,
+      "reasons": [
+        "极区投影 EPSG:3031 不支持"
+      ],
+      "highest": null,
+      "detail": "未验证",
+      "key": "d22fa1a74e24d74fa728cf840d2419a8ea8af6330421740f2584a7ea09de7965",
+      "checked": "2026-12-26T02:52:43+00:00",
+      "id": 269,
+      "name": "NASAGIBS.MEaSUREsIceVelocity3031",
+      "status": "待复核",
+      "note": "极区投影 EPSG:3031 不支持"
+    },
+    {
+      "samples": [
+        {
+          "x": 331,
+          "y": 721,
+          "z": 11,
+          "size": 256,
+          "pixels": "0e4c7d2e35a81d9c12a78a718b01b386700e1c111b044b3d4ce377c099da60c6"
+        },
+        {
+          "x": 40,
+          "y": 98,
+          "z": 8,
+          "size": 256,
+          "pixels": "634a8013556035d1a45d6f7a2c4f8f54e9a1582c588342c3ee62336026a96801"
+        },
+        {
+          "x": 31,
+          "y": 21,
+          "z": 6,
+          "size": 256,
+          "pixels": "96f8b6fc305f0b1576158f5bf355c3f4b893447f81fc093a76fda962c30bd4fb"
+        },
+        {
+          "x": 662,
+          "y": 1443,
+          "z": 12,
+          "size": 256,
+          "pixels": "ca06fa75f42d4a00e2003b271d8507701c9830a9461ee4c96354eae53feef057"
+        },
+        {
+          "x": 1325,
+          "y": 2886,
+          "z": 13,
+          "size": 256,
+          "pixels": "28389ebca6008802f550d0865fe2440276d082b2b77244bacab7b094c5f1de73"
+        }
+      ],
+      "accepted": true,
+      "reasons": [],
+      "highest": 13,
+      "detail": "细节候选",
+      "key": "3ecbe0007d84e27778206c9b90f5b1a6769394931fcfac152e0688c0c7c74e76",
+      "checked": "2026-12-26T02:54:06+00:00",
+      "id": 492,
+      "name": "Arcgis_World_Terrain_Base",
+      "status": "通过",
+      "note": "同域 HTTPS 直连，地形抽样最高通过 Z13，其他区域存在重复瓦片"
+    },
+    {
+      "samples": [
+        {
+          "x": 843,
+          "y": 388,
+          "z": 10,
+          "size": 256,
+          "pixels": "9d03b665eb233485c70d83da7a11cb46dcaf2f2bbd1bae787c4c082e7656ecd6"
+        },
+        {
+          "x": 511,
+          "y": 340,
+          "z": 10,
+          "size": 256,
+          "pixels": "9d03b665eb233485c70d83da7a11cb46dcaf2f2bbd1bae787c4c082e7656ecd6",
+          "error": "跨瓦片内容重复"
+        },
+        {
+          "x": 52,
+          "y": 24,
+          "z": 6,
+          "size": 256,
+          "pixels": "9d03b665eb233485c70d83da7a11cb46dcaf2f2bbd1bae787c4c082e7656ecd6",
+          "error": "跨瓦片内容重复"
+        },
+        {
+          "x": 431674,
+          "y": 198666,
+          "z": 19,
+          "size": 256,
+          "pixels": "9d03b665eb233485c70d83da7a11cb46dcaf2f2bbd1bae787c4c082e7656ecd6",
+          "error": "跨瓦片内容重复"
+        },
+        {
+          "x": 863349,
+          "y": 397333,
+          "z": 20,
+          "size": 256,
+          "pixels": "9d03b665eb233485c70d83da7a11cb46dcaf2f2bbd1bae787c4c082e7656ecd6",
+          "error": "跨瓦片内容重复"
+        }
+      ],
+      "accepted": false,
+      "reasons": [
+        "跨瓦片内容重复"
+      ],
+      "highest": 10,
+      "detail": "未验证",
+      "key": "7e7261d191b88c70846fabd5746dad4e990415fdc6063e403a44f0824abd496e",
+      "checked": "2026-12-26T02:52:47+00:00",
+      "id": 307,
+      "name": "CartoDB Dark Matter 极简暗黑底图",
+      "status": "待复核",
+      "note": "不同区域和层级返回相同图片，暂不计为有效覆盖"
+    },
+    {
+      "samples": [
+        {
+          "x": 14552,
+          "y": 6451,
+          "z": 14,
+          "size": 256,
+          "pixels": "3da35a458c116b11177710ad39039ad967cc6684199c2b0d660925889da268ec"
+        },
+        {
+          "x": 29104,
+          "y": 12902,
+          "z": 15,
+          "size": 256,
+          "pixels": "b5cdefb49c6764315c837eec8464c50fff049458254c69d527e7872e111fbb51"
+        },
+        {
+          "x": 58212,
+          "y": 25803,
+          "z": 16,
+          "size": 256,
+          "pixels": "6e7a33c58cb77ced37010249ef0d84ab2249b81f41b35a5b40ff89d51f38a218"
+        },
+        {
+          "x": 58211,
+          "y": 25806,
+          "z": 16,
+          "size": 256,
+          "pixels": "101a889a754fa73459a3de7560b1faef4a259dfdc766d07a49b0f29ba2ec3d64"
+        },
+        {
+          "x": 116423,
+          "y": 51613,
+          "z": 17,
+          "size": 256,
+          "pixels": "971442341dec1b4fe0f929140bd78a94a986be406c0a3128aa89d6dceca049b0"
+        }
+      ],
+      "accepted": true,
+      "reasons": [],
+      "highest": 17,
+      "detail": "细节候选",
+      "key": "6efa7354d676af5097513af7ff750bda4cec1441d5c6052928bb3c27994e83ee",
+      "checked": "2026-12-26T02:52:47+00:00",
+      "id": 340,
+      "name": "東京図測量原図(農林機構)",
+      "status": "通过",
+      "note": "东京市区 Z14–17 抽样通过"
+    },
+    {
+      "samples": [
+        {
+          "x": 2411,
+          "y": 3080,
+          "z": 13,
+          "size": 256,
+          "pixels": "2f520c391427766a8218fd06d812f439249275b1a1a0a36b575d771c3b4ffa12"
+        },
+        {
+          "x": 40,
+          "y": 98,
+          "z": 8,
+          "size": 256,
+          "pixels": "91c80a823ad73478b88b00270acc3e99caca7bde327bdc372971d0382b112cbf"
+        },
+        {
+          "x": 259,
+          "y": 176,
+          "z": 9,
+          "size": 256,
+          "pixels": "b2a56e20e7e30f06c3b3d456f3e8d22b3aa3704a24e79eb2345952577ec90eba"
+        },
+        {
+          "x": 38591,
+          "y": 49280,
+          "z": 17,
+          "error": "全透明"
+        },
+        {
+          "x": 77182,
+          "y": 98561,
+          "z": 18,
+          "error": "全透明"
+        }
+      ],
+      "accepted": true,
+      "reasons": [
+        "全透明"
+      ],
+      "highest": 13,
+      "detail": "未验证",
+      "key": "c7f13d8312e9ac0513173b679eccf0c5f1e0f1edacc6a16fbfe8c5b663abe100",
+      "checked": "2026-12-26T02:54:05+00:00",
+      "id": 478,
+      "name": "Arcgis_World_Light_Gray_Reference",
+      "status": "通过",
+      "note": "HTTPS 注记在 Z8、9、13 可见，Z17、18 样本全透明"
+    },
+    {
+      "samples": [
+        {
+          "x": 843,
+          "y": 388,
+          "z": 10,
+          "size": 512,
+          "pixels": "f462c38518a501e625234bbfe4d96b4792f8aba0080f4a882b9c1005f1afa717"
+        },
+        {
+          "x": 511,
+          "y": 340,
+          "z": 10,
+          "size": 512,
+          "pixels": "1a0dd2fdd03ff0e4c23af31d357d9ceebb8abfcbf2014901adc41f13bac7b59e"
+        },
+        {
+          "x": 1686,
+          "y": 776,
+          "z": 11,
+          "size": 512,
+          "pixels": "e1d5d3c1b8965d51aea327204bee2121e99ee523bbd0397c957f8ce6f7eaff88"
+        },
+        {
+          "x": 2046,
+          "y": 1362,
+          "z": 12,
+          "error": "HTTP 403"
+        }
+      ],
+      "accepted": false,
+      "reasons": [
+        "HTTP 403",
+        "512 像素热力瓦片，按 256 网格预览，客户端兼容性待确认"
+      ],
+      "highest": 11,
+      "detail": "未验证",
+      "key": "277a724fe470d421b45d691733d72835f802c84acd9dcd96dddb46ccc64133bc",
+      "checked": "2026-12-26T02:52:51+00:00",
+      "id": 362,
+      "name": "Strava.All",
+      "status": "待复核",
+      "note": "透明热力瓦片为 512 像素，Z10、11 有效，Z12 返回 403"
+    },
+    {
+      "samples": [
+        {
+          "x": 843,
+          "y": 388,
+          "z": 10,
+          "size": 512,
+          "pixels": "eecf276b1972fd829ce0dbf30e5b79c41121e1c41d04ca6ef003bb3f43b82f8b"
+        },
+        {
+          "x": 511,
+          "y": 340,
+          "z": 10,
+          "size": 512,
+          "pixels": "4f8009aef9d6bc1c912f72c1b35e3cf1f87c40144831a253d301cf6449357327"
+        },
+        {
+          "x": 1686,
+          "y": 776,
+          "z": 11,
+          "size": 512,
+          "pixels": "fc49751996634e14d4f1cf1c46dce3813225de24498b2c95ec273927ff250b10"
+        },
+        {
+          "x": 2046,
+          "y": 1362,
+          "z": 12,
+          "error": "HTTP 403"
+        }
+      ],
+      "accepted": false,
+      "reasons": [
+        "HTTP 403",
+        "512 像素热力瓦片，按 256 网格预览，客户端兼容性待确认"
+      ],
+      "highest": 11,
+      "detail": "未验证",
+      "key": "17a3aee4ea08611000ab4da06eadf19ee43088f2c629a25050d51f56a65dd29c",
+      "checked": "2026-12-26T02:52:54+00:00",
+      "id": 363,
+      "name": "Strava.Ride",
+      "status": "待复核",
+      "note": "透明热力瓦片为 512 像素，Z10、11 有效，Z12 返回 403"
+    },
+    {
+      "samples": [
+        {
+          "x": 843,
+          "y": 388,
+          "z": 10,
+          "error": "历史版本回退 18966 → 28163"
+        },
+        {
+          "x": 4093,
+          "y": 2724,
+          "z": 13,
+          "error": "历史版本回退 18966 → 31144"
+        },
+        {
+          "x": 9647,
+          "y": 12320,
+          "z": 15,
+          "error": "历史版本回退 18966 → 11509"
+        },
+        {
+          "x": 215837,
+          "y": 99333,
+          "z": 18,
+          "error": "HTTP 404"
+        },
+        {
+          "x": 431674,
+          "y": 198666,
+          "z": 19,
+          "error": "HTTP 404"
+        }
+      ],
+      "accepted": false,
+      "reasons": [
+        "历史版本回退 18966 → 28163",
+        "历史版本回退 18966 → 31144",
+        "历史版本回退 18966 → 11509",
+        "HTTP 404"
+      ],
+      "highest": null,
+      "detail": "未验证",
+      "key": "bf0ad5c495bac6f77c38c83ada481292f82c0804e692e1ce8648b059af18ff86",
+      "checked": "2026-12-26T02:52:55+00:00",
+      "id": 536,
+      "name": "Esri Wayback 历史卫星影像 (2016-12-20)",
+      "status": "待复核",
+      "note": "部分瓦片回退到其他历史版本，保留原始版本号"
+    },
+    {
+      "samples": [
+        {
+          "x": 843,
+          "y": 388,
+          "z": 10,
+          "error": "历史版本回退 25521 → 28163"
+        },
+        {
+          "x": 4093,
+          "y": 2724,
+          "z": 13,
+          "error": "历史版本回退 25521 → 31144"
+        },
+        {
+          "x": 9647,
+          "y": 12320,
+          "z": 15,
+          "error": "历史版本回退 25521 → 25379"
+        },
+        {
+          "x": 215837,
+          "y": 99333,
+          "z": 18,
+          "error": "历史版本回退 25521 → 1052"
+        },
+        {
+          "x": 431674,
+          "y": 198666,
+          "z": 19,
+          "error": "历史版本回退 25521 → 1052"
+        }
+      ],
+      "accepted": false,
+      "reasons": [
+        "历史版本回退 25521 → 28163",
+        "历史版本回退 25521 → 31144",
+        "历史版本回退 25521 → 25379",
+        "历史版本回退 25521 → 1052"
+      ],
+      "highest": null,
+      "detail": "未验证",
+      "key": "962cacf9f4d6768aa8dae0cd5a3eae0e8fd922d4165007056c58c4096fb78686",
+      "checked": "2026-12-26T02:52:57+00:00",
+      "id": 537,
+      "name": "Esri Wayback 历史卫星影像 (2017-11-16)",
+      "status": "待复核",
+      "note": "部分瓦片回退到其他历史版本，保留原始版本号"
+    },
+    {
+      "samples": [
+        {
+          "x": 843,
+          "y": 388,
+          "z": 10,
+          "error": "历史版本回退 56102 → 7110"
+        },
+        {
+          "x": 4093,
+          "y": 2724,
+          "z": 13,
+          "error": "历史版本回退 56102 → 25982"
+        },
+        {
+          "x": 9647,
+          "y": 12320,
+          "z": 15,
+          "error": "历史版本回退 56102 → 25982"
+        },
+        {
+          "x": 215837,
+          "y": 99333,
+          "z": 18,
+          "error": "历史版本回退 56102 → 44710"
+        },
+        {
+          "x": 431674,
+          "y": 198666,
+          "z": 19,
+          "error": "历史版本回退 56102 → 44710"
+        }
+      ],
+      "accepted": false,
+      "reasons": [
+        "历史版本回退 56102 → 7110",
+        "历史版本回退 56102 → 25982",
+        "历史版本回退 56102 → 44710"
+      ],
+      "highest": null,
+      "detail": "未验证",
+      "key": "d7d7ed48a2251be85f6d24cf9be68a4fd40c8b4f61d4a21eb64109881cccdf9f",
+      "checked": "2026-12-26T02:52:58+00:00",
+      "id": 543,
+      "name": "Esri Wayback 历史卫星影像 (2023-12-07)",
+      "status": "待复核",
+      "note": "部分瓦片回退到其他历史版本，保留原始版本号"
+    }
+  ]
+}

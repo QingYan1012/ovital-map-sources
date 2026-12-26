@@ -256,7 +256,7 @@ window.atlas = (() => {
     if(!/^https?:\/\//i.test(url))return '';
     return location.protocol==='https:' ? url.replace(/^http:/i,'https:') : url;
   }
-  const mappable=s=>s && [0,1].includes(s.projection_code);
+  const mappable=s=>s && !quality(s.map_id)?.preview_blocked && [0,1].includes(s.projection_code);
   function tileURL(s,x,y,z) {
     const flip=2**z-y-1;
     let quad='';
@@ -349,7 +349,12 @@ window.atlas = (() => {
     const items=[layer('baseA'),layer('baseB'),four?layer('baseC'):null,four?layer('baseD'):null,four?null:layer('road')];
     const active=items.filter(Boolean);
     low=Math.max(...active.map(s=>s.min_zoom));
-    high=Math.min(...active.map(s=>s.max_zoom));
+    high=Math.min(...active.map(s=>quality(s.map_id)?.preview_limit??s.max_zoom));
+    if(high<low){
+      revision++;
+      for(const el of pane.querySelectorAll('div'))el.replaceChildren();
+      $('mapState').textContent='当前图层没有共同可预览层级，请切换图层。';return;
+    }
     z=clamp(z,low,high);
     $('level').textContent='Z'+z;
     $('lon').value=lng.toFixed(5);$('lat').value=lat.toFixed(5);
@@ -359,7 +364,7 @@ window.atlas = (() => {
     const version=++revision;
     let total=0,ok=0,failed=0;
     const status=()=> {
-      $('mapState').textContent=items[0].projection+' · 已载入 '+ok+'/'+total+(failed?' · 未载入 '+failed+' 块，请检查图源覆盖或网络':'');
+      $('mapState').textContent=(active.some(s=>quality(s.map_id)?.archive_warning)?'历史瓦片可能回退版本 · ':'')+items[0].projection+' · 已载入 '+ok+'/'+total+(failed?' · 未载入 '+failed+' 块，请检查图源覆盖或网络':'');
     };
     ['mapA','mapB','mapC','mapD','mapRoad'].forEach((key,i)=>{
       const box=$(key),s=items[i];
@@ -386,6 +391,8 @@ window.atlas = (() => {
     const all=SOURCES.filter(s=>mappable(s)&&!s.is_overlay);
     if(!all.length)return showToast('暂无可预览的墨卡托底图');
     const s=all.find(s=>s.map_id===id)||all.find(s=>s.map_id===215)||all[0];
+    const profile=quality(s.map_id);
+    if(id && profile?.focus){[lat,lng]=profile.center;z=profile.zoom;}
     choose('baseA',all,'',s.map_id);
     baseOptions();
     if(!id&&$('baseB').options.length>1){

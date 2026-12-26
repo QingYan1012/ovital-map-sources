@@ -13,6 +13,7 @@ from concurrent.futures import ThreadPoolExecutor
 from datetime import date, datetime, timezone
 from urllib.parse import urlsplit
 
+from . import review_profiles as profiles
 from .deduplicator import canonical_key
 from .discoverer import is_safe_public_host
 from .prober import (DEFAULT_USER_AGENT, choose_probe_targets, latlon_to_xyz,
@@ -51,7 +52,7 @@ class NoRedirect(urllib.request.HTTPRedirectHandler):
 
 
 def fetch(s, x, y, z, timeout):
-    url = render_tile_url(s, x, y, z)
+    url = profiles.secure_tile(render_tile_url(s, x, y, z))
     p = urlsplit(url)
     if (s.requires_key or p.scheme not in ("http", "https") or p.username is not None
             or not p.hostname or not is_safe_public_host(p.hostname) or "{" in url or "}" in url):
@@ -68,7 +69,7 @@ def fetch(s, x, y, z, timeout):
             return body, ""
     except urllib.error.HTTPError as error:
         if 300 <= error.code < 400:
-            return None, "重定向"
+            return None, profiles.redirect_reason(url, error.headers.get("Location"))
         return None, "限流" if error.code == 429 else f"HTTP {error.code}"
     except (OSError, ValueError) as error:
         reason = getattr(error, "reason", error)
@@ -82,6 +83,9 @@ def grid_issue(s):
         return "需密钥"
     if s.projection not in (0, 1, 2) or not 0 <= s.min_zoom <= s.max_zoom <= 30:
         return "投影或层级不支持"
+    code = profiles.polar(s)
+    if code:
+        return f"极区投影 EPSG:{code} 不支持"
     path = s.url_path.lower()
     if re.search(r"(?:epsg[:/_-]?)?(?:3031|3413)(?:/|$)", path) and "epsg" in path:
         return "极区投影不支持"
@@ -100,7 +104,8 @@ def targets(s):
         points = [(39.9042, 116.4074, 8), (31.2304, 121.4737, 9), (23.1291, 113.2644, 9)]
     lat, lon, _ = points[0]
     result = []
-    for a, b, level in points[:3] + [(lat, lon, s.max_zoom - 1), (lat, lon, s.max_zoom)]:
+    probes = points if profiles.heatmap(s) else points[:3] + [(lat, lon, s.max_zoom - 1), (lat, lon, s.max_zoom)]
+    for a, b, level in probes:
         z = min(s.max_zoom, max(s.min_zoom, level))
         x, y = latlon_to_xyz(a, b, z, s.projection)
         if (x, y, z) not in result:
@@ -111,7 +116,8 @@ def decode(body, s):
     from PIL import Image
     try:
         with Image.open(io.BytesIO(body), formats=("JPEG", "PNG", "WEBP", "GIF")) as image:
-            if image.size != (s.tile_size, s.tile_size) or image.width not in (128, 256, 512, 1024):
+            retina = profiles.heatmap(s) and s.tile_size == 256 and image.size == (512, 512)
+            if not retina and (image.size != (s.tile_size, s.tile_size) or image.width not in (128, 256, 512, 1024)):
                 return None, "瓦片尺寸不符"
             rgba = image.convert("RGBA")
     except (OSError, SyntaxError, ValueError, Image.DecompressionBombError):
@@ -119,7 +125,7 @@ def decode(body, s):
     lo, hi = rgba.getchannel("A").getextrema()
     if hi <= 8:
         return None, "全透明"
-    if s.is_overlay:
+    if s.is_overlay or profiles.heatmap(s):
         if lo >= 250:
             return None, "叠加层不透明"
     elif all(b - a < 3 for a, b in rgba.getextrema()[:3]):
@@ -153,6 +159,7 @@ def check(s, timeout=6, reader=fetch):
             if error == "限流":
                 break
             continue
+        item["size"] = im.width
         digest = hashlib.sha256(im.tobytes()).hexdigest()
         item["pixels"] = digest
         if digest in seen:
@@ -172,6 +179,11 @@ def check(s, timeout=6, reader=fetch):
         delta = ImageStat.Stat(ImageChops.difference(im.convert("RGB"), enlarged.convert("RGB")))
         result["detail"] = "疑似放大" if sum(delta.mean) < 9 else "细节候选"
     result["accepted"] = len(seen) >= 2 and len(seen) * 2 >= len(result["samples"])
+    if profiles.heatmap(s) and any(t.get("size") == 512 for t in result["samples"]):
+        result["reasons"].append("512 像素热力瓦片，按 256 网格预览，客户端兼容性待确认")
+        result["accepted"] = False
+    if any(reason.startswith("历史版本回退") for reason in result["reasons"]):
+        result["accepted"] = False
     if not result["accepted"] and not result["reasons"]:
         result["reasons"].append("独立样本不足")
     return result
@@ -227,6 +239,8 @@ def assess(sources, previous, ledger, registry, last, timeout, workers=4, checke
         # Rotate established sources weekly. New, changed and returning paths always run.
         if kind == "持续在线" and int(key[:8], 16) % 7 != today.toordinal() % 7:
             row["status"] = "常规测活"
+            if old.get("status") == "存量待复核":
+                row.update(status="存量待复核", reasons=old.get("reasons", []))
             for field in ("samples", "highest", "detail", "checked"):
                 if field in old:
                     row[field] = old[field]
