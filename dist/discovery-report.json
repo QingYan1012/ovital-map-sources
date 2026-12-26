@@ -302,12 +302,12 @@
       "reasons": {
         "requires_key": 13
       },
-      "retained": 4,
-      "duplicates": 25,
+      "retained": 6,
+      "duplicates": 23,
       "excluded": 0,
-      "new": 4,
+      "new": 6,
       "passed": 0,
-      "failed": 0,
+      "failed": 2,
       "deferred": 4,
       "not_tested": 0
     },
@@ -345,17 +345,17 @@
       "not_tested": 0
     },
     "previous_live_pool": {
-      "parsed": 258,
-      "collected": 258,
+      "parsed": 256,
+      "collected": 256,
       "rejected": 0,
       "events": {},
       "reasons": {},
-      "retained": 196,
+      "retained": 194,
       "duplicates": 62,
       "excluded": 0,
       "new": 0,
-      "passed": 194,
-      "failed": 2,
+      "passed": 191,
+      "failed": 3,
       "deferred": 0,
       "not_tested": 0
     }
@@ -390,13 +390,21 @@
         "passed": 24,
         "pending": 0,
         "isolated": 0
+      },
+      {
+        "time": "2026-12-26T03:58:26+00:00",
+        "tested": 30,
+        "passed": 24,
+        "pending": 0,
+        "isolated": 0
       }
     ],
     "counts": {
-      "常规测活": 220,
+      "常规测活": 217,
       "通过": 24,
       "存量待复核": 12,
-      "初检失败": 2
+      "初检失败": 2,
+      "宽限保留": 3
     },
     "rows": [
       {
@@ -421,9 +429,7 @@
         "date_check": "未声明",
         "checked": "2026-12-26",
         "change": "样本未变",
-        "reasons": [
-          "超时"
-        ]
+        "reasons": []
       },
       {
         "id": 218,
@@ -524,22 +530,206 @@
       {
         "id": null,
         "name": "NASAGIBS.ModisAquaBands721CR",
-        "kind": "持续在线",
+        "kind": "恢复候选",
         "status": "初检失败",
-        "date_check": "未声明",
+        "date_check": "动态日期 · UTC 2026-12-26",
         "reasons": [
-          "blank_or_placeholder"
-        ]
+          "默认日期覆盖不足，近期影像有效"
+        ],
+        "daily": {
+          "utc": "2026-12-26",
+          "samples": [
+            {
+              "region": "北京",
+              "x": 210,
+              "y": 97,
+              "z": 8,
+              "requested": "default",
+              "http": 200,
+              "result": "black"
+            },
+            {
+              "region": "上海",
+              "x": 428,
+              "y": 209,
+              "z": 9,
+              "requested": "default",
+              "http": 200,
+              "result": "black"
+            },
+            {
+              "region": "广州",
+              "x": 417,
+              "y": 222,
+              "z": 9,
+              "requested": "default",
+              "http": 200,
+              "result": "black"
+            },
+            {
+              "region": "悉尼",
+              "x": 235,
+              "y": 153,
+              "z": 8,
+              "requested": "default",
+              "http": 200,
+              "result": "black"
+            },
+            {
+              "region": "伦敦",
+              "x": 127,
+              "y": 85,
+              "z": 8,
+              "requested": "default",
+              "http": 200,
+              "result": "black"
+            },
+            {
+              "region": "洛杉矶",
+              "x": 43,
+              "y": 102,
+              "z": 8,
+              "requested": "default",
+              "http": 200,
+              "result": "black"
+            },
+            {
+              "region": "布宜诺斯艾利斯",
+              "x": 86,
+              "y": 154,
+              "z": 8,
+              "requested": "default",
+              "http": 200,
+              "result": "black"
+            },
+            {
+              "region": "北京",
+              "x": 210,
+              "y": 97,
+              "z": 8,
+              "requested": "2026-12-25",
+              "http": 200,
+              "result": "image",
+              "actual": "2026-12-25",
+              "pixels": "43d32514a97acaddc9192b7eea4d11f11cd1f1f4deeb493f4418b8337bbd9953"
+            },
+            {
+              "region": "上海",
+              "x": 428,
+              "y": 209,
+              "z": 9,
+              "requested": "2026-12-25",
+              "http": 200,
+              "result": "image",
+              "actual": "2026-12-25",
+              "pixels": "e98c57ee7f2f7ebea7036537e8c026bf746da515f129e864e6a36f5878b45cdb"
+            }
+          ],
+          "recent_date": "2026-12-25",
+          "previous_live": false
+        }
       },
       {
         "id": null,
         "name": "NASAGIBS.ModisAquaTrueColorCR",
-        "kind": "持续在线",
+        "kind": "恢复候选",
         "status": "初检失败",
-        "date_check": "未声明",
+        "date_check": "动态日期 · UTC 2026-12-26",
         "reasons": [
-          "blank_or_placeholder"
-        ]
+          "默认日期覆盖不足，近期影像有效"
+        ],
+        "daily": {
+          "utc": "2026-12-26",
+          "samples": [
+            {
+              "region": "北京",
+              "x": 210,
+              "y": 97,
+              "z": 8,
+              "requested": "default",
+              "http": 200,
+              "result": "black"
+            },
+            {
+              "region": "上海",
+              "x": 428,
+              "y": 209,
+              "z": 9,
+              "requested": "default",
+              "http": 200,
+              "result": "black"
+            },
+            {
+              "region": "广州",
+              "x": 417,
+              "y": 222,
+              "z": 9,
+              "requested": "default",
+              "http": 200,
+              "result": "black"
+            },
+            {
+              "region": "悉尼",
+              "x": 235,
+              "y": 153,
+              "z": 8,
+              "requested": "default",
+              "http": 200,
+              "result": "black"
+            },
+            {
+              "region": "伦敦",
+              "x": 127,
+              "y": 85,
+              "z": 8,
+              "requested": "default",
+              "http": 200,
+              "result": "black"
+            },
+            {
+              "region": "洛杉矶",
+              "x": 43,
+              "y": 102,
+              "z": 8,
+              "requested": "default",
+              "http": 200,
+              "result": "black"
+            },
+            {
+              "region": "布宜诺斯艾利斯",
+              "x": 86,
+              "y": 154,
+              "z": 8,
+              "requested": "default",
+              "http": 200,
+              "result": "black"
+            },
+            {
+              "region": "北京",
+              "x": 210,
+              "y": 97,
+              "z": 8,
+              "requested": "2026-12-25",
+              "http": 200,
+              "result": "image",
+              "actual": "2026-12-25",
+              "pixels": "e16aae57b81d57a2e22af4f4436f7a4289bfdff7ba82bdbe8a4a3244f3eed494"
+            },
+            {
+              "region": "上海",
+              "x": 428,
+              "y": 209,
+              "z": 9,
+              "requested": "2026-12-25",
+              "http": 200,
+              "result": "image",
+              "actual": "2026-12-25",
+              "pixels": "5819766016c5849ab1cd774212a2b366a2ed4e6ff979f2b4c72cf23b344c0841"
+            }
+          ],
+          "recent_date": "2026-12-25",
+          "previous_live": false
+        }
       },
       {
         "id": 274,
@@ -822,6 +1012,36 @@
         ]
       },
       {
+        "id": 223,
+        "name": "[AT] imagico.de: Eastern Alps autumn colors 2019",
+        "kind": "持续在线",
+        "status": "宽限保留",
+        "date_check": "历史日期可识别",
+        "reasons": [
+          "http_415"
+        ]
+      },
+      {
+        "id": 229,
+        "name": "[CH] imagico.de: Central Alps in late September 2016",
+        "kind": "持续在线",
+        "status": "宽限保留",
+        "date_check": "历史日期可识别",
+        "reasons": [
+          "http_415"
+        ]
+      },
+      {
+        "id": 230,
+        "name": "[CH] imagico.de: Western Alps autumn colors 2017",
+        "kind": "持续在线",
+        "status": "宽限保留",
+        "date_check": "历史日期可识别",
+        "reasons": [
+          "http_415"
+        ]
+      },
+      {
         "id": 239,
         "name": "[CH] Kanton Aargau 25cm (AGIS 2019)",
         "kind": "持续在线",
@@ -874,5 +1094,5 @@
     ]
   },
   "mode": "live",
-  "generated_at": "2026-12-26T03:37:30Z"
+  "generated_at": "2026-12-26T03:58:31Z"
 }
