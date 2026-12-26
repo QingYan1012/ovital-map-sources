@@ -124,8 +124,12 @@ def generate(root, sources, data, local=None, controls=None, label="", point=Non
     rows = []
     from .review_profiles import describe, polar
     reviews = {r["id"]:r for r in (intake or {}).get("admission", {}).get("rows", []) if r.get("id")}
-    flagged = {r["id"] for r in (intake or {}).get("admission", {}).get("rows", [])
-               if r["status"] == "存量待复核"}
+    if not (intake or {}).get("admission") and (root/"dist/admission.json").is_file():
+        from .admission import fingerprint
+        previous = json.loads((root/"dist/admission.json").read_text(encoding="utf8"))
+        reviews = {r["id"]: r for r in previous["rows"] if r.get("id") in index
+                   and r.get("key") == fingerprint(index[r["id"]])}
+    flagged = {mid for mid, r in reviews.items() if r["status"] == "存量待复核"}
     for item in data:
         mid = item["map_id"]
         src = index[mid]
@@ -206,6 +210,8 @@ def generate(root, sources, data, local=None, controls=None, label="", point=Non
     report = dict(qr_matches_tested=tested, network=label, base_count=sum(counts.values()), pack_count=len(chosen), rows=rows)
     from .reliability import enrich
     enrich(root, report, index, data, intake, local=folder == root / "local-quality")
+    from .special_review import attach
+    attach(root, report, index, folder)
     raw = json.dumps(report, ensure_ascii=False, indent=2)
     (folder/"quality.json").write_text(raw, encoding="utf-8")
     if render_page:

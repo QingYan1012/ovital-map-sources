@@ -68,6 +68,43 @@ def points(s):
         return [(39.9042, 116.4074, 10), (51.5074, -0.1278, 13), (40.7128, -74.006, 15)]
     return []
 
+def native_tiles(s):
+    """Sample the native polar matrix. These are not Web Mercator XYZ indices."""
+    if s.requires_key or not polar(s):
+        return []
+    if s.host.lower() in ESRI:
+        # ArcGIS origin (-33699551, 33699551); Z4 contains the pole in cell 8,8.
+        level, col, row = 4, 8, 8
+    elif "/500m/" in s.url_path.lower():
+        # GIBS 500m WMTS matrix at Z1 is 4 by 4, with 512 px cells.
+        level, col, row = 1, 1, 1
+    else:
+        return []
+    if not s.min_zoom <= level <= s.max_zoom:
+        return []
+    return [(col+i, row+j, level) for j in range(2) for i in range(2)]
+
+
+def decorate(s, row, evidence):
+    from .prober import render_tile_url
+    tiles = native_tiles(s)
+    if tiles:
+        row["native"] = dict(epsg=polar(s), zoom=tiles[0][2],
+                             size=256 if s.host.lower() in ESRI else 512,
+                             urls=[secure_tile(render_tile_url(s, *t)) for t in tiles])
+    reasons = (evidence or {}).get("reasons", [])
+    if heatmap(s):
+        row["heatmap"] = True
+        row["preview_limit"] = min(11, s.max_zoom, (evidence or {}).get("highest") or 11)
+    if (s.host.lower().endswith(".basemaps.cartocdn.com") and s.url_path.startswith("/dark_all/")
+            and "跨瓦片内容重复" in reasons and (evidence or {}).get("status") == "存量待复核"):
+        row.update(preview=None, road=None, repeated=True,
+                   preview_blocked="不同位置和层级返回相同像素，已暂停地图预览和本机测速。")
+    if s.host.lower() == WAYBACK and any(v.startswith("历史版本回退") for v in reasons):
+        row["strict_archive"] = True
+        # A redirected image can be useful for context, but cannot verify the selected release.
+        row["archive_warning"] = "检测到跨版本回退。仅加载直接返回的瓦片，跳转、跨域受限或缺失时留空。"
+
 def describe(s, row, evidence=None):
     """Decorate previews without changing published endpoint identities."""
     code = polar(s)
@@ -80,7 +117,4 @@ def describe(s, row, evidence=None):
     if evidence:
         row["review"] = {k: evidence[k] for k in ("checked", "highest", "status", "reasons")
                          if k in evidence}
-        if heatmap(s):
-            row["preview_limit"] = evidence.get("highest")
-        if any("历史版本回退" in v for v in evidence.get("reasons", [])):
-            row["archive_warning"] = "部分采样点回退到其他版本，不能据此确认拍摄日期。"
+    decorate(s, row, evidence)

@@ -348,7 +348,11 @@ def probe_source(
         if cached_err:
             return ProbeResult(alive=False, error=f"host_unreachable:{cached_err}", verified_at=now_iso)
 
-    targets = choose_probe_targets(src)
+    from .review_profiles import native_tiles, secure_tile
+    coords = native_tiles(src) or [
+        (*latlon_to_xyz(lat, lon, z, src.projection), z)
+        for lat, lon, z in choose_probe_targets(src)
+    ]
     last_err = "no_targets"
     last_status: int | None = None
     last_url = ""
@@ -367,9 +371,7 @@ def probe_source(
     ssl_strict = _SSL_STRICT
     ssl_relaxed = _SSL_RELAXED
 
-    for lat, lon, z in targets:
-        x, y = latlon_to_xyz(lat, lon, z, src.projection)
-        from .review_profiles import secure_tile
+    for x, y, z in coords:
         url = secure_tile(render_tile_url(src, x, y, z))
         last_url = url
 

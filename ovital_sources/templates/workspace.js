@@ -3,6 +3,10 @@ window.atlas = (() => {
   const $ = id => document.getElementById(id);
   const source = id => SOURCE_BY_ID[Number(id)];
   const quality = id => window.qualityTools?.record(id);
+  function loadPreview(img,url,id){
+    if(window.qualityTools?.loadTile)window.qualityTools.loadTile(img,url,id);
+    else img.src=url;
+  }
   const node = (tag, text, cls) => {
     const el = document.createElement(tag);
     el.textContent = text;
@@ -142,7 +146,7 @@ window.atlas = (() => {
       im.onload=()=>thumb.replaceWith(im);
       im.onerror=()=>{thumb.disabled=false;thumb.textContent='加载失败 · 重试';};
       thumb.disabled=true;
-      im.src=previewURL(q.preview);
+      loadPreview(im,previewURL(q.preview),id);
     });
     if (q?.preview) bar.append(thumb);
     item.append(tag,head,node('div',stats.join(' · '),'meta'),bar);
@@ -282,7 +286,8 @@ window.atlas = (() => {
     if(rows.some(s=>s.map_id===preferred))select.value=String(preferred);
   }
   function compatible(a,b){
-    return a.projection_code===b.projection_code && Math.max(a.min_zoom,b.min_zoom)<=Math.min(a.max_zoom,b.max_zoom);
+    const upper=s=>quality(s.map_id)?.preview_limit??s.max_zoom;
+    return a.projection_code===b.projection_code && Math.max(a.min_zoom,b.min_zoom)<=Math.min(upper(a),upper(b));
   }
   let four=false;
   const fingers=new Map();
@@ -329,7 +334,7 @@ window.atlas = (() => {
   function roadOptions(){
     syncExtras();
     const a=layer('baseA'),b=layer('baseB');
-    choose('road',SOURCES.filter(s=>s.is_overlay&&[a,b].filter(Boolean).every(x=>compatible(x,s)&&['global',x.region].includes(s.region))),'不叠加',layer('road')?.map_id);
+    choose('road',SOURCES.filter(s=>(s.is_overlay||quality(s.map_id)?.heatmap)&&mappable(s)&&[a,b].filter(Boolean).every(x=>s!==x&&compatible(x,s)&&['global',x.region].includes(s.region))),'不叠加',layer('road')?.map_id);
   }
   function splitMap(){
     $('mapB').style.clipPath='none';
@@ -364,7 +369,7 @@ window.atlas = (() => {
     const version=++revision;
     let total=0,ok=0,failed=0;
     const status=()=> {
-      $('mapState').textContent=(active.some(s=>quality(s.map_id)?.archive_warning)?'历史瓦片可能回退版本 · ':'')+items[0].projection+' · 已载入 '+ok+'/'+total+(failed?' · 未载入 '+failed+' 块，请检查图源覆盖或网络':'');
+      $('mapState').textContent=(active.some(s=>quality(s.map_id)?.archive_warning)?'仅显示直接返回的历史瓦片 · ':'')+(active.some(s=>quality(s.map_id)?.heatmap)?'热力图上限 Z'+high+' · ':'')+items[0].projection+' · 已载入 '+ok+'/'+total+(failed?' · 未载入 '+failed+' 块，请检查图源覆盖或网络':'');
     };
     ['mapA','mapB','mapC','mapD','mapRoad'].forEach((key,i)=>{
       const box=$(key),s=items[i];
@@ -381,7 +386,8 @@ window.atlas = (() => {
           img.style.left=Math.round(x*256-left)+'px';img.style.top=Math.round(y*256-top)+'px';
           img.onload=()=>{if(version===revision){ok++;status();}};
           img.onerror=()=>{if(version===revision){failed++;img.remove();status();}};
-          box.append(img);img.src=url;
+          if(quality(s.map_id)?.heatmap){img.style.width='256px';img.style.height='256px';}
+          box.append(img);loadPreview(img,url,s.map_id);
         }
       }
     });
@@ -453,7 +459,7 @@ window.atlas = (() => {
   addEventListener('resize',()=>{if($('mapBox').open){clearTimeout(timer);timer=setTimeout(drawMap,160);}});
 
   // Time actual image loads. Successful decodes do not establish geographic coverage.
-  function sample(url){
+  function sample(url,id){
     return new Promise(resolve=>{
       const img=new Image();
       img.referrerPolicy='no-referrer';
@@ -462,7 +468,7 @@ window.atlas = (() => {
       function finish(ms){clearTimeout(stop);img.onload=img.onerror=null;resolve(ms);}
       img.onload=()=>finish(img.naturalWidth>=128&&img.naturalHeight>=128?Math.round(performance.now()-start):null);
       img.onerror=()=>finish(null);
-      img.src=url;
+      loadPreview(img,url,id);
     });
   }
   function neighbor(s,r,i){
@@ -487,7 +493,7 @@ window.atlas = (() => {
         const values=[];
         for(let i=0;i<3;i++){
           const target=i && mappable(s) && r.center ? neighbor(s,r,i) : url;
-          const value=target?await sample(target):null;
+          const value=target?await sample(target,s.map_id):null;
           if(value!==null)values.push(value);
         }
         values.sort((a,b)=>a-b);
