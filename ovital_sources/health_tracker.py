@@ -14,7 +14,8 @@ from typing import Any
 
 from .deduplicator import canonical_key
 from .models import MapSource
-from .review_profiles import alpine_layer
+from .review_profiles import alpine_layer, clear_map
+from .endpoint_review import TEMP
 from .secrets import redact_url_secrets
 
 # Permanent failures that never receive grace (auth / gone / non-image / DNS refused).
@@ -94,7 +95,7 @@ _ALPINE_TRANSIENT = frozenset({
 })
 
 
-def _recent_alpine_success(entry, iso):
+def _recent_success(entry, iso):
     try:
         age = datetime.fromisoformat(iso) - datetime.fromisoformat(entry["last_ok"])
     except (KeyError, TypeError, ValueError):
@@ -128,7 +129,7 @@ def reconcile_health(
     from .admission import fingerprint
 
     # Count distinct previously published layers, not aliases or changed endpoints.
-    prior = {fingerprint(s) for s in previous or () if alpine_layer(s)}
+    prior = {fingerprint(s) for s in previous or () if alpine_layer(s) or clear_map(s)}
     shared = {}
     for s in sources:
         layer = alpine_layer(s)
@@ -200,9 +201,17 @@ def reconcile_health(
             if src.probe_error in _ALPINE_TRANSIENT:
                 correlated = len(shared.get(src.probe_error, ())) >= 2
                 can_grace = (published and streak_ok >= grace_min_streak
-                             and _recent_alpine_success(rec, iso)
+                             and _recent_success(rec, iso)
                              and streak_fail <= (3 if correlated else 1))
 
+        if clear_map(src):
+            # Unknown non-image responses need independent confirmation. Auth never qualifies.
+            can_grace = (fingerprint(src) in prior and streak_ok >= grace_min_streak
+                         and streak_fail == 1 and _recent_success(rec, iso)
+                         and src.probe_error in {TEMP, "timeout", "http_429", "http_500",
+                                                 "http_502", "http_503", "http_504"})
+        if alpine_layer(src) and src.probe_error in {"redirect", "service_error"}:
+            can_grace = False
         if can_grace:
             src.alive = True
             if src.latency_ms is None and avg_ms is not None:
@@ -287,7 +296,8 @@ def partition_probe_targets(
         daily_retry = (nasa_daily.matches(src) and entry.get("last_error") in
                        (nasa_daily.WAIT, nasa_daily.BLANK, "blank_or_placeholder"))
         alpine_retry = alpine_layer(src) and entry.get("last_error") in _ALPINE_TRANSIENT
-        if not daily_retry and not alpine_retry and should_defer_probe(entry):
+        un_retry = clear_map(src) and entry.get("last_error") in {"non_image_payload", TEMP}
+        if not daily_retry and not alpine_retry and not un_retry and should_defer_probe(entry):
             src.alive = False
             src.probe_error = str(entry.get("last_error") or "deferred_chronic_failure")
             deferred.append(src)

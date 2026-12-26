@@ -136,7 +136,7 @@ def decode(body, s):
     return rgba, ""
 
 
-def check(s, timeout=6, reader=fetch):
+def check(s, timeout=6, reader=fetch, *, stop=None):
     from PIL import Image, ImageChops, ImageStat
     result = dict(samples=[], accepted=False, reasons=[], highest=None, detail="未验证")
     issue = grid_issue(s)
@@ -159,7 +159,7 @@ def check(s, timeout=6, reader=fetch):
             error = "地址或响应异常"
         if error:
             item["error"] = error
-            if error == "限流":
+            if error == "限流" or (stop and stop()):
                 break
             continue
         item["size"] = im.width
@@ -255,6 +255,10 @@ def assess(sources, previous, ledger, registry, last, timeout, workers=4, checke
                        highest=max((t["z"] for t in valid), default=None))
             if not passed:
                 row.update(status="待验证", reasons=["有效区域不足，等待下一轮"])
+            continue
+        if s.endpoint_check:
+            # Already decoded at the probe stage. Still run cross-source duplicate checks below.
+            row.update(s.endpoint_check["result"], checked=today.isoformat())
             continue
         # Rotate established sources weekly. New, changed and returning paths always run.
         if kind == "持续在线" and int(key[:8], 16) % 7 != today.toordinal() % 7:

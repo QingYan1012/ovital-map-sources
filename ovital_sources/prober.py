@@ -317,9 +317,18 @@ def _read_probe_tile(
     req: urllib.request.Request,
     timeout: float,
     context: ssl.SSLContext,
+    *, metadata=None,
 ) -> tuple[int, bytes, int]:
-    """Fetch tile status + first 4 KB bytes + reported/measured byte size."""
-    with urllib.request.urlopen(req, timeout=timeout, context=context) as resp:
+    """Read a bounded response. Diagnostic requests must stay on the verified endpoint."""
+    if metadata is not None:
+        from .admission import NoRedirect
+        opener = urllib.request.build_opener(NoRedirect(), urllib.request.HTTPSHandler(context=context))
+        response = opener.open(req, timeout=timeout)
+    else:
+        response = urllib.request.urlopen(req, timeout=timeout, context=context)
+    with response as resp:
+        if metadata is not None:
+            metadata["type"] = resp.headers.get("Content-Type", "")
         status = resp.status
         body = resp.read(_PROBE_READ_BYTES)
         cl = resp.headers.get("Content-Length", "")
@@ -338,6 +347,7 @@ def probe_source(
 ) -> ProbeResult:
     """Verify live tile availability for a single MapSource by fetching a real raster tile."""
     now_iso = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+    src.endpoint_check = None
     if src.requires_key:
         return ProbeResult(alive=False, error="requires_api_key", verified_at=now_iso)
 
@@ -349,8 +359,7 @@ def probe_source(
         if cached_err:
             return ProbeResult(alive=False, error=f"host_unreachable:{cached_err}", verified_at=now_iso)
 
-    from .review_profiles import alpine_layer, native_tiles, secure_tile
-    alpine = alpine_layer(src)
+    from .review_profiles import native_tiles, secure_tile
     coords = native_tiles(src) or [
         (*latlon_to_xyz(lat, lon, z, src.projection), z)
         for lat, lon, z in choose_probe_targets(src)
@@ -373,7 +382,11 @@ def probe_source(
     ssl_strict = _SSL_STRICT
     ssl_relaxed = _SSL_RELAXED
 
-    from . import nasa_daily
+    from . import endpoint_review, nasa_daily
+    if endpoint_review.identify(src):
+        from contextlib import nullcontext
+        with sem if sem is not None else nullcontext():
+            return endpoint_review.probe(src, timeout, now_iso)
     if nasa_daily.matches(src):
         from contextlib import nullcontext
         with sem if sem is not None else nullcontext():
@@ -473,8 +486,7 @@ def probe_source(
             exc.close()
             last_status = exc.code
             last_err = f"http_{exc.code}"
-            # Stop on access errors and respect rate limits on the Alpine endpoint.
-            if exc.code in (401, 403, 410) or (alpine and exc.code == 429):
+            if exc.code in (401, 403, 410):
                 break
         except (TimeoutError, socket.timeout):
             last_err = "timeout"
