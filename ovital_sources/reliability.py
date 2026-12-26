@@ -111,11 +111,12 @@ def overview(report):
     rows = report["rows"]
     extra = []
     if report.get("special"):
-        extra = ["", "### 15 条图源专项复核（本地）", "",
-                 "本地结果单列，下方线上趋势仍使用上次自动检测记录。未改变订阅地址、声明层级或 MapID。", "",
-                 "| MapID | 专项结果 | 说明 |", "|---|---|---|"]
+        extra = ["", f"### {len(report['special'])} 条图源专项复核", "",
+                 "专项记录保留原采样结论。本轮状态随构建更新，常规测活不代表深检通过。", "",
+                 "| MapID | 专项日期 | 原结论 | 本轮状态 | 原复核说明 |", "|---|---|---|---|---|"]
         for item in report["special"]:
-            extra.append(f"| {item['id']} | {item['status']} | {item['note']} |")
+            extra.append(f"| {item['id']} | {item['checked']} | {item['status']} | "
+                         f"{item['current']} | {item['note']} |")
         extra += ["", "[查看专项采样明细](dist/review-15.json)", ""]
     lines = extra + review_lines(report.get("admission")) + ["", "### 图源健康与影像细节", "",
              " · ".join(f"**{k}** {report['grades'].get(k, 0)}" for k in

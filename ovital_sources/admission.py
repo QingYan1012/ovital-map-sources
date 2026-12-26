@@ -97,6 +97,8 @@ def grid_issue(s):
 
 
 def targets(s):
+    if profiles.native_tiles(s):
+        return profiles.native_tiles(s)
     points = choose_probe_targets(s)
     if s.host.lower().endswith((".autonavi.com", ".map.gtimg.com")):
         points = [(39.9042, 116.4074, 15), (31.2304, 121.4737, 15), (23.1291, 113.2644, 17)]

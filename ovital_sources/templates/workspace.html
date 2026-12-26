@@ -27,7 +27,7 @@
     <label hidden>历史时间轴 <input id="timeline" type="range" min="1" value="1"></label>
     <button class="btn" id="quad">四图同屏</button>
     <button class="btn" id="wide">铺满屏幕</button>
-    <label>路网 <select id="road"></select></label>
+    <label>路网或热力图 <select id="road"></select></label>
   </div>
   <div class="controls">
     <label>经度 <input type="number" step="any" id="lon" value="116.4074"></label>
@@ -38,7 +38,7 @@
   <div id="mapPane" aria-label="拖动平移，滚轮缩放"><div id="mapA"></div><div id="mapB"></div><div id="mapC"></div><div id="mapD"></div><div id="mapRoad"></div><i id="divider"></i></div>
   <div class="controls">
     <label>左右分割 <input id="split" type="range" value="50"></label>
-    <label>路网透明度 <input id="opacity" type="range" value="20"></label>
+    <label>叠加层透明度 <input id="opacity" type="range" value="20"></label>
   </div>
   <p id="mapState" role="status"></p>
   <p class="small">仅支持有共同层级、同坐标系的墨卡托图层。输入对应图源坐标。拖动或缩放时向所选地图服务请求瓦片，HTTP 图源可能受浏览器限制。</p>

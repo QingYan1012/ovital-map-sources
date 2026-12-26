@@ -42,8 +42,12 @@ window.qualityTools=(()=>{
  function review(){
   begin('图源准入与复测');
   if(data.special){
-   put(body,'div','本地专项复核 · 与下方线上记录分开统计','route-h');
-   table(['图源','本地结果','说明'],data.special.map(t=>[cell=>action(cell,'#'+t.id+' '+index.get(t.id).name,()=>detail(t.id)),t.status,t.note]));
+   put(body,'div','专项复核档案 · '+data.special.length+' 条','route-h');
+   table(['图源','专项记录','本轮状态','原复核说明'],data.special.map(t=>{
+    const label='#'+t.id+' '+(t.name||index.get(t.id)?.name||'');
+    const link=t.linked&&index.has(t.id)?cell=>action(cell,label,()=>detail(t.id)):label;
+    return [link,[t.checked,t.status].filter(Boolean).join(' · '),t.current||'—',t.note];
+   }));
    put(body,'div','线上原始记录','route-h');
   }
   const a=data.admission;
@@ -76,7 +80,7 @@ window.qualityTools=(()=>{
  }
  function summary(){
   begin('图源健康中心 · 测速与配准');
-  if(data.admission)action(body,'查看准入与复测',review);
+  if(data.admission||data.special)action(body,'查看准入与复测',review);
   if(data.grades){
    put(body,'p',Object.entries(data.grades).map(([k,n])=>k+' '+n+' 条').join(' · '));
    put(body,'p','海外历史通过率 A ≥ 95%，B ≥ 85%，C 低于 85%。少于 5 次待验证。S 需至少 10 次、通过率 ≥ 99%、近期云测 ≥ 95% 且配准全部通过。异常项请查看风险详情。','subtitle');
@@ -103,6 +107,45 @@ window.qualityTools=(()=>{
   regional(rows.flatMap(r=>r.regional));
   put(body,'div','评分说明','route-h');
   put(body,'p','海外历史、本机、云端和影像层级权重分别为 60、25、25、15，缺项按已有权重折算。云端样本需在构建前七天内且至少覆盖五城。实测层级仅表示相邻瓦片通过检查。','subtitle');
+ }
+ function loadTile(im,url,id){
+  if(!index.get(Number(id))?.strict_archive){im.src=url;return;}
+  const controller=new AbortController();
+  const stop=setTimeout(()=>controller.abort(),10000);
+  fetch(url,{redirect:'error',referrerPolicy:'no-referrer',credentials:'omit',signal:controller.signal})
+   .then(response=>{
+    if(!response.ok||response.redirected||!response.headers.get('content-type')?.startsWith('image/'))throw Error();
+    return response.blob();
+   }).then(blob=>{
+    const local=URL.createObjectURL(blob);
+    const release=()=>URL.revokeObjectURL(local);
+    im.addEventListener('load',release,{once:true});
+    im.addEventListener('error',release,{once:true});
+    im.src=local;
+   }).catch(()=>im.onerror?.()).finally(()=>clearTimeout(stop));
+ }
+ function nativePreview(r,bar){
+  const t=r.native;
+  const label=put(body,'p','EPSG:'+t.epsg+' · Z'+t.zoom+' · '+t.size+' 像素原生瓦片。仅供独立查看，不参与墨卡托叠加。','subtitle');
+  const grid=put(body,'div','');
+  grid.style.cssText='display:grid;grid-template-columns:repeat(2,minmax(0,1fr));max-width:520px;margin:auto;background:var(--surface-2)';
+  const go=action(bar,'查看极区原生网格',()=>{
+   grid.replaceChildren();go.disabled=true;
+   let done=0,ok=0;
+   for(const url of t.urls){
+    const img=new Image();
+    img.style.cssText='width:100%;aspect-ratio:1;display:block';
+    img.referrerPolicy='no-referrer';img.alt='极区瓦片';
+    const finish=pass=>{
+     done++;if(pass)ok++;
+     label.textContent='EPSG:'+t.epsg+' · 已载入 '+ok+'/'+t.urls.length+' 块 · 仅供原生网格查看';
+     if(done===t.urls.length)go.disabled=false;
+    };
+    img.onload=()=>finish(img.naturalWidth===t.size&&img.naturalHeight===t.size);
+    img.onerror=()=>{img.alt='未载入';finish(false);};
+    grid.append(img);img.src=url;
+   }
+  });
  }
  function detail(id){
   const r=index.get(id);if(!r)return;
@@ -138,7 +181,17 @@ window.qualityTools=(()=>{
    put(body,'p',[t.checked?.slice(0,10),t.status,t.highest==null?'':'最高通过 Z'+t.highest,...(t.reasons||[])].filter(Boolean).join(' · '));
   }
   if(r.archive_warning)put(body,'p',r.archive_warning,'badge b-warn');
-  if(r.preview_blocked){put(body,'p',r.preview_blocked,'subtitle');return;}
+  if(r.heatmap)put(body,'p','512 像素热力图按 256 网格显示，可在地图对比的叠加层中选择。预览上限 Z'+r.preview_limit+'。','subtitle');
+  if(r.preview_blocked){
+   put(body,'p',r.preview_blocked,'subtitle');
+   if(r.native)nativePreview(r,bar);
+   if(r.repeated){
+    const alt=index.get(300);
+    if(alt?.projection===r.projection&&alt.preview&&!alt.overlay&&!alt.issues.length&&alt.name.includes('暗黑'))
+     action(bar,'查看同投影备选 · '+alt.name,()=>detail(alt.id));
+   }
+   return;
+  }
   const stage=put(body,'div','');stage.style.cssText='width:min(100%,320px);position:relative;margin:auto';
   const hint=put(body,'p','预览采样点 '+r.center.join(', ')+'。点击后连接第三方图源。','subtitle');
   const go=action(bar,'加载在线预览 · Z'+r.zoom,()=>{
@@ -153,8 +206,8 @@ window.qualityTools=(()=>{
      hint.textContent=road?'已叠加道路，可调节透明度':'底图已加载';
      if(road){const slider=put(bar,'input','');slider.type='range';slider.value=80;slider.setAttribute('aria-label','道路透明度');slider.oninput=()=>im.style.opacity=slider.value/100}
     };
-    im.onerror=()=>{im.remove();hint.textContent=(road?'道路':'底图')+'加载失败，请检查网络或浏览器限制';go.disabled=false;stage.replaceChildren()};
-    stage.append(im);im.src=url;
+    im.onerror=()=>{im.remove();hint.textContent=r.strict_archive?'无法确认直返版本，已留空。':(road?'道路':'底图')+'加载失败，请检查网络或浏览器限制';go.disabled=false;stage.replaceChildren()};
+    stage.append(im);loadTile(im,url,road?null:r.id);
    }
    add(r.preview,false);
   });
@@ -179,6 +232,6 @@ window.qualityTools=(()=>{
   const r=index.get(id);if(!r)return '';
   return '<br><button class="btn copy-mini" onclick="qualityTools.detail('+Number(id)+')">'+(r.score==null?'详情':r.score+' 分')+' · 预览</button>';
  }
- return {review,summary,detail,sort,accept,link,record:id=>index.get(id)};
+ return {loadTile,review,summary,detail,sort,accept,link,record:id=>index.get(id)};
 })();
 </script>
