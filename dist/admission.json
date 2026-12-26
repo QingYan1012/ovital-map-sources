@@ -1,9 +1,10 @@
 {
   "mode": "live",
   "counts": {
-    "常规测活": 222,
+    "常规测活": 220,
     "通过": 24,
-    "存量待复核": 12
+    "存量待复核": 12,
+    "初检失败": 2
   },
   "rows": [
     {
@@ -166,20 +167,23 @@
       "projection": 1,
       "kind": "持续在线",
       "status": "通过",
-      "reasons": [],
+      "reasons": [
+        "超时"
+      ],
       "date_check": "未声明",
       "samples": [
         {
           "x": 26979,
           "y": 12416,
           "z": 15,
-          "size": 256,
-          "pixels": "3aff84a1f19a3dda78799ded6767cee9b49296afe1c92219d0715063826e9558"
+          "retry": "超时",
+          "error": "超时"
         },
         {
           "x": 27440,
           "y": 13389,
           "z": 15,
+          "retry": "超时",
           "size": 256,
           "pixels": "390b53ff07ffd959f42c725a7982d36d0d44b598d2b30f02108010c212339977"
         },
@@ -789,80 +793,26 @@
       "name": "NASAGIBS.ModisAquaBands721CR",
       "projection": 0,
       "kind": "持续在线",
-      "status": "常规测活",
-      "reasons": [],
-      "date_check": "未声明",
-      "samples": [
-        {
-          "x": 210,
-          "y": 97,
-          "z": 8,
-          "pixels": "a653b7d93d7c2aa03c2caf62d9709b4fbfb37b76d4dc6a301c1cdcc67a4c6c8d"
-        },
-        {
-          "x": 428,
-          "y": 209,
-          "z": 9,
-          "pixels": "a0a12bc996b53bf43cb94f14b92c8e5d2cd0bc24ea3db543df24383dc3a5e8c8"
-        },
-        {
-          "x": 417,
-          "y": 222,
-          "z": 9,
-          "pixels": "cd1fdba59b105a848f06ebcbdcc17139d4d9fafc80ea36d0134368bf68ceaab8"
-        },
-        {
-          "x": 421,
-          "y": 194,
-          "z": 9,
-          "pixels": "0bc733965064ba01557198ddf208cff5dec5952c68fea1be953c2aa2773ec358"
-        }
+      "status": "初检失败",
+      "reasons": [
+        "blank_or_placeholder"
       ],
-      "highest": 9,
-      "detail": "细节候选",
-      "checked": "2026-12-26",
+      "date_check": "未声明",
       "duplicates": [],
-      "id": 271
+      "id": null
     },
     {
       "key": "e5cff0d4e42ea95dfbf154d9ce50a98b8f733f9b896adb0cf567291fe02f1772",
       "name": "NASAGIBS.ModisAquaTrueColorCR",
       "projection": 0,
       "kind": "持续在线",
-      "status": "常规测活",
-      "reasons": [],
-      "date_check": "未声明",
-      "samples": [
-        {
-          "x": 210,
-          "y": 97,
-          "z": 8,
-          "pixels": "92ec8aa5054cf0c74a3f5224c862f5e291efc9a2db2c47bfaa62497686740b36"
-        },
-        {
-          "x": 428,
-          "y": 209,
-          "z": 9,
-          "pixels": "0cf3b368939d04ae06997d0fc1e489f6bec5e34671edec997ec278b779235ccd"
-        },
-        {
-          "x": 417,
-          "y": 222,
-          "z": 9,
-          "pixels": "3ae6f74a2886c1d0cbffd1c8047b574d4e9d768a83f14e11535aeced5416dd91"
-        },
-        {
-          "x": 421,
-          "y": 194,
-          "z": 9,
-          "pixels": "d3219cec0433615886c50624ff68cee3421657c7bcf36d2b9a365a50264fbcea"
-        }
+      "status": "初检失败",
+      "reasons": [
+        "blank_or_placeholder"
       ],
-      "highest": 9,
-      "detail": "细节候选",
-      "checked": "2026-12-26",
+      "date_check": "未声明",
       "duplicates": [],
-      "id": 272
+      "id": null
     },
     {
       "key": "751175ea94b9758b3e31b60eb2b078ce37f7f1f9b360c30152a55d1d84ae6890",
@@ -1178,7 +1128,7 @@
       "highest": 13,
       "detail": "细节候选",
       "checked": "2026-12-26",
-      "change": "无可比样本",
+      "change": "样本未变",
       "duplicates": [],
       "id": 492
     },
@@ -1956,7 +1906,7 @@
       "highest": 18,
       "detail": "细节候选",
       "checked": "2026-12-26",
-      "change": "像素已变化",
+      "change": "样本未变",
       "duplicates": [],
       "id": 332
     },
@@ -2269,7 +2219,7 @@
       "highest": 17,
       "detail": "细节候选",
       "checked": "2026-12-26",
-      "change": "无可比样本",
+      "change": "样本未变",
       "duplicates": [],
       "id": 340
     },
@@ -2606,7 +2556,7 @@
       "highest": 13,
       "detail": "未验证",
       "checked": "2026-12-26",
-      "change": "无可比样本",
+      "change": "样本未变",
       "duplicates": [],
       "id": 478
     },
@@ -2742,7 +2692,7 @@
       "highest": 11,
       "detail": "未验证",
       "checked": "2026-12-26",
-      "change": "无可比样本",
+      "change": "样本未变",
       "duplicates": [],
       "id": 362
     },
@@ -2790,7 +2740,7 @@
       "highest": 11,
       "detail": "未验证",
       "checked": "2026-12-26",
-      "change": "无可比样本",
+      "change": "样本未变",
       "duplicates": [],
       "id": 363
     },
@@ -4197,6 +4147,13 @@
     },
     {
       "time": "2026-12-26T03:03:28+00:00",
+      "tested": 30,
+      "passed": 24,
+      "pending": 0,
+      "isolated": 0
+    },
+    {
+      "time": "2026-12-26T03:37:24+00:00",
       "tested": 30,
       "passed": 24,
       "pending": 0,

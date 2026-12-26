@@ -354,8 +354,8 @@
       "duplicates": 62,
       "excluded": 0,
       "new": 0,
-      "passed": 196,
-      "failed": 0,
+      "passed": 194,
+      "failed": 2,
       "deferred": 0,
       "not_tested": 0
     }
@@ -383,12 +383,20 @@
         "passed": 24,
         "pending": 0,
         "isolated": 0
+      },
+      {
+        "time": "2026-12-26T03:37:24+00:00",
+        "tested": 30,
+        "passed": 24,
+        "pending": 0,
+        "isolated": 0
       }
     ],
     "counts": {
-      "常规测活": 222,
+      "常规测活": 220,
       "通过": 24,
-      "存量待复核": 12
+      "存量待复核": 12,
+      "初检失败": 2
     },
     "rows": [
       {
@@ -413,7 +421,9 @@
         "date_check": "未声明",
         "checked": "2026-12-26",
         "change": "样本未变",
-        "reasons": []
+        "reasons": [
+          "超时"
+        ]
       },
       {
         "id": 218,
@@ -512,6 +522,26 @@
         ]
       },
       {
+        "id": null,
+        "name": "NASAGIBS.ModisAquaBands721CR",
+        "kind": "持续在线",
+        "status": "初检失败",
+        "date_check": "未声明",
+        "reasons": [
+          "blank_or_placeholder"
+        ]
+      },
+      {
+        "id": null,
+        "name": "NASAGIBS.ModisAquaTrueColorCR",
+        "kind": "持续在线",
+        "status": "初检失败",
+        "date_check": "未声明",
+        "reasons": [
+          "blank_or_placeholder"
+        ]
+      },
+      {
         "id": 274,
         "name": "NASAGIBS.ViirsTrueColorCR",
         "kind": "持续在线",
@@ -546,7 +576,7 @@
         "detail": "细节候选",
         "date_check": "未声明",
         "checked": "2026-12-26",
-        "change": "无可比样本",
+        "change": "样本未变",
         "reasons": []
       },
       {
@@ -610,7 +640,7 @@
         "detail": "细节候选",
         "date_check": "未声明",
         "checked": "2026-12-26",
-        "change": "像素已变化",
+        "change": "样本未变",
         "reasons": []
       },
       {
@@ -646,7 +676,7 @@
         "detail": "细节候选",
         "date_check": "未声明",
         "checked": "2026-12-26",
-        "change": "无可比样本",
+        "change": "样本未变",
         "reasons": []
       },
       {
@@ -670,7 +700,7 @@
         "detail": "未验证",
         "date_check": "未声明",
         "checked": "2026-12-26",
-        "change": "无可比样本",
+        "change": "样本未变",
         "reasons": [
           "全透明"
         ]
@@ -684,7 +714,7 @@
         "detail": "未验证",
         "date_check": "未声明",
         "checked": "2026-12-26",
-        "change": "无可比样本",
+        "change": "样本未变",
         "reasons": [
           "HTTP 403",
           "512 像素热力瓦片，按 256 网格预览，客户端兼容性待确认"
@@ -699,7 +729,7 @@
         "detail": "未验证",
         "date_check": "未声明",
         "checked": "2026-12-26",
-        "change": "无可比样本",
+        "change": "样本未变",
         "reasons": [
           "HTTP 403",
           "512 像素热力瓦片，按 256 网格预览，客户端兼容性待确认"
@@ -844,5 +874,5 @@
     ]
   },
   "mode": "live",
-  "generated_at": "2026-12-26T03:03:33Z"
+  "generated_at": "2026-12-26T03:37:30Z"
 }
