@@ -3,8 +3,8 @@
   "counts": {
     "常规测活": 216,
     "通过": 27,
-    "存量待复核": 12,
-    "初检失败": 3
+    "初检失败": 170,
+    "存量待复核": 12
   },
   "rows": [
     {
@@ -440,6 +440,32 @@
       "date_check": "未声明",
       "duplicates": [],
       "id": 255
+    },
+    {
+      "key": "e9d9c40e535174101ea87f9e66440783d262128672f57b1f022531605977a4fd",
+      "name": "[JP] MLIT Plateau Official",
+      "projection": 0,
+      "kind": "首次发现",
+      "status": "初检失败",
+      "reasons": [
+        "http_403"
+      ],
+      "date_check": "未声明",
+      "duplicates": [],
+      "id": null
+    },
+    {
+      "key": "7d6f58e6bf946d736fd98ca8c382dea6560d9a265b3021172d9fbb270d7a5ac8",
+      "name": "[JP] Susono city orthophoto",
+      "projection": 0,
+      "kind": "首次发现",
+      "status": "初检失败",
+      "reasons": [
+        "http_404"
+      ],
+      "date_check": "未声明",
+      "duplicates": [],
+      "id": null
     },
     {
       "key": "2fed53b969646a26787bc17c0e549c5a4f63c59c5aab0266e4359479a6f56c6f",
@@ -1040,6 +1066,45 @@
       "id": 276
     },
     {
+      "key": "c515afb5c993f04261e679742219a9b3ff71d7f5016cc67c696b8f02d6acbb6e",
+      "name": "智图广州房价专题图",
+      "projection": 1,
+      "kind": "首次发现",
+      "status": "初检失败",
+      "reasons": [
+        "http_404"
+      ],
+      "date_check": "未声明",
+      "duplicates": [],
+      "id": null
+    },
+    {
+      "key": "c22ee96cf00c8baa3e0d1c20326888a34b1ee1aa5742af9fbb0deeee5ca540d6",
+      "name": "智图广州街区专题图",
+      "projection": 1,
+      "kind": "首次发现",
+      "status": "初检失败",
+      "reasons": [
+        "http_404"
+      ],
+      "date_check": "未声明",
+      "duplicates": [],
+      "id": null
+    },
+    {
+      "key": "685a49460dfad9a793f8ba4184f7b44df11bb4f52fdb827917fc0b57624c20e2",
+      "name": "智图昆明影像图",
+      "projection": 1,
+      "kind": "首次发现",
+      "status": "初检失败",
+      "reasons": [
+        "http_500"
+      ],
+      "date_check": "未声明",
+      "duplicates": [],
+      "id": null
+    },
+    {
       "key": "79e8d11c93831a6ce7de2afbaeefb7c0146902b4351db37c0a71f1e47268379f",
       "name": "腾讯地形晕渲地图",
       "projection": 1,
@@ -1182,6 +1247,19 @@
       "id": 285
     },
     {
+      "key": "b11ae17f139f7927365c6dd6f3f8fd8b0304f50424d572afdfeb18341d13a126",
+      "name": "api.maptiler.com / outdoor",
+      "projection": 0,
+      "kind": "首次发现",
+      "status": "初检失败",
+      "reasons": [
+        "http_403"
+      ],
+      "date_check": "未声明",
+      "duplicates": [],
+      "id": null
+    },
+    {
       "key": "5087a2852e7f93e47ed74ea81f393ddaef2e41693b1fc93ca4bcb73049b413b1",
       "name": "api.thunderforest.com / cycle",
       "projection": 0,
@@ -1290,6 +1368,19 @@
       "id": 288
     },
     {
+      "key": "b469829abc46b888f1b4e29ef7070fee64fcd5f1929adce698e18e3663343321",
+      "name": "Australia - New South Wales - Topographic",
+      "projection": 0,
+      "kind": "首次发现",
+      "status": "初检失败",
+      "reasons": [
+        "http_404"
+      ],
+      "date_check": "未声明",
+      "duplicates": [],
+      "id": null
+    },
+    {
       "key": "4cde757b976da04c76eb8126935ee72b743a8097f2f7478befbd12c4f9efba75",
       "name": "Australia - Tasmania LIST Topographic",
       "projection": 0,
@@ -1310,6 +1401,19 @@
       "date_check": "未声明",
       "duplicates": [],
       "id": 290
+    },
+    {
+      "key": "e4869cb39e5de71834d1c7df6bfbe223ba06547f4721249e0a459507b6c406c0",
+      "name": "DCS NSW Topographic Map",
+      "projection": 0,
+      "kind": "首次发现",
+      "status": "初检失败",
+      "reasons": [
+        "http_404"
+      ],
+      "date_check": "未声明",
+      "duplicates": [],
+      "id": null
     },
     {
       "key": "8516d56f0f708798f7bc75c1f55b7294af4e2760ce80031b91fd56a3a289e012",
@@ -1418,7 +1522,7 @@
           "y": 340,
           "z": 10,
           "size": 256,
-          "pixels": "d21b053a55a8ba777cbc168193338ccb90948032a4f01392ef741e8985957624"
+          "pixels": "0a135fbb2ec6929ee646080ff0dedd442da29eeed087648a0ab4e9e17e553265"
         },
         {
           "x": 52,
@@ -1446,7 +1550,7 @@
       "highest": 19,
       "detail": "细节候选",
       "checked": "2026-12-26",
-      "change": "样本未变",
+      "change": "像素已变化",
       "duplicates": [],
       "id": 551
     },
@@ -1473,13 +1577,39 @@
       "id": 552
     },
     {
+      "key": "4098cd858bd1c27bf147f985b319279e8834e2a44199eeb097fdb2870c1fe527",
+      "name": "tile.openstreetmap.fr / cyclosm",
+      "projection": 0,
+      "kind": "首次发现",
+      "status": "初检失败",
+      "reasons": [
+        "http_404"
+      ],
+      "date_check": "未声明",
+      "duplicates": [],
+      "id": null
+    },
+    {
+      "key": "c677e884a2c19c5b6dfc277c1c81ed5d8bf54b7df9de23d1324dfdb5f0b8a611",
+      "name": "tile.tracestrack.com / bicycle-route",
+      "projection": 0,
+      "kind": "首次发现",
+      "status": "初检失败",
+      "reasons": [
+        "http_403"
+      ],
+      "date_check": "未声明",
+      "duplicates": [],
+      "id": null
+    },
+    {
       "key": "3ca847ea4b1b125e1dd162934e9a0fabcfa8fdd9bf8c194e8688ea33f4534ed5",
       "name": "UN.ClearMap",
       "projection": 0,
       "kind": "恢复候选",
       "status": "初检失败",
       "reasons": [
-        "requires_api_key"
+        "admission_review"
       ],
       "date_check": "未声明",
       "duplicates": [],
@@ -1775,6 +1905,45 @@
       "id": 313
     },
     {
+      "key": "643d4ff813873ff96c7c1f34e600cc10cfc69bba52e24e8a4c8e853e4c662d9c",
+      "name": "api.maptiler.com / basic",
+      "projection": 0,
+      "kind": "首次发现",
+      "status": "初检失败",
+      "reasons": [
+        "http_403"
+      ],
+      "date_check": "未声明",
+      "duplicates": [],
+      "id": null
+    },
+    {
+      "key": "575fe37e1acf90477589fe5dcd5884b099d88654ed2e35d9660b92a577279216",
+      "name": "api.maptiler.com / pastel",
+      "projection": 0,
+      "kind": "首次发现",
+      "status": "初检失败",
+      "reasons": [
+        "http_403"
+      ],
+      "date_check": "未声明",
+      "duplicates": [],
+      "id": null
+    },
+    {
+      "key": "5a2782a8c04d1d37024df89e9771a29823fab60f598a97262305b1d998a94852",
+      "name": "api.maptiler.com / streets",
+      "projection": 0,
+      "kind": "首次发现",
+      "status": "初检失败",
+      "reasons": [
+        "http_403"
+      ],
+      "date_check": "未声明",
+      "duplicates": [],
+      "id": null
+    },
+    {
       "key": "d1867858a146582a32807e6352c3284bc9800ca8a8662440f32ee878ad8aad89",
       "name": "api.thunderforest.com / landscape",
       "projection": 0,
@@ -1841,6 +2010,32 @@
       "id": 317
     },
     {
+      "key": "20eedf6882a17461b96d8073745276273e1ab54737fcd9bda6c7fab14f21eab8",
+      "name": "CABA ortofotos 2017",
+      "projection": 0,
+      "kind": "首次发现",
+      "status": "初检失败",
+      "reasons": [
+        "http_500"
+      ],
+      "date_check": "未声明",
+      "duplicates": [],
+      "id": null
+    },
+    {
+      "key": "1bf99f38d7ad3d3e0d3d6896185551c01954f37d32dfbc01e6a706ae5f9b4d6d",
+      "name": "CABA ortofotos 2021",
+      "projection": 0,
+      "kind": "首次发现",
+      "status": "初检失败",
+      "reasons": [
+        "http_500"
+      ],
+      "date_check": "未声明",
+      "duplicates": [],
+      "id": null
+    },
+    {
       "key": "4c01cc98af5ce80b6764ac3285408a7f386e01870d34c66f7920ad578e7c1fa4",
       "name": "CartoDb Dark Matter",
       "projection": 0,
@@ -1863,6 +2058,32 @@
       "id": 554
     },
     {
+      "key": "6a06983a844f29dc96afff0489af4671dee4ca725f99bf6d76ee17aead7a86d9",
+      "name": "de",
+      "projection": 0,
+      "kind": "首次发现",
+      "status": "初检失败",
+      "reasons": [
+        "http_403"
+      ],
+      "date_check": "未声明",
+      "duplicates": [],
+      "id": null
+    },
+    {
+      "key": "4ec22836b994bedd43ec3b83d892923b89ff3c9ce55d63655c80f90c5eae0b36",
+      "name": "de",
+      "projection": 0,
+      "kind": "首次发现",
+      "status": "初检失败",
+      "reasons": [
+        "http_403"
+      ],
+      "date_check": "未声明",
+      "duplicates": [],
+      "id": null
+    },
+    {
       "key": "581294d1a73fa9cf4c2cd5722703ac0d11ae5aa8de8d2378ab8c32fe1defcc1c",
       "name": "ESRI Gray (dark)",
       "projection": 0,
@@ -1883,6 +2104,19 @@
       "date_check": "未声明",
       "duplicates": [],
       "id": 319
+    },
+    {
+      "key": "c5f73484e061181de277b7ecc606fc058442220569a38462bff81b09db433343",
+      "name": "Esri.AntarcticBasemap",
+      "projection": 0,
+      "kind": "首次发现",
+      "status": "初检失败",
+      "reasons": [
+        "http_404"
+      ],
+      "date_check": "未声明",
+      "duplicates": [],
+      "id": null
     },
     {
       "key": "bc5d5e6dd0849e26ca3604e11d37f79e39b1b175f5823d0e855a5b1dcafe57c7",
@@ -1973,6 +2207,19 @@
       "id": 326
     },
     {
+      "key": "769cdee504294e315c5549de8649dfb0aa6c6e98553829dd7346d2abaebd676c",
+      "name": "s3.amazonaws.com / te512.safecast.org",
+      "projection": 0,
+      "kind": "首次发现",
+      "status": "初检失败",
+      "reasons": [
+        "http_403"
+      ],
+      "date_check": "未声明",
+      "duplicates": [],
+      "id": null
+    },
+    {
       "key": "2983131204b32cc2bc247f5c95fc7d59d4504b69fe36424294c366b5aba9f1f0",
       "name": "tile.memomaps.de / tilegen",
       "projection": 0,
@@ -2004,6 +2251,32 @@
       "date_check": "未声明",
       "duplicates": [],
       "id": 330
+    },
+    {
+      "key": "26c92cfed47d583d3f779f26918669f197deb998bb0c27c43c310c1789bb1022",
+      "name": "tile.openstreetmap.be / osmbe-fr",
+      "projection": 0,
+      "kind": "恢复候选",
+      "status": "初检失败",
+      "reasons": [
+        "timeout"
+      ],
+      "date_check": "未声明",
+      "duplicates": [],
+      "id": null
+    },
+    {
+      "key": "be3b2a7882233584852e5471327fc87da0882ff06de1b3b18fadae7472ef3747",
+      "name": "tile.openstreetmap.be / osmbe-nl",
+      "projection": 0,
+      "kind": "恢复候选",
+      "status": "初检失败",
+      "reasons": [
+        "timeout"
+      ],
+      "date_check": "未声明",
+      "duplicates": [],
+      "id": null
     },
     {
       "key": "c022d164021734c1ce8365d500f6acf68bc818377cf0ac1f0147cf6145c4175d",
@@ -2156,6 +2429,45 @@
       "id": 337
     },
     {
+      "key": "f9167f20ec4e38c90c922b50717a4072e202799ce586ad2ba47208e681443109",
+      "name": "tile.tracestrack.com / bus-route",
+      "projection": 0,
+      "kind": "首次发现",
+      "status": "初检失败",
+      "reasons": [
+        "http_403"
+      ],
+      "date_check": "未声明",
+      "duplicates": [],
+      "id": null
+    },
+    {
+      "key": "0503f09befe362e5bf1d5148cb8117c6b295b74d0d1e8fc6723c0d87fdeea73d",
+      "name": "tile.tracestrack.com / subway-route",
+      "projection": 0,
+      "kind": "首次发现",
+      "status": "初检失败",
+      "reasons": [
+        "http_403"
+      ],
+      "date_check": "未声明",
+      "duplicates": [],
+      "id": null
+    },
+    {
+      "key": "22e1accdcdb01a31a5082516170ceaae76549a06ff6aee48e5c35eeebe83a9f9",
+      "name": "tile.tracestrack.com / train-route",
+      "projection": 0,
+      "kind": "首次发现",
+      "status": "初检失败",
+      "reasons": [
+        "http_403"
+      ],
+      "date_check": "未声明",
+      "duplicates": [],
+      "id": null
+    },
+    {
       "key": "dbd0843f012120bbc066b9d665a38ac74c80f511d394659dd9cd565f1245f2f0",
       "name": "tileserver.memomaps.de / tilegen",
       "projection": 0,
@@ -2165,6 +2477,409 @@
       "date_check": "未声明",
       "duplicates": [],
       "id": 338
+    },
+    {
+      "key": "6d1b112e835174e024a9f8942d466374ea0f528344dd1e3896e8dc9ea35c8790",
+      "name": "今昔マップ(中京・1888-1898年)",
+      "projection": 0,
+      "kind": "首次发现",
+      "status": "初检失败",
+      "reasons": [
+        "http_404"
+      ],
+      "date_check": "未声明",
+      "duplicates": [],
+      "id": null
+    },
+    {
+      "key": "902533f52c65001190899e965c51cd175e33c36b3a38e1b275735ee16ecb26ec",
+      "name": "今昔マップ(中京・1920年)",
+      "projection": 0,
+      "kind": "首次发现",
+      "status": "初检失败",
+      "reasons": [
+        "http_404"
+      ],
+      "date_check": "未声明",
+      "duplicates": [],
+      "id": null
+    },
+    {
+      "key": "9fb1ae405f40c216b9c9305bc10fc1992e560d8ef25656976a4527edf807c736",
+      "name": "今昔マップ(中京・1932年)",
+      "projection": 0,
+      "kind": "首次发现",
+      "status": "初检失败",
+      "reasons": [
+        "http_404"
+      ],
+      "date_check": "未声明",
+      "duplicates": [],
+      "id": null
+    },
+    {
+      "key": "150b0e1f393c11c96584fdd2f3866eff0d94920788ba1d5668880bf9a21ba18f",
+      "name": "今昔マップ(中京・1937-1938年)",
+      "projection": 0,
+      "kind": "首次发现",
+      "status": "初检失败",
+      "reasons": [
+        "http_404"
+      ],
+      "date_check": "未声明",
+      "duplicates": [],
+      "id": null
+    },
+    {
+      "key": "08a0bb778b362d3c8af9c30bb75866d6b8cce67c49528ddc19f3a15e7e5b2ee1",
+      "name": "今昔マップ(中京・1947年)",
+      "projection": 0,
+      "kind": "首次发现",
+      "status": "初检失败",
+      "reasons": [
+        "http_404"
+      ],
+      "date_check": "未声明",
+      "duplicates": [],
+      "id": null
+    },
+    {
+      "key": "0f97bf4eb876b055e392f4a475a373121fc2f7db6bc3b9f737584c34e2703976",
+      "name": "今昔マップ(中京・1959-1960年)",
+      "projection": 0,
+      "kind": "首次发现",
+      "status": "初检失败",
+      "reasons": [
+        "http_404"
+      ],
+      "date_check": "未声明",
+      "duplicates": [],
+      "id": null
+    },
+    {
+      "key": "8756ca0de4e2234cec5a1f8399ad8a7000772b1e20f43dfe4f8af44a81210386",
+      "name": "今昔マップ(中京・1968-1973年)",
+      "projection": 0,
+      "kind": "首次发现",
+      "status": "初检失败",
+      "reasons": [
+        "http_404"
+      ],
+      "date_check": "未声明",
+      "duplicates": [],
+      "id": null
+    },
+    {
+      "key": "40ac779089ec670e3dca81b8b8112afef225ba82a99df35d4561f91857df3846",
+      "name": "今昔マップ(中京・1976-1980年)",
+      "projection": 0,
+      "kind": "首次发现",
+      "status": "初检失败",
+      "reasons": [
+        "http_404"
+      ],
+      "date_check": "未声明",
+      "duplicates": [],
+      "id": null
+    },
+    {
+      "key": "e12488f9afcbe16040f3354b79a2b8d155f2de13e83005d3ae003e4373b037df",
+      "name": "今昔マップ(中京・1984-1989年)",
+      "projection": 0,
+      "kind": "首次发现",
+      "status": "初检失败",
+      "reasons": [
+        "http_404"
+      ],
+      "date_check": "未声明",
+      "duplicates": [],
+      "id": null
+    },
+    {
+      "key": "268ddae698c604f5d9ec32461127577931a7fe53c31c0f792ecdfc7766ccb826",
+      "name": "今昔マップ(中京・1992-1996年)",
+      "projection": 0,
+      "kind": "首次发现",
+      "status": "初检失败",
+      "reasons": [
+        "http_404"
+      ],
+      "date_check": "未声明",
+      "duplicates": [],
+      "id": null
+    },
+    {
+      "key": "a17ef2850ae9a811d627073e180c89716c593cdab2a5b610a3d57e0429276627",
+      "name": "今昔マップ(京阪神・1892-1910年)",
+      "projection": 0,
+      "kind": "首次发现",
+      "status": "初检失败",
+      "reasons": [
+        "http_404"
+      ],
+      "date_check": "未声明",
+      "duplicates": [],
+      "id": null
+    },
+    {
+      "key": "66c7899d0e723672a98082a2baa45fe26a26ace1fb560292703a3d1c019018fc",
+      "name": "今昔マップ(京阪神・1922-1923年)",
+      "projection": 0,
+      "kind": "首次发现",
+      "status": "初检失败",
+      "reasons": [
+        "http_404"
+      ],
+      "date_check": "未声明",
+      "duplicates": [],
+      "id": null
+    },
+    {
+      "key": "d391c0af75e15a3259b0f12f4e33d7c085139d292c444e53d8aa43d546f06bdb",
+      "name": "今昔マップ(京阪神・1927-1935年)",
+      "projection": 0,
+      "kind": "首次发现",
+      "status": "初检失败",
+      "reasons": [
+        "http_404"
+      ],
+      "date_check": "未声明",
+      "duplicates": [],
+      "id": null
+    },
+    {
+      "key": "5cb4aa9ee4e72d5f0e8933544c757e052c80bba6e5226ecccda01815f92df605",
+      "name": "今昔マップ(京阪神・1947-1950年)",
+      "projection": 0,
+      "kind": "首次发现",
+      "status": "初检失败",
+      "reasons": [
+        "http_404"
+      ],
+      "date_check": "未声明",
+      "duplicates": [],
+      "id": null
+    },
+    {
+      "key": "a49646936195ecd533e77cc1adb27150ea17d1b7b1c4b31c31688526bf4af9b5",
+      "name": "今昔マップ(京阪神・1954-1956年)",
+      "projection": 0,
+      "kind": "首次发现",
+      "status": "初检失败",
+      "reasons": [
+        "http_404"
+      ],
+      "date_check": "未声明",
+      "duplicates": [],
+      "id": null
+    },
+    {
+      "key": "cbbb293722b8ef68441b1fb36ceb760c705f0359ee056fcd56a7250474a3890b",
+      "name": "今昔マップ(京阪神・1961-1964年)",
+      "projection": 0,
+      "kind": "首次发现",
+      "status": "初检失败",
+      "reasons": [
+        "http_404"
+      ],
+      "date_check": "未声明",
+      "duplicates": [],
+      "id": null
+    },
+    {
+      "key": "b0e1ce62ab7ae6dcd9d734996b98da101c2b6f41499d14ba27c493509fdba348",
+      "name": "今昔マップ(京阪神・1967-1970年)",
+      "projection": 0,
+      "kind": "首次发现",
+      "status": "初检失败",
+      "reasons": [
+        "http_404"
+      ],
+      "date_check": "未声明",
+      "duplicates": [],
+      "id": null
+    },
+    {
+      "key": "63c8852824ac89e86bb0058422707829567dcf84f73000ceb4d4c503c1aa00e8",
+      "name": "今昔マップ(京阪神・1975-1979年)",
+      "projection": 0,
+      "kind": "首次发现",
+      "status": "初检失败",
+      "reasons": [
+        "http_404"
+      ],
+      "date_check": "未声明",
+      "duplicates": [],
+      "id": null
+    },
+    {
+      "key": "5c6a5ef9d8329c4fafbd8637ec11b6004a7687364fb2d55ed4eb6924e6f298d5",
+      "name": "今昔マップ(京阪神・1983-1988年)",
+      "projection": 0,
+      "kind": "首次发现",
+      "status": "初检失败",
+      "reasons": [
+        "http_404"
+      ],
+      "date_check": "未声明",
+      "duplicates": [],
+      "id": null
+    },
+    {
+      "key": "3284a8c783ab2b49f02c78076472bc7c6311b6e55512a78242b20f44a5acf109",
+      "name": "今昔マップ(京阪神・1993-1997年)",
+      "projection": 0,
+      "kind": "首次发现",
+      "status": "初检失败",
+      "reasons": [
+        "http_404"
+      ],
+      "date_check": "未声明",
+      "duplicates": [],
+      "id": null
+    },
+    {
+      "key": "9bce09353e0f3a3698d9dbbe1a23e7460cd531473b65495ee4d49922e6018421",
+      "name": "今昔マップ(浜松-豊橋・1889-1890年)",
+      "projection": 0,
+      "kind": "首次发现",
+      "status": "初检失败",
+      "reasons": [
+        "http_404"
+      ],
+      "date_check": "未声明",
+      "duplicates": [],
+      "id": null
+    },
+    {
+      "key": "f9c4e17fadb75ca78158d876757b1611f4666edb8fa1b3ef44e58b5a46c3aeba",
+      "name": "今昔マップ(浜松-豊橋・1916-1918年)",
+      "projection": 0,
+      "kind": "首次发现",
+      "status": "初检失败",
+      "reasons": [
+        "http_404"
+      ],
+      "date_check": "未声明",
+      "duplicates": [],
+      "id": null
+    },
+    {
+      "key": "0264cde028d4ad67f9bd684c8dc76387cdbffd935f83ba00400a2e3a60785822",
+      "name": "今昔マップ(浜松-豊橋・1938-1950年)",
+      "projection": 0,
+      "kind": "首次发现",
+      "status": "初检失败",
+      "reasons": [
+        "http_404"
+      ],
+      "date_check": "未声明",
+      "duplicates": [],
+      "id": null
+    },
+    {
+      "key": "3bca3ae59b6ac1c8ba2eae7b623b39d8b7094ea3651bc9d99fcc320a8776e2f6",
+      "name": "今昔マップ(浜松-豊橋・1956-1959年)",
+      "projection": 0,
+      "kind": "首次发现",
+      "status": "初检失败",
+      "reasons": [
+        "http_404"
+      ],
+      "date_check": "未声明",
+      "duplicates": [],
+      "id": null
+    },
+    {
+      "key": "ae00cb474a6229f98e83b9b65b2993b679231ae1ffa4f07e0bd0dfc374119b56",
+      "name": "今昔マップ(浜松-豊橋・1975-1988年)",
+      "projection": 0,
+      "kind": "首次发现",
+      "status": "初检失败",
+      "reasons": [
+        "http_404"
+      ],
+      "date_check": "未声明",
+      "duplicates": [],
+      "id": null
+    },
+    {
+      "key": "b30c6d760084a56cec756a43bd26a633c3c6acb7ed8470350ba5be74b455534f",
+      "name": "今昔マップ(浜松-豊橋・1988-1995年)",
+      "projection": 0,
+      "kind": "首次发现",
+      "status": "初检失败",
+      "reasons": [
+        "http_404"
+      ],
+      "date_check": "未声明",
+      "duplicates": [],
+      "id": null
+    },
+    {
+      "key": "bcdfe88655889f4e465bd9ee03ada6c79ffab7b8a0073815c93f7f720320246c",
+      "name": "今昔マップ(浜松-豊橋・1996-2010年)",
+      "projection": 0,
+      "kind": "首次发现",
+      "status": "初检失败",
+      "reasons": [
+        "http_404"
+      ],
+      "date_check": "未声明",
+      "duplicates": [],
+      "id": null
+    },
+    {
+      "key": "9039a1a7e31454ff4563fb6b0b47cc946ea79f488d8d6be8f894c6aa2ccf7896",
+      "name": "今昔マップ(関東広域・1894-1915年)",
+      "projection": 0,
+      "kind": "首次发现",
+      "status": "初检失败",
+      "reasons": [
+        "http_404"
+      ],
+      "date_check": "未声明",
+      "duplicates": [],
+      "id": null
+    },
+    {
+      "key": "cc810adf64a3795977b1ac838f0eedb61421142f698896e34887d26df1570050",
+      "name": "今昔マップ(関東広域・1928-1945年)",
+      "projection": 0,
+      "kind": "首次发现",
+      "status": "初检失败",
+      "reasons": [
+        "http_404"
+      ],
+      "date_check": "未声明",
+      "duplicates": [],
+      "id": null
+    },
+    {
+      "key": "7e86b51ad78468d8a0956cf71c1c58b3d10967d7a64342407a5499c2a6f21048",
+      "name": "今昔マップ(関東広域・1972-1982年)",
+      "projection": 0,
+      "kind": "首次发现",
+      "status": "初检失败",
+      "reasons": [
+        "http_404"
+      ],
+      "date_check": "未声明",
+      "duplicates": [],
+      "id": null
+    },
+    {
+      "key": "d222431c6230bbd45da6acfa32c82dbe962357489d60356bb33e3b427012eac0",
+      "name": "今昔マップ(関東広域・1988-2008年)",
+      "projection": 0,
+      "kind": "首次发现",
+      "status": "初检失败",
+      "reasons": [
+        "http_404"
+      ],
+      "date_check": "未声明",
+      "duplicates": [],
+      "id": null
     },
     {
       "key": "6abcabde6fe860e5ff995b3512d6ff23a89abbf579e43cc48603c8f77bce965b",
@@ -2308,6 +3023,461 @@
       "id": 572
     },
     {
+      "key": "aaeec12e8ffba2be9ca22febd4340be573dc03e498fec8b17086cfec7122bc65",
+      "name": "今昔マップ_仙台_1928-1933",
+      "projection": 0,
+      "kind": "首次发现",
+      "status": "初检失败",
+      "reasons": [
+        "http_404"
+      ],
+      "date_check": "未声明",
+      "duplicates": [],
+      "id": null
+    },
+    {
+      "key": "65f83e1873bac6e4d415218173ec3aea5cc9c20986fdfe042b5d7d25913578c7",
+      "name": "今昔マップ_仙台_1946",
+      "projection": 0,
+      "kind": "首次发现",
+      "status": "初检失败",
+      "reasons": [
+        "http_404"
+      ],
+      "date_check": "未声明",
+      "duplicates": [],
+      "id": null
+    },
+    {
+      "key": "de4ff6efa940b691202f3586bf80c2329f3ebd1d953961be0b62905b7fb6eaf7",
+      "name": "今昔マップ_仙台_1963-1967",
+      "projection": 0,
+      "kind": "首次发现",
+      "status": "初检失败",
+      "reasons": [
+        "http_404"
+      ],
+      "date_check": "未声明",
+      "duplicates": [],
+      "id": null
+    },
+    {
+      "key": "c1ca4e3cd2a34dc856bc4eb4488d19e86873942df563a42c7dbea7a44dc6cc00",
+      "name": "今昔マップ_仙台_1977-1978",
+      "projection": 0,
+      "kind": "首次发现",
+      "status": "初检失败",
+      "reasons": [
+        "http_404"
+      ],
+      "date_check": "未声明",
+      "duplicates": [],
+      "id": null
+    },
+    {
+      "key": "a3245730f04b40b9ebff91b81b66d3ae07419411931e7e9a0f1ec8d18406aa88",
+      "name": "今昔マップ_仙台_1995-2000",
+      "projection": 0,
+      "kind": "首次发现",
+      "status": "初检失败",
+      "reasons": [
+        "http_404"
+      ],
+      "date_check": "未声明",
+      "duplicates": [],
+      "id": null
+    },
+    {
+      "key": "97e97a3aae3cb128875d7ed0399138d7d7cd875535929a49231fd34008ce97a1",
+      "name": "今昔マップ_伊賀_1892",
+      "projection": 0,
+      "kind": "首次发现",
+      "status": "初检失败",
+      "reasons": [
+        "http_404"
+      ],
+      "date_check": "未声明",
+      "duplicates": [],
+      "id": null
+    },
+    {
+      "key": "eafc38e2921cb72e7dd36f67817c41c21e22148f6d222c1a3833a91100c5ef04",
+      "name": "今昔マップ_伊賀_1937",
+      "projection": 0,
+      "kind": "首次发现",
+      "status": "初检失败",
+      "reasons": [
+        "http_404"
+      ],
+      "date_check": "未声明",
+      "duplicates": [],
+      "id": null
+    },
+    {
+      "key": "5705f22283a9f981ce4284a99cad8a63b67390012b0eb8312412f6f2bfa5b98b",
+      "name": "今昔マップ_伊賀_1968",
+      "projection": 0,
+      "kind": "首次发现",
+      "status": "初检失败",
+      "reasons": [
+        "http_404"
+      ],
+      "date_check": "未声明",
+      "duplicates": [],
+      "id": null
+    },
+    {
+      "key": "ce83d9bf75508609c893f62aabc8f118017376c4e8e54a4d4432194e74f45401",
+      "name": "今昔マップ_伊賀_1980-1986",
+      "projection": 0,
+      "kind": "首次发现",
+      "status": "初检失败",
+      "reasons": [
+        "http_404"
+      ],
+      "date_check": "未声明",
+      "duplicates": [],
+      "id": null
+    },
+    {
+      "key": "1019f55733f226c44a0fd2081a43586498e21deb9ecefde353461baa112c530e",
+      "name": "今昔マップ_伊賀_1996-2001",
+      "projection": 0,
+      "kind": "首次发现",
+      "status": "初检失败",
+      "reasons": [
+        "http_404"
+      ],
+      "date_check": "未声明",
+      "duplicates": [],
+      "id": null
+    },
+    {
+      "key": "e71297eeabd92436a8e4cb4ad10d6d015d20bee4841dcdd9e5683496923cb488",
+      "name": "今昔マップ_伊那_1911",
+      "projection": 0,
+      "kind": "首次发现",
+      "status": "初检失败",
+      "reasons": [
+        "http_404"
+      ],
+      "date_check": "未声明",
+      "duplicates": [],
+      "id": null
+    },
+    {
+      "key": "9c8d6edf27469781666aac621322a60264b48456b429242fae82a4f94eaddce7",
+      "name": "今昔マップ_伊那_1951-1952",
+      "projection": 0,
+      "kind": "首次发现",
+      "status": "初检失败",
+      "reasons": [
+        "http_404"
+      ],
+      "date_check": "未声明",
+      "duplicates": [],
+      "id": null
+    },
+    {
+      "key": "02ea96a86d6d6bbb8348912298287a5633b3d28c0148e2ec96ce9cabd335fa08",
+      "name": "今昔マップ_伊那_1976",
+      "projection": 0,
+      "kind": "首次发现",
+      "status": "初检失败",
+      "reasons": [
+        "http_404"
+      ],
+      "date_check": "未声明",
+      "duplicates": [],
+      "id": null
+    },
+    {
+      "key": "ddac57a80590ed1afa6dc02b18e6e1ba6a1f3c4ba70ea44a33c0442740d31bfa",
+      "name": "今昔マップ_伊那_1987-1990",
+      "projection": 0,
+      "kind": "首次发现",
+      "status": "初检失败",
+      "reasons": [
+        "http_404"
+      ],
+      "date_check": "未声明",
+      "duplicates": [],
+      "id": null
+    },
+    {
+      "key": "b4c2de4360fe69e74d5dba9285da1849a7d40d2d02eb9074e5a5272a1c04462a",
+      "name": "今昔マップ_伊那_1998-2001",
+      "projection": 0,
+      "kind": "首次发现",
+      "status": "初检失败",
+      "reasons": [
+        "http_404"
+      ],
+      "date_check": "未声明",
+      "duplicates": [],
+      "id": null
+    },
+    {
+      "key": "6c85f2d0a5d381dd0a01f3ecd229d9aaa74b34243cdd5a8f9108c7d218f2ae46",
+      "name": "今昔マップ_会津_1908-1910",
+      "projection": 0,
+      "kind": "首次发现",
+      "status": "初检失败",
+      "reasons": [
+        "http_404"
+      ],
+      "date_check": "未声明",
+      "duplicates": [],
+      "id": null
+    },
+    {
+      "key": "3f1ea1b03a89af932ebb9c504f37c7dc27b7c61f448af6683080ba2f2c610df2",
+      "name": "今昔マップ_会津_1931",
+      "projection": 0,
+      "kind": "首次发现",
+      "status": "初检失败",
+      "reasons": [
+        "http_404"
+      ],
+      "date_check": "未声明",
+      "duplicates": [],
+      "id": null
+    },
+    {
+      "key": "ad77251c827b556924e7e5a0890ae67fcd7cf3fb215a7eab6926466e40a37c60",
+      "name": "今昔マップ_会津_1972-1975",
+      "projection": 0,
+      "kind": "首次发现",
+      "status": "初检失败",
+      "reasons": [
+        "http_404"
+      ],
+      "date_check": "未声明",
+      "duplicates": [],
+      "id": null
+    },
+    {
+      "key": "ed8d7e3fd1d06c74d0e2639034dda6680ce41aac4c26628de7df389e6a831974",
+      "name": "今昔マップ_会津_1988-1991",
+      "projection": 0,
+      "kind": "首次发现",
+      "status": "初检失败",
+      "reasons": [
+        "http_404"
+      ],
+      "date_check": "未声明",
+      "duplicates": [],
+      "id": null
+    },
+    {
+      "key": "16956f239f6c795d140ec714f263d782f3bec02c854ec3ba72c7f12d8793ddb4",
+      "name": "今昔マップ_会津_1997-2000",
+      "projection": 0,
+      "kind": "首次发现",
+      "status": "初检失败",
+      "reasons": [
+        "http_404"
+      ],
+      "date_check": "未声明",
+      "duplicates": [],
+      "id": null
+    },
+    {
+      "key": "c785abacce4980ddeb4ff0f65351bf3db19c927fa78b2a681296e9435315f1b2",
+      "name": "今昔マップ_佐世保_1900-1901",
+      "projection": 0,
+      "kind": "首次发现",
+      "status": "初检失败",
+      "reasons": [
+        "http_404"
+      ],
+      "date_check": "未声明",
+      "duplicates": [],
+      "id": null
+    },
+    {
+      "key": "7738cd8d3aa52fbf7f4ac64530f99a5725fa3eca7d53a458291adc68d92d0dd2",
+      "name": "今昔マップ_佐世保_1924",
+      "projection": 0,
+      "kind": "首次发现",
+      "status": "初检失败",
+      "reasons": [
+        "http_404"
+      ],
+      "date_check": "未声明",
+      "duplicates": [],
+      "id": null
+    },
+    {
+      "key": "b6b5e5045758bdca5103a6dcef3a361b51b109366f6d2d09a4772c4efb4da3a3",
+      "name": "今昔マップ_佐世保_1971",
+      "projection": 0,
+      "kind": "首次发现",
+      "status": "初检失败",
+      "reasons": [
+        "http_404"
+      ],
+      "date_check": "未声明",
+      "duplicates": [],
+      "id": null
+    },
+    {
+      "key": "d6589d0038486fa7694f7afd1acce6a6c098a7ab42e0d25eb02fa20ce6b81db7",
+      "name": "今昔マップ_佐世保_1985-1987",
+      "projection": 0,
+      "kind": "首次发现",
+      "status": "初检失败",
+      "reasons": [
+        "http_404"
+      ],
+      "date_check": "未声明",
+      "duplicates": [],
+      "id": null
+    },
+    {
+      "key": "71b6763c873c2fc0a550a771cef6f15da778533a5e12f016ed17fd3bceb254f6",
+      "name": "今昔マップ_佐世保_1997-1998",
+      "projection": 0,
+      "kind": "首次发现",
+      "status": "初检失败",
+      "reasons": [
+        "http_404"
+      ],
+      "date_check": "未声明",
+      "duplicates": [],
+      "id": null
+    },
+    {
+      "key": "3b12adf41f162ee1cb6e7371a2f066a5981b7c5ece1f38348bbba96ea8b0ff4c",
+      "name": "今昔マップ_佐賀・久留米_1900-1911",
+      "projection": 0,
+      "kind": "首次发现",
+      "status": "初检失败",
+      "reasons": [
+        "http_404"
+      ],
+      "date_check": "未声明",
+      "duplicates": [],
+      "id": null
+    },
+    {
+      "key": "9bdec282f76fe3535fd18a87430a95ad768d0d5215f2276fbd1f7953ad7f0267",
+      "name": "今昔マップ_佐賀・久留米_1914-1926",
+      "projection": 0,
+      "kind": "首次发现",
+      "status": "初检失败",
+      "reasons": [
+        "http_404"
+      ],
+      "date_check": "未声明",
+      "duplicates": [],
+      "id": null
+    },
+    {
+      "key": "f7a0026c2d440a4d39da81351b99523070ccf2443d4611107ae8399f3907b9e5",
+      "name": "今昔マップ_佐賀・久留米_1931-1940",
+      "projection": 0,
+      "kind": "首次发现",
+      "status": "初检失败",
+      "reasons": [
+        "http_404"
+      ],
+      "date_check": "未声明",
+      "duplicates": [],
+      "id": null
+    },
+    {
+      "key": "65b0be1acdc475bff93f577a9686b4878be422587502c1bcbbd5f4c7f3aefca5",
+      "name": "今昔マップ_佐賀・久留米_1958-1964",
+      "projection": 0,
+      "kind": "首次发现",
+      "status": "初检失败",
+      "reasons": [
+        "http_404"
+      ],
+      "date_check": "未声明",
+      "duplicates": [],
+      "id": null
+    },
+    {
+      "key": "70c01b26d61e9e6384079651e4337d29992a0b2febfb6419c2ca9dc891bbeffe",
+      "name": "今昔マップ_佐賀・久留米_1977-1982",
+      "projection": 0,
+      "kind": "首次发现",
+      "status": "初检失败",
+      "reasons": [
+        "http_404"
+      ],
+      "date_check": "未声明",
+      "duplicates": [],
+      "id": null
+    },
+    {
+      "key": "78be88fabdf73d729cfd7c6683bd7ce55284fcc751818c9b925f6a6093cfad32",
+      "name": "今昔マップ_佐賀・久留米_1998-2001",
+      "projection": 0,
+      "kind": "首次发现",
+      "status": "初检失败",
+      "reasons": [
+        "http_404"
+      ],
+      "date_check": "未声明",
+      "duplicates": [],
+      "id": null
+    },
+    {
+      "key": "af57dcf728988db51eed08bf84cc5057dcd00b41605a3243c5ed38f989b9f412",
+      "name": "智图GeoQ_TMS_13",
+      "projection": 1,
+      "kind": "首次发现",
+      "status": "初检失败",
+      "reasons": [
+        "timeout"
+      ],
+      "date_check": "未声明",
+      "duplicates": [],
+      "id": null
+    },
+    {
+      "key": "9ecd72214ffbb92cd6465b1643eaece7005428d3afbbcdb316ed7bfc27909e2a",
+      "name": "智图GeoQ_TMS_14",
+      "projection": 1,
+      "kind": "首次发现",
+      "status": "初检失败",
+      "reasons": [
+        "timeout"
+      ],
+      "date_check": "未声明",
+      "duplicates": [],
+      "id": null
+    },
+    {
+      "key": "e0ebca9553c25d04d043c8e7be3634cf66705d25d0adb090c1ff72562ee3f188",
+      "name": "智图GeoQ_TMS_15",
+      "projection": 1,
+      "kind": "首次发现",
+      "status": "初检失败",
+      "reasons": [
+        "timeout"
+      ],
+      "date_check": "未声明",
+      "duplicates": [],
+      "id": null
+    },
+    {
+      "key": "47573d657263e590cdb945de67dc5ceb612f76e3196502341f13cc0efc14f6d2",
+      "name": "智图GeoQ_TMS_16",
+      "projection": 1,
+      "kind": "首次发现",
+      "status": "初检失败",
+      "reasons": [
+        "timeout"
+      ],
+      "date_check": "未声明",
+      "duplicates": [],
+      "id": null
+    },
+    {
       "key": "18b869526ea506927d07a28bec9d4adc12e194de246938cfb3b97e0376d0daa6",
       "name": "智图GeoQ_TMS_17",
       "projection": 1,
@@ -2431,7 +3601,7 @@
       "highest": 18,
       "detail": "未验证",
       "checked": "2026-12-26",
-      "change": "无可比样本",
+      "change": "样本未变",
       "duplicates": [],
       "id": 331
     },
@@ -2535,6 +3705,19 @@
       "id": 350
     },
     {
+      "key": "6387ebfe7163ff836dd82a87378aeb6adb366b26db23c481740dd3e975bed7e1",
+      "name": "OpenRailwayMap 全球铁路网（透明叠加）",
+      "projection": 0,
+      "kind": "首次发现",
+      "status": "初检失败",
+      "reasons": [
+        "http_403"
+      ],
+      "date_check": "未声明",
+      "duplicates": [],
+      "id": null
+    },
+    {
       "key": "618f4cb15db1a420f2cb13b8804669f280450c3b2ff75dd9150fac447ff371b9",
       "name": "OpenSeaMap 全球航海海图（透明叠加）",
       "projection": 0,
@@ -2634,6 +3817,19 @@
       "id": 462
     },
     {
+      "key": "9766b96f19e1ffb5e174882f97da4bf0f5c364f02bb6258c3794ae295f2155d5",
+      "name": "Arcgis_Garmin_World_Base_Map",
+      "projection": 0,
+      "kind": "首次发现",
+      "status": "初检失败",
+      "reasons": [
+        "http_404"
+      ],
+      "date_check": "未声明",
+      "duplicates": [],
+      "id": null
+    },
+    {
       "key": "5b97adb84d648f4023e399dd61c9d43332a797ded1b612cdc7b559e6119241c3",
       "name": "Arcgis_World_Boundaries_and_Places_Alternate备用",
       "projection": 0,
@@ -2731,6 +3927,19 @@
       "id": 487
     },
     {
+      "key": "53ac5a4e3e0bc9692b63e3779ba7028d4d5f29c4f1688d66c69a452aaa6a6afd",
+      "name": "Arcgis_彩色英文含兴趣点版中国基础地图",
+      "projection": 1,
+      "kind": "首次发现",
+      "status": "初检失败",
+      "reasons": [
+        "host_unreachable:timeout"
+      ],
+      "date_check": "未声明",
+      "duplicates": [],
+      "id": null
+    },
+    {
       "key": "5c5ff6b32c81a757b88bbc564b5054981abcbd070553da95567a267944425313",
       "name": "CartoDb Dark Matter (No Labels)",
       "projection": 0,
@@ -2773,6 +3982,32 @@
       "date_check": "未声明",
       "duplicates": [],
       "id": 361
+    },
+    {
+      "key": "df0723614f1feb8ed98e291da1e5ebe13a5793c7ac793f245e6cde08417df2fa",
+      "name": "OpenRailwayMap最高限速",
+      "projection": 0,
+      "kind": "首次发现",
+      "status": "初检失败",
+      "reasons": [
+        "http_403"
+      ],
+      "date_check": "未声明",
+      "duplicates": [],
+      "id": null
+    },
+    {
+      "key": "0d74a490602ca6343b3eb2d16ef006fc3a86332dfba4b3ce00a02894aa788f15",
+      "name": "OpenRailwayMap标准",
+      "projection": 0,
+      "kind": "首次发现",
+      "status": "初检失败",
+      "reasons": [
+        "http_403"
+      ],
+      "date_check": "未声明",
+      "duplicates": [],
+      "id": null
     },
     {
       "key": "386924fddb6ee3f137a2b679f2be1d1bdfd7c2aac5dd7154278c55222df854af",
@@ -2937,6 +4172,58 @@
       "id": 367
     },
     {
+      "key": "5a2f75e13161edf129c5bf61bcdb05d1e833c4e3a437a3b22fa942ed023abc6a",
+      "name": "tiles.openrailwaymap.org / electrified",
+      "projection": 0,
+      "kind": "首次发现",
+      "status": "初检失败",
+      "reasons": [
+        "http_403"
+      ],
+      "date_check": "未声明",
+      "duplicates": [],
+      "id": null
+    },
+    {
+      "key": "2e2c64e064eece9eb54d4cd4dbf00ed9f1ee8ada4603d78ff5664e2713ab28c6",
+      "name": "tiles.openrailwaymap.org / gauge",
+      "projection": 0,
+      "kind": "首次发现",
+      "status": "初检失败",
+      "reasons": [
+        "http_403"
+      ],
+      "date_check": "未声明",
+      "duplicates": [],
+      "id": null
+    },
+    {
+      "key": "e8912a7bca06230c76ccb01d27ac432c7f32f88feac29f18c043580232bb8d6d",
+      "name": "tiles.openrailwaymap.org / maxspeed",
+      "projection": 0,
+      "kind": "首次发现",
+      "status": "初检失败",
+      "reasons": [
+        "http_403"
+      ],
+      "date_check": "未声明",
+      "duplicates": [],
+      "id": null
+    },
+    {
+      "key": "b994df61a0ce1d02c946281114865b15569f381306f4eca67286081ada0d0993",
+      "name": "tiles.openrailwaymap.org / signals",
+      "projection": 0,
+      "kind": "首次发现",
+      "status": "初检失败",
+      "reasons": [
+        "http_403"
+      ],
+      "date_check": "未声明",
+      "duplicates": [],
+      "id": null
+    },
+    {
       "key": "b83645faa52b55182548a4ec3894e9179484df4dce395e9bc93c450f0fb53b76",
       "name": "智图世界水系无注记专题图",
       "projection": 1,
@@ -2992,6 +4279,19 @@
       "date_check": "未声明",
       "duplicates": [],
       "id": 369
+    },
+    {
+      "key": "df60c9b42e808c6a2522e6249991e85f3e086313c5a6dffbc7f92f5169e4360d",
+      "name": "智图地铁专题图",
+      "projection": 1,
+      "kind": "首次发现",
+      "status": "初检失败",
+      "reasons": [
+        "http_404"
+      ],
+      "date_check": "未声明",
+      "duplicates": [],
+      "id": null
     },
     {
       "key": "cb9975797a3b5c8818f50e5f3dd05c4924a2c5101f3e494165e91a5551a0a8d9",
@@ -3060,6 +4360,19 @@
       "date_check": "未声明",
       "duplicates": [],
       "id": 372
+    },
+    {
+      "key": "95bbf48e1ef7e62ca6a41e2dfa6c3a6e6560280857726d76d66ae949d0259812",
+      "name": "智图高清版",
+      "projection": 1,
+      "kind": "首次发现",
+      "status": "初检失败",
+      "reasons": [
+        "host_unreachable:timeout"
+      ],
+      "date_check": "未声明",
+      "duplicates": [],
+      "id": null
     },
     {
       "key": "39bc25cd94fa93aa8f0436e26aa7b9463184ab84d457742594d3f8a8e316b3ab",
@@ -3412,6 +4725,500 @@
       "id": 412
     },
     {
+      "key": "f2cb70bd8b7aa2d2af516c509b69ab49dfea1f6d668e9ad397a58255aa2f13a6",
+      "name": "云南天地图卫星图",
+      "projection": 0,
+      "kind": "首次发现",
+      "status": "初检失败",
+      "reasons": [
+        "timeout"
+      ],
+      "date_check": "未声明",
+      "duplicates": [],
+      "id": null
+    },
+    {
+      "key": "dc2bbd521bf9d69accec5a855302b9c97d503f84fc3f3286879b367727c1ef2f",
+      "name": "云南天地图地图",
+      "projection": 0,
+      "kind": "首次发现",
+      "status": "初检失败",
+      "reasons": [
+        "timeout"
+      ],
+      "date_check": "未声明",
+      "duplicates": [],
+      "id": null
+    },
+    {
+      "key": "2476c646b20f837e08f2e31b92d3c09bdb2b67fda57cef723ed97d75a8f182d0",
+      "name": "云南天地图路网图",
+      "projection": 0,
+      "kind": "首次发现",
+      "status": "初检失败",
+      "reasons": [
+        "timeout"
+      ],
+      "date_check": "未声明",
+      "duplicates": [],
+      "id": null
+    },
+    {
+      "key": "450a74ec8b81d479ee3b28d087ec99a40a7501961ffce592af5346565affcdeb",
+      "name": "天地图动物群分布图",
+      "projection": 2,
+      "kind": "首次发现",
+      "status": "初检失败",
+      "reasons": [
+        "http_500"
+      ],
+      "date_check": "未声明",
+      "duplicates": [],
+      "id": null
+    },
+    {
+      "key": "cdd3fa3dcf080b722e610613afb684e180d6e62575ba1a7c811bcbd8a5eef4e1",
+      "name": "天地图吉林公路图2014",
+      "projection": 2,
+      "kind": "首次发现",
+      "status": "初检失败",
+      "reasons": [
+        "http_500"
+      ],
+      "date_check": "未声明",
+      "duplicates": [],
+      "id": null
+    },
+    {
+      "key": "6935b04464854e146d8028acfbc0dcc9ac132e2352d7c1b59c907e78246c1d92",
+      "name": "天地图吉林功能区",
+      "projection": 2,
+      "kind": "首次发现",
+      "status": "初检失败",
+      "reasons": [
+        "http_500"
+      ],
+      "date_check": "未声明",
+      "duplicates": [],
+      "id": null
+    },
+    {
+      "key": "a0e77e7eeea684ad4dc946dcd1586053bc04d072eb44b56ac660e0b900a6a8b6",
+      "name": "天地图吉林动物省图",
+      "projection": 2,
+      "kind": "首次发现",
+      "status": "初检失败",
+      "reasons": [
+        "http_500"
+      ],
+      "date_check": "未声明",
+      "duplicates": [],
+      "id": null
+    },
+    {
+      "key": "35f2266a8a0f22de19c875cdeaf4b010f2af01ac46552f3e3505e31c736355a0",
+      "name": "天地图吉林土地类型图",
+      "projection": 2,
+      "kind": "首次发现",
+      "status": "初检失败",
+      "reasons": [
+        "http_500"
+      ],
+      "date_check": "未声明",
+      "duplicates": [],
+      "id": null
+    },
+    {
+      "key": "35e833e3b6bc52e2fcb98d7e8d6373ed75f580fde58165922044c6e8f0123116",
+      "name": "天地图吉林地形分布图",
+      "projection": 2,
+      "kind": "首次发现",
+      "status": "初检失败",
+      "reasons": [
+        "http_500"
+      ],
+      "date_check": "未声明",
+      "duplicates": [],
+      "id": null
+    },
+    {
+      "key": "0cdea943a9c228e0cf3da977701024d1a277215cc31d081f2736a9fbb457e21e",
+      "name": "天地图吉林地貌类型图",
+      "projection": 2,
+      "kind": "首次发现",
+      "status": "初检失败",
+      "reasons": [
+        "http_500"
+      ],
+      "date_check": "未声明",
+      "duplicates": [],
+      "id": null
+    },
+    {
+      "key": "a6dc15378aa58460282845cc4eb5d1ff53a3a3bd63ac5c75ec5a0d2b807ebfed",
+      "name": "天地图吉林山脉分布图",
+      "projection": 2,
+      "kind": "首次发现",
+      "status": "初检失败",
+      "reasons": [
+        "http_500"
+      ],
+      "date_check": "未声明",
+      "duplicates": [],
+      "id": null
+    },
+    {
+      "key": "80f97381e9b68cd3f14641c9bd042302558c18b85b04f4fe9920f2131e6dc0d5",
+      "name": "天地图吉林林木分布图（叠加）",
+      "projection": 2,
+      "kind": "首次发现",
+      "status": "初检失败",
+      "reasons": [
+        "http_500"
+      ],
+      "date_check": "未声明",
+      "duplicates": [],
+      "id": null
+    },
+    {
+      "key": "ee38f61f7976cbb679c7d038f7f999793c7a6a63f00034ff90b93f659e4d01fb",
+      "name": "天地图吉林水系分布图",
+      "projection": 2,
+      "kind": "首次发现",
+      "status": "初检失败",
+      "reasons": [
+        "http_500"
+      ],
+      "date_check": "未声明",
+      "duplicates": [],
+      "id": null
+    },
+    {
+      "key": "053cbcf4c03cb675244d663d6c744f1163b3108fb805c5d9405d619a07c577b6",
+      "name": "天地图吉林水系分布图",
+      "projection": 2,
+      "kind": "首次发现",
+      "status": "初检失败",
+      "reasons": [
+        "http_500"
+      ],
+      "date_check": "未声明",
+      "duplicates": [],
+      "id": null
+    },
+    {
+      "key": "e5a026eb418557cabeb7eb97b4d46dc92a9ee245901eca6c1914e0f6924cae67",
+      "name": "天地图吉林水系分布图",
+      "projection": 2,
+      "kind": "首次发现",
+      "status": "初检失败",
+      "reasons": [
+        "http_500"
+      ],
+      "date_check": "未声明",
+      "duplicates": [],
+      "id": null
+    },
+    {
+      "key": "3f2cad72dce3c6580fc9943f3e42090fb92fda3fe59724581be225f051c56c4c",
+      "name": "天地图吉林湿地分布图（叠加）",
+      "projection": 2,
+      "kind": "首次发现",
+      "status": "初检失败",
+      "reasons": [
+        "http_500"
+      ],
+      "date_check": "未声明",
+      "duplicates": [],
+      "id": null
+    },
+    {
+      "key": "e476d7bba1b01ca83f0ce257cfb55465751ba08b0926fa9ffc4b0864154fb0bd",
+      "name": "天地图吉林铁路图2014",
+      "projection": 2,
+      "kind": "首次发现",
+      "status": "初检失败",
+      "reasons": [
+        "http_500"
+      ],
+      "date_check": "未声明",
+      "duplicates": [],
+      "id": null
+    },
+    {
+      "key": "97c9252703d7ce1461b3e2eac9078f238fa67ce4320a2fb325884c8ee2cb746d",
+      "name": "天地图吉林铁路图（叠加）",
+      "projection": 2,
+      "kind": "首次发现",
+      "status": "初检失败",
+      "reasons": [
+        "http_500"
+      ],
+      "date_check": "未声明",
+      "duplicates": [],
+      "id": null
+    },
+    {
+      "key": "4aa67af1de7a108ef13c9b663625a342538d8e7a528107983febba606d3b30f8",
+      "name": "山东天地图注记",
+      "projection": 2,
+      "kind": "首次发现",
+      "status": "初检失败",
+      "reasons": [
+        "http_404"
+      ],
+      "date_check": "未声明",
+      "duplicates": [],
+      "id": null
+    },
+    {
+      "key": "36c7f8b608e14c3017ee1caaa659fb87587dd5b8445d5ddc990340c26147e563",
+      "name": "山东天地图矢量地图",
+      "projection": 2,
+      "kind": "首次发现",
+      "status": "初检失败",
+      "reasons": [
+        "http_404"
+      ],
+      "date_check": "未声明",
+      "duplicates": [],
+      "id": null
+    },
+    {
+      "key": "7a1c8d11e84af86f39f166c38e80602216538d93d129aedee553d2ff8568b635",
+      "name": "数字重庆卫星图2015",
+      "projection": 2,
+      "kind": "首次发现",
+      "status": "初检失败",
+      "reasons": [
+        "timeout"
+      ],
+      "date_check": "未声明",
+      "duplicates": [],
+      "id": null
+    },
+    {
+      "key": "5607edae993eb120b0e270c1079af07a502f1f9b8427bf165804d884d3b7afe9",
+      "name": "数字重庆卫星图2016",
+      "projection": 2,
+      "kind": "首次发现",
+      "status": "初检失败",
+      "reasons": [
+        "timeout"
+      ],
+      "date_check": "未声明",
+      "duplicates": [],
+      "id": null
+    },
+    {
+      "key": "426e9e459926b2e6cadd7cfa4c651f4ff69fbe1204588bb4ecf0e80b49110eca",
+      "name": "数字重庆卫星图2017",
+      "projection": 2,
+      "kind": "首次发现",
+      "status": "初检失败",
+      "reasons": [
+        "timeout"
+      ],
+      "date_check": "未声明",
+      "duplicates": [],
+      "id": null
+    },
+    {
+      "key": "df0cafb996daab41ac4e6075477c5534023f694b147ea9d6f59bc15a5d3c08f8",
+      "name": "数字重庆卫星图2018",
+      "projection": 2,
+      "kind": "首次发现",
+      "status": "初检失败",
+      "reasons": [
+        "timeout"
+      ],
+      "date_check": "未声明",
+      "duplicates": [],
+      "id": null
+    },
+    {
+      "key": "2fa9d34ac73eb4815d0981244a3f57c2a2851d4c143d8f5171fc49a498ccefb2",
+      "name": "数字重庆卫星图2019",
+      "projection": 2,
+      "kind": "首次发现",
+      "status": "初检失败",
+      "reasons": [
+        "host_unreachable:timeout"
+      ],
+      "date_check": "未声明",
+      "duplicates": [],
+      "id": null
+    },
+    {
+      "key": "6873430e15da7f9f5660cd880022e8334e261cd4de51771a4527d32a0461a1f5",
+      "name": "数字重庆卫星图2020",
+      "projection": 2,
+      "kind": "首次发现",
+      "status": "初检失败",
+      "reasons": [
+        "host_unreachable:timeout"
+      ],
+      "date_check": "未声明",
+      "duplicates": [],
+      "id": null
+    },
+    {
+      "key": "a00d678a2242c34dfd9bae824eb7729bff16fea4f4d36fe8d048a03df6106566",
+      "name": "数字重庆影像",
+      "projection": 2,
+      "kind": "首次发现",
+      "status": "初检失败",
+      "reasons": [
+        "host_unreachable:timeout"
+      ],
+      "date_check": "未声明",
+      "duplicates": [],
+      "id": null
+    },
+    {
+      "key": "6a512a3aecd1ed30e70b63c06a40e3fbcf54ed33bddade746b8ca8a18365245e",
+      "name": "数字重庆影像注记",
+      "projection": 2,
+      "kind": "首次发现",
+      "status": "初检失败",
+      "reasons": [
+        "host_unreachable:timeout"
+      ],
+      "date_check": "未声明",
+      "duplicates": [],
+      "id": null
+    },
+    {
+      "key": "1274abe83c9e5950cae10061becff9d72e628f670c170100fee80b20dd326ba6",
+      "name": "数字重庆矢量底图",
+      "projection": 2,
+      "kind": "首次发现",
+      "status": "初检失败",
+      "reasons": [
+        "host_unreachable:timeout"
+      ],
+      "date_check": "未声明",
+      "duplicates": [],
+      "id": null
+    },
+    {
+      "key": "ec06f48e8a79a4ef09626e64c05f24ff261019b8b2a26a688e6549ad3c42c643",
+      "name": "新疆天地图影像注记",
+      "projection": 2,
+      "kind": "首次发现",
+      "status": "初检失败",
+      "reasons": [
+        "http_404"
+      ],
+      "date_check": "未声明",
+      "duplicates": [],
+      "id": null
+    },
+    {
+      "key": "c59d8f7cc934e81ee82b9260fc910ab9f05f6666ce3b5c7c2963ea451208eedb",
+      "name": "极夜蓝风格江苏省矢量地图",
+      "projection": 2,
+      "kind": "恢复候选",
+      "status": "初检失败",
+      "reasons": [
+        "timeout"
+      ],
+      "date_check": "未声明",
+      "duplicates": [],
+      "id": null
+    },
+    {
+      "key": "17f627616df51f547cfd3b119d43bcf243ce0aca08510acaba1af652dc91812b",
+      "name": "浅灰色风格江苏省矢量地图",
+      "projection": 2,
+      "kind": "恢复候选",
+      "status": "初检失败",
+      "reasons": [
+        "timeout"
+      ],
+      "date_check": "未声明",
+      "duplicates": [],
+      "id": null
+    },
+    {
+      "key": "a2e7b07a56e7971ff996a6189c11a7117f972c044058d1806480fd43e5a3f2be",
+      "name": "湖北天地图卫星图",
+      "projection": 2,
+      "kind": "首次发现",
+      "status": "初检失败",
+      "reasons": [
+        "timeout"
+      ],
+      "date_check": "未声明",
+      "duplicates": [],
+      "id": null
+    },
+    {
+      "key": "72d9e8a85720e7e51ea231de24a42826146aa07172ac2b2017b6352aee3467f2",
+      "name": "湖北天地图卫星地名",
+      "projection": 2,
+      "kind": "首次发现",
+      "status": "初检失败",
+      "reasons": [
+        "timeout"
+      ],
+      "date_check": "未声明",
+      "duplicates": [],
+      "id": null
+    },
+    {
+      "key": "521b57f203d51a845c0c31686d02db71f4cf6fb93bc123c6f6853348e19d8cba",
+      "name": "湖北天地图矢量底图",
+      "projection": 2,
+      "kind": "首次发现",
+      "status": "初检失败",
+      "reasons": [
+        "timeout"
+      ],
+      "date_check": "未声明",
+      "duplicates": [],
+      "id": null
+    },
+    {
+      "key": "6dac3fbd6e2312d1805b923c03c6ebb07a819f50671653e0519798beb4057367",
+      "name": "湖北天地图矢量注记",
+      "projection": 2,
+      "kind": "首次发现",
+      "status": "初检失败",
+      "reasons": [
+        "timeout"
+      ],
+      "date_check": "未声明",
+      "duplicates": [],
+      "id": null
+    },
+    {
+      "key": "7534ec7da03dda33cad58170bab1b7de9df5bb566c593f36bc24c07799373da5",
+      "name": "福建天地图影像注记",
+      "projection": 2,
+      "kind": "首次发现",
+      "status": "初检失败",
+      "reasons": [
+        "timeout"
+      ],
+      "date_check": "未声明",
+      "duplicates": [],
+      "id": null
+    },
+    {
+      "key": "b8b6fe0616d10c6eccb2e5b83cc84243dbf359addd76e41247bcc767d766a1fc",
+      "name": "蓝黑色风格江苏省矢量地图",
+      "projection": 2,
+      "kind": "恢复候选",
+      "status": "初检失败",
+      "reasons": [
+        "timeout"
+      ],
+      "date_check": "未声明",
+      "duplicates": [],
+      "id": null
+    },
+    {
       "key": "a92338655f510146674076c4f0b15e71fbd733ddf4c684bf04de5d4fa780a050",
       "name": "Esri Wayback 历史卫星影像 (2026-11-18)",
       "projection": 0,
@@ -3694,7 +5501,7 @@
       "key": "52e4cd1e0c8d4b131cb6318c868af7a1be641b983783184f9ec2ca5a9d7a529d",
       "name": "[AT] imagico.de: Eastern Alps autumn colors 2019",
       "projection": 0,
-      "kind": "恢复上线",
+      "kind": "持续在线",
       "status": "通过",
       "reasons": [],
       "date_check": "历史日期可识别",
@@ -3757,7 +5564,7 @@
       "key": "6f9536af77e3841b8a845b29e42bd100f208ed51b8f243ed21bd9214c7b11525",
       "name": "[CH] imagico.de: Central Alps in late September 2016",
       "projection": 0,
-      "kind": "恢复上线",
+      "kind": "持续在线",
       "status": "通过",
       "reasons": [],
       "date_check": "历史日期可识别",
@@ -3809,7 +5616,7 @@
       "key": "ede70be95ed97882db124851f9095e106ab1f416a68120578ba97d869ba79556",
       "name": "[CH] imagico.de: Western Alps autumn colors 2017",
       "projection": 0,
-      "kind": "恢复上线",
+      "kind": "持续在线",
       "status": "通过",
       "reasons": [],
       "date_check": "历史日期可识别",
@@ -4227,6 +6034,84 @@
       "id": 256
     },
     {
+      "key": "99aed879dba33654a1d2719782223aa862f40b7a81335fa4b387750628aba09f",
+      "name": "[DE] Erlangen Luftbild (2016 5,0 cm)",
+      "projection": 0,
+      "kind": "首次发现",
+      "status": "初检失败",
+      "reasons": [
+        "http_404"
+      ],
+      "date_check": "历史日期可识别",
+      "duplicates": [],
+      "id": null
+    },
+    {
+      "key": "7f9b24c5bffb138035fed37139cfa6dcd3fb3b094beaf685adba71186ea65ed0",
+      "name": "[DE] Erlangen Luftbild (2018 5,0 cm)",
+      "projection": 0,
+      "kind": "首次发现",
+      "status": "初检失败",
+      "reasons": [
+        "http_404"
+      ],
+      "date_check": "历史日期可识别",
+      "duplicates": [],
+      "id": null
+    },
+    {
+      "key": "e5007f37f2c85a7aa1162a61d9b9484d2258749f81d527ec4d3f2cb7196793ba",
+      "name": "[DE] Erlangen TrueDOP (2020 20cm)",
+      "projection": 0,
+      "kind": "首次发现",
+      "status": "初检失败",
+      "reasons": [
+        "http_404"
+      ],
+      "date_check": "历史日期可识别",
+      "duplicates": [],
+      "id": null
+    },
+    {
+      "key": "cb17b3a1e6f73fdef7a92d9d80bac6c171e9646de6a869d211cb4059229ccc19",
+      "name": "[DE] Erlangen TrueDOP (2022 20 cm)",
+      "projection": 0,
+      "kind": "首次发现",
+      "status": "初检失败",
+      "reasons": [
+        "http_404"
+      ],
+      "date_check": "历史日期可识别",
+      "duplicates": [],
+      "id": null
+    },
+    {
+      "key": "aaef2f737a2b48c393c45603ffa11f26d4cc88ab475b3feed9ea8430cd763024",
+      "name": "[JP] Aich Handa Imagery 2020",
+      "projection": 0,
+      "kind": "首次发现",
+      "status": "初检失败",
+      "reasons": [
+        "http_404"
+      ],
+      "date_check": "历史日期可识别",
+      "duplicates": [],
+      "id": null
+    },
+    {
+      "key": "aa9ec001eb7e75e32696f7a2d665d64b405b9b2cad57fd9edd644a703d02b4ac",
+      "name": "[JP] Inuyama city and around Imagery 2023",
+      "projection": 0,
+      "kind": "首次发现",
+      "status": "初检失败",
+      "reasons": [
+        "http_404"
+      ],
+      "date_check": "历史日期可识别",
+      "duplicates": [],
+      "id": null
+    },
+    {
       "key": "0353c747a554d4eed501eea783321827d7398096ecc5f601fc47453f5c2d0911",
       "name": "[JP] Japan GSI airphoto Imagery/update 2019",
       "projection": 0,
@@ -4236,6 +6121,136 @@
       "date_check": "历史日期可识别",
       "duplicates": [],
       "id": 393
+    },
+    {
+      "key": "c795841352422f4ad5e4c2662ac44bdcd5d82011d169f41753bcb494f4195a92",
+      "name": "[JP] Japan GSI airphoto Imagery/update 2020",
+      "projection": 0,
+      "kind": "首次发现",
+      "status": "初检失败",
+      "reasons": [
+        "http_404"
+      ],
+      "date_check": "历史日期可识别",
+      "duplicates": [],
+      "id": null
+    },
+    {
+      "key": "8dc84bd2f544cf85fe05ab0505b93571d9107cadc32cd14571ed25174e4fde6a",
+      "name": "[JP] Japan GSI airphoto Imagery/update 2021",
+      "projection": 0,
+      "kind": "首次发现",
+      "status": "初检失败",
+      "reasons": [
+        "http_404"
+      ],
+      "date_check": "历史日期可识别",
+      "duplicates": [],
+      "id": null
+    },
+    {
+      "key": "e56761060a81ed85f84eb3876130f613acb4836c33ebe2a2657236da9999d030",
+      "name": "[JP] Kagoshima city Imagery 2021",
+      "projection": 0,
+      "kind": "首次发现",
+      "status": "初检失败",
+      "reasons": [
+        "http_404"
+      ],
+      "date_check": "历史日期可识别",
+      "duplicates": [],
+      "id": null
+    },
+    {
+      "key": "c8681709a09ca2dbc4dc6f85c00efc4673ba2f8dbd98485b9929496a7c7bf8b1",
+      "name": "[JP] Kouchi city Imagery 2020",
+      "projection": 0,
+      "kind": "首次发现",
+      "status": "初检失败",
+      "reasons": [
+        "http_404"
+      ],
+      "date_check": "历史日期可识别",
+      "duplicates": [],
+      "id": null
+    },
+    {
+      "key": "2174c6d72372c36c542c835298aff210843687c02eed8122eb7bf17c97fd79c3",
+      "name": "[JP] Kyoto prefecture Imagery 2020-2021",
+      "projection": 0,
+      "kind": "首次发现",
+      "status": "初检失败",
+      "reasons": [
+        "http_404"
+      ],
+      "date_check": "历史日期可识别",
+      "duplicates": [],
+      "id": null
+    },
+    {
+      "key": "d111a96eae3d18a0d1cf025f14cdf2185ecb725f859f384cd6b8feb4d7304953",
+      "name": "[JP] Muroran city Imagery 2021",
+      "projection": 0,
+      "kind": "首次发现",
+      "status": "初检失败",
+      "reasons": [
+        "http_404"
+      ],
+      "date_check": "历史日期可识别",
+      "duplicates": [],
+      "id": null
+    },
+    {
+      "key": "61905b7925f83757320cea07bc6fc54a1b7e166fc318f7ecbfc64a9e3f79f3b8",
+      "name": "[JP] Nagahama city Imagery 2021",
+      "projection": 0,
+      "kind": "首次发现",
+      "status": "初检失败",
+      "reasons": [
+        "http_404"
+      ],
+      "date_check": "历史日期可识别",
+      "duplicates": [],
+      "id": null
+    },
+    {
+      "key": "185eda01a614dd9f982f765f87f335d426a14b33244aef2cf0541ac569daa6fc",
+      "name": "[JP] Niigata Nagaoka city Imagery 2019",
+      "projection": 0,
+      "kind": "首次发现",
+      "status": "初检失败",
+      "reasons": [
+        "http_404"
+      ],
+      "date_check": "历史日期可识别",
+      "duplicates": [],
+      "id": null
+    },
+    {
+      "key": "5eb4660c93cb0a80473f669ef7cc7a1f7c986d068cf94ccb7ec0753d4920fe86",
+      "name": "[JP] Osaka city Imagery 2022",
+      "projection": 0,
+      "kind": "首次发现",
+      "status": "初检失败",
+      "reasons": [
+        "http_404"
+      ],
+      "date_check": "历史日期可识别",
+      "duplicates": [],
+      "id": null
+    },
+    {
+      "key": "267a6c17442daebae1d510a080fae654d96c8c479209b00769d8722c0b355c12",
+      "name": "[JP] Saitama Fukaya-shi Imagery 2017",
+      "projection": 0,
+      "kind": "首次发现",
+      "status": "初检失败",
+      "reasons": [
+        "http_404"
+      ],
+      "date_check": "历史日期可识别",
+      "duplicates": [],
+      "id": null
     },
     {
       "key": "cee5d147cfb4fa81bbee4890f85a844f9465482e6e1f308a8a2a99f2864fd9f9",
@@ -4324,6 +6339,19 @@
       "id": 397
     },
     {
+      "key": "12a56d1011b4cc22ea5c4831074045236d90fbf74b1c55547aa7567dff9e43b1",
+      "name": "地理院タイル(空中写真:1928年|大阪市)",
+      "projection": 0,
+      "kind": "首次发现",
+      "status": "初检失败",
+      "reasons": [
+        "http_404"
+      ],
+      "date_check": "历史日期可识别",
+      "duplicates": [],
+      "id": null
+    },
+    {
       "key": "63ea10b96948a918278c6266e7c55026f819be4c972cbaf6b5ec2569f8f053ce",
       "name": "地理院タイル(空中写真:1936年～1942年|東京23区)",
       "projection": 0,
@@ -4399,6 +6427,149 @@
       "date_check": "历史日期可识别",
       "duplicates": [],
       "id": 409
+    },
+    {
+      "key": "7816a95a2e10504773dbcec11e3137c1309d865a60be254dee85936dd5e7a307",
+      "name": "山东天地图卫星图2017",
+      "projection": 2,
+      "kind": "首次发现",
+      "status": "初检失败",
+      "reasons": [
+        "http_404"
+      ],
+      "date_check": "历史日期可识别",
+      "duplicates": [],
+      "id": null
+    },
+    {
+      "key": "91e47555884b4b8f0a0ddb9cdbec819edbdc215215bee2c4c55adbacb2c8a4af",
+      "name": "新疆天地图卫星图2020",
+      "projection": 2,
+      "kind": "首次发现",
+      "status": "初检失败",
+      "reasons": [
+        "http_403"
+      ],
+      "date_check": "历史日期可识别",
+      "duplicates": [],
+      "id": null
+    },
+    {
+      "key": "05499b2be5207d8ec94298f89cd1e9a618eff57032dd6c4ce48775c7bcd8cdb3",
+      "name": "新疆天地图影像2019",
+      "projection": 2,
+      "kind": "首次发现",
+      "status": "初检失败",
+      "reasons": [
+        "http_404"
+      ],
+      "date_check": "历史日期可识别",
+      "duplicates": [],
+      "id": null
+    },
+    {
+      "key": "173d0587dc678f917246e5043d227ef2177e06054e356299fe0815eecea0fe5c",
+      "name": "湖北天地图影像地图2013",
+      "projection": 2,
+      "kind": "首次发现",
+      "status": "初检失败",
+      "reasons": [
+        "timeout"
+      ],
+      "date_check": "历史日期可识别",
+      "duplicates": [],
+      "id": null
+    },
+    {
+      "key": "0e6f42dcdce881c59b08f2c4215f92e316529ce75fdb1e0f250d83f99a944747",
+      "name": "湖北天地图影像地图2015",
+      "projection": 2,
+      "kind": "首次发现",
+      "status": "初检失败",
+      "reasons": [
+        "timeout"
+      ],
+      "date_check": "历史日期可识别",
+      "duplicates": [],
+      "id": null
+    },
+    {
+      "key": "faa1640c9140a7f696c913857651e4c97b296f31d0ec31beafe025bc0ef1f3b4",
+      "name": "湖北天地图影像地图2016",
+      "projection": 2,
+      "kind": "首次发现",
+      "status": "初检失败",
+      "reasons": [
+        "timeout"
+      ],
+      "date_check": "历史日期可识别",
+      "duplicates": [],
+      "id": null
+    },
+    {
+      "key": "a588030c6a8d9d40441409966e81eac77f9f4d3ef3fc33e33a7912f5fb2ce04b",
+      "name": "福建天地图影像2016",
+      "projection": 2,
+      "kind": "首次发现",
+      "status": "初检失败",
+      "reasons": [
+        "timeout"
+      ],
+      "date_check": "历史日期可识别",
+      "duplicates": [],
+      "id": null
+    },
+    {
+      "key": "3adc7897a5d933ab7766ee7728ec7617ecde0254206187b9a02de30539d310c9",
+      "name": "福建天地图影像2017",
+      "projection": 2,
+      "kind": "首次发现",
+      "status": "初检失败",
+      "reasons": [
+        "timeout"
+      ],
+      "date_check": "历史日期可识别",
+      "duplicates": [],
+      "id": null
+    },
+    {
+      "key": "70386081ba0ad759a236eae7c4105772e3a045aa8887fed44b77159ffada7a54",
+      "name": "福建天地图影像2018",
+      "projection": 2,
+      "kind": "首次发现",
+      "status": "初检失败",
+      "reasons": [
+        "timeout"
+      ],
+      "date_check": "历史日期可识别",
+      "duplicates": [],
+      "id": null
+    },
+    {
+      "key": "00285993cf804c0a7dacce41c4520f30bd16b98582d7bb90f38f83b4edda50a2",
+      "name": "福建天地图影像2019",
+      "projection": 2,
+      "kind": "首次发现",
+      "status": "初检失败",
+      "reasons": [
+        "timeout"
+      ],
+      "date_check": "历史日期可识别",
+      "duplicates": [],
+      "id": null
+    },
+    {
+      "key": "9887952b83b2960652725c3981f88a5e7e6a058b65f4f79e0f6c5ac90d5f5866",
+      "name": "福建天地图影像2020",
+      "projection": 2,
+      "kind": "首次发现",
+      "status": "初检失败",
+      "reasons": [
+        "timeout"
+      ],
+      "date_check": "历史日期可识别",
+      "duplicates": [],
+      "id": null
     }
   ],
   "trend": [
@@ -4457,7 +6628,14 @@
       "passed": 27,
       "pending": 0,
       "isolated": 0
+    },
+    {
+      "time": "2026-12-26T18:23:28+00:00",
+      "tested": 33,
+      "passed": 27,
+      "pending": 0,
+      "isolated": 0
     }
   ],
-  "deferred": 255
+  "deferred": 88
 }

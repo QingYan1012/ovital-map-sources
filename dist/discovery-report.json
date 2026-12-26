@@ -13,8 +13,8 @@
       "excluded": 0,
       "new": 6,
       "passed": 62,
-      "failed": 0,
-      "deferred": 6,
+      "failed": 1,
+      "deferred": 5,
       "not_tested": 0
     },
     "discover:esri-wayback-latest": {
@@ -47,12 +47,16 @@
       "deferred": 0,
       "not_tested": 0
     },
-    "discover:github:Australes-Inc/rgb-weaver": {
+    "discover:github:darkwater/ovmap": {
       "parsed": 0,
       "collected": 0,
       "rejected": 0,
-      "events": {},
-      "reasons": {},
+      "events": {
+        "no_matching_files": 1
+      },
+      "reasons": {
+        "no_matching_files": 1
+      },
       "retained": 0,
       "duplicates": 0,
       "excluded": 0,
@@ -110,8 +114,8 @@
       "excluded": 0,
       "new": 31,
       "passed": 0,
-      "failed": 0,
-      "deferred": 31,
+      "failed": 31,
+      "deferred": 0,
       "not_tested": 0
     },
     "discover:github:kobiwa/QGIS_XYZTiles": {
@@ -125,19 +129,16 @@
       "excluded": 0,
       "new": 32,
       "passed": 0,
-      "failed": 0,
-      "deferred": 32,
+      "failed": 32,
+      "deferred": 0,
       "not_tested": 0
     },
-    "discover:github:ralscha/tileserver-go": {
+    "discover:github:mwifxe/ovmapainfografico": {
       "parsed": 0,
-      "collected": 3,
-      "rejected": 3,
+      "collected": 0,
+      "rejected": 0,
       "events": {},
-      "reasons": {
-        "non_public_host": 1,
-        "vector_tile": 2
-      },
+      "reasons": {},
       "retained": 0,
       "duplicates": 0,
       "excluded": 0,
@@ -147,14 +148,42 @@
       "deferred": 0,
       "not_tested": 0
     },
-    "discover:github:reyemtm/wmts-server": {
+    "discover:github:mwifxe/ovmapainfograficob1": {
       "parsed": 0,
-      "collected": 1,
-      "rejected": 1,
+      "collected": 0,
+      "rejected": 0,
       "events": {},
-      "reasons": {
-        "unsupported_template": 1
-      },
+      "reasons": {},
+      "retained": 0,
+      "duplicates": 0,
+      "excluded": 0,
+      "new": 0,
+      "passed": 0,
+      "failed": 0,
+      "deferred": 0,
+      "not_tested": 0
+    },
+    "discover:github:mwifxe/ovmapainfograficoo": {
+      "parsed": 0,
+      "collected": 0,
+      "rejected": 0,
+      "events": {},
+      "reasons": {},
+      "retained": 0,
+      "duplicates": 0,
+      "excluded": 0,
+      "new": 0,
+      "passed": 0,
+      "failed": 0,
+      "deferred": 0,
+      "not_tested": 0
+    },
+    "discover:github:paulwongkwan/ovmap-privacy": {
+      "parsed": 0,
+      "collected": 0,
+      "rejected": 0,
+      "events": {},
+      "reasons": {},
       "retained": 0,
       "duplicates": 0,
       "excluded": 0,
@@ -165,6 +194,36 @@
       "not_tested": 0
     },
     "discover:github:rowanwins/mapbox-gl-arcgis-featureserver": {
+      "parsed": 0,
+      "collected": 0,
+      "rejected": 0,
+      "events": {},
+      "reasons": {},
+      "retained": 0,
+      "duplicates": 0,
+      "excluded": 0,
+      "new": 0,
+      "passed": 0,
+      "failed": 0,
+      "deferred": 0,
+      "not_tested": 0
+    },
+    "discover:github:xiaohesohandsome/DA-OVMap": {
+      "parsed": 0,
+      "collected": 0,
+      "rejected": 0,
+      "events": {},
+      "reasons": {},
+      "retained": 0,
+      "duplicates": 0,
+      "excluded": 0,
+      "new": 0,
+      "passed": 0,
+      "failed": 0,
+      "deferred": 0,
+      "not_tested": 0
+    },
+    "discover:github:xiaox1234/ovmap-tool": {
       "parsed": 0,
       "collected": 0,
       "rejected": 0,
@@ -193,8 +252,8 @@
       "excluded": 0,
       "new": 1,
       "passed": 0,
-      "failed": 0,
-      "deferred": 1,
+      "failed": 1,
+      "deferred": 0,
       "not_tested": 0
     },
     "discover:nasa-gibs-mercator": {
@@ -225,8 +284,8 @@
       "excluded": 0,
       "new": 10,
       "passed": 0,
-      "failed": 0,
-      "deferred": 10,
+      "failed": 4,
+      "deferred": 6,
       "not_tested": 0
     },
     "discover:opengeos-leafmap-basemaps": {
@@ -258,8 +317,8 @@
       "excluded": 0,
       "new": 33,
       "passed": 0,
-      "failed": 0,
-      "deferred": 33,
+      "failed": 17,
+      "deferred": 16,
       "not_tested": 0
     },
     "discover:osmlab-editor-layer-index": {
@@ -268,13 +327,13 @@
       "rejected": 0,
       "events": {},
       "reasons": {},
-      "retained": 28,
-      "duplicates": 52,
+      "retained": 25,
+      "duplicates": 55,
       "excluded": 0,
-      "new": 28,
-      "passed": 3,
-      "failed": 0,
-      "deferred": 25,
+      "new": 25,
+      "passed": 0,
+      "failed": 18,
+      "deferred": 7,
       "not_tested": 0
     },
     "discover:qgis-china-xyz-gist": {
@@ -307,8 +366,8 @@
       "excluded": 0,
       "new": 7,
       "passed": 0,
-      "failed": 3,
-      "deferred": 4,
+      "failed": 4,
+      "deferred": 3,
       "not_tested": 0
     },
     "github:htoooth/Leaflet.ChineseTmsProviders": {
@@ -325,8 +384,8 @@
       "excluded": 0,
       "new": 5,
       "passed": 0,
-      "failed": 0,
-      "deferred": 5,
+      "failed": 4,
+      "deferred": 1,
       "not_tested": 0
     },
     "github:soneverdance/ovital": {
@@ -340,21 +399,21 @@
       "excluded": 103,
       "new": 104,
       "passed": 0,
-      "failed": 0,
-      "deferred": 104,
+      "failed": 58,
+      "deferred": 46,
       "not_tested": 0
     },
     "previous_live_pool": {
-      "parsed": 252,
-      "collected": 252,
+      "parsed": 255,
+      "collected": 255,
       "rejected": 0,
       "events": {},
       "reasons": {},
-      "retained": 190,
+      "retained": 193,
       "duplicates": 62,
       "excluded": 0,
       "new": 0,
-      "passed": 190,
+      "passed": 193,
       "failed": 0,
       "deferred": 0,
       "not_tested": 0
@@ -418,13 +477,20 @@
         "passed": 27,
         "pending": 0,
         "isolated": 0
+      },
+      {
+        "time": "2026-12-26T18:23:28+00:00",
+        "tested": 33,
+        "passed": 27,
+        "pending": 0,
+        "isolated": 0
       }
     ],
     "counts": {
       "常规测活": 216,
       "通过": 27,
-      "存量待复核": 12,
-      "初检失败": 3
+      "初检失败": 170,
+      "存量待复核": 12
     },
     "rows": [
       {
@@ -462,6 +528,26 @@
         "checked": "2026-12-26",
         "change": "样本未变",
         "reasons": []
+      },
+      {
+        "id": null,
+        "name": "[JP] MLIT Plateau Official",
+        "kind": "首次发现",
+        "status": "初检失败",
+        "date_check": "未声明",
+        "reasons": [
+          "http_403"
+        ]
+      },
+      {
+        "id": null,
+        "name": "[JP] Susono city orthophoto",
+        "kind": "首次发现",
+        "status": "初检失败",
+        "date_check": "未声明",
+        "reasons": [
+          "http_404"
+        ]
       },
       {
         "id": 257,
@@ -764,6 +850,36 @@
         "reasons": []
       },
       {
+        "id": null,
+        "name": "智图广州房价专题图",
+        "kind": "首次发现",
+        "status": "初检失败",
+        "date_check": "未声明",
+        "reasons": [
+          "http_404"
+        ]
+      },
+      {
+        "id": null,
+        "name": "智图广州街区专题图",
+        "kind": "首次发现",
+        "status": "初检失败",
+        "date_check": "未声明",
+        "reasons": [
+          "http_404"
+        ]
+      },
+      {
+        "id": null,
+        "name": "智图昆明影像图",
+        "kind": "首次发现",
+        "status": "初检失败",
+        "date_check": "未声明",
+        "reasons": [
+          "http_500"
+        ]
+      },
+      {
         "id": 285,
         "name": "[CH] Kanton Aargau 50cm DTM/Hillshade",
         "kind": "持续在线",
@@ -778,6 +894,16 @@
         ]
       },
       {
+        "id": null,
+        "name": "api.maptiler.com / outdoor",
+        "kind": "首次发现",
+        "status": "初检失败",
+        "date_check": "未声明",
+        "reasons": [
+          "http_403"
+        ]
+      },
+      {
         "id": 492,
         "name": "Arcgis_World_Terrain_Base",
         "kind": "持续在线",
@@ -788,6 +914,26 @@
         "checked": "2026-12-26",
         "change": "样本未变",
         "reasons": []
+      },
+      {
+        "id": null,
+        "name": "Australia - New South Wales - Topographic",
+        "kind": "首次发现",
+        "status": "初检失败",
+        "date_check": "未声明",
+        "reasons": [
+          "http_404"
+        ]
+      },
+      {
+        "id": null,
+        "name": "DCS NSW Topographic Map",
+        "kind": "首次发现",
+        "status": "初检失败",
+        "date_check": "未声明",
+        "reasons": [
+          "http_404"
+        ]
       },
       {
         "id": 549,
@@ -810,8 +956,28 @@
         "detail": "细节候选",
         "date_check": "未声明",
         "checked": "2026-12-26",
-        "change": "样本未变",
+        "change": "像素已变化",
         "reasons": []
+      },
+      {
+        "id": null,
+        "name": "tile.openstreetmap.fr / cyclosm",
+        "kind": "首次发现",
+        "status": "初检失败",
+        "date_check": "未声明",
+        "reasons": [
+          "http_404"
+        ]
+      },
+      {
+        "id": null,
+        "name": "tile.tracestrack.com / bicycle-route",
+        "kind": "首次发现",
+        "status": "初检失败",
+        "date_check": "未声明",
+        "reasons": [
+          "http_403"
+        ]
       },
       {
         "id": null,
@@ -820,7 +986,7 @@
         "status": "初检失败",
         "date_check": "未声明",
         "reasons": [
-          "requires_api_key"
+          "admission_review"
         ]
       },
       {
@@ -852,6 +1018,116 @@
         ]
       },
       {
+        "id": null,
+        "name": "api.maptiler.com / basic",
+        "kind": "首次发现",
+        "status": "初检失败",
+        "date_check": "未声明",
+        "reasons": [
+          "http_403"
+        ]
+      },
+      {
+        "id": null,
+        "name": "api.maptiler.com / pastel",
+        "kind": "首次发现",
+        "status": "初检失败",
+        "date_check": "未声明",
+        "reasons": [
+          "http_403"
+        ]
+      },
+      {
+        "id": null,
+        "name": "api.maptiler.com / streets",
+        "kind": "首次发现",
+        "status": "初检失败",
+        "date_check": "未声明",
+        "reasons": [
+          "http_403"
+        ]
+      },
+      {
+        "id": null,
+        "name": "CABA ortofotos 2017",
+        "kind": "首次发现",
+        "status": "初检失败",
+        "date_check": "未声明",
+        "reasons": [
+          "http_500"
+        ]
+      },
+      {
+        "id": null,
+        "name": "CABA ortofotos 2021",
+        "kind": "首次发现",
+        "status": "初检失败",
+        "date_check": "未声明",
+        "reasons": [
+          "http_500"
+        ]
+      },
+      {
+        "id": null,
+        "name": "de",
+        "kind": "首次发现",
+        "status": "初检失败",
+        "date_check": "未声明",
+        "reasons": [
+          "http_403"
+        ]
+      },
+      {
+        "id": null,
+        "name": "de",
+        "kind": "首次发现",
+        "status": "初检失败",
+        "date_check": "未声明",
+        "reasons": [
+          "http_403"
+        ]
+      },
+      {
+        "id": null,
+        "name": "Esri.AntarcticBasemap",
+        "kind": "首次发现",
+        "status": "初检失败",
+        "date_check": "未声明",
+        "reasons": [
+          "http_404"
+        ]
+      },
+      {
+        "id": null,
+        "name": "s3.amazonaws.com / te512.safecast.org",
+        "kind": "首次发现",
+        "status": "初检失败",
+        "date_check": "未声明",
+        "reasons": [
+          "http_403"
+        ]
+      },
+      {
+        "id": null,
+        "name": "tile.openstreetmap.be / osmbe-fr",
+        "kind": "恢复候选",
+        "status": "初检失败",
+        "date_check": "未声明",
+        "reasons": [
+          "timeout"
+        ]
+      },
+      {
+        "id": null,
+        "name": "tile.openstreetmap.be / osmbe-nl",
+        "kind": "恢复候选",
+        "status": "初检失败",
+        "date_check": "未声明",
+        "reasons": [
+          "timeout"
+        ]
+      },
+      {
         "id": 332,
         "name": "tile.openstreetmap.bzh / br",
         "kind": "持续在线",
@@ -876,6 +1152,346 @@
         "reasons": []
       },
       {
+        "id": null,
+        "name": "tile.tracestrack.com / bus-route",
+        "kind": "首次发现",
+        "status": "初检失败",
+        "date_check": "未声明",
+        "reasons": [
+          "http_403"
+        ]
+      },
+      {
+        "id": null,
+        "name": "tile.tracestrack.com / subway-route",
+        "kind": "首次发现",
+        "status": "初检失败",
+        "date_check": "未声明",
+        "reasons": [
+          "http_403"
+        ]
+      },
+      {
+        "id": null,
+        "name": "tile.tracestrack.com / train-route",
+        "kind": "首次发现",
+        "status": "初检失败",
+        "date_check": "未声明",
+        "reasons": [
+          "http_403"
+        ]
+      },
+      {
+        "id": null,
+        "name": "今昔マップ(中京・1888-1898年)",
+        "kind": "首次发现",
+        "status": "初检失败",
+        "date_check": "未声明",
+        "reasons": [
+          "http_404"
+        ]
+      },
+      {
+        "id": null,
+        "name": "今昔マップ(中京・1920年)",
+        "kind": "首次发现",
+        "status": "初检失败",
+        "date_check": "未声明",
+        "reasons": [
+          "http_404"
+        ]
+      },
+      {
+        "id": null,
+        "name": "今昔マップ(中京・1932年)",
+        "kind": "首次发现",
+        "status": "初检失败",
+        "date_check": "未声明",
+        "reasons": [
+          "http_404"
+        ]
+      },
+      {
+        "id": null,
+        "name": "今昔マップ(中京・1937-1938年)",
+        "kind": "首次发现",
+        "status": "初检失败",
+        "date_check": "未声明",
+        "reasons": [
+          "http_404"
+        ]
+      },
+      {
+        "id": null,
+        "name": "今昔マップ(中京・1947年)",
+        "kind": "首次发现",
+        "status": "初检失败",
+        "date_check": "未声明",
+        "reasons": [
+          "http_404"
+        ]
+      },
+      {
+        "id": null,
+        "name": "今昔マップ(中京・1959-1960年)",
+        "kind": "首次发现",
+        "status": "初检失败",
+        "date_check": "未声明",
+        "reasons": [
+          "http_404"
+        ]
+      },
+      {
+        "id": null,
+        "name": "今昔マップ(中京・1968-1973年)",
+        "kind": "首次发现",
+        "status": "初检失败",
+        "date_check": "未声明",
+        "reasons": [
+          "http_404"
+        ]
+      },
+      {
+        "id": null,
+        "name": "今昔マップ(中京・1976-1980年)",
+        "kind": "首次发现",
+        "status": "初检失败",
+        "date_check": "未声明",
+        "reasons": [
+          "http_404"
+        ]
+      },
+      {
+        "id": null,
+        "name": "今昔マップ(中京・1984-1989年)",
+        "kind": "首次发现",
+        "status": "初检失败",
+        "date_check": "未声明",
+        "reasons": [
+          "http_404"
+        ]
+      },
+      {
+        "id": null,
+        "name": "今昔マップ(中京・1992-1996年)",
+        "kind": "首次发现",
+        "status": "初检失败",
+        "date_check": "未声明",
+        "reasons": [
+          "http_404"
+        ]
+      },
+      {
+        "id": null,
+        "name": "今昔マップ(京阪神・1892-1910年)",
+        "kind": "首次发现",
+        "status": "初检失败",
+        "date_check": "未声明",
+        "reasons": [
+          "http_404"
+        ]
+      },
+      {
+        "id": null,
+        "name": "今昔マップ(京阪神・1922-1923年)",
+        "kind": "首次发现",
+        "status": "初检失败",
+        "date_check": "未声明",
+        "reasons": [
+          "http_404"
+        ]
+      },
+      {
+        "id": null,
+        "name": "今昔マップ(京阪神・1927-1935年)",
+        "kind": "首次发现",
+        "status": "初检失败",
+        "date_check": "未声明",
+        "reasons": [
+          "http_404"
+        ]
+      },
+      {
+        "id": null,
+        "name": "今昔マップ(京阪神・1947-1950年)",
+        "kind": "首次发现",
+        "status": "初检失败",
+        "date_check": "未声明",
+        "reasons": [
+          "http_404"
+        ]
+      },
+      {
+        "id": null,
+        "name": "今昔マップ(京阪神・1954-1956年)",
+        "kind": "首次发现",
+        "status": "初检失败",
+        "date_check": "未声明",
+        "reasons": [
+          "http_404"
+        ]
+      },
+      {
+        "id": null,
+        "name": "今昔マップ(京阪神・1961-1964年)",
+        "kind": "首次发现",
+        "status": "初检失败",
+        "date_check": "未声明",
+        "reasons": [
+          "http_404"
+        ]
+      },
+      {
+        "id": null,
+        "name": "今昔マップ(京阪神・1967-1970年)",
+        "kind": "首次发现",
+        "status": "初检失败",
+        "date_check": "未声明",
+        "reasons": [
+          "http_404"
+        ]
+      },
+      {
+        "id": null,
+        "name": "今昔マップ(京阪神・1975-1979年)",
+        "kind": "首次发现",
+        "status": "初检失败",
+        "date_check": "未声明",
+        "reasons": [
+          "http_404"
+        ]
+      },
+      {
+        "id": null,
+        "name": "今昔マップ(京阪神・1983-1988年)",
+        "kind": "首次发现",
+        "status": "初检失败",
+        "date_check": "未声明",
+        "reasons": [
+          "http_404"
+        ]
+      },
+      {
+        "id": null,
+        "name": "今昔マップ(京阪神・1993-1997年)",
+        "kind": "首次发现",
+        "status": "初检失败",
+        "date_check": "未声明",
+        "reasons": [
+          "http_404"
+        ]
+      },
+      {
+        "id": null,
+        "name": "今昔マップ(浜松-豊橋・1889-1890年)",
+        "kind": "首次发现",
+        "status": "初检失败",
+        "date_check": "未声明",
+        "reasons": [
+          "http_404"
+        ]
+      },
+      {
+        "id": null,
+        "name": "今昔マップ(浜松-豊橋・1916-1918年)",
+        "kind": "首次发现",
+        "status": "初检失败",
+        "date_check": "未声明",
+        "reasons": [
+          "http_404"
+        ]
+      },
+      {
+        "id": null,
+        "name": "今昔マップ(浜松-豊橋・1938-1950年)",
+        "kind": "首次发现",
+        "status": "初检失败",
+        "date_check": "未声明",
+        "reasons": [
+          "http_404"
+        ]
+      },
+      {
+        "id": null,
+        "name": "今昔マップ(浜松-豊橋・1956-1959年)",
+        "kind": "首次发现",
+        "status": "初检失败",
+        "date_check": "未声明",
+        "reasons": [
+          "http_404"
+        ]
+      },
+      {
+        "id": null,
+        "name": "今昔マップ(浜松-豊橋・1975-1988年)",
+        "kind": "首次发现",
+        "status": "初检失败",
+        "date_check": "未声明",
+        "reasons": [
+          "http_404"
+        ]
+      },
+      {
+        "id": null,
+        "name": "今昔マップ(浜松-豊橋・1988-1995年)",
+        "kind": "首次发现",
+        "status": "初检失败",
+        "date_check": "未声明",
+        "reasons": [
+          "http_404"
+        ]
+      },
+      {
+        "id": null,
+        "name": "今昔マップ(浜松-豊橋・1996-2010年)",
+        "kind": "首次发现",
+        "status": "初检失败",
+        "date_check": "未声明",
+        "reasons": [
+          "http_404"
+        ]
+      },
+      {
+        "id": null,
+        "name": "今昔マップ(関東広域・1894-1915年)",
+        "kind": "首次发现",
+        "status": "初检失败",
+        "date_check": "未声明",
+        "reasons": [
+          "http_404"
+        ]
+      },
+      {
+        "id": null,
+        "name": "今昔マップ(関東広域・1928-1945年)",
+        "kind": "首次发现",
+        "status": "初检失败",
+        "date_check": "未声明",
+        "reasons": [
+          "http_404"
+        ]
+      },
+      {
+        "id": null,
+        "name": "今昔マップ(関東広域・1972-1982年)",
+        "kind": "首次发现",
+        "status": "初检失败",
+        "date_check": "未声明",
+        "reasons": [
+          "http_404"
+        ]
+      },
+      {
+        "id": null,
+        "name": "今昔マップ(関東広域・1988-2008年)",
+        "kind": "首次发现",
+        "status": "初检失败",
+        "date_check": "未声明",
+        "reasons": [
+          "http_404"
+        ]
+      },
+      {
         "id": 572,
         "name": "今昔マップ(首都圏・1998-2005年)",
         "kind": "持续在线",
@@ -886,6 +1502,356 @@
         "checked": "2026-12-26",
         "change": "样本未变",
         "reasons": []
+      },
+      {
+        "id": null,
+        "name": "今昔マップ_仙台_1928-1933",
+        "kind": "首次发现",
+        "status": "初检失败",
+        "date_check": "未声明",
+        "reasons": [
+          "http_404"
+        ]
+      },
+      {
+        "id": null,
+        "name": "今昔マップ_仙台_1946",
+        "kind": "首次发现",
+        "status": "初检失败",
+        "date_check": "未声明",
+        "reasons": [
+          "http_404"
+        ]
+      },
+      {
+        "id": null,
+        "name": "今昔マップ_仙台_1963-1967",
+        "kind": "首次发现",
+        "status": "初检失败",
+        "date_check": "未声明",
+        "reasons": [
+          "http_404"
+        ]
+      },
+      {
+        "id": null,
+        "name": "今昔マップ_仙台_1977-1978",
+        "kind": "首次发现",
+        "status": "初检失败",
+        "date_check": "未声明",
+        "reasons": [
+          "http_404"
+        ]
+      },
+      {
+        "id": null,
+        "name": "今昔マップ_仙台_1995-2000",
+        "kind": "首次发现",
+        "status": "初检失败",
+        "date_check": "未声明",
+        "reasons": [
+          "http_404"
+        ]
+      },
+      {
+        "id": null,
+        "name": "今昔マップ_伊賀_1892",
+        "kind": "首次发现",
+        "status": "初检失败",
+        "date_check": "未声明",
+        "reasons": [
+          "http_404"
+        ]
+      },
+      {
+        "id": null,
+        "name": "今昔マップ_伊賀_1937",
+        "kind": "首次发现",
+        "status": "初检失败",
+        "date_check": "未声明",
+        "reasons": [
+          "http_404"
+        ]
+      },
+      {
+        "id": null,
+        "name": "今昔マップ_伊賀_1968",
+        "kind": "首次发现",
+        "status": "初检失败",
+        "date_check": "未声明",
+        "reasons": [
+          "http_404"
+        ]
+      },
+      {
+        "id": null,
+        "name": "今昔マップ_伊賀_1980-1986",
+        "kind": "首次发现",
+        "status": "初检失败",
+        "date_check": "未声明",
+        "reasons": [
+          "http_404"
+        ]
+      },
+      {
+        "id": null,
+        "name": "今昔マップ_伊賀_1996-2001",
+        "kind": "首次发现",
+        "status": "初检失败",
+        "date_check": "未声明",
+        "reasons": [
+          "http_404"
+        ]
+      },
+      {
+        "id": null,
+        "name": "今昔マップ_伊那_1911",
+        "kind": "首次发现",
+        "status": "初检失败",
+        "date_check": "未声明",
+        "reasons": [
+          "http_404"
+        ]
+      },
+      {
+        "id": null,
+        "name": "今昔マップ_伊那_1951-1952",
+        "kind": "首次发现",
+        "status": "初检失败",
+        "date_check": "未声明",
+        "reasons": [
+          "http_404"
+        ]
+      },
+      {
+        "id": null,
+        "name": "今昔マップ_伊那_1976",
+        "kind": "首次发现",
+        "status": "初检失败",
+        "date_check": "未声明",
+        "reasons": [
+          "http_404"
+        ]
+      },
+      {
+        "id": null,
+        "name": "今昔マップ_伊那_1987-1990",
+        "kind": "首次发现",
+        "status": "初检失败",
+        "date_check": "未声明",
+        "reasons": [
+          "http_404"
+        ]
+      },
+      {
+        "id": null,
+        "name": "今昔マップ_伊那_1998-2001",
+        "kind": "首次发现",
+        "status": "初检失败",
+        "date_check": "未声明",
+        "reasons": [
+          "http_404"
+        ]
+      },
+      {
+        "id": null,
+        "name": "今昔マップ_会津_1908-1910",
+        "kind": "首次发现",
+        "status": "初检失败",
+        "date_check": "未声明",
+        "reasons": [
+          "http_404"
+        ]
+      },
+      {
+        "id": null,
+        "name": "今昔マップ_会津_1931",
+        "kind": "首次发现",
+        "status": "初检失败",
+        "date_check": "未声明",
+        "reasons": [
+          "http_404"
+        ]
+      },
+      {
+        "id": null,
+        "name": "今昔マップ_会津_1972-1975",
+        "kind": "首次发现",
+        "status": "初检失败",
+        "date_check": "未声明",
+        "reasons": [
+          "http_404"
+        ]
+      },
+      {
+        "id": null,
+        "name": "今昔マップ_会津_1988-1991",
+        "kind": "首次发现",
+        "status": "初检失败",
+        "date_check": "未声明",
+        "reasons": [
+          "http_404"
+        ]
+      },
+      {
+        "id": null,
+        "name": "今昔マップ_会津_1997-2000",
+        "kind": "首次发现",
+        "status": "初检失败",
+        "date_check": "未声明",
+        "reasons": [
+          "http_404"
+        ]
+      },
+      {
+        "id": null,
+        "name": "今昔マップ_佐世保_1900-1901",
+        "kind": "首次发现",
+        "status": "初检失败",
+        "date_check": "未声明",
+        "reasons": [
+          "http_404"
+        ]
+      },
+      {
+        "id": null,
+        "name": "今昔マップ_佐世保_1924",
+        "kind": "首次发现",
+        "status": "初检失败",
+        "date_check": "未声明",
+        "reasons": [
+          "http_404"
+        ]
+      },
+      {
+        "id": null,
+        "name": "今昔マップ_佐世保_1971",
+        "kind": "首次发现",
+        "status": "初检失败",
+        "date_check": "未声明",
+        "reasons": [
+          "http_404"
+        ]
+      },
+      {
+        "id": null,
+        "name": "今昔マップ_佐世保_1985-1987",
+        "kind": "首次发现",
+        "status": "初检失败",
+        "date_check": "未声明",
+        "reasons": [
+          "http_404"
+        ]
+      },
+      {
+        "id": null,
+        "name": "今昔マップ_佐世保_1997-1998",
+        "kind": "首次发现",
+        "status": "初检失败",
+        "date_check": "未声明",
+        "reasons": [
+          "http_404"
+        ]
+      },
+      {
+        "id": null,
+        "name": "今昔マップ_佐賀・久留米_1900-1911",
+        "kind": "首次发现",
+        "status": "初检失败",
+        "date_check": "未声明",
+        "reasons": [
+          "http_404"
+        ]
+      },
+      {
+        "id": null,
+        "name": "今昔マップ_佐賀・久留米_1914-1926",
+        "kind": "首次发现",
+        "status": "初检失败",
+        "date_check": "未声明",
+        "reasons": [
+          "http_404"
+        ]
+      },
+      {
+        "id": null,
+        "name": "今昔マップ_佐賀・久留米_1931-1940",
+        "kind": "首次发现",
+        "status": "初检失败",
+        "date_check": "未声明",
+        "reasons": [
+          "http_404"
+        ]
+      },
+      {
+        "id": null,
+        "name": "今昔マップ_佐賀・久留米_1958-1964",
+        "kind": "首次发现",
+        "status": "初检失败",
+        "date_check": "未声明",
+        "reasons": [
+          "http_404"
+        ]
+      },
+      {
+        "id": null,
+        "name": "今昔マップ_佐賀・久留米_1977-1982",
+        "kind": "首次发现",
+        "status": "初检失败",
+        "date_check": "未声明",
+        "reasons": [
+          "http_404"
+        ]
+      },
+      {
+        "id": null,
+        "name": "今昔マップ_佐賀・久留米_1998-2001",
+        "kind": "首次发现",
+        "status": "初检失败",
+        "date_check": "未声明",
+        "reasons": [
+          "http_404"
+        ]
+      },
+      {
+        "id": null,
+        "name": "智图GeoQ_TMS_13",
+        "kind": "首次发现",
+        "status": "初检失败",
+        "date_check": "未声明",
+        "reasons": [
+          "timeout"
+        ]
+      },
+      {
+        "id": null,
+        "name": "智图GeoQ_TMS_14",
+        "kind": "首次发现",
+        "status": "初检失败",
+        "date_check": "未声明",
+        "reasons": [
+          "timeout"
+        ]
+      },
+      {
+        "id": null,
+        "name": "智图GeoQ_TMS_15",
+        "kind": "首次发现",
+        "status": "初检失败",
+        "date_check": "未声明",
+        "reasons": [
+          "timeout"
+        ]
+      },
+      {
+        "id": null,
+        "name": "智图GeoQ_TMS_16",
+        "kind": "首次发现",
+        "status": "初检失败",
+        "date_check": "未声明",
+        "reasons": [
+          "timeout"
+        ]
       },
       {
         "id": 340,
@@ -908,8 +1874,28 @@
         "detail": "未验证",
         "date_check": "未声明",
         "checked": "2026-12-26",
-        "change": "无可比样本",
+        "change": "样本未变",
         "reasons": []
+      },
+      {
+        "id": null,
+        "name": "OpenRailwayMap 全球铁路网（透明叠加）",
+        "kind": "首次发现",
+        "status": "初检失败",
+        "date_check": "未声明",
+        "reasons": [
+          "http_403"
+        ]
+      },
+      {
+        "id": null,
+        "name": "Arcgis_Garmin_World_Base_Map",
+        "kind": "首次发现",
+        "status": "初检失败",
+        "date_check": "未声明",
+        "reasons": [
+          "http_404"
+        ]
       },
       {
         "id": 478,
@@ -923,6 +1909,36 @@
         "change": "样本未变",
         "reasons": [
           "全透明"
+        ]
+      },
+      {
+        "id": null,
+        "name": "Arcgis_彩色英文含兴趣点版中国基础地图",
+        "kind": "首次发现",
+        "status": "初检失败",
+        "date_check": "未声明",
+        "reasons": [
+          "host_unreachable:timeout"
+        ]
+      },
+      {
+        "id": null,
+        "name": "OpenRailwayMap最高限速",
+        "kind": "首次发现",
+        "status": "初检失败",
+        "date_check": "未声明",
+        "reasons": [
+          "http_403"
+        ]
+      },
+      {
+        "id": null,
+        "name": "OpenRailwayMap标准",
+        "kind": "首次发现",
+        "status": "初检失败",
+        "date_check": "未声明",
+        "reasons": [
+          "http_403"
         ]
       },
       {
@@ -956,6 +1972,46 @@
         ]
       },
       {
+        "id": null,
+        "name": "tiles.openrailwaymap.org / electrified",
+        "kind": "首次发现",
+        "status": "初检失败",
+        "date_check": "未声明",
+        "reasons": [
+          "http_403"
+        ]
+      },
+      {
+        "id": null,
+        "name": "tiles.openrailwaymap.org / gauge",
+        "kind": "首次发现",
+        "status": "初检失败",
+        "date_check": "未声明",
+        "reasons": [
+          "http_403"
+        ]
+      },
+      {
+        "id": null,
+        "name": "tiles.openrailwaymap.org / maxspeed",
+        "kind": "首次发现",
+        "status": "初检失败",
+        "date_check": "未声明",
+        "reasons": [
+          "http_403"
+        ]
+      },
+      {
+        "id": null,
+        "name": "tiles.openrailwaymap.org / signals",
+        "kind": "首次发现",
+        "status": "初检失败",
+        "date_check": "未声明",
+        "reasons": [
+          "http_403"
+        ]
+      },
+      {
         "id": 368,
         "name": "智图世界水系无注记专题图",
         "kind": "持续在线",
@@ -966,6 +2022,16 @@
         "checked": "2026-12-26",
         "change": "样本未变",
         "reasons": []
+      },
+      {
+        "id": null,
+        "name": "智图地铁专题图",
+        "kind": "首次发现",
+        "status": "初检失败",
+        "date_check": "未声明",
+        "reasons": [
+          "http_404"
+        ]
       },
       {
         "id": 370,
@@ -980,6 +2046,16 @@
         "reasons": []
       },
       {
+        "id": null,
+        "name": "智图高清版",
+        "kind": "首次发现",
+        "status": "初检失败",
+        "date_check": "未声明",
+        "reasons": [
+          "host_unreachable:timeout"
+        ]
+      },
+      {
         "id": 390,
         "name": "[CH] swisstopo SWISSALTI3D",
         "kind": "持续在线",
@@ -990,6 +2066,386 @@
         "checked": "2026-12-26",
         "change": "样本未变",
         "reasons": []
+      },
+      {
+        "id": null,
+        "name": "云南天地图卫星图",
+        "kind": "首次发现",
+        "status": "初检失败",
+        "date_check": "未声明",
+        "reasons": [
+          "timeout"
+        ]
+      },
+      {
+        "id": null,
+        "name": "云南天地图地图",
+        "kind": "首次发现",
+        "status": "初检失败",
+        "date_check": "未声明",
+        "reasons": [
+          "timeout"
+        ]
+      },
+      {
+        "id": null,
+        "name": "云南天地图路网图",
+        "kind": "首次发现",
+        "status": "初检失败",
+        "date_check": "未声明",
+        "reasons": [
+          "timeout"
+        ]
+      },
+      {
+        "id": null,
+        "name": "天地图动物群分布图",
+        "kind": "首次发现",
+        "status": "初检失败",
+        "date_check": "未声明",
+        "reasons": [
+          "http_500"
+        ]
+      },
+      {
+        "id": null,
+        "name": "天地图吉林公路图2014",
+        "kind": "首次发现",
+        "status": "初检失败",
+        "date_check": "未声明",
+        "reasons": [
+          "http_500"
+        ]
+      },
+      {
+        "id": null,
+        "name": "天地图吉林功能区",
+        "kind": "首次发现",
+        "status": "初检失败",
+        "date_check": "未声明",
+        "reasons": [
+          "http_500"
+        ]
+      },
+      {
+        "id": null,
+        "name": "天地图吉林动物省图",
+        "kind": "首次发现",
+        "status": "初检失败",
+        "date_check": "未声明",
+        "reasons": [
+          "http_500"
+        ]
+      },
+      {
+        "id": null,
+        "name": "天地图吉林土地类型图",
+        "kind": "首次发现",
+        "status": "初检失败",
+        "date_check": "未声明",
+        "reasons": [
+          "http_500"
+        ]
+      },
+      {
+        "id": null,
+        "name": "天地图吉林地形分布图",
+        "kind": "首次发现",
+        "status": "初检失败",
+        "date_check": "未声明",
+        "reasons": [
+          "http_500"
+        ]
+      },
+      {
+        "id": null,
+        "name": "天地图吉林地貌类型图",
+        "kind": "首次发现",
+        "status": "初检失败",
+        "date_check": "未声明",
+        "reasons": [
+          "http_500"
+        ]
+      },
+      {
+        "id": null,
+        "name": "天地图吉林山脉分布图",
+        "kind": "首次发现",
+        "status": "初检失败",
+        "date_check": "未声明",
+        "reasons": [
+          "http_500"
+        ]
+      },
+      {
+        "id": null,
+        "name": "天地图吉林林木分布图（叠加）",
+        "kind": "首次发现",
+        "status": "初检失败",
+        "date_check": "未声明",
+        "reasons": [
+          "http_500"
+        ]
+      },
+      {
+        "id": null,
+        "name": "天地图吉林水系分布图",
+        "kind": "首次发现",
+        "status": "初检失败",
+        "date_check": "未声明",
+        "reasons": [
+          "http_500"
+        ]
+      },
+      {
+        "id": null,
+        "name": "天地图吉林水系分布图",
+        "kind": "首次发现",
+        "status": "初检失败",
+        "date_check": "未声明",
+        "reasons": [
+          "http_500"
+        ]
+      },
+      {
+        "id": null,
+        "name": "天地图吉林水系分布图",
+        "kind": "首次发现",
+        "status": "初检失败",
+        "date_check": "未声明",
+        "reasons": [
+          "http_500"
+        ]
+      },
+      {
+        "id": null,
+        "name": "天地图吉林湿地分布图（叠加）",
+        "kind": "首次发现",
+        "status": "初检失败",
+        "date_check": "未声明",
+        "reasons": [
+          "http_500"
+        ]
+      },
+      {
+        "id": null,
+        "name": "天地图吉林铁路图2014",
+        "kind": "首次发现",
+        "status": "初检失败",
+        "date_check": "未声明",
+        "reasons": [
+          "http_500"
+        ]
+      },
+      {
+        "id": null,
+        "name": "天地图吉林铁路图（叠加）",
+        "kind": "首次发现",
+        "status": "初检失败",
+        "date_check": "未声明",
+        "reasons": [
+          "http_500"
+        ]
+      },
+      {
+        "id": null,
+        "name": "山东天地图注记",
+        "kind": "首次发现",
+        "status": "初检失败",
+        "date_check": "未声明",
+        "reasons": [
+          "http_404"
+        ]
+      },
+      {
+        "id": null,
+        "name": "山东天地图矢量地图",
+        "kind": "首次发现",
+        "status": "初检失败",
+        "date_check": "未声明",
+        "reasons": [
+          "http_404"
+        ]
+      },
+      {
+        "id": null,
+        "name": "数字重庆卫星图2015",
+        "kind": "首次发现",
+        "status": "初检失败",
+        "date_check": "未声明",
+        "reasons": [
+          "timeout"
+        ]
+      },
+      {
+        "id": null,
+        "name": "数字重庆卫星图2016",
+        "kind": "首次发现",
+        "status": "初检失败",
+        "date_check": "未声明",
+        "reasons": [
+          "timeout"
+        ]
+      },
+      {
+        "id": null,
+        "name": "数字重庆卫星图2017",
+        "kind": "首次发现",
+        "status": "初检失败",
+        "date_check": "未声明",
+        "reasons": [
+          "timeout"
+        ]
+      },
+      {
+        "id": null,
+        "name": "数字重庆卫星图2018",
+        "kind": "首次发现",
+        "status": "初检失败",
+        "date_check": "未声明",
+        "reasons": [
+          "timeout"
+        ]
+      },
+      {
+        "id": null,
+        "name": "数字重庆卫星图2019",
+        "kind": "首次发现",
+        "status": "初检失败",
+        "date_check": "未声明",
+        "reasons": [
+          "host_unreachable:timeout"
+        ]
+      },
+      {
+        "id": null,
+        "name": "数字重庆卫星图2020",
+        "kind": "首次发现",
+        "status": "初检失败",
+        "date_check": "未声明",
+        "reasons": [
+          "host_unreachable:timeout"
+        ]
+      },
+      {
+        "id": null,
+        "name": "数字重庆影像",
+        "kind": "首次发现",
+        "status": "初检失败",
+        "date_check": "未声明",
+        "reasons": [
+          "host_unreachable:timeout"
+        ]
+      },
+      {
+        "id": null,
+        "name": "数字重庆影像注记",
+        "kind": "首次发现",
+        "status": "初检失败",
+        "date_check": "未声明",
+        "reasons": [
+          "host_unreachable:timeout"
+        ]
+      },
+      {
+        "id": null,
+        "name": "数字重庆矢量底图",
+        "kind": "首次发现",
+        "status": "初检失败",
+        "date_check": "未声明",
+        "reasons": [
+          "host_unreachable:timeout"
+        ]
+      },
+      {
+        "id": null,
+        "name": "新疆天地图影像注记",
+        "kind": "首次发现",
+        "status": "初检失败",
+        "date_check": "未声明",
+        "reasons": [
+          "http_404"
+        ]
+      },
+      {
+        "id": null,
+        "name": "极夜蓝风格江苏省矢量地图",
+        "kind": "恢复候选",
+        "status": "初检失败",
+        "date_check": "未声明",
+        "reasons": [
+          "timeout"
+        ]
+      },
+      {
+        "id": null,
+        "name": "浅灰色风格江苏省矢量地图",
+        "kind": "恢复候选",
+        "status": "初检失败",
+        "date_check": "未声明",
+        "reasons": [
+          "timeout"
+        ]
+      },
+      {
+        "id": null,
+        "name": "湖北天地图卫星图",
+        "kind": "首次发现",
+        "status": "初检失败",
+        "date_check": "未声明",
+        "reasons": [
+          "timeout"
+        ]
+      },
+      {
+        "id": null,
+        "name": "湖北天地图卫星地名",
+        "kind": "首次发现",
+        "status": "初检失败",
+        "date_check": "未声明",
+        "reasons": [
+          "timeout"
+        ]
+      },
+      {
+        "id": null,
+        "name": "湖北天地图矢量底图",
+        "kind": "首次发现",
+        "status": "初检失败",
+        "date_check": "未声明",
+        "reasons": [
+          "timeout"
+        ]
+      },
+      {
+        "id": null,
+        "name": "湖北天地图矢量注记",
+        "kind": "首次发现",
+        "status": "初检失败",
+        "date_check": "未声明",
+        "reasons": [
+          "timeout"
+        ]
+      },
+      {
+        "id": null,
+        "name": "福建天地图影像注记",
+        "kind": "首次发现",
+        "status": "初检失败",
+        "date_check": "未声明",
+        "reasons": [
+          "timeout"
+        ]
+      },
+      {
+        "id": null,
+        "name": "蓝黑色风格江苏省矢量地图",
+        "kind": "恢复候选",
+        "status": "初检失败",
+        "date_check": "未声明",
+        "reasons": [
+          "timeout"
+        ]
       },
       {
         "id": 536,
@@ -1044,7 +2500,7 @@
       {
         "id": 223,
         "name": "[AT] imagico.de: Eastern Alps autumn colors 2019",
-        "kind": "恢复上线",
+        "kind": "持续在线",
         "status": "通过",
         "highest": 13,
         "detail": "细节候选",
@@ -1055,7 +2511,7 @@
       {
         "id": 229,
         "name": "[CH] imagico.de: Central Alps in late September 2016",
-        "kind": "恢复上线",
+        "kind": "持续在线",
         "status": "通过",
         "highest": 13,
         "detail": "细节候选",
@@ -1066,7 +2522,7 @@
       {
         "id": 230,
         "name": "[CH] imagico.de: Western Alps autumn colors 2017",
-        "kind": "恢复上线",
+        "kind": "持续在线",
         "status": "通过",
         "highest": 13,
         "detail": "细节候选",
@@ -1113,6 +2569,166 @@
         "reasons": []
       },
       {
+        "id": null,
+        "name": "[DE] Erlangen Luftbild (2016 5,0 cm)",
+        "kind": "首次发现",
+        "status": "初检失败",
+        "date_check": "历史日期可识别",
+        "reasons": [
+          "http_404"
+        ]
+      },
+      {
+        "id": null,
+        "name": "[DE] Erlangen Luftbild (2018 5,0 cm)",
+        "kind": "首次发现",
+        "status": "初检失败",
+        "date_check": "历史日期可识别",
+        "reasons": [
+          "http_404"
+        ]
+      },
+      {
+        "id": null,
+        "name": "[DE] Erlangen TrueDOP (2020 20cm)",
+        "kind": "首次发现",
+        "status": "初检失败",
+        "date_check": "历史日期可识别",
+        "reasons": [
+          "http_404"
+        ]
+      },
+      {
+        "id": null,
+        "name": "[DE] Erlangen TrueDOP (2022 20 cm)",
+        "kind": "首次发现",
+        "status": "初检失败",
+        "date_check": "历史日期可识别",
+        "reasons": [
+          "http_404"
+        ]
+      },
+      {
+        "id": null,
+        "name": "[JP] Aich Handa Imagery 2020",
+        "kind": "首次发现",
+        "status": "初检失败",
+        "date_check": "历史日期可识别",
+        "reasons": [
+          "http_404"
+        ]
+      },
+      {
+        "id": null,
+        "name": "[JP] Inuyama city and around Imagery 2023",
+        "kind": "首次发现",
+        "status": "初检失败",
+        "date_check": "历史日期可识别",
+        "reasons": [
+          "http_404"
+        ]
+      },
+      {
+        "id": null,
+        "name": "[JP] Japan GSI airphoto Imagery/update 2020",
+        "kind": "首次发现",
+        "status": "初检失败",
+        "date_check": "历史日期可识别",
+        "reasons": [
+          "http_404"
+        ]
+      },
+      {
+        "id": null,
+        "name": "[JP] Japan GSI airphoto Imagery/update 2021",
+        "kind": "首次发现",
+        "status": "初检失败",
+        "date_check": "历史日期可识别",
+        "reasons": [
+          "http_404"
+        ]
+      },
+      {
+        "id": null,
+        "name": "[JP] Kagoshima city Imagery 2021",
+        "kind": "首次发现",
+        "status": "初检失败",
+        "date_check": "历史日期可识别",
+        "reasons": [
+          "http_404"
+        ]
+      },
+      {
+        "id": null,
+        "name": "[JP] Kouchi city Imagery 2020",
+        "kind": "首次发现",
+        "status": "初检失败",
+        "date_check": "历史日期可识别",
+        "reasons": [
+          "http_404"
+        ]
+      },
+      {
+        "id": null,
+        "name": "[JP] Kyoto prefecture Imagery 2020-2021",
+        "kind": "首次发现",
+        "status": "初检失败",
+        "date_check": "历史日期可识别",
+        "reasons": [
+          "http_404"
+        ]
+      },
+      {
+        "id": null,
+        "name": "[JP] Muroran city Imagery 2021",
+        "kind": "首次发现",
+        "status": "初检失败",
+        "date_check": "历史日期可识别",
+        "reasons": [
+          "http_404"
+        ]
+      },
+      {
+        "id": null,
+        "name": "[JP] Nagahama city Imagery 2021",
+        "kind": "首次发现",
+        "status": "初检失败",
+        "date_check": "历史日期可识别",
+        "reasons": [
+          "http_404"
+        ]
+      },
+      {
+        "id": null,
+        "name": "[JP] Niigata Nagaoka city Imagery 2019",
+        "kind": "首次发现",
+        "status": "初检失败",
+        "date_check": "历史日期可识别",
+        "reasons": [
+          "http_404"
+        ]
+      },
+      {
+        "id": null,
+        "name": "[JP] Osaka city Imagery 2022",
+        "kind": "首次发现",
+        "status": "初检失败",
+        "date_check": "历史日期可识别",
+        "reasons": [
+          "http_404"
+        ]
+      },
+      {
+        "id": null,
+        "name": "[JP] Saitama Fukaya-shi Imagery 2017",
+        "kind": "首次发现",
+        "status": "初检失败",
+        "date_check": "历史日期可识别",
+        "reasons": [
+          "http_404"
+        ]
+      },
+      {
         "id": 397,
         "name": "SwissFederalGeoportal.JourneyThroughTime",
         "kind": "持续在线",
@@ -1123,9 +2739,129 @@
         "checked": "2026-12-26",
         "change": "样本未变",
         "reasons": []
+      },
+      {
+        "id": null,
+        "name": "地理院タイル(空中写真:1928年|大阪市)",
+        "kind": "首次发现",
+        "status": "初检失败",
+        "date_check": "历史日期可识别",
+        "reasons": [
+          "http_404"
+        ]
+      },
+      {
+        "id": null,
+        "name": "山东天地图卫星图2017",
+        "kind": "首次发现",
+        "status": "初检失败",
+        "date_check": "历史日期可识别",
+        "reasons": [
+          "http_404"
+        ]
+      },
+      {
+        "id": null,
+        "name": "新疆天地图卫星图2020",
+        "kind": "首次发现",
+        "status": "初检失败",
+        "date_check": "历史日期可识别",
+        "reasons": [
+          "http_403"
+        ]
+      },
+      {
+        "id": null,
+        "name": "新疆天地图影像2019",
+        "kind": "首次发现",
+        "status": "初检失败",
+        "date_check": "历史日期可识别",
+        "reasons": [
+          "http_404"
+        ]
+      },
+      {
+        "id": null,
+        "name": "湖北天地图影像地图2013",
+        "kind": "首次发现",
+        "status": "初检失败",
+        "date_check": "历史日期可识别",
+        "reasons": [
+          "timeout"
+        ]
+      },
+      {
+        "id": null,
+        "name": "湖北天地图影像地图2015",
+        "kind": "首次发现",
+        "status": "初检失败",
+        "date_check": "历史日期可识别",
+        "reasons": [
+          "timeout"
+        ]
+      },
+      {
+        "id": null,
+        "name": "湖北天地图影像地图2016",
+        "kind": "首次发现",
+        "status": "初检失败",
+        "date_check": "历史日期可识别",
+        "reasons": [
+          "timeout"
+        ]
+      },
+      {
+        "id": null,
+        "name": "福建天地图影像2016",
+        "kind": "首次发现",
+        "status": "初检失败",
+        "date_check": "历史日期可识别",
+        "reasons": [
+          "timeout"
+        ]
+      },
+      {
+        "id": null,
+        "name": "福建天地图影像2017",
+        "kind": "首次发现",
+        "status": "初检失败",
+        "date_check": "历史日期可识别",
+        "reasons": [
+          "timeout"
+        ]
+      },
+      {
+        "id": null,
+        "name": "福建天地图影像2018",
+        "kind": "首次发现",
+        "status": "初检失败",
+        "date_check": "历史日期可识别",
+        "reasons": [
+          "timeout"
+        ]
+      },
+      {
+        "id": null,
+        "name": "福建天地图影像2019",
+        "kind": "首次发现",
+        "status": "初检失败",
+        "date_check": "历史日期可识别",
+        "reasons": [
+          "timeout"
+        ]
+      },
+      {
+        "id": null,
+        "name": "福建天地图影像2020",
+        "kind": "首次发现",
+        "status": "初检失败",
+        "date_check": "历史日期可识别",
+        "reasons": [
+          "timeout"
+        ]
       }
     ]
   },
   "mode": "live",
-  "generated_at": "2026-12-26T07:17:58Z"
+  "generated_at": "2026-12-26T18:23:38Z"
 }
