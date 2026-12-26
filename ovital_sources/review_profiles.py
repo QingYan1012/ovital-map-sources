@@ -52,7 +52,27 @@ def redirect_reason(url, location):
     return "重定向"
 
 
+# Editor Layer Index footprints. Use separate sites inside each Alpine strip.
+ALPINE_POINTS = {
+    "S2B_R022_N47_20191026T101029": [(47.1, 12.8, 11), (47.27, 11.4, 11), (46.8, 12.1, 10)],
+    "S2A_R065_N47_20160929T102022": [(46.6, 9.3, 11), (46.85, 9.53, 11), (47.1, 9.8, 10)],
+    "walps_autumn_2017": [(46.1, 7.1, 11), (46.95, 7.45, 12), (45.8, 6.9, 10)],
+}
+
+
+def alpine_layer(s):
+    if s.host.lower() != "imagico.de" or not s.use_https or s.port != 443 or s.projection != 0:
+        return None
+    for layer in ALPINE_POINTS:
+        if s.url_path == "/map/osmim_tiles.php?layer=" + layer + "&z={$z}&x={$x}&y={$y!}":
+            return layer
+    return None
+
+
 def points(s):
+    layer = alpine_layer(s)
+    if layer:
+        return ALPINE_POINTS[layer]
     if s.host.lower() in ESRI:
         path = s.url_path.lower()
         if "/world_terrain_base/mapserver/tile/" in path:

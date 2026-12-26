@@ -140,7 +140,7 @@ def cmd_build(args: argparse.Namespace) -> int:
         # Capture the actual probe decision before grace preservation changes alive.
         outcomes.update({id(s): "passed" if s.alive else "failed" for s in to_probe})
         outcomes.update({id(s): "deferred" for s in deferred})
-        live, dead, hstats = reconcile_health(to_probe, ledger)
+        live, dead, hstats = reconcile_health(to_probe, ledger, previous=prior)
         dead.extend(deferred)
         if args.guard_publish:
             check_publication(prev_sub_path, len(live), origin_stats)
