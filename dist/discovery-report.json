@@ -273,8 +273,8 @@
       "excluded": 0,
       "new": 25,
       "passed": 0,
-      "failed": 7,
-      "deferred": 18,
+      "failed": 0,
+      "deferred": 25,
       "not_tested": 0
     },
     "discover:qgis-china-xyz-gist": {
@@ -290,8 +290,8 @@
       "excluded": 0,
       "new": 1,
       "passed": 0,
-      "failed": 1,
-      "deferred": 0,
+      "failed": 0,
+      "deferred": 1,
       "not_tested": 0
     },
     "github:geopandas/xyzservices": {
@@ -376,13 +376,19 @@
         "passed": 21,
         "pending": 0,
         "isolated": 0
+      },
+      {
+        "time": "2026-12-26T03:03:28+00:00",
+        "tested": 30,
+        "passed": 24,
+        "pending": 0,
+        "isolated": 0
       }
     ],
     "counts": {
       "常规测活": 222,
-      "通过": 21,
-      "存量待复核": 15,
-      "初检失败": 8
+      "通过": 24,
+      "存量待复核": 12
     },
     "rows": [
       {
@@ -394,7 +400,7 @@
         "detail": "细节候选",
         "date_check": "未声明",
         "checked": "2026-12-26",
-        "change": "无可比样本",
+        "change": "样本未变",
         "reasons": []
       },
       {
@@ -418,7 +424,7 @@
         "detail": "细节候选",
         "date_check": "未声明",
         "checked": "2026-12-26",
-        "change": "无可比样本",
+        "change": "样本未变",
         "reasons": []
       },
       {
@@ -430,7 +436,7 @@
         "detail": "细节候选",
         "date_check": "未声明",
         "checked": "2026-12-26",
-        "change": "无可比样本",
+        "change": "样本未变",
         "reasons": []
       },
       {
@@ -438,13 +444,9 @@
         "name": "Esri.AntarcticImagery",
         "kind": "持续在线",
         "status": "存量待复核",
-        "highest": null,
-        "detail": "未验证",
         "date_check": "未声明",
-        "checked": "2026-12-26",
-        "change": "无可比样本",
         "reasons": [
-          "重定向"
+          "极区投影 EPSG:3031 不支持"
         ]
       },
       {
@@ -456,7 +458,7 @@
         "detail": "细节候选",
         "date_check": "未声明",
         "checked": "2026-12-26",
-        "change": "无可比样本",
+        "change": "样本未变",
         "reasons": []
       },
       {
@@ -466,7 +468,7 @@
         "status": "存量待复核",
         "date_check": "未声明",
         "reasons": [
-          "极区投影不支持"
+          "极区投影 EPSG:3031 不支持"
         ]
       },
       {
@@ -476,7 +478,7 @@
         "status": "存量待复核",
         "date_check": "未声明",
         "reasons": [
-          "极区投影不支持"
+          "极区投影 EPSG:3413 不支持"
         ]
       },
       {
@@ -486,7 +488,7 @@
         "status": "存量待复核",
         "date_check": "未声明",
         "reasons": [
-          "极区投影不支持"
+          "极区投影 EPSG:3031 不支持"
         ]
       },
       {
@@ -496,7 +498,7 @@
         "status": "存量待复核",
         "date_check": "未声明",
         "reasons": [
-          "极区投影不支持"
+          "极区投影 EPSG:3413 不支持"
         ]
       },
       {
@@ -506,7 +508,7 @@
         "status": "存量待复核",
         "date_check": "未声明",
         "reasons": [
-          "极区投影不支持"
+          "极区投影 EPSG:3031 不支持"
         ]
       },
       {
@@ -518,7 +520,7 @@
         "detail": "细节候选",
         "date_check": "未声明",
         "checked": "2026-12-26",
-        "change": "无可比样本",
+        "change": "样本未变",
         "reasons": []
       },
       {
@@ -530,7 +532,7 @@
         "detail": "未验证",
         "date_check": "未声明",
         "checked": "2026-12-26",
-        "change": "无可比样本",
+        "change": "样本未变",
         "reasons": [
           "HTTP 500"
         ]
@@ -539,15 +541,13 @@
         "id": 492,
         "name": "Arcgis_World_Terrain_Base",
         "kind": "持续在线",
-        "status": "存量待复核",
-        "highest": null,
-        "detail": "未验证",
+        "status": "通过",
+        "highest": 13,
+        "detail": "细节候选",
         "date_check": "未声明",
         "checked": "2026-12-26",
         "change": "无可比样本",
-        "reasons": [
-          "重定向"
-        ]
+        "reasons": []
       },
       {
         "id": 549,
@@ -558,7 +558,7 @@
         "detail": "细节候选",
         "date_check": "未声明",
         "checked": "2026-12-26",
-        "change": "无可比样本",
+        "change": "样本未变",
         "reasons": []
       },
       {
@@ -570,7 +570,7 @@
         "detail": "细节候选",
         "date_check": "未声明",
         "checked": "2026-12-26",
-        "change": "无可比样本",
+        "change": "样本未变",
         "reasons": []
       },
       {
@@ -582,7 +582,7 @@
         "detail": "未验证",
         "date_check": "未声明",
         "checked": "2026-12-26",
-        "change": "无可比样本",
+        "change": "样本未变",
         "reasons": [
           "跨瓦片内容重复"
         ]
@@ -596,19 +596,9 @@
         "detail": "未验证",
         "date_check": "未声明",
         "checked": "2026-12-26",
-        "change": "无可比样本",
+        "change": "样本未变",
         "reasons": [
           "纯色或低纹理"
-        ]
-      },
-      {
-        "id": null,
-        "name": "OpenStreetMap H.O.T.",
-        "kind": "首次发现",
-        "status": "初检失败",
-        "date_check": "未声明",
-        "reasons": [
-          "http_404"
         ]
       },
       {
@@ -620,7 +610,7 @@
         "detail": "细节候选",
         "date_check": "未声明",
         "checked": "2026-12-26",
-        "change": "无可比样本",
+        "change": "像素已变化",
         "reasons": []
       },
       {
@@ -632,7 +622,7 @@
         "detail": "细节候选",
         "date_check": "未声明",
         "checked": "2026-12-26",
-        "change": "无可比样本",
+        "change": "样本未变",
         "reasons": []
       },
       {
@@ -644,22 +634,20 @@
         "detail": "细节候选",
         "date_check": "未声明",
         "checked": "2026-12-26",
-        "change": "无可比样本",
+        "change": "样本未变",
         "reasons": []
       },
       {
         "id": 340,
         "name": "東京図測量原図(農林機構)",
         "kind": "持续在线",
-        "status": "存量待复核",
-        "highest": 10,
-        "detail": "未验证",
+        "status": "通过",
+        "highest": 17,
+        "detail": "细节候选",
         "date_check": "未声明",
         "checked": "2026-12-26",
         "change": "无可比样本",
-        "reasons": [
-          "纯色或低纹理"
-        ]
+        "reasons": []
       },
       {
         "id": 331,
@@ -677,14 +665,14 @@
         "id": 478,
         "name": "Arcgis_World_Light_Gray_Reference",
         "kind": "持续在线",
-        "status": "存量待复核",
-        "highest": null,
+        "status": "通过",
+        "highest": 13,
         "detail": "未验证",
         "date_check": "未声明",
         "checked": "2026-12-26",
         "change": "无可比样本",
         "reasons": [
-          "重定向"
+          "全透明"
         ]
       },
       {
@@ -692,14 +680,14 @@
         "name": "Strava.All",
         "kind": "持续在线",
         "status": "存量待复核",
-        "highest": null,
+        "highest": 11,
         "detail": "未验证",
         "date_check": "未声明",
         "checked": "2026-12-26",
         "change": "无可比样本",
         "reasons": [
-          "瓦片尺寸不符",
-          "HTTP 403"
+          "HTTP 403",
+          "512 像素热力瓦片，按 256 网格预览，客户端兼容性待确认"
         ]
       },
       {
@@ -707,14 +695,14 @@
         "name": "Strava.Ride",
         "kind": "持续在线",
         "status": "存量待复核",
-        "highest": null,
+        "highest": 11,
         "detail": "未验证",
         "date_check": "未声明",
         "checked": "2026-12-26",
         "change": "无可比样本",
         "reasons": [
-          "瓦片尺寸不符",
-          "HTTP 403"
+          "HTTP 403",
+          "512 像素热力瓦片，按 256 网格预览，客户端兼容性待确认"
         ]
       },
       {
@@ -726,7 +714,7 @@
         "detail": "疑似放大",
         "date_check": "未声明",
         "checked": "2026-12-26",
-        "change": "无可比样本",
+        "change": "样本未变",
         "reasons": []
       },
       {
@@ -738,7 +726,7 @@
         "detail": "未验证",
         "date_check": "未声明",
         "checked": "2026-12-26",
-        "change": "无可比样本",
+        "change": "样本未变",
         "reasons": []
       },
       {
@@ -750,7 +738,7 @@
         "detail": "疑似放大",
         "date_check": "未声明",
         "checked": "2026-12-26",
-        "change": "无可比样本",
+        "change": "样本未变",
         "reasons": []
       },
       {
@@ -764,7 +752,9 @@
         "checked": "2026-12-26",
         "change": "无可比样本",
         "reasons": [
-          "重定向",
+          "历史版本回退 18966 → 28163",
+          "历史版本回退 18966 → 31144",
+          "历史版本回退 18966 → 11509",
           "HTTP 404"
         ]
       },
@@ -779,7 +769,10 @@
         "checked": "2026-12-26",
         "change": "无可比样本",
         "reasons": [
-          "重定向"
+          "历史版本回退 25521 → 28163",
+          "历史版本回退 25521 → 31144",
+          "历史版本回退 25521 → 25379",
+          "历史版本回退 25521 → 1052"
         ]
       },
       {
@@ -793,77 +786,9 @@
         "checked": "2026-12-26",
         "change": "无可比样本",
         "reasons": [
-          "重定向"
-        ]
-      },
-      {
-        "id": null,
-        "name": "[CH] Canton de Genève, Orthophoto 2016 (5cm) (SITG)",
-        "kind": "恢复候选",
-        "status": "初检失败",
-        "date_check": "历史日期可识别",
-        "reasons": [
-          "timeout"
-        ]
-      },
-      {
-        "id": null,
-        "name": "[CH] Canton de Genève, Orthophoto 2018 (20cm) (SITG)",
-        "kind": "恢复候选",
-        "status": "初检失败",
-        "date_check": "历史日期可识别",
-        "reasons": [
-          "timeout"
-        ]
-      },
-      {
-        "id": null,
-        "name": "[CH] Canton de Genève, Orthophoto 2019 (5cm) (SITG)",
-        "kind": "恢复候选",
-        "status": "初检失败",
-        "date_check": "历史日期可识别",
-        "reasons": [
-          "timeout"
-        ]
-      },
-      {
-        "id": null,
-        "name": "[CH] Canton de Genève, Orthophoto 2020 (10cm) (SITG)",
-        "kind": "恢复候选",
-        "status": "初检失败",
-        "date_check": "历史日期可识别",
-        "reasons": [
-          "host_unreachable:timeout"
-        ]
-      },
-      {
-        "id": null,
-        "name": "[CH] Canton de Genève, Orthophoto 2021 (20cm) (SITG)",
-        "kind": "恢复候选",
-        "status": "初检失败",
-        "date_check": "历史日期可识别",
-        "reasons": [
-          "host_unreachable:timeout"
-        ]
-      },
-      {
-        "id": null,
-        "name": "[CH] Canton de Genève, Orthophoto 2023 (10cm) (SITG)",
-        "kind": "恢复候选",
-        "status": "初检失败",
-        "date_check": "历史日期可识别",
-        "reasons": [
-          "host_unreachable:timeout"
-        ]
-      },
-      {
-        "id": null,
-        "name": "[CH] Canton de Genève, Orthophoto 2024 (4cm) (SITG)",
-        "kind": "恢复候选",
-        "status": "初检失败",
-        "date_check": "历史日期可识别",
-        "reasons": [
-          "host_unreachable:timeout"
+          "历史版本回退 56102 → 7110",
+          "历史版本回退 56102 → 25982",
+          "历史版本回退 56102 → 44710"
         ]
       },
       {
@@ -875,7 +800,7 @@
         "detail": "未验证",
         "date_check": "历史日期可识别",
         "checked": "2026-12-26",
-        "change": "无可比样本",
+        "change": "样本未变",
         "reasons": [
           "纯色或低纹理"
         ]
@@ -889,7 +814,7 @@
         "detail": "细节候选",
         "date_check": "历史日期可识别",
         "checked": "2026-12-26",
-        "change": "无可比样本",
+        "change": "样本未变",
         "reasons": []
       },
       {
@@ -901,7 +826,7 @@
         "detail": "细节候选",
         "date_check": "历史日期可识别",
         "checked": "2026-12-26",
-        "change": "无可比样本",
+        "change": "样本未变",
         "reasons": []
       },
       {
@@ -913,11 +838,11 @@
         "detail": "细节候选",
         "date_check": "年代未标明",
         "checked": "2026-12-26",
-        "change": "无可比样本",
+        "change": "样本未变",
         "reasons": []
       }
     ]
   },
   "mode": "live",
-  "generated_at": "2026-12-26T02:46:57Z"
+  "generated_at": "2026-12-26T03:03:33Z"
 }

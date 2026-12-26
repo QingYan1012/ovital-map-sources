@@ -2,9 +2,8 @@
   "mode": "live",
   "counts": {
     "常规测活": 222,
-    "通过": 21,
-    "存量待复核": 15,
-    "初检失败": 8
+    "通过": 24,
+    "存量待复核": 12
   },
   "rows": [
     {
@@ -110,30 +109,35 @@
           "x": 26979,
           "y": 12416,
           "z": 15,
+          "size": 256,
           "pixels": "a8a3cda1d0d3d9c9203efe686c24bdbd4b3f6621fd444e6ce694b5be5de4b3d6"
         },
         {
           "x": 27440,
           "y": 13389,
           "z": 15,
+          "size": 256,
           "pixels": "bab898d3d47e015501c66bbdad0ae9dfff424f66f0146245a944b321b3a63e64"
         },
         {
           "x": 106774,
           "y": 56876,
           "z": 17,
+          "size": 256,
           "pixels": "bd5b00c054b91696f153e297bc4d4f20f80eb9b6b924c0fdf756877a46cb3f37"
         },
         {
           "x": 107918,
           "y": 49666,
           "z": 17,
+          "size": 256,
           "pixels": "f367dd9a8f28942e78806d3e7a94900ca541189d77ebdcf01557e23ca86328ed"
         },
         {
           "x": 215837,
           "y": 99333,
           "z": 18,
+          "size": 256,
           "pixels": "bc7f549a51a3df2bc828083e8ec04b8ec0907b6baafcc205d3304221c1150403"
         }
       ],
@@ -141,7 +145,7 @@
       "highest": 18,
       "detail": "细节候选",
       "checked": "2026-12-26",
-      "change": "无可比样本",
+      "change": "样本未变",
       "duplicates": [],
       "id": 205
     },
@@ -169,30 +173,35 @@
           "x": 26979,
           "y": 12416,
           "z": 15,
+          "size": 256,
           "pixels": "3aff84a1f19a3dda78799ded6767cee9b49296afe1c92219d0715063826e9558"
         },
         {
           "x": 27440,
           "y": 13389,
           "z": 15,
+          "size": 256,
           "pixels": "390b53ff07ffd959f42c725a7982d36d0d44b598d2b30f02108010c212339977"
         },
         {
           "x": 106774,
           "y": 56876,
           "z": 17,
+          "size": 256,
           "pixels": "67dcab3a480d4a35e980854266ed1e820363faa9940dfe0f00b76021ceaebe16"
         },
         {
           "x": 107918,
           "y": 49666,
           "z": 17,
+          "size": 256,
           "pixels": "3638010ee31913df0ac729f4302505de3ff9b5b305059ec878b091e840cdf5a3"
         },
         {
           "x": 215837,
           "y": 99333,
           "z": 18,
+          "size": 256,
           "pixels": "ce8e12570f6a0812778c1dd13165fe7c55340ab57bfa05309c4cc71da992031b"
         }
       ],
@@ -316,30 +325,35 @@
           "x": 843,
           "y": 388,
           "z": 10,
+          "size": 256,
           "pixels": "8afcdda2440076251de9dd0c43afef44912a4eb0a223ef569afb6366328fe812"
         },
         {
           "x": 511,
           "y": 340,
           "z": 10,
+          "size": 256,
           "pixels": "70339a72b9105bca548003fb76593e6e1e9f30499b1a99a67cd0977148ccd96a"
         },
         {
           "x": 52,
           "y": 24,
           "z": 6,
+          "size": 256,
           "pixels": "8cab56f65568c79a2d6ffd69bb7a48355d187eb3b7d876789d28c11584daf93b"
         },
         {
           "x": 215837,
           "y": 99333,
           "z": 18,
+          "size": 256,
           "pixels": "7800f3d2912ba7a790d1e5a424877cee39d2d90ea4f26f86a7952cc397aacf35"
         },
         {
           "x": 431674,
           "y": 198666,
           "z": 19,
+          "size": 256,
           "pixels": "5272845ca748e2b5fa99673f4b7f2f123500453b11492e1c0a958dede3035e12"
         }
       ],
@@ -347,7 +361,7 @@
       "highest": 19,
       "detail": "细节候选",
       "checked": "2026-12-26",
-      "change": "无可比样本",
+      "change": "样本未变",
       "duplicates": [],
       "id": 218
     },
@@ -485,30 +499,35 @@
           "x": 843,
           "y": 388,
           "z": 10,
+          "size": 256,
           "pixels": "b5be201168e84083242d3c4cb3d3f22612ffaae777289215398df615fff45b7d"
         },
         {
           "x": 511,
           "y": 340,
           "z": 10,
+          "size": 256,
           "pixels": "b9a08f6512346e52e050289556487cd45648e74e6f0f4aa52761a91d8aa632f4"
         },
         {
           "x": 52,
           "y": 24,
           "z": 6,
+          "size": 256,
           "pixels": "a7d8b8ee061d442d3d6ef5b61d404b50fa8f6d226012bd07b5742cdddd8843d3"
         },
         {
           "x": 215837,
           "y": 99333,
           "z": 18,
+          "size": 256,
           "pixels": "f9c2128ec3933175155913ce6affb3c1023e7b9c826d6716b6fdcd78fa2cc777"
         },
         {
           "x": 431674,
           "y": 198666,
           "z": 19,
+          "size": 256,
           "pixels": "4dd82197fad5f9bfccd593ccde6d60dc4cfce8f1771970a93d9e91c0460c169d"
         }
       ],
@@ -516,7 +535,7 @@
       "highest": 19,
       "detail": "细节候选",
       "checked": "2026-12-26",
-      "change": "无可比样本",
+      "change": "样本未变",
       "duplicates": [],
       "id": 257
     },
@@ -604,46 +623,9 @@
       "kind": "持续在线",
       "status": "存量待复核",
       "reasons": [
-        "重定向"
+        "极区投影 EPSG:3031 不支持"
       ],
       "date_check": "未声明",
-      "samples": [
-        {
-          "x": 34,
-          "y": 8,
-          "z": 6,
-          "error": "重定向"
-        },
-        {
-          "x": 17,
-          "y": 4,
-          "z": 5,
-          "error": "重定向"
-        },
-        {
-          "x": 69,
-          "y": 17,
-          "z": 7,
-          "error": "重定向"
-        },
-        {
-          "x": 4558975,
-          "y": 1161731,
-          "z": 23,
-          "error": "重定向"
-        },
-        {
-          "x": 9117950,
-          "y": 2323462,
-          "z": 24,
-          "error": "重定向"
-        }
-      ],
-      "accepted": false,
-      "highest": null,
-      "detail": "未验证",
-      "checked": "2026-12-26",
-      "change": "无可比样本",
       "duplicates": [],
       "id": 262
     },
@@ -704,24 +686,28 @@
           "x": 210,
           "y": 97,
           "z": 8,
+          "size": 256,
           "pixels": "86ea432c3d72ec2054fb1e52fa9dc18cdbac519379b7e8b33edb268106027ad4"
         },
         {
           "x": 214,
           "y": 104,
           "z": 8,
+          "size": 256,
           "pixels": "5cad94aed82700001d5d7a733e80d2898ccca7111e1c33c47fca41875bd9571e"
         },
         {
           "x": 208,
           "y": 111,
           "z": 8,
+          "size": 256,
           "pixels": "60fb2f1e397103483f81a2cba292b2fffa9a436bf1300f347c13eac800dce20e"
         },
         {
           "x": 105,
           "y": 48,
           "z": 7,
+          "size": 256,
           "pixels": "560b7880a16e63c4d1f85fc6066359ed8de3b511ff20e975d633da9755b0bf7b"
         }
       ],
@@ -729,7 +715,7 @@
       "highest": 8,
       "detail": "细节候选",
       "checked": "2026-12-26",
-      "change": "无可比样本",
+      "change": "样本未变",
       "duplicates": [],
       "id": 268
     },
@@ -740,7 +726,7 @@
       "kind": "持续在线",
       "status": "存量待复核",
       "reasons": [
-        "极区投影不支持"
+        "极区投影 EPSG:3031 不支持"
       ],
       "date_check": "未声明",
       "duplicates": [],
@@ -753,7 +739,7 @@
       "kind": "持续在线",
       "status": "存量待复核",
       "reasons": [
-        "极区投影不支持"
+        "极区投影 EPSG:3413 不支持"
       ],
       "date_check": "未声明",
       "duplicates": [],
@@ -766,7 +752,7 @@
       "kind": "持续在线",
       "status": "存量待复核",
       "reasons": [
-        "极区投影不支持"
+        "极区投影 EPSG:3031 不支持"
       ],
       "date_check": "未声明",
       "duplicates": [],
@@ -779,7 +765,7 @@
       "kind": "持续在线",
       "status": "存量待复核",
       "reasons": [
-        "极区投影不支持"
+        "极区投影 EPSG:3413 不支持"
       ],
       "date_check": "未声明",
       "duplicates": [],
@@ -792,7 +778,7 @@
       "kind": "持续在线",
       "status": "存量待复核",
       "reasons": [
-        "极区投影不支持"
+        "极区投影 EPSG:3031 不支持"
       ],
       "date_check": "未声明",
       "duplicates": [],
@@ -891,24 +877,28 @@
           "x": 210,
           "y": 97,
           "z": 8,
+          "size": 256,
           "pixels": "c200c54e15c0b1fcb83bd2d79e46518172c6f01b8953df0da34d4dc6b66ddcfe"
         },
         {
           "x": 428,
           "y": 209,
           "z": 9,
+          "size": 256,
           "pixels": "0fa9a180679af20093b7c0e9df1b5cf096e5fb347dfcccaaf7ddfff3e00a89b0"
         },
         {
           "x": 417,
           "y": 222,
           "z": 9,
+          "size": 256,
           "pixels": "7941985dd0099e02bab4d886ca58adb1d48bd467be952b1e033de38f3d6552bc"
         },
         {
           "x": 421,
           "y": 194,
           "z": 9,
+          "size": 256,
           "pixels": "03469333c0ac37adb3fe8bf74e8edded881eaf926a26d28f7cce810007b855f4"
         }
       ],
@@ -916,7 +906,7 @@
       "highest": 9,
       "detail": "细节候选",
       "checked": "2026-12-26",
-      "change": "无可比样本",
+      "change": "样本未变",
       "duplicates": [],
       "id": 274
     },
@@ -1056,24 +1046,28 @@
           "x": 2139,
           "y": 1434,
           "z": 12,
+          "size": 256,
           "pixels": "0229ad86b234de1269760ede0c156665559573836c8db94eb38a5c117a8776f0"
         },
         {
           "x": 8558,
           "y": 5736,
           "z": 14,
+          "size": 256,
           "pixels": "c7c69093ca1a21a3e745977186d551defb9644edbec25d986985eb341ff481e9"
         },
         {
           "x": 534,
           "y": 358,
           "z": 10,
+          "size": 256,
           "pixels": "9a7a62a3a7c48deea81a15a431eaca0489533f54a25c0843fde12b003b0b2c62"
         },
         {
           "x": 136929,
           "y": 91782,
           "z": 18,
+          "size": 256,
           "pixels": "b1ebe5d929cc9fd5c4ec2afcefbc761a0ebd7439a943dd79daf79b2348cefa52"
         },
         {
@@ -1087,7 +1081,7 @@
       "highest": 18,
       "detail": "未验证",
       "checked": "2026-12-26",
-      "change": "无可比样本",
+      "change": "样本未变",
       "duplicates": [],
       "id": 285
     },
@@ -1140,46 +1134,49 @@
       "name": "Arcgis_World_Terrain_Base",
       "projection": 0,
       "kind": "持续在线",
-      "status": "存量待复核",
-      "reasons": [
-        "重定向"
-      ],
+      "status": "通过",
+      "reasons": [],
       "date_check": "未声明",
       "samples": [
         {
-          "x": 843,
-          "y": 388,
-          "z": 10,
-          "error": "重定向"
+          "x": 331,
+          "y": 721,
+          "z": 11,
+          "size": 256,
+          "pixels": "0e4c7d2e35a81d9c12a78a718b01b386700e1c111b044b3d4ce377c099da60c6"
         },
         {
-          "x": 511,
-          "y": 340,
-          "z": 10,
-          "error": "重定向"
+          "x": 40,
+          "y": 98,
+          "z": 8,
+          "size": 256,
+          "pixels": "634a8013556035d1a45d6f7a2c4f8f54e9a1582c588342c3ee62336026a96801"
         },
         {
-          "x": 52,
-          "y": 24,
+          "x": 31,
+          "y": 21,
           "z": 6,
-          "error": "重定向"
+          "size": 256,
+          "pixels": "96f8b6fc305f0b1576158f5bf355c3f4b893447f81fc093a76fda962c30bd4fb"
         },
         {
-          "x": 3372,
-          "y": 1552,
+          "x": 662,
+          "y": 1443,
           "z": 12,
-          "error": "重定向"
+          "size": 256,
+          "pixels": "ca06fa75f42d4a00e2003b271d8507701c9830a9461ee4c96354eae53feef057"
         },
         {
-          "x": 6744,
-          "y": 3104,
+          "x": 1325,
+          "y": 2886,
           "z": 13,
-          "error": "重定向"
+          "size": 256,
+          "pixels": "28389ebca6008802f550d0865fe2440276d082b2b77244bacab7b094c5f1de73"
         }
       ],
-      "accepted": false,
-      "highest": null,
-      "detail": "未验证",
+      "accepted": true,
+      "highest": 13,
+      "detail": "细节候选",
       "checked": "2026-12-26",
       "change": "无可比样本",
       "duplicates": [],
@@ -1231,30 +1228,35 @@
           "x": 210,
           "y": 97,
           "z": 8,
+          "size": 256,
           "pixels": "89fdb941e387c52626103b4beb0dd162eb954e40a24382f84c41e5874707779e"
         },
         {
           "x": 428,
           "y": 209,
           "z": 9,
+          "size": 256,
           "pixels": "a352eaca1251ac588a20db398d363d1d4e3e6832afc2789ab47fb4d63573f732"
         },
         {
           "x": 417,
           "y": 222,
           "z": 9,
+          "size": 256,
           "pixels": "0b4c3a3d7456e752bbf28420435052148b945722ed000200d6f60a023d56ef09"
         },
         {
           "x": 1686,
           "y": 776,
           "z": 11,
+          "size": 256,
           "pixels": "50df49a60f676fff2a6a33d6a6f917f5485b651459c71a4d0fed148be6754dce"
         },
         {
           "x": 3372,
           "y": 1552,
           "z": 12,
+          "size": 256,
           "pixels": "948c31294e8622c016791f5195861b7085279b5f55e01c2791342ff2ce263b3d"
         }
       ],
@@ -1262,7 +1264,7 @@
       "highest": 12,
       "detail": "细节候选",
       "checked": "2026-12-26",
-      "change": "无可比样本",
+      "change": "样本未变",
       "duplicates": [],
       "id": 549
     },
@@ -1312,30 +1314,35 @@
           "x": 843,
           "y": 388,
           "z": 10,
+          "size": 256,
           "pixels": "28e143e43438254782817307f3db7e1b5f51d6ab30220683b7308e1a6dc584b4"
         },
         {
           "x": 511,
           "y": 340,
           "z": 10,
+          "size": 256,
           "pixels": "5b9aef1c5fbcb39e20d331bec57e6112b602b4a4a91a93e05ef16e6992d4427c"
         },
         {
           "x": 52,
           "y": 24,
           "z": 6,
+          "size": 256,
           "pixels": "eb80f363b69c0bcbeea880ffd49df4fe96425a3834290baa0af74f9c1d16befe"
         },
         {
           "x": 215837,
           "y": 99333,
           "z": 18,
+          "size": 256,
           "pixels": "205a02b80201c42ba05fda7b97836c3cb588ddb875c105bf30dc4fcdcfaedc4a"
         },
         {
           "x": 431674,
           "y": 198666,
           "z": 19,
+          "size": 256,
           "pixels": "133a91f15f0d8942363d5ddac787d2305318b62e52e8840eceb6d17fe1904b03"
         }
       ],
@@ -1343,7 +1350,7 @@
       "highest": 19,
       "detail": "细节候选",
       "checked": "2026-12-26",
-      "change": "无可比样本",
+      "change": "样本未变",
       "duplicates": [],
       "id": 551
     },
@@ -1516,12 +1523,14 @@
           "x": 843,
           "y": 388,
           "z": 10,
+          "size": 256,
           "pixels": "9d03b665eb233485c70d83da7a11cb46dcaf2f2bbd1bae787c4c082e7656ecd6"
         },
         {
           "x": 511,
           "y": 340,
           "z": 10,
+          "size": 256,
           "pixels": "9d03b665eb233485c70d83da7a11cb46dcaf2f2bbd1bae787c4c082e7656ecd6",
           "error": "跨瓦片内容重复"
         },
@@ -1529,6 +1538,7 @@
           "x": 52,
           "y": 24,
           "z": 6,
+          "size": 256,
           "pixels": "9d03b665eb233485c70d83da7a11cb46dcaf2f2bbd1bae787c4c082e7656ecd6",
           "error": "跨瓦片内容重复"
         },
@@ -1536,6 +1546,7 @@
           "x": 431674,
           "y": 198666,
           "z": 19,
+          "size": 256,
           "pixels": "9d03b665eb233485c70d83da7a11cb46dcaf2f2bbd1bae787c4c082e7656ecd6",
           "error": "跨瓦片内容重复"
         },
@@ -1543,6 +1554,7 @@
           "x": 863349,
           "y": 397333,
           "z": 20,
+          "size": 256,
           "pixels": "9d03b665eb233485c70d83da7a11cb46dcaf2f2bbd1bae787c4c082e7656ecd6",
           "error": "跨瓦片内容重复"
         }
@@ -1551,7 +1563,7 @@
       "highest": 10,
       "detail": "未验证",
       "checked": "2026-12-26",
-      "change": "无可比样本",
+      "change": "样本未变",
       "duplicates": [],
       "id": 307
     },
@@ -1603,24 +1615,28 @@
           "x": 2200,
           "y": 1343,
           "z": 12,
+          "size": 256,
           "pixels": "1155dfe2e2ca1a21ac8736354699a040539767a96763231444ced68f5a7c55f6"
         },
         {
           "x": 550,
           "y": 335,
           "z": 10,
+          "size": 256,
           "pixels": "853937ad9e9ce70c782d8e4da6e78f2b38fb08e1d7ae4b22d7778d6786d19917"
         },
         {
           "x": 8802,
           "y": 5373,
           "z": 14,
+          "size": 256,
           "pixels": "230edbe8d6932891dc48fd7653e935abfcaa7d7071236ee24dcda731ff1eee79"
         },
         {
           "x": 563332,
           "y": 343885,
           "z": 20,
+          "size": 256,
           "pixels": "326cf9e22e7c8274a876e90e0c122fa872caf8d8bd0dc2f1d60a9b85b8d3fea9"
         },
         {
@@ -1634,7 +1650,7 @@
       "highest": 20,
       "detail": "未验证",
       "checked": "2026-12-26",
-      "change": "无可比样本",
+      "change": "样本未变",
       "duplicates": [],
       "id": 311
     },
@@ -1848,19 +1864,6 @@
       "id": 325
     },
     {
-      "key": "6978484f5d8b8b20f874391d2e5a2dd400f26eebeb6bf0bca6ffa17076e58a98",
-      "name": "OpenStreetMap H.O.T.",
-      "projection": 0,
-      "kind": "首次发现",
-      "status": "初检失败",
-      "reasons": [
-        "http_404"
-      ],
-      "date_check": "未声明",
-      "duplicates": [],
-      "id": null
-    },
-    {
       "key": "8464be9890173ae6a59a99cce10c9ee0a8411125616b4e0edaf1d4af66abb5bd",
       "name": "OSM Veloroad",
       "projection": 0,
@@ -1917,30 +1920,35 @@
           "x": 843,
           "y": 388,
           "z": 10,
+          "size": 256,
           "pixels": "4706d228d5a78dde29a2320485edb79b60714b6d3904743aa6a4849efd395443"
         },
         {
           "x": 511,
           "y": 340,
           "z": 10,
+          "size": 256,
           "pixels": "49990ec82b1e440445b2c83aa4b24d64a51cacf6c4d07cf134243a288bcaaa67"
         },
         {
           "x": 52,
           "y": 24,
           "z": 6,
-          "pixels": "b5bc317ec71e64cfd4a7fa83de38d6944602ade11999be6ebb22c26b2b81e086"
+          "size": 256,
+          "pixels": "ef100d4ea212179069a4fe9843677110c2406ac841697816454eb59105365f48"
         },
         {
           "x": 107918,
           "y": 49666,
           "z": 17,
+          "size": 256,
           "pixels": "e4aa9a5ddc86ffce22d61b504da0a9dea803fb3067c2d769912c58be1355e7f9"
         },
         {
           "x": 215837,
           "y": 99333,
           "z": 18,
+          "size": 256,
           "pixels": "b5593e3ad6602f4d6424cc9ecd472af12c24d80a026a1eef6cf3442b1c9c16b4"
         }
       ],
@@ -1948,7 +1956,7 @@
       "highest": 18,
       "detail": "细节候选",
       "checked": "2026-12-26",
-      "change": "无可比样本",
+      "change": "像素已变化",
       "duplicates": [],
       "id": 332
     },
@@ -2009,30 +2017,35 @@
           "x": 2132,
           "y": 1441,
           "z": 12,
+          "size": 256,
           "pixels": "a584b3a57c0d5787e023f6ead2bac0f9db00e5fa1e661a97d91a965d62ae45d0"
         },
         {
           "x": 533,
           "y": 360,
           "z": 10,
+          "size": 256,
           "pixels": "9cbe45127abf4a9a09a4e3f7b0acab07b1e1426a675ae95f2b7d520d6b6837e1"
         },
         {
           "x": 8530,
           "y": 5766,
           "z": 14,
+          "size": 256,
           "pixels": "eddb45042463ec6ea09d9642e209e1442ed1a97894810f884044c460fe687d0f"
         },
         {
           "x": 68247,
           "y": 46129,
           "z": 17,
+          "size": 256,
           "pixels": "e5e297a40f1ff71d128936fdd08071b6e900ecf87fe57264248c6d7fd7d34893"
         },
         {
           "x": 136495,
           "y": 92258,
           "z": 18,
+          "size": 256,
           "pixels": "a0444281778c8df33ae295257b6df02e7ffd8b6e2d8e1ad1ebbacc955d099533"
         }
       ],
@@ -2040,7 +2053,7 @@
       "highest": 18,
       "detail": "细节候选",
       "checked": "2026-12-26",
-      "change": "无可比样本",
+      "change": "样本未变",
       "duplicates": [],
       "id": 337
     },
@@ -2156,30 +2169,35 @@
           "x": 3636,
           "y": 1612,
           "z": 12,
+          "size": 256,
           "pixels": "11e460e6f52a425d14817cd2c9f2c39cd4c10a27ae4b835eca6e790ac2818265"
         },
         {
           "x": 909,
           "y": 403,
           "z": 10,
+          "size": 256,
           "pixels": "e6f38bd1260f47eeb78a4ff27eff9d71839b26e30d7b0c1a88c853deb4ae6d45"
         },
         {
           "x": 14547,
           "y": 6451,
           "z": 14,
+          "size": 256,
           "pixels": "bce7adc0ec0e7a6b17f2a2b5476ea4684202879a1ccf1b394b21c673f8b7edf1"
         },
         {
           "x": 29095,
           "y": 12903,
           "z": 15,
+          "size": 256,
           "pixels": "a42f96be9286a8b6b2f75a6e16c930f3e78a953c58110c5ddfc69ff448e065f6"
         },
         {
           "x": 58190,
           "y": 25807,
           "z": 16,
+          "size": 256,
           "pixels": "bff1fc1cff5477dc8bb408d60a63834af2e7109224ef19a91ff6c40c92c5922a"
         }
       ],
@@ -2187,7 +2205,7 @@
       "highest": 16,
       "detail": "细节候选",
       "checked": "2026-12-26",
-      "change": "无可比样本",
+      "change": "样本未变",
       "duplicates": [],
       "id": 572
     },
@@ -2207,46 +2225,49 @@
       "name": "東京図測量原図(農林機構)",
       "projection": 0,
       "kind": "持续在线",
-      "status": "存量待复核",
-      "reasons": [
-        "纯色或低纹理"
-      ],
+      "status": "通过",
+      "reasons": [],
       "date_check": "未声明",
       "samples": [
         {
-          "x": 3636,
-          "y": 1612,
-          "z": 12,
-          "error": "纯色或低纹理"
-        },
-        {
-          "x": 909,
-          "y": 403,
-          "z": 10,
-          "pixels": "061b2f9efaf9fce8889577928b89a1563a041b68ac98cf1dcf5b23ec972856b9"
-        },
-        {
-          "x": 14547,
+          "x": 14552,
           "y": 6451,
           "z": 14,
-          "error": "纯色或低纹理"
+          "size": 256,
+          "pixels": "3da35a458c116b11177710ad39039ad967cc6684199c2b0d660925889da268ec"
         },
         {
-          "x": 58190,
-          "y": 25807,
+          "x": 29104,
+          "y": 12902,
+          "z": 15,
+          "size": 256,
+          "pixels": "b5cdefb49c6764315c837eec8464c50fff049458254c69d527e7872e111fbb51"
+        },
+        {
+          "x": 58212,
+          "y": 25803,
           "z": 16,
-          "error": "纯色或低纹理"
+          "size": 256,
+          "pixels": "6e7a33c58cb77ced37010249ef0d84ab2249b81f41b35a5b40ff89d51f38a218"
         },
         {
-          "x": 116381,
-          "y": 51615,
+          "x": 58211,
+          "y": 25806,
+          "z": 16,
+          "size": 256,
+          "pixels": "101a889a754fa73459a3de7560b1faef4a259dfdc766d07a49b0f29ba2ec3d64"
+        },
+        {
+          "x": 116423,
+          "y": 51613,
           "z": 17,
-          "error": "纯色或低纹理"
+          "size": 256,
+          "pixels": "971442341dec1b4fe0f929140bd78a94a986be406c0a3128aa89d6dceca049b0"
         }
       ],
-      "accepted": false,
-      "highest": 10,
-      "detail": "未验证",
+      "accepted": true,
+      "highest": 17,
+      "detail": "细节候选",
       "checked": "2026-12-26",
       "change": "无可比样本",
       "duplicates": [],
@@ -2276,30 +2297,35 @@
           "x": 26979,
           "y": 12416,
           "z": 15,
+          "size": 256,
           "pixels": "510817fd8f5e7ecfb79f2cf921f484a62d91decc12a4fb6b22e5b0abc3ab3789"
         },
         {
           "x": 27440,
           "y": 13389,
           "z": 15,
+          "size": 256,
           "pixels": "b5479f00c9ea61376aadfd3d819c1f5e072f44c952d14c4eda3c46112f9e343a"
         },
         {
           "x": 106774,
           "y": 56876,
           "z": 17,
+          "size": 256,
           "pixels": "95f47132bfd6a06162af7a43c9c497400d7de16c4435239fe17bae29ee49b077"
         },
         {
           "x": 107918,
           "y": 49666,
           "z": 17,
+          "size": 256,
           "pixels": "c13e33ba3225f4b02a052b992d1cea4068f4c946c580913bd8942ee9c9de358f"
         },
         {
           "x": 215837,
           "y": 99333,
           "z": 18,
+          "size": 256,
           "pixels": "1f021f966119add4c7ce8c8e50bb4ebd6bfaba5a38817c42428ee7e1758e6856"
         }
       ],
@@ -2536,45 +2562,48 @@
       "name": "Arcgis_World_Light_Gray_Reference",
       "projection": 0,
       "kind": "持续在线",
-      "status": "存量待复核",
+      "status": "通过",
       "reasons": [
-        "重定向"
+        "全透明"
       ],
       "date_check": "未声明",
       "samples": [
         {
-          "x": 843,
-          "y": 388,
-          "z": 10,
-          "error": "重定向"
+          "x": 2411,
+          "y": 3080,
+          "z": 13,
+          "size": 256,
+          "pixels": "2f520c391427766a8218fd06d812f439249275b1a1a0a36b575d771c3b4ffa12"
         },
         {
-          "x": 511,
-          "y": 340,
-          "z": 10,
-          "error": "重定向"
+          "x": 40,
+          "y": 98,
+          "z": 8,
+          "size": 256,
+          "pixels": "91c80a823ad73478b88b00270acc3e99caca7bde327bdc372971d0382b112cbf"
         },
         {
-          "x": 52,
-          "y": 24,
-          "z": 6,
-          "error": "重定向"
+          "x": 259,
+          "y": 176,
+          "z": 9,
+          "size": 256,
+          "pixels": "b2a56e20e7e30f06c3b3d456f3e8d22b3aa3704a24e79eb2345952577ec90eba"
         },
         {
-          "x": 107918,
-          "y": 49666,
+          "x": 38591,
+          "y": 49280,
           "z": 17,
-          "error": "重定向"
+          "error": "全透明"
         },
         {
-          "x": 215837,
-          "y": 99333,
+          "x": 77182,
+          "y": 98561,
           "z": 18,
-          "error": "重定向"
+          "error": "全透明"
         }
       ],
-      "accepted": false,
-      "highest": null,
+      "accepted": true,
+      "highest": 13,
       "detail": "未验证",
       "checked": "2026-12-26",
       "change": "无可比样本",
@@ -2676,8 +2705,8 @@
       "kind": "持续在线",
       "status": "存量待复核",
       "reasons": [
-        "瓦片尺寸不符",
-        "HTTP 403"
+        "HTTP 403",
+        "512 像素热力瓦片，按 256 网格预览，客户端兼容性待确认"
       ],
       "date_check": "未声明",
       "samples": [
@@ -2685,35 +2714,32 @@
           "x": 843,
           "y": 388,
           "z": 10,
-          "error": "瓦片尺寸不符"
+          "size": 512,
+          "pixels": "f462c38518a501e625234bbfe4d96b4792f8aba0080f4a882b9c1005f1afa717"
         },
         {
           "x": 511,
           "y": 340,
           "z": 10,
-          "error": "瓦片尺寸不符"
+          "size": 512,
+          "pixels": "1a0dd2fdd03ff0e4c23af31d357d9ceebb8abfcbf2014901adc41f13bac7b59e"
         },
         {
-          "x": 52,
-          "y": 24,
-          "z": 6,
-          "error": "瓦片尺寸不符"
+          "x": 1686,
+          "y": 776,
+          "z": 11,
+          "size": 512,
+          "pixels": "e1d5d3c1b8965d51aea327204bee2121e99ee523bbd0397c957f8ce6f7eaff88"
         },
         {
-          "x": 13489,
-          "y": 6208,
-          "z": 14,
-          "error": "HTTP 403"
-        },
-        {
-          "x": 26979,
-          "y": 12416,
-          "z": 15,
+          "x": 2046,
+          "y": 1362,
+          "z": 12,
           "error": "HTTP 403"
         }
       ],
       "accepted": false,
-      "highest": null,
+      "highest": 11,
       "detail": "未验证",
       "checked": "2026-12-26",
       "change": "无可比样本",
@@ -2727,8 +2753,8 @@
       "kind": "持续在线",
       "status": "存量待复核",
       "reasons": [
-        "瓦片尺寸不符",
-        "HTTP 403"
+        "HTTP 403",
+        "512 像素热力瓦片，按 256 网格预览，客户端兼容性待确认"
       ],
       "date_check": "未声明",
       "samples": [
@@ -2736,35 +2762,32 @@
           "x": 843,
           "y": 388,
           "z": 10,
-          "error": "瓦片尺寸不符"
+          "size": 512,
+          "pixels": "eecf276b1972fd829ce0dbf30e5b79c41121e1c41d04ca6ef003bb3f43b82f8b"
         },
         {
           "x": 511,
           "y": 340,
           "z": 10,
-          "error": "瓦片尺寸不符"
+          "size": 512,
+          "pixels": "4f8009aef9d6bc1c912f72c1b35e3cf1f87c40144831a253d301cf6449357327"
         },
         {
-          "x": 52,
-          "y": 24,
-          "z": 6,
-          "error": "瓦片尺寸不符"
+          "x": 1686,
+          "y": 776,
+          "z": 11,
+          "size": 512,
+          "pixels": "fc49751996634e14d4f1cf1c46dce3813225de24498b2c95ec273927ff250b10"
         },
         {
-          "x": 13489,
-          "y": 6208,
-          "z": 14,
-          "error": "HTTP 403"
-        },
-        {
-          "x": 26979,
-          "y": 12416,
-          "z": 15,
+          "x": 2046,
+          "y": 1362,
+          "z": 12,
           "error": "HTTP 403"
         }
       ],
       "accepted": false,
-      "highest": null,
+      "highest": 11,
       "detail": "未验证",
       "checked": "2026-12-26",
       "change": "无可比样本",
@@ -2828,24 +2851,28 @@
           "x": 843,
           "y": 388,
           "z": 10,
+          "size": 256,
           "pixels": "01b218ce9a52763efdf782044e0d44698d107ecf06ad2e66456c9e3a26121940"
         },
         {
           "x": 511,
           "y": 340,
           "z": 10,
+          "size": 256,
           "pixels": "d47bf2eb0a51fed4a97466240965a6b9877b8b1420b040480243ebd5a8a95397"
         },
         {
           "x": 52,
           "y": 24,
           "z": 6,
+          "size": 256,
           "pixels": "68c0f1b12df886e058c123aed1721fb52331f9582db5ec4faf154cbd9172f118"
         },
         {
           "x": 421,
           "y": 194,
           "z": 9,
+          "size": 256,
           "pixels": "bc7667cc75e115c0ea32c0197a6f8f45719d99517cd8f49581938257a26d6f42"
         }
       ],
@@ -2853,7 +2880,7 @@
       "highest": 10,
       "detail": "疑似放大",
       "checked": "2026-12-26",
-      "change": "无可比样本",
+      "change": "样本未变",
       "duplicates": [],
       "id": 368
     },
@@ -2881,24 +2908,28 @@
           "x": 843,
           "y": 388,
           "z": 10,
+          "size": 256,
           "pixels": "b4d1de18ddb77a9a268cbc9650b32f6ae46f00fa5f696beaf23475cc4128b879"
         },
         {
           "x": 511,
           "y": 340,
           "z": 10,
+          "size": 256,
           "pixels": "fc7114051799282811927a2c31fd645f7112b3217b996e335b45c23799fa3546"
         },
         {
           "x": 52,
           "y": 24,
           "z": 6,
+          "size": 256,
           "pixels": "e4a18ca175b9c265e308320f48d4f853853eebed8b1b5e796b04eb170276fcb4"
         },
         {
           "x": 421,
           "y": 194,
           "z": 9,
+          "size": 256,
           "pixels": "139d66f2287f834357c0540783d6afbb8540b14db5071df47b1ed75f9cb2f4a8"
         }
       ],
@@ -2906,7 +2937,7 @@
       "highest": 10,
       "detail": "未验证",
       "checked": "2026-12-26",
-      "change": "无可比样本",
+      "change": "样本未变",
       "duplicates": [],
       "id": 370
     },
@@ -3099,30 +3130,35 @@
           "x": 2132,
           "y": 1441,
           "z": 12,
+          "size": 256,
           "pixels": "02665f9abc17281ff2a94879a2d3b444fd071627f0b6f70898b11524408921e4"
         },
         {
           "x": 533,
           "y": 360,
           "z": 10,
+          "size": 256,
           "pixels": "fcaf68773081874f0e334b265cb4d4f7c8dfc814101bab9d4c9c51334286ef41"
         },
         {
           "x": 8530,
           "y": 5766,
           "z": 14,
+          "size": 256,
           "pixels": "0990f986cfb219af5c735611260dbb33fc76babb884ce4ba3853b8d2f523d8d9"
         },
         {
           "x": 68247,
           "y": 46129,
           "z": 17,
+          "size": 256,
           "pixels": "495c669135a6aad41f5e9383729266793876c0971dd5b3b60da8fa1bf9d2ab3b"
         },
         {
           "x": 136495,
           "y": 92258,
           "z": 18,
+          "size": 256,
           "pixels": "f5c4ea37da12270fb6fc404dd9834a57e7d4fd5ff2a8b0695344b32a326fdca6"
         }
       ],
@@ -3130,7 +3166,7 @@
       "highest": 18,
       "detail": "疑似放大",
       "checked": "2026-12-26",
-      "change": "无可比样本",
+      "change": "样本未变",
       "duplicates": [],
       "id": 390
     },
@@ -3328,7 +3364,9 @@
       "kind": "持续在线",
       "status": "存量待复核",
       "reasons": [
-        "重定向",
+        "历史版本回退 18966 → 28163",
+        "历史版本回退 18966 → 31144",
+        "历史版本回退 18966 → 11509",
         "HTTP 404"
       ],
       "date_check": "历史日期可识别",
@@ -3337,19 +3375,19 @@
           "x": 843,
           "y": 388,
           "z": 10,
-          "error": "重定向"
+          "error": "历史版本回退 18966 → 28163"
         },
         {
-          "x": 511,
-          "y": 340,
-          "z": 10,
-          "error": "重定向"
+          "x": 4093,
+          "y": 2724,
+          "z": 13,
+          "error": "历史版本回退 18966 → 31144"
         },
         {
-          "x": 52,
-          "y": 24,
-          "z": 6,
-          "error": "重定向"
+          "x": 9647,
+          "y": 12320,
+          "z": 15,
+          "error": "历史版本回退 18966 → 11509"
         },
         {
           "x": 215837,
@@ -3379,7 +3417,10 @@
       "kind": "持续在线",
       "status": "存量待复核",
       "reasons": [
-        "重定向"
+        "历史版本回退 25521 → 28163",
+        "历史版本回退 25521 → 31144",
+        "历史版本回退 25521 → 25379",
+        "历史版本回退 25521 → 1052"
       ],
       "date_check": "历史日期可识别",
       "samples": [
@@ -3387,31 +3428,31 @@
           "x": 843,
           "y": 388,
           "z": 10,
-          "error": "重定向"
+          "error": "历史版本回退 25521 → 28163"
         },
         {
-          "x": 511,
-          "y": 340,
-          "z": 10,
-          "error": "重定向"
+          "x": 4093,
+          "y": 2724,
+          "z": 13,
+          "error": "历史版本回退 25521 → 31144"
         },
         {
-          "x": 52,
-          "y": 24,
-          "z": 6,
-          "error": "重定向"
+          "x": 9647,
+          "y": 12320,
+          "z": 15,
+          "error": "历史版本回退 25521 → 25379"
         },
         {
           "x": 215837,
           "y": 99333,
           "z": 18,
-          "error": "重定向"
+          "error": "历史版本回退 25521 → 1052"
         },
         {
           "x": 431674,
           "y": 198666,
           "z": 19,
-          "error": "重定向"
+          "error": "历史版本回退 25521 → 1052"
         }
       ],
       "accepted": false,
@@ -3484,7 +3525,9 @@
       "kind": "持续在线",
       "status": "存量待复核",
       "reasons": [
-        "重定向"
+        "历史版本回退 56102 → 7110",
+        "历史版本回退 56102 → 25982",
+        "历史版本回退 56102 → 44710"
       ],
       "date_check": "历史日期可识别",
       "samples": [
@@ -3492,31 +3535,31 @@
           "x": 843,
           "y": 388,
           "z": 10,
-          "error": "重定向"
+          "error": "历史版本回退 56102 → 7110"
         },
         {
-          "x": 511,
-          "y": 340,
-          "z": 10,
-          "error": "重定向"
+          "x": 4093,
+          "y": 2724,
+          "z": 13,
+          "error": "历史版本回退 56102 → 25982"
         },
         {
-          "x": 52,
-          "y": 24,
-          "z": 6,
-          "error": "重定向"
+          "x": 9647,
+          "y": 12320,
+          "z": 15,
+          "error": "历史版本回退 56102 → 25982"
         },
         {
           "x": 215837,
           "y": 99333,
           "z": 18,
-          "error": "重定向"
+          "error": "历史版本回退 56102 → 44710"
         },
         {
           "x": 431674,
           "y": 198666,
           "z": 19,
-          "error": "重定向"
+          "error": "历史版本回退 56102 → 44710"
         }
       ],
       "accepted": false,
@@ -3559,97 +3602,6 @@
       "date_check": "历史日期可识别",
       "duplicates": [],
       "id": 223
-    },
-    {
-      "key": "3eaaf5f716c0a6212454d45559ea321860771a5539e7b63e79178a63f0b996ad",
-      "name": "[CH] Canton de Genève, Orthophoto 2016 (5cm) (SITG)",
-      "projection": 0,
-      "kind": "恢复候选",
-      "status": "初检失败",
-      "reasons": [
-        "timeout"
-      ],
-      "date_check": "历史日期可识别",
-      "duplicates": [],
-      "id": null
-    },
-    {
-      "key": "99c4fc5c51a6c4735f8f0a17c9a8f30cb0cfe3bb400195f64898f4cbc083ead5",
-      "name": "[CH] Canton de Genève, Orthophoto 2018 (20cm) (SITG)",
-      "projection": 0,
-      "kind": "恢复候选",
-      "status": "初检失败",
-      "reasons": [
-        "timeout"
-      ],
-      "date_check": "历史日期可识别",
-      "duplicates": [],
-      "id": null
-    },
-    {
-      "key": "5b40f91ace6e5b31dd7809608806b004e62e7e7b759d8f084d6abdfa799eeda7",
-      "name": "[CH] Canton de Genève, Orthophoto 2019 (5cm) (SITG)",
-      "projection": 0,
-      "kind": "恢复候选",
-      "status": "初检失败",
-      "reasons": [
-        "timeout"
-      ],
-      "date_check": "历史日期可识别",
-      "duplicates": [],
-      "id": null
-    },
-    {
-      "key": "4d3ae22c0b4fcfa0db7f1098aebbb6b0d7261c288cfba32b6364cbd9e8065faf",
-      "name": "[CH] Canton de Genève, Orthophoto 2020 (10cm) (SITG)",
-      "projection": 0,
-      "kind": "恢复候选",
-      "status": "初检失败",
-      "reasons": [
-        "host_unreachable:timeout"
-      ],
-      "date_check": "历史日期可识别",
-      "duplicates": [],
-      "id": null
-    },
-    {
-      "key": "cadceaad87f4404919ed55f5467fd7faccdeefbe33e218dc1d5364a2b75ca108",
-      "name": "[CH] Canton de Genève, Orthophoto 2021 (20cm) (SITG)",
-      "projection": 0,
-      "kind": "恢复候选",
-      "status": "初检失败",
-      "reasons": [
-        "host_unreachable:timeout"
-      ],
-      "date_check": "历史日期可识别",
-      "duplicates": [],
-      "id": null
-    },
-    {
-      "key": "973b7d34dbbb6798c7e45c0e2e889a21b27b2bee3eab6fbb938fed130ce8211f",
-      "name": "[CH] Canton de Genève, Orthophoto 2023 (10cm) (SITG)",
-      "projection": 0,
-      "kind": "恢复候选",
-      "status": "初检失败",
-      "reasons": [
-        "host_unreachable:timeout"
-      ],
-      "date_check": "历史日期可识别",
-      "duplicates": [],
-      "id": null
-    },
-    {
-      "key": "78b470417e7f4997343d16f22687f5304227c3b653fe8613ebff0101d411750a",
-      "name": "[CH] Canton de Genève, Orthophoto 2024 (4cm) (SITG)",
-      "projection": 0,
-      "kind": "恢复候选",
-      "status": "初检失败",
-      "reasons": [
-        "host_unreachable:timeout"
-      ],
-      "date_check": "历史日期可识别",
-      "duplicates": [],
-      "id": null
     },
     {
       "key": "7f76005f71b1670abb1e9f48ea3e922c6214d2b6c847ad662a217da793eabfc4",
@@ -3776,18 +3728,21 @@
           "x": 2139,
           "y": 1434,
           "z": 12,
+          "size": 256,
           "pixels": "b76ab76266c3c29751f1e178950ff2e019a9406a1acdfd1e9e45a0d9dc242029"
         },
         {
           "x": 8558,
           "y": 5736,
           "z": 14,
+          "size": 256,
           "pixels": "44af93d788389f6162dcaa14f81dad8b9b7393933be5af88badd85c573d5bc6f"
         },
         {
           "x": 534,
           "y": 358,
           "z": 10,
+          "size": 256,
           "pixels": "f177f7c4d3f120432d1e67604dea195912f0cd9b7f0cd60fd601f1909a61de6f"
         },
         {
@@ -3800,6 +3755,7 @@
           "x": 273859,
           "y": 183564,
           "z": 19,
+          "size": 256,
           "pixels": "aa05839ed153d5a0aebdba44bccd94cc286255164f985b65468e3bb3f732436e"
         }
       ],
@@ -3807,7 +3763,7 @@
       "highest": 19,
       "detail": "未验证",
       "checked": "2026-12-26",
-      "change": "无可比样本",
+      "change": "样本未变",
       "duplicates": [],
       "id": 239
     },
@@ -3846,30 +3802,35 @@
           "x": 2134,
           "y": 1431,
           "z": 12,
+          "size": 256,
           "pixels": "24165b23664cfaa93560003ec3ed16448b0330ee9fd8961ee39bddb15ce82dcf"
         },
         {
           "x": 533,
           "y": 357,
           "z": 10,
+          "size": 256,
           "pixels": "16871ba8d7ad8bce204c28ddab614375a489058c7cbab1a3c27b260444e2a44d"
         },
         {
           "x": 8537,
           "y": 5725,
           "z": 14,
+          "size": 256,
           "pixels": "49503ed969d634a221f180c6f4d7454d2ffc0e50af71df3c03c6865a078c3360"
         },
         {
           "x": 546391,
           "y": 366409,
           "z": 20,
+          "size": 256,
           "pixels": "c5429de921c01f7fd24415f8cb0fd67b4a76cbd3781b1821c2819c6570430374"
         },
         {
           "x": 1092782,
           "y": 732818,
           "z": 21,
+          "size": 256,
           "pixels": "2a731176d4f973b8e947be7221ba50f604b77f417a771b45ecf9f9bce4fef20f"
         }
       ],
@@ -3877,7 +3838,7 @@
       "highest": 21,
       "detail": "细节候选",
       "checked": "2026-12-26",
-      "change": "无可比样本",
+      "change": "样本未变",
       "duplicates": [],
       "id": 242
     },
@@ -3905,30 +3866,35 @@
           "x": 2145,
           "y": 1434,
           "z": 12,
+          "size": 256,
           "pixels": "368631ed4c5bf154766f2bdbbd1cc80db7bcab86db81a2e831ef854006e3afe5"
         },
         {
           "x": 536,
           "y": 358,
           "z": 10,
+          "size": 256,
           "pixels": "efb23d607f8da2f3e056627d8db07cec2daeaa2f7bda88915140c929704268b4"
         },
         {
           "x": 8580,
           "y": 5737,
           "z": 14,
+          "size": 256,
           "pixels": "e79700d990c0e75ffc27cb1e1c886cc463acd22699778c73d03047891edbd1df"
         },
         {
           "x": 549167,
           "y": 367196,
           "z": 20,
+          "size": 256,
           "pixels": "0993b8b1df4ad9ecb113572cf8149f65d2434c8bec9f41aeca6649a4107928d8"
         },
         {
           "x": 1098335,
           "y": 734392,
           "z": 21,
+          "size": 256,
           "pixels": "10c9d3f502790400f46619249ea874d347c2abff0d8e8491afd4e436f82afd62"
         }
       ],
@@ -3936,7 +3902,7 @@
       "highest": 21,
       "detail": "细节候选",
       "checked": "2026-12-26",
-      "change": "无可比样本",
+      "change": "样本未变",
       "duplicates": [],
       "id": 244
     },
@@ -4096,30 +4062,35 @@
           "x": 2132,
           "y": 1441,
           "z": 12,
+          "size": 256,
           "pixels": "d96d7f9724748d0be69a2dd453c369f7c383aa431a37abb9c0e83ed23570c681"
         },
         {
           "x": 533,
           "y": 360,
           "z": 10,
+          "size": 256,
           "pixels": "028cde9bd17fac55f578fac13340ecb440b15e6ffff96497bf0da4422954886f"
         },
         {
           "x": 8530,
           "y": 5766,
           "z": 14,
+          "size": 256,
           "pixels": "9234717d42d570b4a8b372017f6802a958e40ef3ce23ade3235549bbbea4ae26"
         },
         {
           "x": 68247,
           "y": 46129,
           "z": 17,
+          "size": 256,
           "pixels": "a5718500980f12b3dc85d9bd99b95f9c51eaf79ae5cb2fcf45157a736ff6774f"
         },
         {
           "x": 136495,
           "y": 92258,
           "z": 18,
+          "size": 256,
           "pixels": "863695d50e5288fbe4d046d9832701391ddbdfe1191c514f7b9456cfd1832f49"
         }
       ],
@@ -4127,7 +4098,7 @@
       "highest": 18,
       "detail": "细节候选",
       "checked": "2026-12-26",
-      "change": "无可比样本",
+      "change": "样本未变",
       "duplicates": [],
       "id": 397
     },
@@ -4223,7 +4194,14 @@
       "passed": 21,
       "pending": 0,
       "isolated": 0
+    },
+    {
+      "time": "2026-12-26T03:03:28+00:00",
+      "tested": 30,
+      "passed": 24,
+      "pending": 0,
+      "isolated": 0
     }
   ],
-  "deferred": 247
+  "deferred": 255
 }
