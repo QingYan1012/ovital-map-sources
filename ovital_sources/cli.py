@@ -8,10 +8,11 @@ import re
 import sys
 from pathlib import Path
 
-from .collector import collect_all
+from . import admission
+from .collector import collect_all, load_previous_live_sources
 from .intake import Intake
 from .composites import build_and_write_composite_pack, write_proxy_qr_bundle
-from .deduplicator import assign_map_ids, deduplicate_sources, load_map_id_registry
+from .deduplicator import assign_map_ids, deduplicate_sources, load_map_id_registry, save_map_id_registry
 from .health_tracker import load_health_ledger, partition_probe_targets, reconcile_health, save_health_ledger
 from .live_versions import apply_live_versions, refresh_live_versions, save_live_versions
 from .normalize import migrate_tencent_canonical_keys
@@ -95,6 +96,12 @@ def cmd_build(args: argparse.Namespace) -> int:
     unique, removed = deduplicate_sources(collected)
     print(f"      Unique candidates: {len(unique)} (removed {removed} duplicates)", flush=True)
 
+    prior = load_previous_live_sources(prev_sub_path)
+    map_ids_path = root / "data/map_ids.json"
+    map_id_registry = load_map_id_registry(map_ids_path)
+    migrate_tencent_canonical_keys(map_id_registry.setdefault("ids", {}))
+    history_path = root / "dist/admission.json"
+    last = json.loads(history_path.read_text(encoding="utf8")) if history_path.exists() else {}
     outcomes = {}
     ledger: dict = {}
     if args.guard_publish and args.skip_probe:
@@ -128,6 +135,8 @@ def cmd_build(args: argparse.Namespace) -> int:
                 max_per_host=args.max_per_host,
                 on_progress=_progress,
             )
+        reviews = admission.assess(to_probe, prior, ledger, map_id_registry["ids"], last,
+                                   args.timeout, args.workers)
         # Capture the actual probe decision before grace preservation changes alive.
         outcomes.update({id(s): "passed" if s.alive else "failed" for s in to_probe})
         outcomes.update({id(s): "deferred" for s in deferred})
@@ -135,7 +144,6 @@ def cmd_build(args: argparse.Namespace) -> int:
         dead.extend(deferred)
         if args.guard_publish:
             check_publication(prev_sub_path, len(live), origin_stats)
-        save_health_ledger(health_path, ledger)
         print(
             f"      Probe complete: {len(live)} live ({hstats['grace_preserved']} grace-preserved), "
             f"{len(dead)} dead (health ledger: {hstats['tracked_total']} tracked)"
@@ -143,10 +151,15 @@ def cmd_build(args: argparse.Namespace) -> int:
 
     intake = audit.results(unique, outcomes)
     label_wayback(live)
-    map_ids_path = root / "data" / "map_ids.json"
-    map_id_registry = load_map_id_registry(map_ids_path)
-    migrate_tencent_canonical_keys(map_id_registry.setdefault("ids", {}))
-    assign_map_ids(live, registry=map_id_registry, registry_path=map_ids_path)
+    assign_map_ids(live, registry=map_id_registry)
+    if not args.skip_probe:
+        if args.guard_publish:
+            admission.guard_retention(prior, live)
+        result = admission.report(to_probe, reviews, live, last)
+        result["deferred"] = len(deferred)
+        intake["admission"] = admission.summary(result)
+        save_health_ledger(health_path, ledger)
+    save_map_id_registry(map_ids_path, map_id_registry)
     # Reuse previous bindings only when both local IDs still exist on a compatible grid.
     previous = {s.map_id:s for s in audit.groups.get("previous_live_pool", []) if s.map_id}
     current = {s.map_id:s for s in live}
@@ -160,6 +173,7 @@ def cmd_build(args: argparse.Namespace) -> int:
                 continue
             ov = current.get(target)
             valid = (ov and ov.is_overlay and ov.projection==base.projection and base is not ov
+                     and ov.region in ("global", "", base.region)
                      and max(ov.min_zoom,base.min_zoom)<=min(ov.max_zoom,base.max_zoom))
             setattr(base,field,target if valid else 0)
     ov_stats = bind_default_road_overlays(live)
@@ -218,6 +232,8 @@ def cmd_build(args: argparse.Namespace) -> int:
         live_versions=live_versions.to_dict(),
         health_ledger=ledger, intake=intake,
     )
+    if not args.skip_probe:
+        history_path.write_text(json.dumps(result, ensure_ascii=False, indent=2)+"\n", encoding="utf8")
     intake["mode"] = "skip_probe" if args.skip_probe else "live"
     intake["generated_at"] = sub["meta"]["generated_at"]
     (root/"dist/discovery-report.json").write_text(

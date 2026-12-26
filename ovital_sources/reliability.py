@@ -72,6 +72,8 @@ def enrich(root, report, sources, items, intake=None, local=False):
                        detail_zoom=max((int(z) for z, v in levels.items()
                                         if v == "detail_candidate"), default=None))
     report["grades"] = dict(Counter(r["grade"] for r in report["rows"]))
+    if (intake or {}).get("admission"):
+        report["admission"] = intake["admission"]
     report["feeds"] = []
     for name, f in (intake or {}).get("feeds", {}).items():
         total = f["passed"] + f["failed"]
@@ -81,12 +83,33 @@ def enrich(root, report, sources, items, intake=None, local=False):
     report["feeds"].sort(key=lambda f: (-f["rate"], -f["tested"]))
 
 
+def review_lines(a):
+    if not a:
+        return []
+    from .readme_guide import safe_name
+    title = "最近增量复核与全库配置检查" if a["mode"] == "sample" else "图源准入与轮换抽检"
+    p = a["trend"][-1]
+    rate = f"{p['passed'] / p['tested']:.1%}" if p["tested"] else "暂无样本"
+    lines = ["", "### " + title, "",
+             f"深检通过 **{p['passed']}/{p['tested']}**（{rate}） · 待验证 {p['pending']} · 隔离 {p['isolated']}",
+             "", " · ".join(f"{k} {v}" for k,v in a["counts"].items()),
+             "", "[逐项检测结果和最近 30 轮趋势](dist/admission.json) · 管理页可按首次发现、恢复上线、路径变更和异常原因筛选。", ""]
+    eligible = [r for r in a["rows"] if r["id"] and r["kind"] != "持续在线"]
+    if eligible:
+        lines += ["| 图源 | 变动 | 最高通过 | 检测结论 |", "|---|---|---:|---|"]
+        for r in eligible[:12]:
+            level = "Z" + str(r["highest"]) if r.get("highest") is not None else "—"
+            lines.append(f"| {r['id']} {safe_name(r)} | {r['kind']} | {level} | {r['status']} |")
+    return lines + ["", "在线深检至少需两块内容不同的有效瓦片，且通过数不少于抽样数的一半。"
+                    "最高通过层级仅代表本次抽样。历史日期取自名称或路径，像素变化不能证明实际拍摄时间。", ""]
+
+
 def overview(report):
     if not report.get("grades"):
         return []
     from .readme_guide import safe_name
     rows = report["rows"]
-    lines = ["", "### 图源健康与影像细节", "",
+    lines = review_lines(report.get("admission")) + ["", "### 图源健康与影像细节", "",
              " · ".join(f"**{k}** {report['grades'].get(k, 0)}" for k in
                         ("S", "A", "B", "C", "待验证", "异常")), "",
              "海外累计通过率 A ≥ 95%，B ≥ 85%，其余为 C。少于 5 次待验证，有风险提示优先标为异常。"

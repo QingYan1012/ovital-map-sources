@@ -39,8 +39,39 @@ window.qualityTools=(()=>{
    t.median_residual_m==null?'—':t.median_residual_m+' m',
    t.status==='pass'?t.shift_east_m+' / '+t.shift_north_m+' m':'—']));
  }
+ function review(){
+  begin('图源准入与复测');
+  const a=data.admission;
+  if(!a){put(body,'p','当前构建没有在线审核记录。');return;}
+  put(body,'p',a.mode==='sample'?'本次对全库做配置检查，仅对最近增量联网抽检。':'本轮含候选审核及存量轮换抽检。');
+  put(body,'p',Object.entries(a.counts).map(([k,v])=>k+' '+v).join(' · '));
+  table(['时间 UTC','深检通过','通过率','待验证','隔离'],a.trend.slice(-7).reverse().map(p=>[
+   p.time.slice(0,16).replace('T',' '),p.passed+'/'+p.tested,p.tested?(p.passed*100/p.tested).toFixed(1)+'%':'—',p.pending,p.isolated]));
+  const filter=put(body,'select','');
+  filter.setAttribute('aria-label','按审核状态筛选');
+  const group=put(body,'div','');
+  const choices=['全部记录','首次发现','恢复上线','路径变更','待验证','隔离','异常与宽限','存量待复核'];
+  for(const label of choices)filter.add(new Option(label,label));
+  function drawReview(){
+   group.replaceChildren();
+   const value=filter.value;
+   const found=a.rows.filter(r=>value==='全部记录'||r.kind===value||r.status===value||
+    value==='路径变更'&&r.kind.includes('变更')||
+    value==='异常与宽限'&&['初检失败','隔离','存量待复核','宽限保留'].includes(r.status));
+   put(group,'p',found.length+' 条记录');
+   for(const r of found){
+    const box=put(group,'details','');
+    put(box,'summary',(r.id?'#'+r.id+' ':'')+r.name+' · '+r.kind+' · '+r.status);
+    put(box,'p',[r.checked,r.highest!=null?'最高通过 Z'+r.highest:'',r.detail,r.date_check,r.change,...r.reasons].filter(Boolean).join(' · '));
+    if(r.id&&index.has(r.id))action(box,'图源详情',()=>detail(r.id));
+   }
+  }
+  filter.onchange=drawReview;drawReview();
+  put(body,'p','最高通过层级仅指抽样成功。像素变化和细节候选不代表拍摄日期或原生分辨率。','subtitle');
+ }
  function summary(){
   begin('图源健康中心 · 测速与配准');
+  if(data.admission)action(body,'查看准入与复测',review);
   if(data.grades){
    put(body,'p',Object.entries(data.grades).map(([k,n])=>k+' '+n+' 条').join(' · '));
    put(body,'p','海外历史通过率 A ≥ 95%，B ≥ 85%，C 低于 85%。少于 5 次待验证。S 需至少 10 次、通过率 ≥ 99%、近期云测 ≥ 95% 且配准全部通过。异常项请查看风险详情。','subtitle');
@@ -137,6 +168,6 @@ window.qualityTools=(()=>{
   const r=index.get(id);if(!r)return '';
   return '<br><button class="btn copy-mini" onclick="qualityTools.detail('+Number(id)+')">'+(r.score==null?'详情':r.score+' 分')+' · 预览</button>';
  }
- return {summary,detail,sort,accept,link,record:id=>index.get(id)};
+ return {review,summary,detail,sort,accept,link,record:id=>index.get(id)};
 })();
 </script>

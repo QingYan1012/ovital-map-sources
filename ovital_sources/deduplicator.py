@@ -373,7 +373,4 @@ def assign_map_ids(
     reg["next_id_hint"] = max(int(reg.get("next_id_hint") or MIN_CUSTOM_MAP_ID), next_id)
     if registry_path is not None:
         save_map_id_registry(registry_path, reg)
-    elif registry is not None:
-        registry.clear()
-        registry.update(reg)
     return sources

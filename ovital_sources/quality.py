@@ -121,6 +121,8 @@ def generate(root, sources, data, local=None, controls=None, label="", point=Non
     index = {s.map_id:s for s in sources}
     cloud, regions = observations(root, sources, local=folder == root/"local-quality")
     rows = []
+    flagged = {r["id"] for r in (intake or {}).get("admission", {}).get("rows", [])
+               if r["status"] == "存量待复核"}
     for item in data:
         mid = item["map_id"]
         src = index[mid]
@@ -128,6 +130,8 @@ def generate(root, sources, data, local=None, controls=None, label="", point=Non
         hist = health.get("historical_availability", {})
         result = (local or {}).get(mid)
         warnings = issues(src, index)
+        if mid in flagged:
+            warnings.append("存量深检待复核")
         offsets = [offset_m(p) for p in (controls or {}).get(str(mid), [])]
         if offsets and max(offsets) > 20:
             warnings.append("控制点偏移超过 20 米")

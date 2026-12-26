@@ -1,0 +1,312 @@
+{
+  "mode": "sample",
+  "counts": {
+    "通过": 5,
+    "存量待复核": 5
+  },
+  "rows": [
+    {
+      "key": "6777ffd3f8d0200516451a9d9a0aaa26c5ebf53560f961315819764a97bb6f6f",
+      "name": "高德卫星影像图",
+      "projection": 1,
+      "kind": "恢复上线",
+      "status": "通过",
+      "reasons": [],
+      "date_check": "未声明",
+      "samples": [
+        {
+          "x": 26979,
+          "y": 12416,
+          "z": 15,
+          "pixels": "847f2196fe3e9baf562862830fc3733bb2513fbed41f9f6be0f5b23a79e54047"
+        },
+        {
+          "x": 27440,
+          "y": 13389,
+          "z": 15,
+          "pixels": "0ed60ed0cf82e32c630c8978f24b5ef5ca8cf6c0bc6ef6c8ca0c970b41229286"
+        },
+        {
+          "x": 106774,
+          "y": 56876,
+          "z": 17,
+          "pixels": "d47501d67cbb1973a0ca5401778db425d006fdb799cd9b1e636e3b238f991d01"
+        },
+        {
+          "x": 107918,
+          "y": 49666,
+          "z": 17,
+          "pixels": "2dec3d2f84c4cc236efc636ac6052663562389aff607f25fd82544825b83b3c9"
+        },
+        {
+          "x": 215837,
+          "y": 99333,
+          "z": 18,
+          "pixels": "18aa743335fc097d9836c548df3147d07754c9384141e4e422e947384cf03057"
+        }
+      ],
+      "accepted": true,
+      "highest": 18,
+      "detail": "细节候选",
+      "checked": "2026-12-26",
+      "change": "无可比样本",
+      "duplicates": [],
+      "id": 200
+    },
+    {
+      "key": "72338ae890f407c4b8f5699a44abac2c44d41d5b3efd81cc565575a80b27386f",
+      "name": "高德地图大字体（老版）",
+      "projection": 1,
+      "kind": "恢复上线",
+      "status": "通过",
+      "reasons": [],
+      "date_check": "未声明",
+      "samples": [
+        {
+          "x": 26979,
+          "y": 12416,
+          "z": 15,
+          "pixels": "3aff84a1f19a3dda78799ded6767cee9b49296afe1c92219d0715063826e9558"
+        },
+        {
+          "x": 27440,
+          "y": 13389,
+          "z": 15,
+          "pixels": "390b53ff07ffd959f42c725a7982d36d0d44b598d2b30f02108010c212339977"
+        },
+        {
+          "x": 106774,
+          "y": 56876,
+          "z": 17,
+          "pixels": "67dcab3a480d4a35e980854266ed1e820363faa9940dfe0f00b76021ceaebe16"
+        },
+        {
+          "x": 107918,
+          "y": 49666,
+          "z": 17,
+          "pixels": "3638010ee31913df0ac729f4302505de3ff9b5b305059ec878b091e840cdf5a3"
+        },
+        {
+          "x": 215837,
+          "y": 99333,
+          "z": 18,
+          "pixels": "ce8e12570f6a0812778c1dd13165fe7c55340ab57bfa05309c4cc71da992031b"
+        }
+      ],
+      "accepted": true,
+      "highest": 18,
+      "detail": "细节候选",
+      "checked": "2026-12-26",
+      "change": "无可比样本",
+      "duplicates": [],
+      "id": 531
+    },
+    {
+      "key": "09a747eba66a39a4f2f3eaba7513deefc618d8d195bc8f3ee32de887ce63f0b6",
+      "name": "NASAGIBS.ModisAquaBands721CR",
+      "projection": 0,
+      "kind": "恢复上线",
+      "status": "通过",
+      "reasons": [],
+      "date_check": "未声明",
+      "samples": [
+        {
+          "x": 210,
+          "y": 97,
+          "z": 8,
+          "pixels": "a653b7d93d7c2aa03c2caf62d9709b4fbfb37b76d4dc6a301c1cdcc67a4c6c8d"
+        },
+        {
+          "x": 428,
+          "y": 209,
+          "z": 9,
+          "pixels": "a0a12bc996b53bf43cb94f14b92c8e5d2cd0bc24ea3db543df24383dc3a5e8c8"
+        },
+        {
+          "x": 417,
+          "y": 222,
+          "z": 9,
+          "pixels": "cd1fdba59b105a848f06ebcbdcc17139d4d9fafc80ea36d0134368bf68ceaab8"
+        },
+        {
+          "x": 421,
+          "y": 194,
+          "z": 9,
+          "pixels": "0bc733965064ba01557198ddf208cff5dec5952c68fea1be953c2aa2773ec358"
+        }
+      ],
+      "accepted": true,
+      "highest": 9,
+      "detail": "细节候选",
+      "checked": "2026-12-26",
+      "change": "无可比样本",
+      "duplicates": [],
+      "id": 271
+    },
+    {
+      "key": "e5cff0d4e42ea95dfbf154d9ce50a98b8f733f9b896adb0cf567291fe02f1772",
+      "name": "NASAGIBS.ModisAquaTrueColorCR",
+      "projection": 0,
+      "kind": "恢复上线",
+      "status": "通过",
+      "reasons": [],
+      "date_check": "未声明",
+      "samples": [
+        {
+          "x": 210,
+          "y": 97,
+          "z": 8,
+          "pixels": "92ec8aa5054cf0c74a3f5224c862f5e291efc9a2db2c47bfaa62497686740b36"
+        },
+        {
+          "x": 428,
+          "y": 209,
+          "z": 9,
+          "pixels": "0cf3b368939d04ae06997d0fc1e489f6bec5e34671edec997ec278b779235ccd"
+        },
+        {
+          "x": 417,
+          "y": 222,
+          "z": 9,
+          "pixels": "3ae6f74a2886c1d0cbffd1c8047b574d4e9d768a83f14e11535aeced5416dd91"
+        },
+        {
+          "x": 421,
+          "y": 194,
+          "z": 9,
+          "pixels": "d3219cec0433615886c50624ff68cee3421657c7bcf36d2b9a365a50264fbcea"
+        }
+      ],
+      "accepted": true,
+      "highest": 9,
+      "detail": "细节候选",
+      "checked": "2026-12-26",
+      "change": "无可比样本",
+      "duplicates": [],
+      "id": 272
+    },
+    {
+      "key": "a32bc5b4dd5275fd9450ad9489faa622323be2b714665eedbac2f053b60dfd23",
+      "name": "高德路网标注（透明叠加）",
+      "projection": 1,
+      "kind": "恢复上线",
+      "status": "通过",
+      "reasons": [],
+      "date_check": "未声明",
+      "samples": [
+        {
+          "x": 26979,
+          "y": 12416,
+          "z": 15,
+          "pixels": "510817fd8f5e7ecfb79f2cf921f484a62d91decc12a4fb6b22e5b0abc3ab3789"
+        },
+        {
+          "x": 27440,
+          "y": 13389,
+          "z": 15,
+          "pixels": "b5479f00c9ea61376aadfd3d819c1f5e072f44c952d14c4eda3c46112f9e343a"
+        },
+        {
+          "x": 106774,
+          "y": 56876,
+          "z": 17,
+          "pixels": "95f47132bfd6a06162af7a43c9c497400d7de16c4435239fe17bae29ee49b077"
+        },
+        {
+          "x": 107918,
+          "y": 49666,
+          "z": 17,
+          "pixels": "c13e33ba3225f4b02a052b992d1cea4068f4c946c580913bd8942ee9c9de358f"
+        },
+        {
+          "x": 215837,
+          "y": 99333,
+          "z": 18,
+          "pixels": "1f021f966119add4c7ce8c8e50bb4ebd6bfaba5a38817c42428ee7e1758e6856"
+        }
+      ],
+      "accepted": true,
+      "highest": 18,
+      "detail": "未验证",
+      "checked": "2026-12-26",
+      "change": "无可比样本",
+      "duplicates": [],
+      "id": 331
+    },
+    {
+      "key": "37b91490810b71725b441b37d5a1b07c25dfa709b81fccc7859cf94bf2fe3fc5",
+      "name": "NASAGIBS.BlueMarble3031",
+      "projection": 0,
+      "kind": "持续在线",
+      "status": "存量待复核",
+      "reasons": [
+        "极区投影不支持"
+      ],
+      "date_check": "未声明",
+      "duplicates": [],
+      "id": 560
+    },
+    {
+      "key": "fee9c573ff3b42793e55eee30cf1ad5b18c11b100981108d3c162d05e9245f09",
+      "name": "NASAGIBS.BlueMarble3413",
+      "projection": 0,
+      "kind": "持续在线",
+      "status": "存量待复核",
+      "reasons": [
+        "极区投影不支持"
+      ],
+      "date_check": "未声明",
+      "duplicates": [],
+      "id": 561
+    },
+    {
+      "key": "72da71ccdf669af157e792690b940dd6588d148c894c3e59b3598c78a3e97424",
+      "name": "NASAGIBS.BlueMarbleBathymetry3031",
+      "projection": 0,
+      "kind": "持续在线",
+      "status": "存量待复核",
+      "reasons": [
+        "极区投影不支持"
+      ],
+      "date_check": "未声明",
+      "duplicates": [],
+      "id": 562
+    },
+    {
+      "key": "9023767b0f5bb45c9a94d26e3d92180fa804b439baaff466db1795f0696d6899",
+      "name": "NASAGIBS.BlueMarbleBathymetry3413",
+      "projection": 0,
+      "kind": "持续在线",
+      "status": "存量待复核",
+      "reasons": [
+        "极区投影不支持"
+      ],
+      "date_check": "未声明",
+      "duplicates": [],
+      "id": 563
+    },
+    {
+      "key": "d22fa1a74e24d74fa728cf840d2419a8ea8af6330421740f2584a7ea09de7965",
+      "name": "NASAGIBS.MEaSUREsIceVelocity3031",
+      "projection": 0,
+      "kind": "持续在线",
+      "status": "存量待复核",
+      "reasons": [
+        "极区投影不支持"
+      ],
+      "date_check": "未声明",
+      "duplicates": [],
+      "id": 269
+    }
+  ],
+  "trend": [
+    {
+      "time": "2026-12-26T02:34:05+00:00",
+      "tested": 5,
+      "passed": 5,
+      "pending": 0,
+      "isolated": 0
+    }
+  ],
+  "configuration_total": 258
+}
