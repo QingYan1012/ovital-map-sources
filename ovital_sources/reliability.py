@@ -94,13 +94,22 @@ def review_lines(a):
              f"深检通过 **{p['passed']}/{p['tested']}**（{rate}） · 待验证 {p['pending']} · 隔离 {p['isolated']}",
              "", " · ".join(f"{k} {v}" for k,v in a["counts"].items()),
              "", "[逐项检测结果和最近 30 轮趋势](dist/admission.json) · 管理页可按首次发现、恢复上线、路径变更和异常原因筛选。", ""]
+    for r in a["rows"]:
+        if not r.get("daily"):
+            continue
+        check = r["daily"]
+        regions = "、".join(t["region"] for t in check["samples"] if t["requested"] == "default" and t.get("pixels"))
+        lines += [f"- {safe_name(r)} · {r['status']} · 默认地址有效区域 {regions or '无'}"
+                  f" · 已验证历史对照 {check['recent_date'] or '无'}"]
+    lines.append("")
     eligible = [r for r in a["rows"] if r["id"] and r["kind"] != "持续在线"]
     if eligible:
         lines += ["| 图源 | 变动 | 最高通过 | 检测结论 |", "|---|---|---:|---|"]
         for r in eligible[:12]:
             level = "Z" + str(r["highest"]) if r.get("highest") is not None else "—"
             lines.append(f"| {r['id']} {safe_name(r)} | {r['kind']} | {level} | {r['status']} |")
-    return lines + ["", "在线深检至少需两块内容不同的有效瓦片，且通过数不少于抽样数的一半。"
+    return lines + ["", "在线深检至少需两块内容不同的有效瓦片。新增和恢复候选还需通过至少半数样本。"
+                    "两条 MODIS Aqua 日影像仅在默认地址通过时计为成功，历史对照仅用于诊断。"
                     "最高通过层级仅代表本次抽样。历史日期取自名称或路径，像素变化不能证明实际拍摄时间。", ""]
 
 

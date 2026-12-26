@@ -341,6 +341,7 @@ def probe_source(
     if src.requires_key:
         return ProbeResult(alive=False, error="requires_api_key", verified_at=now_iso)
 
+    src.daily_check = None
     host_key = src.host.lower()
     if dead_hosts is not None and sem_lock is not None:
         with sem_lock:
@@ -370,6 +371,12 @@ def probe_source(
 
     ssl_strict = _SSL_STRICT
     ssl_relaxed = _SSL_RELAXED
+
+    from . import nasa_daily
+    if nasa_daily.matches(src):
+        from contextlib import nullcontext
+        with sem if sem is not None else nullcontext():
+            return nasa_daily.probe(src, timeout, now_iso)
 
     for x, y, z in coords:
         url = secure_tile(render_tile_url(src, x, y, z))

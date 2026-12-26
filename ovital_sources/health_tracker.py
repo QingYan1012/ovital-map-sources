@@ -159,6 +159,13 @@ def reconcile_health(
             and ((not hard) or graceable_hard)
         )
 
+        from . import nasa_daily
+        if nasa_daily.matches(src):
+            if src.probe_error in (nasa_daily.WAIT, nasa_daily.BLANK):
+                can_grace = nasa_daily.may_preserve(src, rec, iso)
+            elif not (src.daily_check or {}).get("previous_live"):
+                can_grace = False
+
         if can_grace:
             # Preserve proven-stable source across 1 transient network/CI hiccup
             src.alive = True
@@ -240,7 +247,10 @@ def partition_probe_targets(
     for src in sources:
         key = redact_url_secrets(canonical_key(src))
         entry = ledger.get(key) or {}
-        if should_defer_probe(entry):
+        from . import nasa_daily
+        daily_retry = (nasa_daily.matches(src) and entry.get("last_error") in
+                       (nasa_daily.WAIT, nasa_daily.BLANK, "blank_or_placeholder"))
+        if not daily_retry and should_defer_probe(entry):
             src.alive = False
             src.probe_error = str(entry.get("last_error") or "deferred_chronic_failure")
             deferred.append(src)

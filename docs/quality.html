@@ -3750,6 +3750,15 @@ window.qualityTools=(()=>{
     const box=put(group,'details','');
     put(box,'summary',(r.id?'#'+r.id+' ':'')+r.name+' · '+r.kind+' · '+r.status);
     put(box,'p',[r.checked,r.highest!=null?'最高通过 Z'+r.highest:'',r.detail,r.date_check,r.change,...r.reasons].filter(Boolean).join(' · '));
+    if(r.daily){
+     const d=r.daily;
+     const valid=d.samples.filter(t=>t.requested==='default'&&t.pixels);
+     put(box,'p','默认地址有效区域 · '+(valid.map(t=>t.region).join('、')||'无')+
+      ' · 历史对照 '+(d.recent_date||'无已验证日期'));
+     const labels={black:'纯黑',white:'纯白',low_texture:'低纹理',image:'有效影像',
+      duplicate:'重复',date_mismatch:'日期不符',invalid:'无效影像',network:'连接失败'};
+     for(const t of d.samples)put(box,'div',[t.requested==='default'?'默认':t.requested,t.region,'Z'+t.z,labels[t.result]||t.result,t.actual||''].join(' · '),'meta');
+    }
     if(r.id&&index.has(r.id))action(box,'图源详情',()=>detail(r.id));
    }
   }

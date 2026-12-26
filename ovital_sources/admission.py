@@ -13,6 +13,7 @@ from concurrent.futures import ThreadPoolExecutor
 from datetime import date, datetime, timezone
 from urllib.parse import urlsplit
 
+from . import nasa_daily
 from . import review_profiles as profiles
 from .deduplicator import canonical_key
 from .discoverer import is_safe_public_host
@@ -231,12 +232,29 @@ def assess(sources, previous, ledger, registry, last, timeout, workers=4, checke
         row = dict(key=key, name=redact_url_secrets(s.name), projection=s.projection,
                    kind=kind, status="通过", reasons=[], date_check=freshness(s, today))
         rows.append(row)
+        if s.daily_check and nasa_daily.matches(s):
+            old_source = prior.get(identity(s))
+            s.daily_check["previous_live"] = bool(old_source and fingerprint(old_source) == key)
+            row["daily"] = s.daily_check
+            row["date_check"] = "动态日期 · UTC " + s.daily_check["utc"]
         if not s.alive:
-            row.update(status="初检失败", reasons=[s.probe_error or "连接失败"])
+            reason = {nasa_daily.WAIT: "默认日期覆盖不足，近期影像有效",
+                      nasa_daily.BLANK: "默认日期与历史对照均未通过"}.get(s.probe_error, s.probe_error)
+            row.update(status="初检失败", reasons=[reason or "连接失败"])
             continue
         issue = grid_issue(s)
         if issue or row["date_check"] in ("日期在未来", "无效日期"):
             row.update(status="隔离", reasons=[issue or row["date_check"]])
+            continue
+        if row.get("daily"):
+            # Reuse the exact, date-checked default samples, never historical controls.
+            samples = [t for t in row["daily"]["samples"] if t["requested"] == "default"]
+            valid = [t for t in samples if t.get("pixels")]
+            passed = len(valid) >= 2 and (kind == "持续在线" or len(valid)*2 >= len(samples))
+            row.update(samples=samples, accepted=passed, checked=today.isoformat(),
+                       highest=max((t["z"] for t in valid), default=None))
+            if not passed:
+                row.update(status="待验证", reasons=["有效区域不足，等待下一轮"])
             continue
         # Rotate established sources weekly. New, changed and returning paths always run.
         if kind == "持续在线" and int(key[:8], 16) % 7 != today.toordinal() % 7:
@@ -300,7 +318,7 @@ def report(sources, rows, live, previous, mode="live"):
 
 def summary(result):
     fields = ("id", "name", "kind", "status", "highest", "detail", "date_check",
-              "checked", "change", "reasons")
+              "checked", "change", "reasons", "daily")
     return dict(mode=result["mode"], trend=result["trend"], counts=result["counts"],
                 rows=[{k: r[k] for k in fields if k in r} for r in result["rows"]
                       if r["status"] != "常规测活"])
