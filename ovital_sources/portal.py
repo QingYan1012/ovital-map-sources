@@ -123,6 +123,8 @@ def build_portal_html(
         buttons += '<button class="btn" onclick="qualityTools.summary()">测速与配准</button>'
         for key, label in [("quality","综合评分"),("cloud","云端速度"),("local","本机速度"),("tested","实测层级")]:
             options += f'<option value="{key}">排序：{label}</option>'
+        if report.get("admission"):
+            buttons += '<button class="btn" onclick="qualityTools.review()">准入与复测</button>'
         for key, label in [("featured","精品推荐"),("cloud","云端已测"),("regional","配准记录"),("local","本机已测"),("review","待复核")]:
             tabs += f'<button type="button" class="tab-btn" data-preset="{key}">{label}</button>'
 

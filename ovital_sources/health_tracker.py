@@ -18,6 +18,7 @@ from .secrets import redact_url_secrets
 
 # Permanent failures that never receive grace (auth / gone / non-image / DNS refused).
 _HARD_ERROR_PREFIXES = (
+    "admission_review",
     "http_401",
     "http_410",
     "non_image_payload",
