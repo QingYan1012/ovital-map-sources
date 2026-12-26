@@ -11,7 +11,7 @@
       "retained": 68,
       "duplicates": 0,
       "excluded": 0,
-      "new": 8,
+      "new": 6,
       "passed": 62,
       "failed": 0,
       "deferred": 6,
@@ -47,15 +47,30 @@
       "deferred": 0,
       "not_tested": 0
     },
-    "discover:github:darkwater/ovmap": {
+    "discover:github:Australes-Inc/rgb-weaver": {
+      "parsed": 0,
+      "collected": 0,
+      "rejected": 0,
+      "events": {},
+      "reasons": {},
+      "retained": 0,
+      "duplicates": 0,
+      "excluded": 0,
+      "new": 0,
+      "passed": 0,
+      "failed": 0,
+      "deferred": 0,
+      "not_tested": 0
+    },
+    "discover:github:ferhatduman700-creator/Balik": {
       "parsed": 0,
       "collected": 0,
       "rejected": 0,
       "events": {
-        "no_matching_files": 1
+        "repository_tree_error": 1
       },
       "reasons": {
-        "no_matching_files": 1
+        "repository_tree_error": 1
       },
       "retained": 0,
       "duplicates": 0,
@@ -114,12 +129,15 @@
       "deferred": 32,
       "not_tested": 0
     },
-    "discover:github:mwifxe/ovmapainfografico": {
+    "discover:github:ralscha/tileserver-go": {
       "parsed": 0,
-      "collected": 0,
-      "rejected": 0,
+      "collected": 3,
+      "rejected": 3,
       "events": {},
-      "reasons": {},
+      "reasons": {
+        "non_public_host": 1,
+        "vector_tile": 2
+      },
       "retained": 0,
       "duplicates": 0,
       "excluded": 0,
@@ -129,12 +147,14 @@
       "deferred": 0,
       "not_tested": 0
     },
-    "discover:github:mwifxe/ovmapainfograficob1": {
+    "discover:github:reyemtm/wmts-server": {
       "parsed": 0,
-      "collected": 0,
-      "rejected": 0,
+      "collected": 1,
+      "rejected": 1,
       "events": {},
-      "reasons": {},
+      "reasons": {
+        "unsupported_template": 1
+      },
       "retained": 0,
       "duplicates": 0,
       "excluded": 0,
@@ -144,52 +164,7 @@
       "deferred": 0,
       "not_tested": 0
     },
-    "discover:github:mwifxe/ovmapainfograficoo": {
-      "parsed": 0,
-      "collected": 0,
-      "rejected": 0,
-      "events": {},
-      "reasons": {},
-      "retained": 0,
-      "duplicates": 0,
-      "excluded": 0,
-      "new": 0,
-      "passed": 0,
-      "failed": 0,
-      "deferred": 0,
-      "not_tested": 0
-    },
-    "discover:github:paulwongkwan/ovmap-privacy": {
-      "parsed": 0,
-      "collected": 0,
-      "rejected": 0,
-      "events": {},
-      "reasons": {},
-      "retained": 0,
-      "duplicates": 0,
-      "excluded": 0,
-      "new": 0,
-      "passed": 0,
-      "failed": 0,
-      "deferred": 0,
-      "not_tested": 0
-    },
-    "discover:github:xiaohesohandsome/DA-OVMap": {
-      "parsed": 0,
-      "collected": 0,
-      "rejected": 0,
-      "events": {},
-      "reasons": {},
-      "retained": 0,
-      "duplicates": 0,
-      "excluded": 0,
-      "new": 0,
-      "passed": 0,
-      "failed": 0,
-      "deferred": 0,
-      "not_tested": 0
-    },
-    "discover:github:xiaox1234/ovmap-tool": {
+    "discover:github:rowanwins/mapbox-gl-arcgis-featureserver": {
       "parsed": 0,
       "collected": 0,
       "rejected": 0,
@@ -298,8 +273,8 @@
       "excluded": 0,
       "new": 25,
       "passed": 0,
-      "failed": 0,
-      "deferred": 25,
+      "failed": 7,
+      "deferred": 18,
       "not_tested": 0
     },
     "discover:qgis-china-xyz-gist": {
@@ -315,8 +290,8 @@
       "excluded": 0,
       "new": 1,
       "passed": 0,
-      "failed": 0,
-      "deferred": 1,
+      "failed": 1,
+      "deferred": 0,
       "not_tested": 0
     },
     "github:geopandas/xyzservices": {
@@ -327,11 +302,11 @@
       "reasons": {
         "requires_key": 13
       },
-      "retained": 6,
-      "duplicates": 23,
+      "retained": 4,
+      "duplicates": 25,
       "excluded": 0,
-      "new": 6,
-      "passed": 2,
+      "new": 4,
+      "passed": 0,
       "failed": 0,
       "deferred": 4,
       "not_tested": 0
@@ -360,31 +335,589 @@
       "rejected": 0,
       "events": {},
       "reasons": {},
-      "retained": 105,
-      "duplicates": 61,
+      "retained": 104,
+      "duplicates": 62,
       "excluded": 103,
-      "new": 105,
-      "passed": 1,
+      "new": 104,
+      "passed": 0,
       "failed": 0,
       "deferred": 104,
       "not_tested": 0
     },
     "previous_live_pool": {
-      "parsed": 253,
-      "collected": 253,
+      "parsed": 258,
+      "collected": 258,
       "rejected": 0,
       "events": {},
       "reasons": {},
-      "retained": 193,
-      "duplicates": 60,
+      "retained": 196,
+      "duplicates": 62,
       "excluded": 0,
       "new": 0,
-      "passed": 193,
+      "passed": 196,
       "failed": 0,
       "deferred": 0,
       "not_tested": 0
     }
   },
+  "admission": {
+    "mode": "live",
+    "trend": [
+      {
+        "time": "2026-12-26T02:34:05+00:00",
+        "tested": 5,
+        "passed": 5,
+        "pending": 0,
+        "isolated": 0
+      },
+      {
+        "time": "2026-12-26T02:46:51+00:00",
+        "tested": 31,
+        "passed": 21,
+        "pending": 0,
+        "isolated": 0
+      }
+    ],
+    "counts": {
+      "常规测活": 222,
+      "通过": 21,
+      "存量待复核": 15,
+      "初检失败": 8
+    },
+    "rows": [
+      {
+        "id": 205,
+        "name": "腾讯暗黑电子地图",
+        "kind": "持续在线",
+        "status": "通过",
+        "highest": 18,
+        "detail": "细节候选",
+        "date_check": "未声明",
+        "checked": "2026-12-26",
+        "change": "无可比样本",
+        "reasons": []
+      },
+      {
+        "id": 531,
+        "name": "高德地图大字体（老版）",
+        "kind": "持续在线",
+        "status": "通过",
+        "highest": 18,
+        "detail": "细节候选",
+        "date_check": "未声明",
+        "checked": "2026-12-26",
+        "change": "样本未变",
+        "reasons": []
+      },
+      {
+        "id": 218,
+        "name": "Bing 必应卫星混合图（中文标注·自动追踪最新版）",
+        "kind": "持续在线",
+        "status": "通过",
+        "highest": 19,
+        "detail": "细节候选",
+        "date_check": "未声明",
+        "checked": "2026-12-26",
+        "change": "无可比样本",
+        "reasons": []
+      },
+      {
+        "id": 257,
+        "name": "Bing Maps Satellite Imagery",
+        "kind": "持续在线",
+        "status": "通过",
+        "highest": 19,
+        "detail": "细节候选",
+        "date_check": "未声明",
+        "checked": "2026-12-26",
+        "change": "无可比样本",
+        "reasons": []
+      },
+      {
+        "id": 262,
+        "name": "Esri.AntarcticImagery",
+        "kind": "持续在线",
+        "status": "存量待复核",
+        "highest": null,
+        "detail": "未验证",
+        "date_check": "未声明",
+        "checked": "2026-12-26",
+        "change": "无可比样本",
+        "reasons": [
+          "重定向"
+        ]
+      },
+      {
+        "id": 268,
+        "name": "NASAGIBS.BlueMarble",
+        "kind": "持续在线",
+        "status": "通过",
+        "highest": 8,
+        "detail": "细节候选",
+        "date_check": "未声明",
+        "checked": "2026-12-26",
+        "change": "无可比样本",
+        "reasons": []
+      },
+      {
+        "id": 560,
+        "name": "NASAGIBS.BlueMarble3031",
+        "kind": "持续在线",
+        "status": "存量待复核",
+        "date_check": "未声明",
+        "reasons": [
+          "极区投影不支持"
+        ]
+      },
+      {
+        "id": 561,
+        "name": "NASAGIBS.BlueMarble3413",
+        "kind": "持续在线",
+        "status": "存量待复核",
+        "date_check": "未声明",
+        "reasons": [
+          "极区投影不支持"
+        ]
+      },
+      {
+        "id": 562,
+        "name": "NASAGIBS.BlueMarbleBathymetry3031",
+        "kind": "持续在线",
+        "status": "存量待复核",
+        "date_check": "未声明",
+        "reasons": [
+          "极区投影不支持"
+        ]
+      },
+      {
+        "id": 563,
+        "name": "NASAGIBS.BlueMarbleBathymetry3413",
+        "kind": "持续在线",
+        "status": "存量待复核",
+        "date_check": "未声明",
+        "reasons": [
+          "极区投影不支持"
+        ]
+      },
+      {
+        "id": 269,
+        "name": "NASAGIBS.MEaSUREsIceVelocity3031",
+        "kind": "持续在线",
+        "status": "存量待复核",
+        "date_check": "未声明",
+        "reasons": [
+          "极区投影不支持"
+        ]
+      },
+      {
+        "id": 274,
+        "name": "NASAGIBS.ViirsTrueColorCR",
+        "kind": "持续在线",
+        "status": "通过",
+        "highest": 9,
+        "detail": "细节候选",
+        "date_check": "未声明",
+        "checked": "2026-12-26",
+        "change": "无可比样本",
+        "reasons": []
+      },
+      {
+        "id": 285,
+        "name": "[CH] Kanton Aargau 50cm DTM/Hillshade",
+        "kind": "持续在线",
+        "status": "通过",
+        "highest": 18,
+        "detail": "未验证",
+        "date_check": "未声明",
+        "checked": "2026-12-26",
+        "change": "无可比样本",
+        "reasons": [
+          "HTTP 500"
+        ]
+      },
+      {
+        "id": 492,
+        "name": "Arcgis_World_Terrain_Base",
+        "kind": "持续在线",
+        "status": "存量待复核",
+        "highest": null,
+        "detail": "未验证",
+        "date_check": "未声明",
+        "checked": "2026-12-26",
+        "change": "无可比样本",
+        "reasons": [
+          "重定向"
+        ]
+      },
+      {
+        "id": 549,
+        "name": "Digital Elevation Model (Color Shaded Relief, ASTER, Terra)",
+        "kind": "持续在线",
+        "status": "通过",
+        "highest": 12,
+        "detail": "细节候选",
+        "date_check": "未声明",
+        "checked": "2026-12-26",
+        "change": "无可比样本",
+        "reasons": []
+      },
+      {
+        "id": 551,
+        "name": "Google Terrain Hybrid",
+        "kind": "持续在线",
+        "status": "通过",
+        "highest": 19,
+        "detail": "细节候选",
+        "date_check": "未声明",
+        "checked": "2026-12-26",
+        "change": "无可比样本",
+        "reasons": []
+      },
+      {
+        "id": 307,
+        "name": "CartoDB Dark Matter 极简暗黑底图",
+        "kind": "持续在线",
+        "status": "存量待复核",
+        "highest": 10,
+        "detail": "未验证",
+        "date_check": "未声明",
+        "checked": "2026-12-26",
+        "change": "无可比样本",
+        "reasons": [
+          "跨瓦片内容重复"
+        ]
+      },
+      {
+        "id": 311,
+        "name": "[DE] Berlin/Geoportal Baumbestand, Alkis s/w",
+        "kind": "持续在线",
+        "status": "通过",
+        "highest": 20,
+        "detail": "未验证",
+        "date_check": "未声明",
+        "checked": "2026-12-26",
+        "change": "无可比样本",
+        "reasons": [
+          "纯色或低纹理"
+        ]
+      },
+      {
+        "id": null,
+        "name": "OpenStreetMap H.O.T.",
+        "kind": "首次发现",
+        "status": "初检失败",
+        "date_check": "未声明",
+        "reasons": [
+          "http_404"
+        ]
+      },
+      {
+        "id": 332,
+        "name": "tile.openstreetmap.bzh / br",
+        "kind": "持续在线",
+        "status": "通过",
+        "highest": 18,
+        "detail": "细节候选",
+        "date_check": "未声明",
+        "checked": "2026-12-26",
+        "change": "无可比样本",
+        "reasons": []
+      },
+      {
+        "id": 337,
+        "name": "tile.osm.ch / switzerland",
+        "kind": "持续在线",
+        "status": "通过",
+        "highest": 18,
+        "detail": "细节候选",
+        "date_check": "未声明",
+        "checked": "2026-12-26",
+        "change": "无可比样本",
+        "reasons": []
+      },
+      {
+        "id": 572,
+        "name": "今昔マップ(首都圏・1998-2005年)",
+        "kind": "持续在线",
+        "status": "通过",
+        "highest": 16,
+        "detail": "细节候选",
+        "date_check": "未声明",
+        "checked": "2026-12-26",
+        "change": "无可比样本",
+        "reasons": []
+      },
+      {
+        "id": 340,
+        "name": "東京図測量原図(農林機構)",
+        "kind": "持续在线",
+        "status": "存量待复核",
+        "highest": 10,
+        "detail": "未验证",
+        "date_check": "未声明",
+        "checked": "2026-12-26",
+        "change": "无可比样本",
+        "reasons": [
+          "纯色或低纹理"
+        ]
+      },
+      {
+        "id": 331,
+        "name": "高德路网标注（透明叠加）",
+        "kind": "持续在线",
+        "status": "通过",
+        "highest": 18,
+        "detail": "未验证",
+        "date_check": "未声明",
+        "checked": "2026-12-26",
+        "change": "样本未变",
+        "reasons": []
+      },
+      {
+        "id": 478,
+        "name": "Arcgis_World_Light_Gray_Reference",
+        "kind": "持续在线",
+        "status": "存量待复核",
+        "highest": null,
+        "detail": "未验证",
+        "date_check": "未声明",
+        "checked": "2026-12-26",
+        "change": "无可比样本",
+        "reasons": [
+          "重定向"
+        ]
+      },
+      {
+        "id": 362,
+        "name": "Strava.All",
+        "kind": "持续在线",
+        "status": "存量待复核",
+        "highest": null,
+        "detail": "未验证",
+        "date_check": "未声明",
+        "checked": "2026-12-26",
+        "change": "无可比样本",
+        "reasons": [
+          "瓦片尺寸不符",
+          "HTTP 403"
+        ]
+      },
+      {
+        "id": 363,
+        "name": "Strava.Ride",
+        "kind": "持续在线",
+        "status": "存量待复核",
+        "highest": null,
+        "detail": "未验证",
+        "date_check": "未声明",
+        "checked": "2026-12-26",
+        "change": "无可比样本",
+        "reasons": [
+          "瓦片尺寸不符",
+          "HTTP 403"
+        ]
+      },
+      {
+        "id": 368,
+        "name": "智图世界水系无注记专题图",
+        "kind": "持续在线",
+        "status": "通过",
+        "highest": 10,
+        "detail": "疑似放大",
+        "date_check": "未声明",
+        "checked": "2026-12-26",
+        "change": "无可比样本",
+        "reasons": []
+      },
+      {
+        "id": 370,
+        "name": "智图植被专题图",
+        "kind": "持续在线",
+        "status": "通过",
+        "highest": 10,
+        "detail": "未验证",
+        "date_check": "未声明",
+        "checked": "2026-12-26",
+        "change": "无可比样本",
+        "reasons": []
+      },
+      {
+        "id": 390,
+        "name": "[CH] swisstopo SWISSALTI3D",
+        "kind": "持续在线",
+        "status": "通过",
+        "highest": 18,
+        "detail": "疑似放大",
+        "date_check": "未声明",
+        "checked": "2026-12-26",
+        "change": "无可比样本",
+        "reasons": []
+      },
+      {
+        "id": 536,
+        "name": "Esri Wayback 历史卫星影像 (2016-12-20)",
+        "kind": "持续在线",
+        "status": "存量待复核",
+        "highest": null,
+        "detail": "未验证",
+        "date_check": "历史日期可识别",
+        "checked": "2026-12-26",
+        "change": "无可比样本",
+        "reasons": [
+          "重定向",
+          "HTTP 404"
+        ]
+      },
+      {
+        "id": 537,
+        "name": "Esri Wayback 历史卫星影像 (2017-11-16)",
+        "kind": "持续在线",
+        "status": "存量待复核",
+        "highest": null,
+        "detail": "未验证",
+        "date_check": "历史日期可识别",
+        "checked": "2026-12-26",
+        "change": "无可比样本",
+        "reasons": [
+          "重定向"
+        ]
+      },
+      {
+        "id": 543,
+        "name": "Esri Wayback 历史卫星影像 (2023-12-07)",
+        "kind": "持续在线",
+        "status": "存量待复核",
+        "highest": null,
+        "detail": "未验证",
+        "date_check": "历史日期可识别",
+        "checked": "2026-12-26",
+        "change": "无可比样本",
+        "reasons": [
+          "重定向"
+        ]
+      },
+      {
+        "id": null,
+        "name": "[CH] Canton de Genève, Orthophoto 2016 (5cm) (SITG)",
+        "kind": "恢复候选",
+        "status": "初检失败",
+        "date_check": "历史日期可识别",
+        "reasons": [
+          "timeout"
+        ]
+      },
+      {
+        "id": null,
+        "name": "[CH] Canton de Genève, Orthophoto 2018 (20cm) (SITG)",
+        "kind": "恢复候选",
+        "status": "初检失败",
+        "date_check": "历史日期可识别",
+        "reasons": [
+          "timeout"
+        ]
+      },
+      {
+        "id": null,
+        "name": "[CH] Canton de Genève, Orthophoto 2019 (5cm) (SITG)",
+        "kind": "恢复候选",
+        "status": "初检失败",
+        "date_check": "历史日期可识别",
+        "reasons": [
+          "timeout"
+        ]
+      },
+      {
+        "id": null,
+        "name": "[CH] Canton de Genève, Orthophoto 2020 (10cm) (SITG)",
+        "kind": "恢复候选",
+        "status": "初检失败",
+        "date_check": "历史日期可识别",
+        "reasons": [
+          "host_unreachable:timeout"
+        ]
+      },
+      {
+        "id": null,
+        "name": "[CH] Canton de Genève, Orthophoto 2021 (20cm) (SITG)",
+        "kind": "恢复候选",
+        "status": "初检失败",
+        "date_check": "历史日期可识别",
+        "reasons": [
+          "host_unreachable:timeout"
+        ]
+      },
+      {
+        "id": null,
+        "name": "[CH] Canton de Genève, Orthophoto 2023 (10cm) (SITG)",
+        "kind": "恢复候选",
+        "status": "初检失败",
+        "date_check": "历史日期可识别",
+        "reasons": [
+          "host_unreachable:timeout"
+        ]
+      },
+      {
+        "id": null,
+        "name": "[CH] Canton de Genève, Orthophoto 2024 (4cm) (SITG)",
+        "kind": "恢复候选",
+        "status": "初检失败",
+        "date_check": "历史日期可识别",
+        "reasons": [
+          "host_unreachable:timeout"
+        ]
+      },
+      {
+        "id": 239,
+        "name": "[CH] Kanton Aargau 25cm (AGIS 2019)",
+        "kind": "持续在线",
+        "status": "通过",
+        "highest": 19,
+        "detail": "未验证",
+        "date_check": "历史日期可识别",
+        "checked": "2026-12-26",
+        "change": "无可比样本",
+        "reasons": [
+          "纯色或低纹理"
+        ]
+      },
+      {
+        "id": 242,
+        "name": "[CH] Kanton Basel-Stadt 2017",
+        "kind": "持续在线",
+        "status": "通过",
+        "highest": 21,
+        "detail": "细节候选",
+        "date_check": "历史日期可识别",
+        "checked": "2026-12-26",
+        "change": "无可比样本",
+        "reasons": []
+      },
+      {
+        "id": 244,
+        "name": "[CH] Stadt Zürich Luftbild 2011",
+        "kind": "持续在线",
+        "status": "通过",
+        "highest": 21,
+        "detail": "细节候选",
+        "date_check": "历史日期可识别",
+        "checked": "2026-12-26",
+        "change": "无可比样本",
+        "reasons": []
+      },
+      {
+        "id": 397,
+        "name": "SwissFederalGeoportal.JourneyThroughTime",
+        "kind": "持续在线",
+        "status": "通过",
+        "highest": 18,
+        "detail": "细节候选",
+        "date_check": "年代未标明",
+        "checked": "2026-12-26",
+        "change": "无可比样本",
+        "reasons": []
+      }
+    ]
+  },
   "mode": "live",
-  "generated_at": "2026-12-25T19:28:49Z"
+  "generated_at": "2026-12-26T02:46:57Z"
 }
