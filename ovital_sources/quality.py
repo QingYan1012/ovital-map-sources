@@ -210,6 +210,8 @@ def generate(root, sources, data, local=None, controls=None, label="", point=Non
     report = dict(qr_matches_tested=tested, network=label, base_count=sum(counts.values()), pack_count=len(chosen), rows=rows)
     from .reliability import enrich
     enrich(root, report, index, data, intake, local=folder == root / "local-quality")
+    from . import nasa_latest
+    nasa_latest.attach(root, report)
     from .special_review import attach
     attach(root, report, index, folder)
     raw = json.dumps(report, ensure_ascii=False, indent=2)

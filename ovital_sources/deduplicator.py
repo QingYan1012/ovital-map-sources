@@ -336,7 +336,9 @@ def assign_map_ids(
     """
     reg = registry if registry is not None else load_map_id_registry(registry_path)
     ids: dict[str, int] = dict(reg.get("ids") or {})
-    used: set[int] = set(int(v) for v in ids.values())
+    # Keep date-pinned NASA backups outside the dynamic subscription ID pool.
+    from .nasa_latest import PRODUCTS
+    used: set[int] = set(int(v) for v in ids.values()) | set(PRODUCTS)
     next_id = max(MIN_CUSTOM_MAP_ID, int(start_id), int(reg.get("next_id_hint") or MIN_CUSTOM_MAP_ID))
 
     def _alloc() -> int:

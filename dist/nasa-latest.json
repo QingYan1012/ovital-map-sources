@@ -1,0 +1,277 @@
+{
+  "meta": {
+    "checked": "2026-12-26T04:04:11+00:00",
+    "days": 7,
+    "timezone": "UTC"
+  },
+  "sources": [
+    {
+      "map_id": 581,
+      "name": "NASA Aqua 假彩色备用 2026-12-25",
+      "group": "NASA 日期备用",
+      "category": "satellite-imagery",
+      "region": "global",
+      "network_route": "overseas",
+      "scheme": "https",
+      "host": "gibs.earthdata.nasa.gov",
+      "port": 443,
+      "url_path": "/wmts/epsg3857/best/MODIS_Aqua_CorrectedReflectance_Bands721/default/2026-12-25/GoogleMapsCompatible_Level9/{$z}/{$y}/{$x}.jpeg",
+      "ovital_url": "https://gibs.earthdata.nasa.gov/wmts/epsg3857/best/MODIS_Aqua_CorrectedReflectance_Bands721/default/2026-12-25/GoogleMapsCompatible_Level9/{$z}/{$y}/{$x}.jpeg",
+      "ovobj_qr": "ovobj?t=37&id=581&na=TkFTQSBBcXVhIOWBh_W9qeiJsuWkh_eUqCAyMDI2LTEyLTI1&po=1&ml=9&mt=1&mf=3&pt=443&hn=Z2licy5lYXJ0aGRhdGEubmFzYS5nb3Y&ul=L3dtdHMvZXBzZzM4NTcvYmVzdC9NT0RJU19BcXVhX0NvcnJlY3RlZFJlZmxlY3RhbmNlX0JhbmRzNzIxL2RlZmF1bHQvMjAyNi0xMi0yNS9Hb29nbGVNYXBzQ29tcGF0aWJsZV9MZXZlbDkveyR6fS97JHl9L3skeH0uanBlZw",
+      "xyz_url": "https://gibs.earthdata.nasa.gov/wmts/epsg3857/best/MODIS_Aqua_CorrectedReflectance_Bands721/default/2026-12-25/GoogleMapsCompatible_Level9/{z}/{y}/{x}.jpeg",
+      "serverpart": "",
+      "projection": "WGS84 (WebMercator)",
+      "projection_code": 0,
+      "format": "jpg",
+      "tile_size": 256,
+      "min_zoom": 1,
+      "max_zoom": 9,
+      "overlay_id_1": 0,
+      "overlay_id_2": 0,
+      "is_satellite": true,
+      "is_overlay": false,
+      "is_road_overlay": false,
+      "requires_key": false,
+      "origin": "nasa-latest",
+      "notes": "对应动态源 271，影像日期 2026-12-25 UTC，固定日期",
+      "health": {
+        "alive": true,
+        "latency_ms": 1100,
+        "http_status": 200,
+        "mime": "image/jpeg",
+        "tile_bytes": 14431,
+        "verified_at": "2026-12-26T04:04:11+00:00"
+      },
+      "imagery_date": "2026-12-25",
+      "dynamic_id": 271,
+      "regions": [
+        "北京",
+        "上海"
+      ],
+      "preview": "https://gibs.earthdata.nasa.gov/wmts/epsg3857/best/MODIS_Aqua_CorrectedReflectance_Bands721/default/2026-12-25/GoogleMapsCompatible_Level9/9/209/428.jpeg"
+    },
+    {
+      "map_id": 582,
+      "name": "NASA Aqua 真彩色备用 2026-12-25",
+      "group": "NASA 日期备用",
+      "category": "satellite-imagery",
+      "region": "global",
+      "network_route": "overseas",
+      "scheme": "https",
+      "host": "gibs.earthdata.nasa.gov",
+      "port": 443,
+      "url_path": "/wmts/epsg3857/best/MODIS_Aqua_CorrectedReflectance_TrueColor/default/2026-12-25/GoogleMapsCompatible_Level9/{$z}/{$y}/{$x}.jpeg",
+      "ovital_url": "https://gibs.earthdata.nasa.gov/wmts/epsg3857/best/MODIS_Aqua_CorrectedReflectance_TrueColor/default/2026-12-25/GoogleMapsCompatible_Level9/{$z}/{$y}/{$x}.jpeg",
+      "ovobj_qr": "ovobj?t=37&id=582&na=TkFTQSBBcXVhIOecn_W9qeiJsuWkh_eUqCAyMDI2LTEyLTI1&po=1&ml=9&mt=1&mf=3&pt=443&hn=Z2licy5lYXJ0aGRhdGEubmFzYS5nb3Y&ul=L3dtdHMvZXBzZzM4NTcvYmVzdC9NT0RJU19BcXVhX0NvcnJlY3RlZFJlZmxlY3RhbmNlX1RydWVDb2xvci9kZWZhdWx0LzIwMjYtMTItMjUvR29vZ2xlTWFwc0NvbXBhdGlibGVfTGV2ZWw5L3sken0veyR5fS97JHh9LmpwZWc",
+      "xyz_url": "https://gibs.earthdata.nasa.gov/wmts/epsg3857/best/MODIS_Aqua_CorrectedReflectance_TrueColor/default/2026-12-25/GoogleMapsCompatible_Level9/{z}/{y}/{x}.jpeg",
+      "serverpart": "",
+      "projection": "WGS84 (WebMercator)",
+      "projection_code": 0,
+      "format": "jpg",
+      "tile_size": 256,
+      "min_zoom": 1,
+      "max_zoom": 9,
+      "overlay_id_1": 0,
+      "overlay_id_2": 0,
+      "is_satellite": true,
+      "is_overlay": false,
+      "is_road_overlay": false,
+      "requires_key": false,
+      "origin": "nasa-latest",
+      "notes": "对应动态源 272，影像日期 2026-12-25 UTC，固定日期",
+      "health": {
+        "alive": true,
+        "latency_ms": 1050,
+        "http_status": 200,
+        "mime": "image/jpeg",
+        "tile_bytes": 11737,
+        "verified_at": "2026-12-26T04:04:11+00:00"
+      },
+      "imagery_date": "2026-12-25",
+      "dynamic_id": 272,
+      "regions": [
+        "北京",
+        "上海"
+      ],
+      "preview": "https://gibs.earthdata.nasa.gov/wmts/epsg3857/best/MODIS_Aqua_CorrectedReflectance_TrueColor/default/2026-12-25/GoogleMapsCompatible_Level9/9/209/428.jpeg"
+    }
+  ],
+  "checks": {
+    "581": [
+      {
+        "date": "2026-12-26",
+        "checks": [
+          {
+            "region": "北京",
+            "z": 8,
+            "x": 210,
+            "y": 97,
+            "http": 200,
+            "result": "black"
+          },
+          {
+            "region": "上海",
+            "z": 9,
+            "x": 428,
+            "y": 209,
+            "http": 200,
+            "result": "black"
+          },
+          {
+            "region": "广州",
+            "z": 9,
+            "x": 417,
+            "y": 222,
+            "http": 200,
+            "result": "black"
+          },
+          {
+            "region": "悉尼",
+            "z": 8,
+            "x": 235,
+            "y": 153,
+            "http": 200,
+            "result": "black"
+          },
+          {
+            "region": "伦敦",
+            "z": 8,
+            "x": 127,
+            "y": 85,
+            "http": 200,
+            "result": "black"
+          },
+          {
+            "region": "洛杉矶",
+            "z": 8,
+            "x": 43,
+            "y": 102,
+            "http": 200,
+            "result": "black"
+          },
+          {
+            "region": "布宜诺斯艾利斯",
+            "z": 8,
+            "x": 86,
+            "y": 154,
+            "http": 200,
+            "result": "black"
+          }
+        ]
+      },
+      {
+        "date": "2026-12-25",
+        "checks": [
+          {
+            "region": "北京",
+            "z": 8,
+            "x": 210,
+            "y": 97,
+            "http": 200,
+            "result": "image",
+            "actual": "2026-12-25",
+            "pixels": "43d32514a97acaddc9192b7eea4d11f11cd1f1f4deeb493f4418b8337bbd9953"
+          },
+          {
+            "region": "上海",
+            "z": 9,
+            "x": 428,
+            "y": 209,
+            "http": 200,
+            "result": "image",
+            "actual": "2026-12-25",
+            "pixels": "e98c57ee7f2f7ebea7036537e8c026bf746da515f129e864e6a36f5878b45cdb"
+          }
+        ]
+      }
+    ],
+    "582": [
+      {
+        "date": "2026-12-26",
+        "checks": [
+          {
+            "region": "北京",
+            "z": 8,
+            "x": 210,
+            "y": 97,
+            "http": 200,
+            "result": "black"
+          },
+          {
+            "region": "上海",
+            "z": 9,
+            "x": 428,
+            "y": 209,
+            "http": 200,
+            "result": "black"
+          },
+          {
+            "region": "广州",
+            "z": 9,
+            "x": 417,
+            "y": 222,
+            "http": 200,
+            "result": "black"
+          },
+          {
+            "region": "悉尼",
+            "z": 8,
+            "x": 235,
+            "y": 153,
+            "http": 200,
+            "result": "black"
+          },
+          {
+            "region": "伦敦",
+            "z": 8,
+            "x": 127,
+            "y": 85,
+            "http": 200,
+            "result": "black"
+          },
+          {
+            "region": "洛杉矶",
+            "z": 8,
+            "x": 43,
+            "y": 102,
+            "http": 200,
+            "result": "black"
+          },
+          {
+            "region": "布宜诺斯艾利斯",
+            "z": 8,
+            "x": 86,
+            "y": 154,
+            "http": 200,
+            "result": "black"
+          }
+        ]
+      },
+      {
+        "date": "2026-12-25",
+        "checks": [
+          {
+            "region": "北京",
+            "z": 8,
+            "x": 210,
+            "y": 97,
+            "http": 200,
+            "result": "image",
+            "actual": "2026-12-25",
+            "pixels": "e16aae57b81d57a2e22af4f4436f7a4289bfdff7ba82bdbe8a4a3244f3eed494"
+          },
+          {
+            "region": "上海",
+            "z": 9,
+            "x": 428,
+            "y": 209,
+            "http": 200,
+            "result": "image",
+            "actual": "2026-12-25",
+            "pixels": "5819766016c5849ab1cd774212a2b366a2ed4e6ff979f2b4c72cf23b344c0841"
+          }
+        ]
+      }
+    ]
+  }
+}
