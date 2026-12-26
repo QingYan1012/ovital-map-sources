@@ -349,7 +349,8 @@ def probe_source(
         if cached_err:
             return ProbeResult(alive=False, error=f"host_unreachable:{cached_err}", verified_at=now_iso)
 
-    from .review_profiles import native_tiles, secure_tile
+    from .review_profiles import alpine_layer, native_tiles, secure_tile
+    alpine = alpine_layer(src)
     coords = native_tiles(src) or [
         (*latlon_to_xyz(lat, lon, z, src.projection), z)
         for lat, lon, z in choose_probe_targets(src)
@@ -366,7 +367,7 @@ def probe_source(
         with sem_lock:
             sem = host_semaphores.get(host_key)
             if sem is None:
-                sem = threading.Semaphore(max_per_host)
+                sem = threading.Semaphore(1 if host_key == "imagico.de" else max_per_host)
                 host_semaphores[host_key] = sem
 
     ssl_strict = _SSL_STRICT
@@ -469,10 +470,11 @@ def probe_source(
                 verified_at=now_iso,
             )
         except urllib.error.HTTPError as exc:
+            exc.close()
             last_status = exc.code
             last_err = f"http_{exc.code}"
-            # 401/403/410 won't succeed at another zoom/coordinate — fail fast
-            if exc.code in (401, 403, 410):
+            # Stop on access errors and respect rate limits on the Alpine endpoint.
+            if exc.code in (401, 403, 410) or (alpine and exc.code == 429):
                 break
         except (TimeoutError, socket.timeout):
             last_err = "timeout"

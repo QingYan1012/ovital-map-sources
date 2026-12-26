@@ -14,6 +14,7 @@ from typing import Any
 
 from .deduplicator import canonical_key
 from .models import MapSource
+from .review_profiles import alpine_layer
 from .secrets import redact_url_secrets
 
 # Permanent failures that never receive grace (auth / gone / non-image / DNS refused).
@@ -88,12 +89,27 @@ def stability_tier(entry: dict[str, Any]) -> str:
     return "bronze"
 
 
+_ALPINE_TRANSIENT = frozenset({
+    "http_415", "http_429", "http_500", "http_502", "http_503", "http_504", "timeout",
+})
+
+
+def _recent_alpine_success(entry, iso):
+    try:
+        age = datetime.fromisoformat(iso) - datetime.fromisoformat(entry["last_ok"])
+    except (KeyError, TypeError, ValueError):
+        return False
+    return timedelta(0) <= age < timedelta(hours=36)
+
+
 def reconcile_health(
     sources: list[MapSource],
     ledger: dict[str, dict[str, Any]],
     now_iso: str | None = None,
     grace_min_streak: int = 2,
     prune_days: int = 30,
+    *,
+    previous: list[MapSource] | None = None,
 ) -> tuple[list[MapSource], list[MapSource], dict[str, Any]]:
     """Update persistent health ledger and partition `sources` into (live, dead, stats).
 
@@ -102,12 +118,23 @@ def reconcile_health(
       - Hard failures 401/410/non-image/DNS refused drop immediately.
       - A single transient or graceable-hard (403/404) failure on a proven healthy source (`streak_ok >= grace_min_streak`)
         is grace-preserved for 1 cycle (`streak_fail == 1`), then dropped on 2 consecutive failures.
+      - Matching Alpine outages can retain previously listed layers for at most 3 misses and <36 h.
     """
     now = datetime.now(timezone.utc)
     iso = now_iso or now.strftime("%Y-%m-%dT%H:%M:%SZ")
     live: list[MapSource] = []
     dead: list[MapSource] = []
     grace_preserved = 0
+    from .admission import fingerprint
+
+    # Count distinct previously published layers, not aliases or changed endpoints.
+    prior = {fingerprint(s) for s in previous or () if alpine_layer(s)}
+    shared = {}
+    for s in sources:
+        layer = alpine_layer(s)
+        if (layer and not s.alive and s.probe_error in _ALPINE_TRANSIENT
+                and fingerprint(s) in prior):
+            shared.setdefault(s.probe_error, set()).add(layer)
 
     for src in sources:
         key = redact_url_secrets(canonical_key(src))
@@ -166,8 +193,17 @@ def reconcile_health(
             elif not (src.daily_check or {}).get("previous_live"):
                 can_grace = False
 
+        if alpine_layer(src):
+            # No recovery by grace. A real probe and admission are required after removal.
+            published = fingerprint(src) in prior
+            can_grace = published and can_grace
+            if src.probe_error in _ALPINE_TRANSIENT:
+                correlated = len(shared.get(src.probe_error, ())) >= 2
+                can_grace = (published and streak_ok >= grace_min_streak
+                             and _recent_alpine_success(rec, iso)
+                             and streak_fail <= (3 if correlated else 1))
+
         if can_grace:
-            # Preserve proven-stable source across 1 transient network/CI hiccup
             src.alive = True
             if src.latency_ms is None and avg_ms is not None:
                 src.latency_ms = int(avg_ms)
@@ -250,7 +286,8 @@ def partition_probe_targets(
         from . import nasa_daily
         daily_retry = (nasa_daily.matches(src) and entry.get("last_error") in
                        (nasa_daily.WAIT, nasa_daily.BLANK, "blank_or_placeholder"))
-        if not daily_retry and should_defer_probe(entry):
+        alpine_retry = alpine_layer(src) and entry.get("last_error") in _ALPINE_TRANSIENT
+        if not daily_retry and not alpine_retry and should_defer_probe(entry):
             src.alive = False
             src.probe_error = str(entry.get("last_error") or "deferred_chronic_failure")
             deferred.append(src)
