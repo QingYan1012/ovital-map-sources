@@ -1,6 +1,6 @@
 {
   "meta": {
-    "checked": "2026-12-26T05:30:49+00:00",
+    "checked": "2026-12-26T07:17:53+00:00",
     "days": 7,
     "timezone": "UTC"
   },
@@ -36,11 +36,11 @@
       "notes": "对应动态源 271，影像日期 2026-12-25 UTC，固定日期",
       "health": {
         "alive": true,
-        "latency_ms": 200,
+        "latency_ms": 400,
         "http_status": 200,
         "mime": "image/jpeg",
         "tile_bytes": 14431,
-        "verified_at": "2026-12-26T05:30:49+00:00"
+        "verified_at": "2026-12-26T07:17:53+00:00"
       },
       "imagery_date": "2026-12-25",
       "dynamic_id": 271,
@@ -81,11 +81,11 @@
       "notes": "对应动态源 272，影像日期 2026-12-25 UTC，固定日期",
       "health": {
         "alive": true,
-        "latency_ms": 200,
+        "latency_ms": 250,
         "http_status": 200,
         "mime": "image/jpeg",
         "tile_bytes": 11737,
-        "verified_at": "2026-12-26T05:30:49+00:00"
+        "verified_at": "2026-12-26T07:17:53+00:00"
       },
       "imagery_date": "2026-12-25",
       "dynamic_id": 272,

@@ -12,8 +12,8 @@
       "duplicates": 0,
       "excluded": 0,
       "new": 6,
-      "passed": 61,
-      "failed": 1,
+      "passed": 62,
+      "failed": 0,
       "deferred": 6,
       "not_tested": 0
     },
@@ -272,8 +272,8 @@
       "duplicates": 52,
       "excluded": 0,
       "new": 28,
-      "passed": 0,
-      "failed": 3,
+      "passed": 3,
+      "failed": 0,
       "deferred": 25,
       "not_tested": 0
     },
@@ -302,12 +302,12 @@
       "reasons": {
         "requires_key": 13
       },
-      "retained": 6,
-      "duplicates": 23,
+      "retained": 7,
+      "duplicates": 22,
       "excluded": 0,
-      "new": 6,
+      "new": 7,
       "passed": 0,
-      "failed": 2,
+      "failed": 3,
       "deferred": 4,
       "not_tested": 0
     },
@@ -345,17 +345,17 @@
       "not_tested": 0
     },
     "previous_live_pool": {
-      "parsed": 253,
-      "collected": 253,
+      "parsed": 252,
+      "collected": 252,
       "rejected": 0,
       "events": {},
       "reasons": {},
-      "retained": 191,
+      "retained": 190,
       "duplicates": 62,
       "excluded": 0,
       "new": 0,
       "passed": 190,
-      "failed": 1,
+      "failed": 0,
       "deferred": 0,
       "not_tested": 0
     }
@@ -411,14 +411,20 @@
         "passed": 23,
         "pending": 0,
         "isolated": 0
+      },
+      {
+        "time": "2026-12-26T07:17:47+00:00",
+        "tested": 33,
+        "passed": 27,
+        "pending": 0,
+        "isolated": 0
       }
     ],
     "counts": {
       "常规测活": 216,
-      "通过": 23,
+      "通过": 27,
       "存量待复核": 12,
-      "初检失败": 6,
-      "宽限保留": 1
+      "初检失败": 3
     },
     "rows": [
       {
@@ -442,7 +448,7 @@
         "detail": "细节候选",
         "date_check": "未声明",
         "checked": "2026-12-26",
-        "change": "无可比样本",
+        "change": "样本未变",
         "reasons": []
       },
       {
@@ -804,17 +810,17 @@
         "detail": "细节候选",
         "date_check": "未声明",
         "checked": "2026-12-26",
-        "change": "像素已变化",
+        "change": "样本未变",
         "reasons": []
       },
       {
         "id": null,
         "name": "UN.ClearMap",
-        "kind": "持续在线",
+        "kind": "恢复候选",
         "status": "初检失败",
         "date_check": "未声明",
         "reasons": [
-          "non_image_payload"
+          "requires_api_key"
         ]
       },
       {
@@ -897,11 +903,13 @@
         "id": 331,
         "name": "高德路网标注（透明叠加）",
         "kind": "持续在线",
-        "status": "宽限保留",
+        "status": "通过",
+        "highest": 18,
+        "detail": "未验证",
         "date_check": "未声明",
-        "reasons": [
-          "timeout"
-        ]
+        "checked": "2026-12-26",
+        "change": "无可比样本",
+        "reasons": []
       },
       {
         "id": 478,
@@ -1034,34 +1042,37 @@
         ]
       },
       {
-        "id": null,
+        "id": 223,
         "name": "[AT] imagico.de: Eastern Alps autumn colors 2019",
-        "kind": "恢复候选",
-        "status": "初检失败",
+        "kind": "恢复上线",
+        "status": "通过",
+        "highest": 13,
+        "detail": "细节候选",
         "date_check": "历史日期可识别",
-        "reasons": [
-          "http_415"
-        ]
+        "checked": "2026-12-26",
+        "reasons": []
       },
       {
-        "id": null,
+        "id": 229,
         "name": "[CH] imagico.de: Central Alps in late September 2016",
-        "kind": "恢复候选",
-        "status": "初检失败",
+        "kind": "恢复上线",
+        "status": "通过",
+        "highest": 13,
+        "detail": "细节候选",
         "date_check": "历史日期可识别",
-        "reasons": [
-          "http_415"
-        ]
+        "checked": "2026-12-26",
+        "reasons": []
       },
       {
-        "id": null,
+        "id": 230,
         "name": "[CH] imagico.de: Western Alps autumn colors 2017",
-        "kind": "恢复候选",
-        "status": "初检失败",
+        "kind": "恢复上线",
+        "status": "通过",
+        "highest": 13,
+        "detail": "细节候选",
         "date_check": "历史日期可识别",
-        "reasons": [
-          "http_415"
-        ]
+        "checked": "2026-12-26",
+        "reasons": []
       },
       {
         "id": 239,
@@ -1116,5 +1127,5 @@
     ]
   },
   "mode": "live",
-  "generated_at": "2026-12-26T05:30:52Z"
+  "generated_at": "2026-12-26T07:17:58Z"
 }

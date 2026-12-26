@@ -1,0 +1,417 @@
+{
+  "runs": [
+    {
+      "checked": "2026-12-26T07:17:58+00:00",
+      "environment": "actions",
+      "rows": [
+        {
+          "map_id": 223,
+          "layer": "S2B_R022_N47_20191026T101029",
+          "status": "通过",
+          "included_in_run": true,
+          "grace": false,
+          "last_ok": "2026-12-26T07:17:47Z",
+          "failures": 0,
+          "error": "",
+          "reasons": [],
+          "attempts": [
+            {
+              "x": 1096,
+              "y": 719,
+              "z": 11,
+              "profile": "standard",
+              "http": 200,
+              "declared": "image/png",
+              "actual": "image/jpeg",
+              "service_code": null,
+              "bytes_read": 42636,
+              "ms": 1827,
+              "error": ""
+            },
+            {
+              "x": 1088,
+              "y": 718,
+              "z": 11,
+              "profile": "standard",
+              "http": 200,
+              "declared": "image/png",
+              "actual": "image/jpeg",
+              "service_code": null,
+              "bytes_read": 41902,
+              "ms": 2410,
+              "error": ""
+            },
+            {
+              "x": 546,
+              "y": 361,
+              "z": 10,
+              "profile": "standard",
+              "http": 200,
+              "declared": "image/png",
+              "actual": "image/jpeg",
+              "service_code": null,
+              "bytes_read": 47513,
+              "ms": 2100,
+              "error": ""
+            },
+            {
+              "x": 2193,
+              "y": 1439,
+              "z": 12,
+              "profile": "standard",
+              "http": 200,
+              "declared": "image/png",
+              "actual": "image/jpeg",
+              "service_code": null,
+              "bytes_read": 36921,
+              "ms": 1813,
+              "error": ""
+            },
+            {
+              "x": 4387,
+              "y": 2878,
+              "z": 13,
+              "profile": "standard",
+              "http": 200,
+              "declared": "image/png",
+              "actual": "image/jpeg",
+              "service_code": null,
+              "bytes_read": 29109,
+              "ms": 1627,
+              "error": ""
+            }
+          ],
+          "result": {
+            "samples": [
+              {
+                "x": 1096,
+                "y": 719,
+                "z": 11,
+                "size": 256,
+                "pixels": "872550c28b27efc38b31ee60c3b5816708036570d27f1f7526d27a44caf836fb"
+              },
+              {
+                "x": 1088,
+                "y": 718,
+                "z": 11,
+                "size": 256,
+                "pixels": "e4422185528c76982ca69d4c564b84d7eb1f513b1dc827521a9c3409bc1ae3d8"
+              },
+              {
+                "x": 546,
+                "y": 361,
+                "z": 10,
+                "size": 256,
+                "pixels": "eee2cecf43e2d54376ab1bf465622beae566d0d92f8cc0ccb1115a83a0d2ad73"
+              },
+              {
+                "x": 2193,
+                "y": 1439,
+                "z": 12,
+                "size": 256,
+                "pixels": "6691bef417afe2cdedb89fe4910460a72718447b331194999210f39e6fa211fa"
+              },
+              {
+                "x": 4387,
+                "y": 2878,
+                "z": 13,
+                "size": 256,
+                "pixels": "2df87686e68faead6faddf2ced5b0b12297c2a2a26684f1aee83ba105050e4ea"
+              }
+            ],
+            "accepted": true,
+            "reasons": [],
+            "highest": 13,
+            "detail": "细节候选"
+          }
+        },
+        {
+          "map_id": 229,
+          "layer": "S2A_R065_N47_20160929T102022",
+          "status": "通过",
+          "included_in_run": true,
+          "grace": false,
+          "last_ok": "2026-12-26T07:17:47Z",
+          "failures": 0,
+          "error": "",
+          "reasons": [],
+          "attempts": [
+            {
+              "x": 1076,
+              "y": 723,
+              "z": 11,
+              "profile": "standard",
+              "http": 200,
+              "declared": "image/png",
+              "actual": "image/jpeg",
+              "service_code": null,
+              "bytes_read": 40342,
+              "ms": 1779,
+              "error": ""
+            },
+            {
+              "x": 1078,
+              "y": 721,
+              "z": 11,
+              "profile": "standard",
+              "http": 200,
+              "declared": "image/png",
+              "actual": "image/jpeg",
+              "service_code": null,
+              "bytes_read": 36885,
+              "ms": 1444,
+              "error": ""
+            },
+            {
+              "x": 539,
+              "y": 359,
+              "z": 10,
+              "profile": "standard",
+              "http": 200,
+              "declared": "image/png",
+              "actual": "image/jpeg",
+              "service_code": null,
+              "bytes_read": 42761,
+              "ms": 1495,
+              "error": ""
+            },
+            {
+              "x": 2153,
+              "y": 1447,
+              "z": 12,
+              "profile": "standard",
+              "http": 200,
+              "declared": "image/png",
+              "actual": "image/jpeg",
+              "service_code": null,
+              "bytes_read": 34131,
+              "ms": 1252,
+              "error": ""
+            },
+            {
+              "x": 4307,
+              "y": 2894,
+              "z": 13,
+              "profile": "standard",
+              "http": 200,
+              "declared": "image/png",
+              "actual": "image/jpeg",
+              "service_code": null,
+              "bytes_read": 28329,
+              "ms": 995,
+              "error": ""
+            }
+          ],
+          "result": {
+            "samples": [
+              {
+                "x": 1076,
+                "y": 723,
+                "z": 11,
+                "size": 256,
+                "pixels": "43b3dfe1d7fd0a2ea008c1e24ea4d9a7476ff5ac712a627255e075ab7b1fdcbe"
+              },
+              {
+                "x": 1078,
+                "y": 721,
+                "z": 11,
+                "size": 256,
+                "pixels": "3e89a2bed341d0f636c2b89f65a63e68125d35fcd7630ea662d3e6e65e4302af"
+              },
+              {
+                "x": 539,
+                "y": 359,
+                "z": 10,
+                "size": 256,
+                "pixels": "6222bd83b5bb3e529e8f1d5d7434f3abe4eb0ad4cc3769e644f86ece87cc8633"
+              },
+              {
+                "x": 2153,
+                "y": 1447,
+                "z": 12,
+                "size": 256,
+                "pixels": "f27374f38b5f503e4923b4662d1bc09dcd5e3efdf381ee68c39aa32b3c895b29"
+              },
+              {
+                "x": 4307,
+                "y": 2894,
+                "z": 13,
+                "size": 256,
+                "pixels": "dee1ff6c6ca2c508ea9790be998610a7a9aff63cb552eec74ca491cd439edf59"
+              }
+            ],
+            "accepted": true,
+            "reasons": [],
+            "highest": 13,
+            "detail": "细节候选"
+          }
+        },
+        {
+          "map_id": 230,
+          "layer": "walps_autumn_2017",
+          "status": "通过",
+          "included_in_run": true,
+          "grace": false,
+          "last_ok": "2026-12-26T07:17:47Z",
+          "failures": 0,
+          "error": "",
+          "reasons": [],
+          "attempts": [
+            {
+              "x": 1064,
+              "y": 727,
+              "z": 11,
+              "profile": "standard",
+              "http": 200,
+              "declared": "image/png",
+              "actual": "image/jpeg",
+              "service_code": null,
+              "bytes_read": 45187,
+              "ms": 1488,
+              "error": ""
+            },
+            {
+              "x": 2132,
+              "y": 1441,
+              "z": 12,
+              "profile": "standard",
+              "http": 200,
+              "declared": "image/png",
+              "actual": "image/jpeg",
+              "service_code": null,
+              "bytes_read": 43822,
+              "ms": 1269,
+              "error": ""
+            },
+            {
+              "x": 531,
+              "y": 365,
+              "z": 10,
+              "profile": "standard",
+              "http": 200,
+              "declared": "image/png",
+              "actual": "image/jpeg",
+              "service_code": null,
+              "bytes_read": 52655,
+              "ms": 1268,
+              "error": ""
+            },
+            {
+              "x": 2128,
+              "y": 1455,
+              "z": 12,
+              "profile": "standard",
+              "http": 200,
+              "declared": "image/png",
+              "actual": "image/jpeg",
+              "service_code": null,
+              "bytes_read": 38470,
+              "ms": 1185,
+              "error": ""
+            },
+            {
+              "x": 4257,
+              "y": 2911,
+              "z": 13,
+              "profile": "standard",
+              "http": 200,
+              "declared": "image/png",
+              "actual": "image/jpeg",
+              "service_code": null,
+              "bytes_read": 24182,
+              "ms": 851,
+              "error": ""
+            }
+          ],
+          "result": {
+            "samples": [
+              {
+                "x": 1064,
+                "y": 727,
+                "z": 11,
+                "size": 256,
+                "pixels": "b89c6290dee787fe0d1eb04670e9e4aadf1d1895bbfeb6088364c1dc7a4474d9"
+              },
+              {
+                "x": 2132,
+                "y": 1441,
+                "z": 12,
+                "size": 256,
+                "pixels": "9d86d32bd437df18d2588a633e0908c54f31313c886f20679548fb78327f58d4"
+              },
+              {
+                "x": 531,
+                "y": 365,
+                "z": 10,
+                "size": 256,
+                "pixels": "a4071b79493c533bc51c58f1a2e7358bf4c7004f99cd1f4445306ee7c758879c"
+              },
+              {
+                "x": 2128,
+                "y": 1455,
+                "z": 12,
+                "size": 256,
+                "pixels": "3044ac6d871ee2b14551852f879360834dc82c1af708dbc154edf9296958a8c4"
+              },
+              {
+                "x": 4257,
+                "y": 2911,
+                "z": 13,
+                "size": 256,
+                "pixels": "fd31a0224ff35e197b208adc3df83d847197a3d7439079b6117f4fc33ba15c57"
+              }
+            ],
+            "accepted": true,
+            "reasons": [],
+            "highest": 13,
+            "detail": "细节候选"
+          }
+        },
+        {
+          "map_id": 294,
+          "layer": "UN.ClearMap",
+          "status": "初检失败",
+          "included_in_run": false,
+          "grace": false,
+          "last_ok": "2026-12-26T04:25:41Z",
+          "failures": 2,
+          "error": "requires_api_key",
+          "reasons": [
+            "requires_api_key"
+          ],
+          "attempts": [
+            {
+              "x": 843,
+              "y": 388,
+              "z": 10,
+              "profile": "standard",
+              "http": 200,
+              "declared": "application/json",
+              "actual": "json",
+              "service_code": 499,
+              "bytes_read": 62,
+              "ms": 2728,
+              "error": "requires_api_key"
+            }
+          ],
+          "result": {
+            "samples": [
+              {
+                "x": 843,
+                "y": 388,
+                "z": 10,
+                "error": "requires_api_key"
+              }
+            ],
+            "accepted": false,
+            "reasons": [
+              "requires_api_key"
+            ],
+            "highest": null,
+            "detail": "未验证"
+          }
+        }
+      ]
+    }
+  ]
+}
