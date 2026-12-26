@@ -41,6 +41,11 @@ window.qualityTools=(()=>{
  }
  function review(){
   begin('图源准入与复测');
+  if(data.special){
+   put(body,'div','本地专项复核 · 与下方线上记录分开统计','route-h');
+   table(['图源','本地结果','说明'],data.special.map(t=>[cell=>action(cell,'#'+t.id+' '+index.get(t.id).name,()=>detail(t.id)),t.status,t.note]));
+   put(body,'div','线上原始记录','route-h');
+  }
   const a=data.admission;
   if(!a){put(body,'p','当前构建没有在线审核记录。');return;}
   put(body,'p',a.mode==='sample'?'本次对全库做配置检查，仅对最近增量联网抽检。':'本轮含候选审核及存量轮换抽检。');
@@ -128,6 +133,12 @@ window.qualityTools=(()=>{
   if(r.issues.length)put(body,'p',r.issues.join(' · '),'badge b-warn');
   const bar=put(body,'div','','btn-row');bar.style.margin='12px 0';
   action(bar,'测速与配准汇总',summary);
+  if(r.review){
+   const t=r.review;
+   put(body,'p',[t.checked?.slice(0,10),t.status,t.highest==null?'':'最高通过 Z'+t.highest,...(t.reasons||[])].filter(Boolean).join(' · '));
+  }
+  if(r.archive_warning)put(body,'p',r.archive_warning,'badge b-warn');
+  if(r.preview_blocked){put(body,'p',r.preview_blocked,'subtitle');return;}
   const stage=put(body,'div','');stage.style.cssText='width:min(100%,320px);position:relative;margin:auto';
   const hint=put(body,'p','预览采样点 '+r.center.join(', ')+'。点击后连接第三方图源。','subtitle');
   const go=action(bar,'加载在线预览 · Z'+r.zoom,()=>{

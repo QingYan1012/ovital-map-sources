@@ -10159,12 +10159,13 @@
       "cloud": null,
       "regional": [],
       "issues": [
-        "存量深检待复核"
+        "存量深检待复核",
+        "极区投影 EPSG:3031 不支持"
       ],
       "offsets_m": [],
       "zoom": 6,
-      "preview": "http://server.arcgisonline.com/ArcGIS/rest/services/Polar/Antarctic_Imagery/MapServer/tile/6/8/34",
-      "road": "https://server.arcgisonline.com/ArcGIS/rest/services/Reference/World_Transportation/MapServer/tile/6/8/34",
+      "preview": null,
+      "road": null,
       "center": [
         78.22,
         15.65
@@ -10185,6 +10186,15 @@
           "samples": 8,
           "rate": 1.0
         }
+      },
+      "preview_blocked": "EPSG:3031 极区网格与当前墨卡托预览不兼容",
+      "review": {
+        "checked": "2026-12-26T02:52:43+00:00",
+        "highest": null,
+        "status": "待复核",
+        "reasons": [
+          "极区投影 EPSG:3031 不支持"
+        ]
       }
     },
     {
@@ -10201,12 +10211,13 @@
       "cloud": null,
       "regional": [],
       "issues": [
-        "存量深检待复核"
+        "存量深检待复核",
+        "极区投影 EPSG:3031 不支持"
       ],
       "offsets_m": [],
       "zoom": 3,
-      "preview": "https://gibs.earthdata.nasa.gov/wmts/epsg3031/best/MEaSUREs_Ice_Velocity_Antarctica/default/500m/3/7/4",
-      "road": "https://server.arcgisonline.com/ArcGIS/rest/services/Reference/World_Transportation/MapServer/tile/3/7/4",
+      "preview": null,
+      "road": null,
       "center": [
         -80.0,
         0.0
@@ -10227,6 +10238,15 @@
           "samples": 8,
           "rate": 1.0
         }
+      },
+      "preview_blocked": "EPSG:3031 极区网格与当前墨卡托预览不兼容",
+      "review": {
+        "checked": "2026-12-26T02:52:43+00:00",
+        "highest": null,
+        "status": "待复核",
+        "reasons": [
+          "极区投影 EPSG:3031 不支持"
+        ]
       }
     },
     {
@@ -10243,7 +10263,8 @@
       "cloud": null,
       "regional": [],
       "issues": [
-        "存量深检待复核"
+        "存量深检待复核",
+        "不同区域和层级返回相同图片，暂不计为有效覆盖"
       ],
       "offsets_m": [],
       "zoom": 10,
@@ -10269,6 +10290,14 @@
           "samples": 8,
           "rate": 1.0
         }
+      },
+      "review": {
+        "checked": "2026-12-26T02:52:47+00:00",
+        "highest": null,
+        "status": "待复核",
+        "reasons": [
+          "跨瓦片内容重复"
+        ]
       }
     },
     {
@@ -10284,20 +10313,18 @@
       "local": null,
       "cloud": null,
       "regional": [],
-      "issues": [
-        "存量深检待复核"
-      ],
+      "issues": [],
       "offsets_m": [],
-      "zoom": 12,
-      "preview": "https://boiledorange73.sakura.ne.jp/ws/tile/Tokyo5000-900913/12/3636/1612.jpg",
+      "zoom": 14,
+      "preview": "https://boiledorange73.sakura.ne.jp/ws/tile/Tokyo5000-900913/14/14552/6451.jpg",
       "road": null,
       "center": [
-        35.6762,
-        139.6503
+        35.6812,
+        139.7671
       ],
       "host": "boiledorange73.sakura.ne.jp",
       "recommended": false,
-      "grade": "异常",
+      "grade": "A",
       "region": "global",
       "declared": 17,
       "windows": {
@@ -10311,6 +10338,13 @@
           "samples": 8,
           "rate": 1.0
         }
+      },
+      "focus": true,
+      "review": {
+        "checked": "2026-12-26T02:52:47+00:00",
+        "highest": 17,
+        "status": "通过",
+        "reasons": []
       }
     },
     {
@@ -10327,7 +10361,8 @@
       "cloud": null,
       "regional": [],
       "issues": [
-        "存量深检待复核"
+        "存量深检待复核",
+        "透明热力瓦片为 512 像素，Z10、11 有效，Z12 返回 403"
       ],
       "offsets_m": [],
       "zoom": 10,
@@ -10353,7 +10388,18 @@
           "samples": 8,
           "rate": 1.0
         }
-      }
+      },
+      "focus": true,
+      "review": {
+        "checked": "2026-12-26T02:52:51+00:00",
+        "highest": 11,
+        "status": "待复核",
+        "reasons": [
+          "HTTP 403",
+          "512 像素热力瓦片，按 256 网格预览，客户端兼容性待确认"
+        ]
+      },
+      "preview_limit": 11
     },
     {
       "id": 363,
@@ -10369,7 +10415,8 @@
       "cloud": null,
       "regional": [],
       "issues": [
-        "存量深检待复核"
+        "存量深检待复核",
+        "透明热力瓦片为 512 像素，Z10、11 有效，Z12 返回 403"
       ],
       "offsets_m": [],
       "zoom": 10,
@@ -10395,7 +10442,18 @@
           "samples": 8,
           "rate": 1.0
         }
-      }
+      },
+      "focus": true,
+      "review": {
+        "checked": "2026-12-26T02:52:54+00:00",
+        "highest": 11,
+        "status": "待复核",
+        "reasons": [
+          "HTTP 403",
+          "512 像素热力瓦片，按 256 网格预览，客户端兼容性待确认"
+        ]
+      },
+      "preview_limit": 11
     },
     {
       "id": 478,
@@ -10410,20 +10468,18 @@
       "local": null,
       "cloud": null,
       "regional": [],
-      "issues": [
-        "存量深检待复核"
-      ],
+      "issues": [],
       "offsets_m": [],
-      "zoom": 10,
-      "preview": "http://services.arcgisonline.com/arcgis/rest/services/Canvas/World_Light_Gray_Reference/MapServer/tile/10/388/843",
+      "zoom": 13,
+      "preview": "https://services.arcgisonline.com/arcgis/rest/services/Canvas/World_Light_Gray_Reference/MapServer/tile/13/3080/2411",
       "road": null,
       "center": [
-        39.9042,
-        116.4074
+        40.7128,
+        -74.006
       ],
       "host": "services.arcgisonline.com",
       "recommended": false,
-      "grade": "异常",
+      "grade": "A",
       "region": "global",
       "declared": 18,
       "windows": {
@@ -10437,6 +10493,14 @@
           "samples": 8,
           "rate": 1.0
         }
+      },
+      "review": {
+        "checked": "2026-12-26T02:54:05+00:00",
+        "highest": 13,
+        "status": "通过",
+        "reasons": [
+          "全透明"
+        ]
       }
     },
     {
@@ -10452,20 +10516,18 @@
       "local": null,
       "cloud": null,
       "regional": [],
-      "issues": [
-        "存量深检待复核"
-      ],
+      "issues": [],
       "offsets_m": [],
-      "zoom": 10,
-      "preview": "http://services.arcgisonline.com/arcgis/rest/services/World_Terrain_Base/MapServer/tile/10/388/843",
-      "road": "https://server.arcgisonline.com/ArcGIS/rest/services/Reference/World_Transportation/MapServer/tile/10/388/843",
+      "zoom": 11,
+      "preview": "https://services.arcgisonline.com/arcgis/rest/services/World_Terrain_Base/MapServer/tile/11/721/331",
+      "road": "https://server.arcgisonline.com/ArcGIS/rest/services/Reference/World_Transportation/MapServer/tile/11/721/331",
       "center": [
-        39.9042,
-        116.4074
+        46.8523,
+        -121.76
       ],
       "host": "services.arcgisonline.com",
       "recommended": false,
-      "grade": "异常",
+      "grade": "A",
       "region": "global",
       "declared": 13,
       "windows": {
@@ -10479,6 +10541,12 @@
           "samples": 8,
           "rate": 1.0
         }
+      },
+      "review": {
+        "checked": "2026-12-26T02:54:06+00:00",
+        "highest": 13,
+        "status": "通过",
+        "reasons": []
       }
     },
     {
@@ -10495,7 +10563,8 @@
       "cloud": null,
       "regional": [],
       "issues": [
-        "存量深检待复核"
+        "存量深检待复核",
+        "部分瓦片回退到其他历史版本，保留原始版本号"
       ],
       "offsets_m": [],
       "zoom": 10,
@@ -10521,7 +10590,19 @@
           "samples": 8,
           "rate": 1.0
         }
-      }
+      },
+      "review": {
+        "checked": "2026-12-26T02:52:55+00:00",
+        "highest": null,
+        "status": "待复核",
+        "reasons": [
+          "历史版本回退 18966 → 28163",
+          "历史版本回退 18966 → 31144",
+          "历史版本回退 18966 → 11509",
+          "HTTP 404"
+        ]
+      },
+      "archive_warning": "部分采样点回退到其他版本，不能据此确认拍摄日期。"
     },
     {
       "id": 537,
@@ -10537,7 +10618,8 @@
       "cloud": null,
       "regional": [],
       "issues": [
-        "存量深检待复核"
+        "存量深检待复核",
+        "部分瓦片回退到其他历史版本，保留原始版本号"
       ],
       "offsets_m": [],
       "zoom": 10,
@@ -10563,7 +10645,19 @@
           "samples": 8,
           "rate": 1.0
         }
-      }
+      },
+      "review": {
+        "checked": "2026-12-26T02:52:57+00:00",
+        "highest": null,
+        "status": "待复核",
+        "reasons": [
+          "历史版本回退 25521 → 28163",
+          "历史版本回退 25521 → 31144",
+          "历史版本回退 25521 → 25379",
+          "历史版本回退 25521 → 1052"
+        ]
+      },
+      "archive_warning": "部分采样点回退到其他版本，不能据此确认拍摄日期。"
     },
     {
       "id": 543,
@@ -10579,7 +10673,8 @@
       "cloud": null,
       "regional": [],
       "issues": [
-        "存量深检待复核"
+        "存量深检待复核",
+        "部分瓦片回退到其他历史版本，保留原始版本号"
       ],
       "offsets_m": [],
       "zoom": 10,
@@ -10605,7 +10700,18 @@
           "samples": 8,
           "rate": 1.0
         }
-      }
+      },
+      "review": {
+        "checked": "2026-12-26T02:52:58+00:00",
+        "highest": null,
+        "status": "待复核",
+        "reasons": [
+          "历史版本回退 56102 → 7110",
+          "历史版本回退 56102 → 25982",
+          "历史版本回退 56102 → 44710"
+        ]
+      },
+      "archive_warning": "部分采样点回退到其他版本，不能据此确认拍摄日期。"
     },
     {
       "id": 560,
@@ -10621,12 +10727,13 @@
       "cloud": null,
       "regional": [],
       "issues": [
-        "存量深检待复核"
+        "存量深检待复核",
+        "极区投影 EPSG:3031 不支持"
       ],
       "offsets_m": [],
       "zoom": 3,
-      "preview": "https://gibs.earthdata.nasa.gov/wmts/epsg3031/best/BlueMarble_NextGeneration/default/500m/3/7/4.jpeg",
-      "road": "https://server.arcgisonline.com/ArcGIS/rest/services/Reference/World_Transportation/MapServer/tile/3/7/4",
+      "preview": null,
+      "road": null,
       "center": [
         -80.0,
         0.0
@@ -10647,6 +10754,15 @@
           "samples": 8,
           "rate": 1.0
         }
+      },
+      "preview_blocked": "EPSG:3031 极区网格与当前墨卡托预览不兼容",
+      "review": {
+        "checked": "2026-12-26T02:52:43+00:00",
+        "highest": null,
+        "status": "待复核",
+        "reasons": [
+          "极区投影 EPSG:3031 不支持"
+        ]
       }
     },
     {
@@ -10663,12 +10779,13 @@
       "cloud": null,
       "regional": [],
       "issues": [
-        "存量深检待复核"
+        "存量深检待复核",
+        "极区投影 EPSG:3413 不支持"
       ],
       "offsets_m": [],
       "zoom": 3,
-      "preview": "https://gibs.earthdata.nasa.gov/wmts/epsg3413/best/BlueMarble_NextGeneration/default/500m/3/1/3.jpeg",
-      "road": "https://server.arcgisonline.com/ArcGIS/rest/services/Reference/World_Transportation/MapServer/tile/3/1/3",
+      "preview": null,
+      "road": null,
       "center": [
         72.0,
         -40.0
@@ -10689,6 +10806,15 @@
           "samples": 8,
           "rate": 1.0
         }
+      },
+      "preview_blocked": "EPSG:3413 极区网格与当前墨卡托预览不兼容",
+      "review": {
+        "checked": "2026-12-26T02:52:43+00:00",
+        "highest": null,
+        "status": "待复核",
+        "reasons": [
+          "极区投影 EPSG:3413 不支持"
+        ]
       }
     },
     {
@@ -10705,12 +10831,13 @@
       "cloud": null,
       "regional": [],
       "issues": [
-        "存量深检待复核"
+        "存量深检待复核",
+        "极区投影 EPSG:3031 不支持"
       ],
       "offsets_m": [],
       "zoom": 3,
-      "preview": "https://gibs.earthdata.nasa.gov/wmts/epsg3031/best/BlueMarble_ShadedRelief_Bathymetry/default/500m/3/7/4.jpeg",
-      "road": "https://server.arcgisonline.com/ArcGIS/rest/services/Reference/World_Transportation/MapServer/tile/3/7/4",
+      "preview": null,
+      "road": null,
       "center": [
         -80.0,
         0.0
@@ -10731,6 +10858,15 @@
           "samples": 8,
           "rate": 1.0
         }
+      },
+      "preview_blocked": "EPSG:3031 极区网格与当前墨卡托预览不兼容",
+      "review": {
+        "checked": "2026-12-26T02:52:43+00:00",
+        "highest": null,
+        "status": "待复核",
+        "reasons": [
+          "极区投影 EPSG:3031 不支持"
+        ]
       }
     },
     {
@@ -10747,12 +10883,13 @@
       "cloud": null,
       "regional": [],
       "issues": [
-        "存量深检待复核"
+        "存量深检待复核",
+        "极区投影 EPSG:3413 不支持"
       ],
       "offsets_m": [],
       "zoom": 3,
-      "preview": "https://gibs.earthdata.nasa.gov/wmts/epsg3413/best/BlueMarble_ShadedRelief_Bathymetry/default/500m/3/1/3.jpeg",
-      "road": "https://server.arcgisonline.com/ArcGIS/rest/services/Reference/World_Transportation/MapServer/tile/3/1/3",
+      "preview": null,
+      "road": null,
       "center": [
         72.0,
         -40.0
@@ -10773,14 +10910,23 @@
           "samples": 8,
           "rate": 1.0
         }
+      },
+      "preview_blocked": "EPSG:3413 极区网格与当前墨卡托预览不兼容",
+      "review": {
+        "checked": "2026-12-26T02:52:43+00:00",
+        "highest": null,
+        "status": "待复核",
+        "reasons": [
+          "极区投影 EPSG:3413 不支持"
+        ]
       }
     }
   ],
   "grades": {
-    "A": 220,
+    "A": 223,
     "C": 18,
     "B": 2,
-    "异常": 18
+    "异常": 15
   },
   "admission": {
     "mode": "live",
@@ -11364,6 +11510,83 @@
       "passed": 0,
       "tested": 1,
       "rate": 0.0
+    }
+  ],
+  "special": [
+    {
+      "id": 262,
+      "status": "待复核",
+      "note": "极区投影 EPSG:3031 不支持"
+    },
+    {
+      "id": 560,
+      "status": "待复核",
+      "note": "极区投影 EPSG:3031 不支持"
+    },
+    {
+      "id": 561,
+      "status": "待复核",
+      "note": "极区投影 EPSG:3413 不支持"
+    },
+    {
+      "id": 562,
+      "status": "待复核",
+      "note": "极区投影 EPSG:3031 不支持"
+    },
+    {
+      "id": 563,
+      "status": "待复核",
+      "note": "极区投影 EPSG:3413 不支持"
+    },
+    {
+      "id": 269,
+      "status": "待复核",
+      "note": "极区投影 EPSG:3031 不支持"
+    },
+    {
+      "id": 492,
+      "status": "通过",
+      "note": "同域 HTTPS 直连，地形抽样最高通过 Z13，其他区域存在重复瓦片"
+    },
+    {
+      "id": 307,
+      "status": "待复核",
+      "note": "不同区域和层级返回相同图片，暂不计为有效覆盖"
+    },
+    {
+      "id": 340,
+      "status": "通过",
+      "note": "东京市区 Z14–17 抽样通过"
+    },
+    {
+      "id": 478,
+      "status": "通过",
+      "note": "HTTPS 注记在 Z8、9、13 可见，Z17、18 样本全透明"
+    },
+    {
+      "id": 362,
+      "status": "待复核",
+      "note": "透明热力瓦片为 512 像素，Z10、11 有效，Z12 返回 403"
+    },
+    {
+      "id": 363,
+      "status": "待复核",
+      "note": "透明热力瓦片为 512 像素，Z10、11 有效，Z12 返回 403"
+    },
+    {
+      "id": 536,
+      "status": "待复核",
+      "note": "部分瓦片回退到其他历史版本，保留原始版本号"
+    },
+    {
+      "id": 537,
+      "status": "待复核",
+      "note": "部分瓦片回退到其他历史版本，保留原始版本号"
+    },
+    {
+      "id": 543,
+      "status": "待复核",
+      "note": "部分瓦片回退到其他历史版本，保留原始版本号"
     }
   ]
 }
