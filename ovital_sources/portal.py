@@ -114,10 +114,14 @@ def build_portal_html(
     if report is not None:
         from .field_checks import embed_archive
         template = Path(__file__).with_name("templates") / "quality.html"
+        if report.get("nasa_latest"):
+            from .nasa_latest import portal_data
+            report = dict(report, nasa_latest=portal_data(report["nasa_latest"]))
+            buttons += '<button class="btn" onclick="qualityTools.nasa()">NASA 日期备用</button>'
         payload = json.dumps(report, ensure_ascii=False, separators=(",", ":")).replace("<", "\\u003c")
         tools = template.read_text(encoding="utf-8").replace("/*DATA*/", payload)
         if report["pack_count"]:
-            buttons = embed_archive(
+            buttons += embed_archive(
                 '<a class="btn cn" href="recommended-qr.zip" download>下载精品二维码</a>',
                 (folder/"recommended-qr.zip").read_bytes())
         buttons += '<button class="btn" onclick="qualityTools.summary()">测速与配准</button>'

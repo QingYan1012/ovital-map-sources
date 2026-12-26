@@ -39,6 +39,43 @@ window.qualityTools=(()=>{
    t.median_residual_m==null?'—':t.median_residual_m+' m',
    t.status==='pass'?t.shift_east_m+' / '+t.shift_north_m+' m':'—']));
  }
+ function nasa(){
+  const snapshot=data.nasa_latest;
+  if(!snapshot)return;
+  begin('NASA Aqua · 最近有效日期');
+  put(body,'p','检测时间 '+snapshot.meta.checked.slice(0,16).replace('T',' ')+' UTC · 回查 '+snapshot.meta.days+' 天','subtitle');
+  put(body,'p','备用源独立导入，动态源 271、272 不变。每个产品分别选取已通过至少两处抽样的最近日期，无法保证其他地区也有影像。导入后日期固定，更新需重新下载。');
+  const cards=put(body,'div','');
+  cards.style.cssText='display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(min(100%,265px),1fr))';
+  for(const [id,label] of [[581,'假彩色 7-2-1'],[582,'真彩色']]){
+   const r=snapshot.sources.find(v=>v.map_id===id);
+   const card=put(cards,'section','');
+   card.style.cssText='padding:14px;border:1px solid var(--border);border-radius:14px;text-align:center;min-width:0';
+   put(card,'strong','#'+id+' · '+label);
+   if(!r){put(card,'p','本轮未确认有效日期，暂停提供。');continue;}
+   put(card,'div','影像日期 '+r.imagery_date+' UTC','route-h');
+   put(card,'div','对应 '+r.dynamic_id+' · Z'+r.min_zoom+'–'+r.max_zoom+' · '+r.regions.join('、'),'subtitle');
+   const image=put(card,'img','');
+   image.src=r.png;image.alt=r.name+' 二维码';
+   image.style.cssText='width:min(100%,238px);aspect-ratio:1;display:block;margin:12px auto;image-rendering:pixelated';
+   const bar=put(card,'div','','btn-row');bar.style.justifyContent='center';
+   const link=put(bar,'a','保存二维码','btn primary');
+   link.href=r.png;link.download='NASA-'+id+'-'+r.imagery_date+'.png';
+   action(bar,'复制地址',()=>copyText(r.ovital_url));
+   const preview=action(bar,'抽样预览',()=>{
+    preview.disabled=true;
+    const tile=new Image(256,256);tile.referrerPolicy='no-referrer';
+    tile.alt='影像抽样 '+r.imagery_date;tile.style.cssText='display:block;width:min(100%,256px);height:auto;margin:12px auto';
+    tile.onerror=()=>{tile.remove();preview.disabled=false;preview.textContent='加载失败，重试';};
+    card.append(tile);tile.src=r.preview;
+   });
+  }
+  if(snapshot.sources.length){
+   const exportRows=snapshot.sources.map(({png,...row})=>row);
+   action(body,'下载独立 JSON',()=>downloadTextFile('NASA-Aqua-'+snapshot.meta.checked.slice(0,10)+'.json',
+    JSON.stringify({meta:snapshot.meta,sources:exportRows},null,2)));
+  }
+ }
  function review(){
   begin('图源准入与复测');
   if(data.special){
@@ -241,6 +278,6 @@ window.qualityTools=(()=>{
   const r=index.get(id);if(!r)return '';
   return '<br><button class="btn copy-mini" onclick="qualityTools.detail('+Number(id)+')">'+(r.score==null?'详情':r.score+' 分')+' · 预览</button>';
  }
- return {loadTile,review,summary,detail,sort,accept,link,record:id=>index.get(id)};
+ return {nasa,loadTile,review,summary,detail,sort,accept,link,record:id=>index.get(id)};
 })();
 </script>

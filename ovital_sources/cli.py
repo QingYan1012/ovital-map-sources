@@ -215,6 +215,13 @@ def cmd_build(args: argparse.Namespace) -> int:
             }
         )
 
+    if not args.skip_probe and not args.no_remote:
+        from . import nasa_latest
+        if set(nasa_latest.PRODUCTS).intersection(map_id_registry["ids"].values()):
+            raise ValueError("NASA backup ID conflicts with a registered source")
+        snapshot = nasa_latest.scan(timeout=min(7, args.timeout))
+        nasa_latest.write_outputs(root, snapshot)
+        print("NASA Aqua backups (UTC):", {r["map_id"]:r["imagery_date"] for r in snapshot["sources"]})
     save_live_versions(versions_path, live_versions)
 
     print("[4/4] Publishing .ovmap packs, JSON subscription feeds, QGIS XML, portal & README...", flush=True)

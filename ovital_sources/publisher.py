@@ -16,6 +16,7 @@ from .overlay_binder import build_multi_imagery_groups
 from .ovmap_codec import write_ovmap_file
 from .portal import build_portal_html
 from .readme_atlas import write_charts
+from .nasa_latest import guide as nasa_guide
 from .reliability import windows, overview as quality_overview
 from .readme_qr import gallery, gallery_files
 from .readme_guide import diagnostics, overview, picks
@@ -189,6 +190,7 @@ def build_readme(
         "命令行用户可在仓库根目录运行 `python -m ovital_sources build-proxy-qr --help`，查看本地生成与验证选项。",
         "",
         *picks(live_sources, quality or {}, portal),
+        *nasa_guide((quality or {}).get("nasa_latest")),
         *quality_overview(quality or {}),
         '<a id="import"></a>',
         "",
