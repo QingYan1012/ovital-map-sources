@@ -12,8 +12,8 @@
       "duplicates": 0,
       "excluded": 0,
       "new": 6,
-      "passed": 62,
-      "failed": 0,
+      "passed": 61,
+      "failed": 1,
       "deferred": 6,
       "not_tested": 0
     },
@@ -354,8 +354,8 @@
       "duplicates": 62,
       "excluded": 0,
       "new": 0,
-      "passed": 191,
-      "failed": 3,
+      "passed": 190,
+      "failed": 4,
       "deferred": 0,
       "not_tested": 0
     }
@@ -397,16 +397,33 @@
         "passed": 24,
         "pending": 0,
         "isolated": 0
+      },
+      {
+        "time": "2026-12-26T04:25:41+00:00",
+        "tested": 29,
+        "passed": 23,
+        "pending": 0,
+        "isolated": 0
       }
     ],
     "counts": {
-      "常规测活": 217,
-      "通过": 24,
+      "宽限保留": 2,
+      "常规测活": 216,
+      "通过": 23,
       "存量待复核": 12,
-      "初检失败": 2,
-      "宽限保留": 3
+      "初检失败": 5
     },
     "rows": [
+      {
+        "id": 200,
+        "name": "高德卫星影像图",
+        "kind": "持续在线",
+        "status": "宽限保留",
+        "date_check": "未声明",
+        "reasons": [
+          "timeout"
+        ]
+      },
       {
         "id": 205,
         "name": "腾讯暗黑电子地图",
@@ -423,13 +440,11 @@
         "id": 531,
         "name": "高德地图大字体（老版）",
         "kind": "持续在线",
-        "status": "通过",
-        "highest": 18,
-        "detail": "细节候选",
+        "status": "宽限保留",
         "date_check": "未声明",
-        "checked": "2026-12-26",
-        "change": "样本未变",
-        "reasons": []
+        "reasons": [
+          "timeout"
+        ]
       },
       {
         "id": 218,
@@ -1012,30 +1027,30 @@
         ]
       },
       {
-        "id": 223,
+        "id": null,
         "name": "[AT] imagico.de: Eastern Alps autumn colors 2019",
         "kind": "持续在线",
-        "status": "宽限保留",
+        "status": "初检失败",
         "date_check": "历史日期可识别",
         "reasons": [
           "http_415"
         ]
       },
       {
-        "id": 229,
+        "id": null,
         "name": "[CH] imagico.de: Central Alps in late September 2016",
         "kind": "持续在线",
-        "status": "宽限保留",
+        "status": "初检失败",
         "date_check": "历史日期可识别",
         "reasons": [
           "http_415"
         ]
       },
       {
-        "id": 230,
+        "id": null,
         "name": "[CH] imagico.de: Western Alps autumn colors 2017",
         "kind": "持续在线",
-        "status": "宽限保留",
+        "status": "初检失败",
         "date_check": "历史日期可识别",
         "reasons": [
           "http_415"
@@ -1094,5 +1109,5 @@
     ]
   },
   "mode": "live",
-  "generated_at": "2026-12-26T03:58:31Z"
+  "generated_at": "2026-12-26T04:25:48Z"
 }

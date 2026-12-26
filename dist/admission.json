@@ -1,11 +1,11 @@
 {
   "mode": "live",
   "counts": {
-    "常规测活": 217,
-    "通过": 24,
+    "宽限保留": 2,
+    "常规测活": 216,
+    "通过": 23,
     "存量待复核": 12,
-    "初检失败": 2,
-    "宽限保留": 3
+    "初检失败": 5
   },
   "rows": [
     {
@@ -13,44 +13,11 @@
       "name": "高德卫星影像图",
       "projection": 1,
       "kind": "持续在线",
-      "status": "常规测活",
-      "reasons": [],
-      "date_check": "未声明",
-      "samples": [
-        {
-          "x": 26979,
-          "y": 12416,
-          "z": 15,
-          "pixels": "847f2196fe3e9baf562862830fc3733bb2513fbed41f9f6be0f5b23a79e54047"
-        },
-        {
-          "x": 27440,
-          "y": 13389,
-          "z": 15,
-          "pixels": "0ed60ed0cf82e32c630c8978f24b5ef5ca8cf6c0bc6ef6c8ca0c970b41229286"
-        },
-        {
-          "x": 106774,
-          "y": 56876,
-          "z": 17,
-          "pixels": "d47501d67cbb1973a0ca5401778db425d006fdb799cd9b1e636e3b238f991d01"
-        },
-        {
-          "x": 107918,
-          "y": 49666,
-          "z": 17,
-          "pixels": "2dec3d2f84c4cc236efc636ac6052663562389aff607f25fd82544825b83b3c9"
-        },
-        {
-          "x": 215837,
-          "y": 99333,
-          "z": 18,
-          "pixels": "18aa743335fc097d9836c548df3147d07754c9384141e4e422e947384cf03057"
-        }
+      "status": "宽限保留",
+      "reasons": [
+        "timeout"
       ],
-      "highest": 18,
-      "detail": "细节候选",
-      "checked": "2026-12-26",
+      "date_check": "未声明",
       "duplicates": [],
       "id": 200
     },
@@ -167,51 +134,11 @@
       "name": "高德地图大字体（老版）",
       "projection": 1,
       "kind": "持续在线",
-      "status": "通过",
-      "reasons": [],
-      "date_check": "未声明",
-      "samples": [
-        {
-          "x": 26979,
-          "y": 12416,
-          "z": 15,
-          "size": 256,
-          "pixels": "3aff84a1f19a3dda78799ded6767cee9b49296afe1c92219d0715063826e9558"
-        },
-        {
-          "x": 27440,
-          "y": 13389,
-          "z": 15,
-          "size": 256,
-          "pixels": "390b53ff07ffd959f42c725a7982d36d0d44b598d2b30f02108010c212339977"
-        },
-        {
-          "x": 106774,
-          "y": 56876,
-          "z": 17,
-          "size": 256,
-          "pixels": "67dcab3a480d4a35e980854266ed1e820363faa9940dfe0f00b76021ceaebe16"
-        },
-        {
-          "x": 107918,
-          "y": 49666,
-          "z": 17,
-          "size": 256,
-          "pixels": "3638010ee31913df0ac729f4302505de3ff9b5b305059ec878b091e840cdf5a3"
-        },
-        {
-          "x": 215837,
-          "y": 99333,
-          "z": 18,
-          "size": 256,
-          "pixels": "ce8e12570f6a0812778c1dd13165fe7c55340ab57bfa05309c4cc71da992031b"
-        }
+      "status": "宽限保留",
+      "reasons": [
+        "timeout"
       ],
-      "accepted": true,
-      "highest": 18,
-      "detail": "细节候选",
-      "checked": "2026-12-26",
-      "change": "样本未变",
+      "date_check": "未声明",
       "duplicates": [],
       "id": 531
     },
@@ -3729,13 +3656,13 @@
       "name": "[AT] imagico.de: Eastern Alps autumn colors 2019",
       "projection": 0,
       "kind": "持续在线",
-      "status": "宽限保留",
+      "status": "初检失败",
       "reasons": [
         "http_415"
       ],
       "date_check": "历史日期可识别",
       "duplicates": [],
-      "id": 223
+      "id": null
     },
     {
       "key": "7f76005f71b1670abb1e9f48ea3e922c6214d2b6c847ad662a217da793eabfc4",
@@ -3753,26 +3680,26 @@
       "name": "[CH] imagico.de: Central Alps in late September 2016",
       "projection": 0,
       "kind": "持续在线",
-      "status": "宽限保留",
+      "status": "初检失败",
       "reasons": [
         "http_415"
       ],
       "date_check": "历史日期可识别",
       "duplicates": [],
-      "id": 229
+      "id": null
     },
     {
       "key": "ede70be95ed97882db124851f9095e106ab1f416a68120578ba97d869ba79556",
       "name": "[CH] imagico.de: Western Alps autumn colors 2017",
       "projection": 0,
       "kind": "持续在线",
-      "status": "宽限保留",
+      "status": "初检失败",
       "reasons": [
         "http_415"
       ],
       "date_check": "历史日期可识别",
       "duplicates": [],
-      "id": 230
+      "id": null
     },
     {
       "key": "5e2ebec5164debcd043c749ffcc4ea6778e8470b05fca7c79caf2a5a923e4296",
@@ -4351,6 +4278,13 @@
       "time": "2026-12-26T03:58:26+00:00",
       "tested": 30,
       "passed": 24,
+      "pending": 0,
+      "isolated": 0
+    },
+    {
+      "time": "2026-12-26T04:25:41+00:00",
+      "tested": 29,
+      "passed": 23,
       "pending": 0,
       "isolated": 0
     }
