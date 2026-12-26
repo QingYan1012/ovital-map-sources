@@ -66,6 +66,7 @@ class MapSource:
     detected_mime: str = ""
     tile_bytes: int = 0
     probe_error: str = ""
+    endpoint_check: dict | None = field(default=None, repr=False, compare=False)
     daily_check: dict | None = field(default=None, repr=False, compare=False)
     tested_url: str = ""
     verified_at: str = ""

@@ -240,6 +240,9 @@ def cmd_build(args: argparse.Namespace) -> int:
         health_ledger=ledger, intake=intake,
     )
     if not args.skip_probe:
+        if not args.no_remote:
+            from .endpoint_review import write_report
+            write_report(root / "dist/endpoint-review.json", unique, reviews, live, ledger)
         history_path.write_text(json.dumps(result, ensure_ascii=False, indent=2)+"\n", encoding="utf8")
     intake["mode"] = "skip_probe" if args.skip_probe else "live"
     intake["generated_at"] = sub["meta"]["generated_at"]

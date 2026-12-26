@@ -69,6 +69,12 @@ def alpine_layer(s):
     return None
 
 
+def clear_map(s):
+    return (s.host.lower() == "geoservices.un.org" and s.use_https and s.port == 443
+            and s.projection == 0 and s.url_path ==
+            "/arcgis/rest/services/ClearMap_WebTopo/MapServer/tile/{$z}/{$y}/{$x}")
+
+
 def points(s):
     layer = alpine_layer(s)
     if layer:
