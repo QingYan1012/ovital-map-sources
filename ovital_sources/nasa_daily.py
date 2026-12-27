@@ -1,4 +1,4 @@
-"""Restricted, date-aware diagnostics for the two MODIS Aqua daily products."""
+"""Date-aware diagnostics for selected NASA GIBS daily imagery."""
 from datetime import datetime, timedelta, timezone
 import hashlib
 import http.client
@@ -12,8 +12,10 @@ from .models import ProbeResult
 
 HOST = "gibs.earthdata.nasa.gov"
 PATH = re.compile(
-    r"/wmts/epsg3857/best/MODIS_Aqua_CorrectedReflectance_(Bands721|TrueColor)"
-    r"/default//GoogleMapsCompatible_Level9/\{\$z\}/\{\$y\}/\{\$x\}\.jpg"
+    r"/wmts/epsg3857/best/(?:MODIS_Aqua_CorrectedReflectance_(?:Bands721|TrueColor)"
+    r"|VIIRS_NOAA2[01]_CorrectedReflectance_(?:TrueColor|BandsM11-I2-I1|BandsM3-I3-M11)"
+    r"|VIIRS_SNPP_CorrectedReflectance_TrueColor)"
+    r"/default//GoogleMapsCompatible_Level9/\{\$z\}/\{\$y\}/\{\$x\}\.jpe?g"
 )
 POINTS = (
     ("北京", 39.9042, 116.4074, 8),
@@ -79,7 +81,8 @@ def probe(s, timeout, now, reader=read_tile):
     def fail(reason):
         return ProbeResult(alive=False, error=reason, verified_at=now)
 
-    for age in (0, 1, 2):
+    legacy = "/VIIRS_SNPP_" in s.url_path
+    for age in ((0,) if legacy else (0, 1, 2)):
         day = (today - timedelta(days=age)).isoformat()
         distinct = set()
         # The original URL is always checked first. Control dates never replace it.
@@ -88,7 +91,7 @@ def probe(s, timeout, now, reader=read_tile):
             x, y = latlon_to_xyz(lat, lon, z)
             url = render_tile_url(s, x, y, z)
             if age:
-                url = url.replace("/default//", f"/default/{day}/").removesuffix(".jpg") + ".jpeg"
+                url = url.replace("/default//", f"/default/{day}/").rsplit(".", 1)[0] + ".jpeg"
             start = time.monotonic()
             status, body, actual = reader(url, timeout)
             elapsed = max(1, round((time.monotonic()-start)*1000))
@@ -105,7 +108,14 @@ def probe(s, timeout, now, reader=read_tile):
                 row["actual"] = actual
             if state != "image":
                 continue
-            if (age or actual) and actual != day:
+            # Never infer an acquisition date from HTTP success or the job clock.
+            try:
+                actual_day = datetime.strptime(actual or "", "%Y-%m-%d").date()
+            except ValueError:
+                actual_day = None
+            if legacy and actual_day and actual_day <= today and not distinct:
+                day = actual_day.isoformat()
+            if not actual_day or actual != day:
                 row["result"] = "date_mismatch"
                 continue
             if digest in distinct:
@@ -117,6 +127,7 @@ def probe(s, timeout, now, reader=read_tile):
                 if age:
                     evidence["recent_date"] = day
                     return fail(WAIT)
+                evidence["product_date"] = day
                 return ProbeResult(alive=True, latency_ms=elapsed, http_status=200,
                                    detected_mime="image/jpeg", tile_bytes=len(body),
                                    tested_url=url, verified_at=now)

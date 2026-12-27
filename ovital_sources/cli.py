@@ -216,11 +216,19 @@ def cmd_build(args: argparse.Namespace) -> int:
         )
 
     if not args.skip_probe and not args.no_remote:
+        from . import satellite
+        index = satellite.refresh(root, live)
+        print("Sentinel-2 city catalogues:", sum(bool(c["items"]) for c in index["cities"]))
         from . import nasa_latest
         if set(nasa_latest.PRODUCTS).intersection(map_id_registry["ids"].values()):
             raise ValueError("NASA backup ID conflicts with a registered source")
         snapshot = nasa_latest.scan(timeout=min(7, args.timeout))
         nasa_latest.write_outputs(root, snapshot)
+        verified = [dict(s.to_subscription_dict(), imagery=satellite.annotation(s))
+                    for s in live if s.daily_check and not s.probe_error]
+        index["bundle"] = satellite.write_bundle(root, verified, snapshot["sources"])
+        (root / "dist/satellite.json").write_text(json.dumps(index, ensure_ascii=False,
+            separators=(",", ":")) + "\n", encoding="utf8")
         print("NASA Aqua backups (UTC):", {r["map_id"]:r["imagery_date"] for r in snapshot["sources"]})
     save_live_versions(versions_path, live_versions)
 

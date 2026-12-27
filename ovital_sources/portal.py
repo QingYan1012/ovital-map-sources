@@ -76,8 +76,9 @@ def build_portal_html(
             "is_overlay": bool(s.get("is_overlay")),
             "is_road_overlay": bool(s.get("is_road_overlay")),
             "origin": s.get("origin", ""),
+            "imagery": s.get("imagery"),
             "notes": s.get("notes", ""),
-            "health": {"latency_ms": (s.get("health") or {}).get("latency_ms")},
+            "health": {"latency_ms": (s.get("health") or {}).get("latency_ms"), "grace": (s.get("health") or {}).get("grace", False)},
         }
         for s in subscription["sources"]
     ]
@@ -110,6 +111,8 @@ def build_portal_html(
             f"Sentinel-2 {html.escape(str(lv.get('sentinel2_year', '-')))}"
         )
 
+    from .satellite import portal_data as satellite_data
+    sat_json = json.dumps(satellite_data(root, report), ensure_ascii=False, separators=(",", ":")).replace("<", "\\u003c")
     tools = buttons = options = tabs = ""
     if report is not None:
         from .field_checks import embed_archive
@@ -311,16 +314,19 @@ def build_portal_html(
     }}
     .toast.show {{ opacity: 1; }}
   {fragment("workspace.css")}
+  {fragment("satellite.css")}
   </style>
 </head>
 <body id="home">
 {fragment("workspace.html")}
+{fragment("satellite.html")}
 <div class="wrap">
   <header>
     <h1>奥维互动地图图源订阅中心</h1>
     <div class="btn-row">
       <a class="btn primary" href="#downloads">订阅下载</a>
       {buttons}
+      <button class="btn" id="satLaunch">最新卫星影像</button>
       <a class="btn" href="https://github.com/{html.escape(repo_slug)}" target="_blank" rel="noopener">GitHub ↗</a>
     </div>
     <div class="subtitle">
@@ -1181,7 +1187,7 @@ function render() {{
     return `<tr>
       <td style="text-align:center;">${{chkCell}}</td>
       <td><code>${{s.map_id}}</code></td>
-      <td><strong>${{highlightText(s.name, q)}}</strong><div style="font-size:11.5px;color:#94a3b8">${{highlightText(s.group + (s.notes ? ' · ' + s.notes : ''), q)}}</div>${{ovPill}}</td>
+      <td><strong>${{highlightText(s.name, q)}}</strong>${{s.imagery?.release_date ? ' · 发布版' : s.imagery?.product_date ? ' · 产品日 '+esc(s.imagery.product_date)+(Date.now()-Date.parse(s.imagery.product_date)>=259200000?' ⚠ 滞后':'') : ''}}<div style="font-size:11.5px;color:#94a3b8">${{highlightText(s.group + (s.notes ? ' · ' + s.notes : ''), q)}}</div>${{ovPill}}</td>
       <td>${{routeBadge}}</td>
       <td><span class="badge b-cat">${{esc(CAT_LABELS[s.category] || s.category)}}</span></td>
       <td>${{esc(s.projection)}}</td>
@@ -1260,7 +1266,9 @@ render();
 }})();
 </script>
 {tools}
-<script>{fragment("workspace.js")}</script>
+<script>const satelliteIndex={sat_json};
+{fragment("satellite.js")}
+{fragment("workspace.js")}</script>
 </body>
 </html>
 """

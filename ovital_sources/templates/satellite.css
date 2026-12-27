@@ -1,0 +1,13 @@
+#satDialog{width:830px;box-sizing:border-box}
+#satDialog [hidden]{display:none!important}
+#satDialog .controls{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:12px}
+#satDialog select,#satDialog input{max-width:100%;min-width:0;background:var(--surface-2);color:inherit;border:1px solid var(--border);padding:7px;border-radius:7px}
+#satDialog input{width:112px}
+#satDialog label{max-width:100%;font-size:13px}
+#satDialog p{margin:10px 0;overflow-wrap:anywhere}
+#satRows{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(325px,100%),1fr));gap:10px}
+#satRows .atlasCard{overflow-wrap:anywhere;gap:6px}
+#satRows .satWarn{color:var(--text);border-left:3px solid #d99630}
+#satRows a{display:inline-block}
+#satPickMode[aria-pressed="true"]{outline:2px solid var(--accent)}
+@media(max-width:540px){#satDialog .controls{gap:6px}#satDialog .btn{font-size:12px;padding:6px 9px}#satVersions label{width:100%}#satVersions select{max-width:78%}}
