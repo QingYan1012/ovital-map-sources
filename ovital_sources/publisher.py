@@ -191,6 +191,9 @@ def build_readme(
         "",
         *picks(live_sources, quality or {}, portal),
         *nasa_guide((quality or {}).get("nasa_latest")),
+        "### 最新卫星影像", "",
+        "管理页支持每日产品日、Esri 点位拍摄日期、历史分屏及 Sentinel-2 低云检索。"
+        "详见[影像查询与奥维切片说明](SATELLITE.md)。", "",
         *quality_overview(quality or {}),
         '<a id="import"></a>',
         "",
@@ -678,6 +681,10 @@ def publish_all(
     ledger = health_ledger or {}
     for s in live_sources:
         d = s.to_subscription_dict()
+        from .satellite import annotation
+        stamp = annotation(s)
+        if stamp:
+            d["imagery"] = stamp
         ov_id = s.overlay_id_2 or s.overlay_id_1
         d["overlay_name"] = by_id[ov_id].name if ov_id > 0 and ov_id in by_id else ""
         avail = historical_availability(ledger.get(redact_url_secrets(canonical_key(s))))

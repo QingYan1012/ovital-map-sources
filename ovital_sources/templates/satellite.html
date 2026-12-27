@@ -1,0 +1,30 @@
+<dialog class="atlasDialog" id="satDialog" aria-labelledby="satHeading">
+  <form method="dialog"><button class="btn">关闭</button></form>
+  <h2 id="satHeading">最新卫星影像</h2>
+  <div class="controls" id="satModes">
+    <button class="btn" data-sat="daily">每日影像</button>
+    <button class="btn" data-sat="esri">拍摄日期</button>
+    <button class="btn" data-sat="s2">Sentinel-2 低云检索</button>
+  </div>
+  <div id="satPoint" hidden>
+    <div class="controls">
+      <label>城市 <select id="satCity"><option value="">自选点</option></select></label>
+      <label>经度 <input id="satX" type="number" step="any" min="-180" max="180"></label>
+      <label>纬度 <input id="satY" type="number" step="any" min="-85" max="85"></label>
+      <button class="btn" id="satPick">地图取点</button>
+    </div>
+    <div class="controls" id="satVersions">
+      <label>图层 A <select id="satA"></select></label>
+      <label>图层 B <select id="satB"></select></label>
+      <button class="btn" id="satCompare">分屏对比</button>
+    </div>
+    <div class="controls" id="satFilters">
+      <label>时间 <select id="satDays"><option value="7">近 7 天</option><option value="15">近 15 天</option><option value="30" selected>近 30 天</option></select></label>
+      <label>整景云量 <select id="satCloud"><option value="5">≤ 5%</option><option value="10" selected>≤ 10%</option><option value="20">≤ 20%</option></select></label>
+    </div>
+    <div class="controls"><button class="btn primary" id="satQuery">查询</button><span class="small">WGS84 · 查询会向相应公开服务发送坐标</span></div>
+  </div>
+  <p id="satStatus" class="small" role="status"></p>
+  <div id="satRows"></div>
+  <p class="small" id="satHelp"></p>
+</dialog>

@@ -236,7 +236,7 @@ def assess(sources, previous, ledger, registry, last, timeout, workers=4, checke
             old_source = prior.get(identity(s))
             s.daily_check["previous_live"] = bool(old_source and fingerprint(old_source) == key)
             row["daily"] = s.daily_check
-            row["date_check"] = "动态日期 · UTC " + s.daily_check["utc"]
+            row["date_check"] = "产品日 · UTC " + (s.daily_check.get("product_date") or "未核实")
         if not s.alive:
             reason = {nasa_daily.WAIT: "默认日期覆盖不足，近期影像有效",
                       nasa_daily.BLANK: "默认日期与历史对照均未通过"}.get(s.probe_error, s.probe_error)

@@ -122,6 +122,8 @@ window.atlas = (() => {
     tag.append(favorite);
     const head=node('strong',s.name);
     const stats=['Z'+s.min_zoom+'–'+s.max_zoom,'海外 '+(s.health.latency_ms==null?'未测':s.health.latency_ms+' ms')];
+    if(s.imagery?.release_date)stats.push('发布 '+s.imagery.release_date);
+    if(s.imagery?.product_date)stats.push('产品日 '+s.imagery.product_date);
     if(q?.grade)stats.push('等级 '+q.grade);
     if(q?.detail_zoom)stats.push('北京细节候选 Z'+q.detail_zoom);
     if (q?.history!=null) stats.push('历史 '+(q.history*100).toFixed(1)+'%');
@@ -409,7 +411,7 @@ window.atlas = (() => {
     $('mapBox').showModal();drawMap();
   }
   $('mapBox').onclose=()=>{
-    revision++;drag=null;fingers.clear();setFour(false);
+    revision++;drag=null;fingers.clear();setFour(false);picking('');
     for(const el of pane.querySelectorAll('div'))el.replaceChildren();
   };
   $('baseA').onchange=()=>{remember(layer('baseA').map_id);baseOptions(layer('baseB')?.map_id);drawMap();};
@@ -450,6 +452,9 @@ window.atlas = (() => {
   pane.onpointerup=e=>{
     fingers.delete(e.pointerId);
     if(!drag||drag[2]!==e.pointerId)return;
+    if(pickMode&&Math.hypot(e.clientX-drag[0],e.clientY-drag[1])<=5){
+      drag=null;pickAt(e);return;
+    }
     const [cx,cy]=center(),w=world();
     lng=(((cx-e.clientX+drag[0])/w%1)+1)%1*360-180;
     lat=Math.atan(Math.sinh(Math.PI*(1-2*clamp((cy-e.clientY+drag[1])/w,0,1))))*180/Math.PI;
@@ -520,6 +525,39 @@ window.atlas = (() => {
     if(!local.size && $('sortFilter').value==='device')$('sortFilter').value='default';
     if([...document.querySelectorAll('#quickTabs button')].some(b=>b.dataset.preset===state.preset))setPreset(state.preset);
   }
+  let pickMode='';
+  function picking(mode){
+    pickMode=mode;
+    $('satPickMode').setAttribute('aria-pressed',String(!!mode));
+    $('satPickMode').textContent=mode?'点击地图取点 · 取消':'取点查日期';
+  }
+  function pickAt(e){
+    if(layer('baseA')?.projection_code!==0){
+      showToast('请切换到 WGS84 墨卡托底图取点');return;
+    }
+    const rect=pane.getBoundingClientRect(),w=world(),[x,y]=center();
+    const width=pane.clientWidth/(four?2:1),height=pane.clientHeight/(four?2:1);
+    const px=x+((e.clientX-rect.left-pane.clientLeft+pane.clientWidth)%width)-width/2;
+    const py=y+((e.clientY-rect.top-pane.clientTop+pane.clientHeight)%height)-height/2;
+    const xy=[(((px/w)%1+1)%1)*360-180,Math.atan(Math.sinh(Math.PI*(1-2*clamp(py/w,0,1))))*180/Math.PI];
+    const mode=pickMode;
+    picking('');$('mapBox').close();
+    querySatellite(mode,xy.map(n=>Number(n.toFixed(6))),[layer('baseA'),layer('baseB')].filter(Boolean).map(s=>s.map_id));
+  }
+  $('satPickMode').onclick=()=>picking(pickMode?'':'esri');
+  const querySatellite=mountSatellite(satelliteIndex,{
+    preview:openMap,
+    pick(mode,xy,a,b){
+      openMap(mode==='esri'&&a?a:215);
+      [lng,lat]=xy;
+      if(mode==='esri')baseOptions(b);
+      drawMap();picking(mode);
+    },
+    compare(a,b,xy){
+      openMap(a);[lng,lat]=xy;z=17;
+      baseOptions(b);$('split').value=50;drawMap();
+    }
+  });
   return {draw,sort,accept,reset,remember,mappable,isStar:id=>stars.has(id)};
 })();
 render();
