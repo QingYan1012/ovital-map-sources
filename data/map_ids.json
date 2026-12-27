@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0",
-  "next_id_hint": 581,
+  "next_id_hint": 589,
   "ids": {
     "webst{s}.is.autonavi.com/appmaptile?style=6&x={x}&y={y}&z={z}": 200,
     "webrd{s}.is.autonavi.com/appmaptile?lang=zh_cn&scale=1&size=1&style=8&x={x}&y={y}&z={z}": 201,
@@ -275,6 +275,12 @@
     "raster.sitg.ge.ch/arcgis/rest/services/ORTHOPHOTOS_2023_EPSG3857/MapServer/tile/{z}/{y}/{x}": 578,
     "raster.sitg.ge.ch/arcgis/rest/services/ORTHOPHOTOS_2024_EPSG3857/MapServer/tile/{z}/{y}/{x}": 579,
     "nyampire.conohawing.com/ortho-nerima-ku/{z}/{x}/{y}.png": 580,
+    "gibs.earthdata.nasa.gov/wmts/epsg3857/best/VIIRS_NOAA21_CorrectedReflectance_TrueColor/default//GoogleMapsCompatible_Level9/{z}/{y}/{x}.jpeg": 583,
+    "gibs.earthdata.nasa.gov/wmts/epsg3857/best/VIIRS_NOAA21_CorrectedReflectance_BandsM11-I2-I1/default//GoogleMapsCompatible_Level9/{z}/{y}/{x}.jpeg": 584,
+    "gibs.earthdata.nasa.gov/wmts/epsg3857/best/VIIRS_NOAA21_CorrectedReflectance_BandsM3-I3-M11/default//GoogleMapsCompatible_Level9/{z}/{y}/{x}.jpeg": 585,
+    "gibs.earthdata.nasa.gov/wmts/epsg3857/best/VIIRS_NOAA20_CorrectedReflectance_TrueColor/default//GoogleMapsCompatible_Level9/{z}/{y}/{x}.jpeg": 586,
+    "gibs.earthdata.nasa.gov/wmts/epsg3857/best/VIIRS_NOAA20_CorrectedReflectance_BandsM11-I2-I1/default//GoogleMapsCompatible_Level9/{z}/{y}/{x}.jpeg": 587,
+    "gibs.earthdata.nasa.gov/wmts/epsg3857/best/VIIRS_NOAA20_CorrectedReflectance_BandsM3-I3-M11/default//GoogleMapsCompatible_Level9/{z}/{y}/{x}.jpeg": 588,
     "__reserved_composite_800__": 800,
     "__reserved_composite_801__": 801,
     "__reserved_composite_802__": 802,

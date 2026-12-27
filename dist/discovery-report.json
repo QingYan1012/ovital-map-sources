@@ -1,20 +1,20 @@
 {
   "previous_pool": true,
-  "unique": 513,
+  "unique": 519,
   "feeds": {
     "curated_2026": {
-      "parsed": 68,
-      "collected": 68,
+      "parsed": 76,
+      "collected": 76,
       "rejected": 0,
       "events": {},
       "reasons": {},
-      "retained": 68,
+      "retained": 76,
       "duplicates": 0,
       "excluded": 0,
-      "new": 6,
-      "passed": 60,
-      "failed": 5,
-      "deferred": 3,
+      "new": 14,
+      "passed": 70,
+      "failed": 2,
+      "deferred": 4,
       "not_tested": 0
     },
     "discover:esri-wayback-latest": {
@@ -95,8 +95,8 @@
       "excluded": 0,
       "new": 3,
       "passed": 0,
-      "failed": 3,
-      "deferred": 0,
+      "failed": 0,
+      "deferred": 3,
       "not_tested": 0
     },
     "discover:github:japan-road-jp/KonjyakuMap_TileMap_for_QGIS": {
@@ -225,8 +225,8 @@
       "excluded": 0,
       "new": 10,
       "passed": 0,
-      "failed": 5,
-      "deferred": 5,
+      "failed": 0,
+      "deferred": 10,
       "not_tested": 0
     },
     "discover:opengeos-leafmap-basemaps": {
@@ -258,8 +258,8 @@
       "excluded": 0,
       "new": 33,
       "passed": 0,
-      "failed": 2,
-      "deferred": 31,
+      "failed": 0,
+      "deferred": 33,
       "not_tested": 0
     },
     "discover:osmlab-editor-layer-index": {
@@ -273,8 +273,8 @@
       "excluded": 0,
       "new": 25,
       "passed": 0,
-      "failed": 7,
-      "deferred": 18,
+      "failed": 0,
+      "deferred": 25,
       "not_tested": 0
     },
     "discover:qgis-china-xyz-gist": {
@@ -302,13 +302,13 @@
       "reasons": {
         "requires_key": 13
       },
-      "retained": 7,
-      "duplicates": 22,
+      "retained": 5,
+      "duplicates": 24,
       "excluded": 0,
-      "new": 7,
+      "new": 5,
       "passed": 0,
-      "failed": 2,
-      "deferred": 5,
+      "failed": 3,
+      "deferred": 2,
       "not_tested": 0
     },
     "github:htoooth/Leaflet.ChineseTmsProviders": {
@@ -325,8 +325,8 @@
       "excluded": 0,
       "new": 5,
       "passed": 0,
-      "failed": 1,
-      "deferred": 4,
+      "failed": 0,
+      "deferred": 5,
       "not_tested": 0
     },
     "github:soneverdance/ovital": {
@@ -340,8 +340,8 @@
       "excluded": 103,
       "new": 104,
       "passed": 0,
-      "failed": 45,
-      "deferred": 59,
+      "failed": 0,
+      "deferred": 104,
       "not_tested": 0
     },
     "previous_live_pool": {
@@ -354,8 +354,8 @@
       "duplicates": 62,
       "excluded": 0,
       "new": 0,
-      "passed": 192,
-      "failed": 1,
+      "passed": 193,
+      "failed": 0,
       "deferred": 0,
       "not_tested": 0
     }
@@ -432,26 +432,23 @@
         "passed": 23,
         "pending": 0,
         "isolated": 0
+      },
+      {
+        "time": "2026-12-27T11:38:40+00:00",
+        "tested": 41,
+        "passed": 34,
+        "pending": 0,
+        "isolated": 1
       }
     ],
     "counts": {
-      "宽限保留": 3,
-      "通过": 23,
-      "常规测活": 208,
-      "初检失败": 68,
-      "存量待复核": 21
+      "常规测活": 210,
+      "通过": 34,
+      "存量待复核": 19,
+      "初检失败": 4,
+      "隔离": 1
     },
     "rows": [
-      {
-        "id": 200,
-        "name": "高德卫星影像图",
-        "kind": "持续在线",
-        "status": "宽限保留",
-        "date_check": "未声明",
-        "reasons": [
-          "timeout"
-        ]
-      },
       {
         "id": 201,
         "name": "高德矢量电子地图",
@@ -461,7 +458,7 @@
         "detail": "细节候选",
         "date_check": "未声明",
         "checked": "2026-12-27",
-        "change": "无可比样本",
+        "change": "样本未变",
         "reasons": []
       },
       {
@@ -473,38 +470,8 @@
         "detail": "细节候选",
         "date_check": "未声明",
         "checked": "2026-12-27",
-        "change": "无可比样本",
+        "change": "样本未变",
         "reasons": []
-      },
-      {
-        "id": null,
-        "name": "onlinemap.bdimg.com / tile",
-        "kind": "首次发现",
-        "status": "初检失败",
-        "date_check": "未声明",
-        "reasons": [
-          "host_unreachable:dns_or_refused"
-        ]
-      },
-      {
-        "id": null,
-        "name": "shangetumap.bdimg.com / it",
-        "kind": "首次发现",
-        "status": "初检失败",
-        "date_check": "未声明",
-        "reasons": [
-          "host_unreachable:dns_or_refused"
-        ]
-      },
-      {
-        "id": 531,
-        "name": "高德地图大字体（老版）",
-        "kind": "持续在线",
-        "status": "宽限保留",
-        "date_check": "未声明",
-        "reasons": [
-          "timeout"
-        ]
       },
       {
         "id": 213,
@@ -515,42 +482,340 @@
         "detail": "细节候选",
         "date_check": "未声明",
         "checked": "2026-12-27",
-        "change": "无可比样本",
+        "change": "样本未变",
         "reasons": []
+      },
+      {
+        "id": 583,
+        "name": "NOAA21 VIIRS 真彩色",
+        "kind": "首次发现",
+        "status": "通过",
+        "highest": 9,
+        "date_check": "产品日 · UTC 2026-12-27",
+        "checked": "2026-12-27",
+        "reasons": [],
+        "daily": {
+          "utc": "2026-12-27",
+          "samples": [
+            {
+              "region": "北京",
+              "x": 210,
+              "y": 97,
+              "z": 8,
+              "requested": "default",
+              "http": 200,
+              "result": "image",
+              "actual": "2026-12-27",
+              "pixels": "a01db30e60d26245af77d5dd23bebed2d08ec6e917535966c0fcb71e972b42d3"
+            },
+            {
+              "region": "上海",
+              "x": 428,
+              "y": 209,
+              "z": 9,
+              "requested": "default",
+              "http": 200,
+              "result": "image",
+              "actual": "2026-12-27",
+              "pixels": "8e06b9520c0baf65c7e1b664f6e3de2539b1f151568dd527d1dda6e0adeb4fd2"
+            }
+          ],
+          "recent_date": null,
+          "product_date": "2026-12-27",
+          "previous_live": false
+        }
+      },
+      {
+        "id": 584,
+        "name": "NOAA21 VIIRS M11-I2-I1",
+        "kind": "首次发现",
+        "status": "通过",
+        "highest": 9,
+        "date_check": "产品日 · UTC 2026-12-27",
+        "checked": "2026-12-27",
+        "reasons": [],
+        "daily": {
+          "utc": "2026-12-27",
+          "samples": [
+            {
+              "region": "北京",
+              "x": 210,
+              "y": 97,
+              "z": 8,
+              "requested": "default",
+              "http": 200,
+              "result": "image",
+              "actual": "2026-12-27",
+              "pixels": "af557c215263f024001fc7d302fe289b032c53f88ecd9f88635e8dc43529f32b"
+            },
+            {
+              "region": "上海",
+              "x": 428,
+              "y": 209,
+              "z": 9,
+              "requested": "default",
+              "http": 200,
+              "result": "image",
+              "actual": "2026-12-27",
+              "pixels": "96b183f1ec051d5f1223bc5bb2814d519ca6577c2b6e218040ac5e2c957259b3"
+            }
+          ],
+          "recent_date": null,
+          "product_date": "2026-12-27",
+          "previous_live": false
+        }
+      },
+      {
+        "id": 585,
+        "name": "NOAA21 VIIRS M3-I3-M11",
+        "kind": "首次发现",
+        "status": "通过",
+        "highest": 9,
+        "date_check": "产品日 · UTC 2026-12-27",
+        "checked": "2026-12-27",
+        "reasons": [],
+        "daily": {
+          "utc": "2026-12-27",
+          "samples": [
+            {
+              "region": "北京",
+              "x": 210,
+              "y": 97,
+              "z": 8,
+              "requested": "default",
+              "http": 200,
+              "result": "image",
+              "actual": "2026-12-27",
+              "pixels": "f3929ddd6b856e0170317a5ece128138479715634c1cae32a2470343acdfa5c9"
+            },
+            {
+              "region": "上海",
+              "x": 428,
+              "y": 209,
+              "z": 9,
+              "requested": "default",
+              "http": 200,
+              "result": "image",
+              "actual": "2026-12-27",
+              "pixels": "737e5ef2498ef343b8fa0c746157daaef1153bf69a252e838ac3271029072329"
+            }
+          ],
+          "recent_date": null,
+          "product_date": "2026-12-27",
+          "previous_live": false
+        }
+      },
+      {
+        "id": 586,
+        "name": "NOAA20 VIIRS 真彩色",
+        "kind": "首次发现",
+        "status": "通过",
+        "highest": 9,
+        "date_check": "产品日 · UTC 2026-12-27",
+        "checked": "2026-12-27",
+        "reasons": [],
+        "daily": {
+          "utc": "2026-12-27",
+          "samples": [
+            {
+              "region": "北京",
+              "x": 210,
+              "y": 97,
+              "z": 8,
+              "requested": "default",
+              "http": 200,
+              "result": "image",
+              "actual": "2026-12-27",
+              "pixels": "0fc38927385f44eb54d41a3b1dfad1731f139535d2d674676e92d13076fec354"
+            },
+            {
+              "region": "上海",
+              "x": 428,
+              "y": 209,
+              "z": 9,
+              "requested": "default",
+              "http": 200,
+              "result": "image",
+              "actual": "2026-12-27",
+              "pixels": "ced22779d74adffcb17bf1433a9d2002f179ad5abd31c284e160f563938eb8c8"
+            }
+          ],
+          "recent_date": null,
+          "product_date": "2026-12-27",
+          "previous_live": false
+        }
+      },
+      {
+        "id": 587,
+        "name": "NOAA20 VIIRS M11-I2-I1",
+        "kind": "首次发现",
+        "status": "通过",
+        "highest": 9,
+        "date_check": "产品日 · UTC 2026-12-27",
+        "checked": "2026-12-27",
+        "reasons": [],
+        "daily": {
+          "utc": "2026-12-27",
+          "samples": [
+            {
+              "region": "北京",
+              "x": 210,
+              "y": 97,
+              "z": 8,
+              "requested": "default",
+              "http": 200,
+              "result": "image",
+              "actual": "2026-12-27",
+              "pixels": "76971c20b44b8f87ec8bd0366a2fa34cc778473e1be362bbcdad2ca6ed0a131b"
+            },
+            {
+              "region": "上海",
+              "x": 428,
+              "y": 209,
+              "z": 9,
+              "requested": "default",
+              "http": 200,
+              "result": "image",
+              "actual": "2026-12-27",
+              "pixels": "b59e397fb99fd7be1738134376d70227c8d01f50951555d196fc1f471b91b064"
+            }
+          ],
+          "recent_date": null,
+          "product_date": "2026-12-27",
+          "previous_live": false
+        }
+      },
+      {
+        "id": 588,
+        "name": "NOAA20 VIIRS M3-I3-M11",
+        "kind": "首次发现",
+        "status": "通过",
+        "highest": 9,
+        "date_check": "产品日 · UTC 2026-12-27",
+        "checked": "2026-12-27",
+        "reasons": [],
+        "daily": {
+          "utc": "2026-12-27",
+          "samples": [
+            {
+              "region": "北京",
+              "x": 210,
+              "y": 97,
+              "z": 8,
+              "requested": "default",
+              "http": 200,
+              "result": "image",
+              "actual": "2026-12-27",
+              "pixels": "a8a0836b8f4bedbd11e0e99077ee98c7ddfccab81920effa31739584fc7200fb"
+            },
+            {
+              "region": "上海",
+              "x": 428,
+              "y": 209,
+              "z": 9,
+              "requested": "default",
+              "http": 200,
+              "result": "image",
+              "actual": "2026-12-27",
+              "pixels": "76ea8c6146390b79246726b34c742c4ffc9a6897ca610b42cfb1d705258e27a4"
+            }
+          ],
+          "recent_date": null,
+          "product_date": "2026-12-27",
+          "previous_live": false
+        }
+      },
+      {
+        "id": 271,
+        "name": "NASA Aqua 假彩色 721",
+        "kind": "恢复上线",
+        "status": "通过",
+        "highest": 9,
+        "date_check": "产品日 · UTC 2026-12-27",
+        "checked": "2026-12-27",
+        "reasons": [],
+        "daily": {
+          "utc": "2026-12-27",
+          "samples": [
+            {
+              "region": "北京",
+              "x": 210,
+              "y": 97,
+              "z": 8,
+              "requested": "default",
+              "http": 200,
+              "result": "image",
+              "actual": "2026-12-27",
+              "pixels": "7f5b14b4fcef31c18afa6f570c895a2ad0b289466b3a253bc4433c04a71c36e2"
+            },
+            {
+              "region": "上海",
+              "x": 428,
+              "y": 209,
+              "z": 9,
+              "requested": "default",
+              "http": 200,
+              "result": "image",
+              "actual": "2026-12-27",
+              "pixels": "b8a0a94e42b5223db48dc33c6b3cdbae538b3a808cb1d33bb27b1000016ff2c4"
+            }
+          ],
+          "recent_date": null,
+          "product_date": "2026-12-27",
+          "previous_live": false
+        }
+      },
+      {
+        "id": 272,
+        "name": "NASA Aqua 真彩色",
+        "kind": "恢复上线",
+        "status": "通过",
+        "highest": 9,
+        "date_check": "产品日 · UTC 2026-12-27",
+        "checked": "2026-12-27",
+        "reasons": [],
+        "daily": {
+          "utc": "2026-12-27",
+          "samples": [
+            {
+              "region": "北京",
+              "x": 210,
+              "y": 97,
+              "z": 8,
+              "requested": "default",
+              "http": 200,
+              "result": "image",
+              "actual": "2026-12-27",
+              "pixels": "145c749a93899770c43efb48b90b45b0fa25c2ddbb89f9b96240b34170292707"
+            },
+            {
+              "region": "上海",
+              "x": 428,
+              "y": 209,
+              "z": 9,
+              "requested": "default",
+              "http": 200,
+              "result": "image",
+              "actual": "2026-12-27",
+              "pixels": "21bbb328fa60519a6faee4933eeddea1b193d2fd0733eccfa8735f221ad2d1f2"
+            }
+          ],
+          "recent_date": null,
+          "product_date": "2026-12-27",
+          "previous_live": false
+        }
       },
       {
         "id": 254,
         "name": "[DE] Berlin/Geoportal DOP20RGB (2025) Sommer",
         "kind": "持续在线",
-        "status": "存量待复核",
-        "highest": 12,
-        "detail": "未验证",
+        "status": "通过",
+        "highest": 20,
+        "detail": "疑似放大",
         "date_check": "未声明",
         "checked": "2026-12-27",
-        "change": "无可比样本",
-        "reasons": [
-          "HTTP 502"
-        ]
-      },
-      {
-        "id": null,
-        "name": "Digitaal Vlaanderen most recent aerial imagery",
-        "kind": "首次发现",
-        "status": "初检失败",
-        "date_check": "未声明",
-        "reasons": [
-          "http_400"
-        ]
-      },
-      {
-        "id": null,
-        "name": "Digitaal Vlaanderen preliminary aerial imagery",
-        "kind": "首次发现",
-        "status": "初检失败",
-        "date_check": "未声明",
-        "reasons": [
-          "http_400"
-        ]
+        "change": "样本未变",
+        "reasons": []
       },
       {
         "id": 262,
@@ -560,6 +825,16 @@
         "date_check": "未声明",
         "reasons": [
           "极区投影 EPSG:3031 不支持"
+        ]
+      },
+      {
+        "id": null,
+        "name": "Esri.ArcticImagery",
+        "kind": "恢复候选",
+        "status": "初检失败",
+        "date_check": "未声明",
+        "reasons": [
+          "blank_or_placeholder"
         ]
       },
       {
@@ -614,115 +889,33 @@
       },
       {
         "id": null,
-        "name": "NASAGIBS.ModisAquaBands721CR",
+        "name": "NASAGIBS.MEaSUREsIceVelocity3413",
         "kind": "恢复候选",
-        "status": "初检失败",
-        "date_check": "动态日期 · UTC 2026-12-27",
+        "status": "隔离",
+        "date_check": "未声明",
         "reasons": [
-          "默认日期覆盖不足，近期影像有效"
-        ],
-        "daily": {
-          "utc": "2026-12-27",
-          "samples": [
-            {
-              "region": "北京",
-              "x": 210,
-              "y": 97,
-              "z": 8,
-              "requested": "default",
-              "http": 200,
-              "result": "black"
-            },
-            {
-              "region": "上海",
-              "x": 428,
-              "y": 209,
-              "z": 9,
-              "requested": "default",
-              "http": 200,
-              "result": "black"
-            },
-            {
-              "region": "广州",
-              "x": 417,
-              "y": 222,
-              "z": 9,
-              "requested": "default",
-              "http": 200,
-              "result": "black"
-            },
-            {
-              "region": "悉尼",
-              "x": 235,
-              "y": 153,
-              "z": 8,
-              "requested": "default",
-              "http": 200,
-              "result": "black"
-            },
-            {
-              "region": "伦敦",
-              "x": 127,
-              "y": 85,
-              "z": 8,
-              "requested": "default",
-              "http": 200,
-              "result": "black"
-            },
-            {
-              "region": "洛杉矶",
-              "x": 43,
-              "y": 102,
-              "z": 8,
-              "requested": "default",
-              "http": 200,
-              "result": "black"
-            },
-            {
-              "region": "布宜诺斯艾利斯",
-              "x": 86,
-              "y": 154,
-              "z": 8,
-              "requested": "default",
-              "http": 200,
-              "result": "black"
-            },
-            {
-              "region": "北京",
-              "x": 210,
-              "y": 97,
-              "z": 8,
-              "requested": "2026-12-26",
-              "http": 200,
-              "result": "image",
-              "actual": "2026-12-26",
-              "pixels": "de5aa2dc92d58d97e689ae39f9202f86e99dca35ce31319fdfc1c8dcc9d30eba"
-            },
-            {
-              "region": "上海",
-              "x": 428,
-              "y": 209,
-              "z": 9,
-              "requested": "2026-12-26",
-              "http": 200,
-              "result": "image",
-              "actual": "2026-12-26",
-              "pixels": "c78a0de40a76af201e508423494592ad52d37c2f1d167543b2888566ba2ec793"
-            }
-          ],
-          "recent_date": "2026-12-26",
-          "previous_live": false
-        }
+          "极区投影 EPSG:3413 不支持"
+        ]
       },
       {
         "id": null,
-        "name": "NASAGIBS.ModisAquaTrueColorCR",
+        "name": "NASAGIBS.ModisTerraBands721CR",
         "kind": "恢复候选",
         "status": "初检失败",
-        "date_check": "动态日期 · UTC 2026-12-27",
+        "date_check": "未声明",
         "reasons": [
-          "默认日期覆盖不足，近期影像有效"
-        ],
+          "blank_or_placeholder"
+        ]
+      },
+      {
+        "id": 274,
+        "name": "NASAGIBS.ViirsTrueColorCR",
+        "kind": "持续在线",
+        "status": "通过",
+        "highest": 9,
+        "date_check": "产品日 · UTC 2026-11-02",
+        "checked": "2026-12-27",
+        "reasons": [],
         "daily": {
           "utc": "2026-12-27",
           "samples": [
@@ -733,7 +926,9 @@
               "z": 8,
               "requested": "default",
               "http": 200,
-              "result": "black"
+              "result": "image",
+              "actual": "2026-11-02",
+              "pixels": "005c546594f3842bcbbf19538a68a6a83f9f7ed7a5828ee885bb8540eb5b71ed"
             },
             {
               "region": "上海",
@@ -742,78 +937,14 @@
               "z": 9,
               "requested": "default",
               "http": 200,
-              "result": "black"
-            },
-            {
-              "region": "广州",
-              "x": 417,
-              "y": 222,
-              "z": 9,
-              "requested": "default",
-              "http": 200,
-              "result": "black"
-            },
-            {
-              "region": "悉尼",
-              "x": 235,
-              "y": 153,
-              "z": 8,
-              "requested": "default",
-              "http": 200,
-              "result": "black"
-            },
-            {
-              "region": "伦敦",
-              "x": 127,
-              "y": 85,
-              "z": 8,
-              "requested": "default",
-              "http": 200,
-              "result": "black"
-            },
-            {
-              "region": "洛杉矶",
-              "x": 43,
-              "y": 102,
-              "z": 8,
-              "requested": "default",
-              "http": 200,
-              "result": "black"
-            },
-            {
-              "region": "布宜诺斯艾利斯",
-              "x": 86,
-              "y": 154,
-              "z": 8,
-              "requested": "default",
-              "http": 200,
-              "result": "black"
-            },
-            {
-              "region": "北京",
-              "x": 210,
-              "y": 97,
-              "z": 8,
-              "requested": "2026-12-26",
-              "http": 200,
               "result": "image",
-              "actual": "2026-12-26",
-              "pixels": "2865f6dd52b2a0c6c34e7e5995c719267a5d27f19227ca83bbf1b7ab64622fe2"
-            },
-            {
-              "region": "上海",
-              "x": 428,
-              "y": 209,
-              "z": 9,
-              "requested": "2026-12-26",
-              "http": 200,
-              "result": "image",
-              "actual": "2026-12-26",
-              "pixels": "3aeef4b55027291a709c77461c896f05bd106ffe12d1c726a45122214a2b8229"
+              "actual": "2026-11-02",
+              "pixels": "83129bfb1e4a52de47d702fb34517dbe082290e750a95891b30cb3d1f252debb"
             }
           ],
-          "recent_date": "2026-12-26",
-          "previous_live": false
+          "recent_date": null,
+          "product_date": "2026-11-02",
+          "previous_live": true
         }
       },
       {
@@ -825,7 +956,7 @@
         "detail": "疑似放大",
         "date_check": "未声明",
         "checked": "2026-12-27",
-        "change": "无可比样本",
+        "change": "样本未变",
         "reasons": []
       },
       {
@@ -837,7 +968,7 @@
         "detail": "细节候选",
         "date_check": "未声明",
         "checked": "2026-12-27",
-        "change": "无可比样本",
+        "change": "样本未变",
         "reasons": []
       },
       {
@@ -849,19 +980,9 @@
         "detail": "未验证",
         "date_check": "未声明",
         "checked": "2026-12-27",
-        "change": "无可比样本",
+        "change": "样本未变",
         "reasons": [
-          "瓦片尺寸不符"
-        ]
-      },
-      {
-        "id": null,
-        "name": "tile-cyclosm.openstreetmap.fr / cyclosm-lite",
-        "kind": "首次发现",
-        "status": "初检失败",
-        "date_check": "未声明",
-        "reasons": [
-          "tiny_tile_116b"
+          "HTTP 502"
         ]
       },
       {
@@ -873,7 +994,7 @@
         "detail": "疑似放大",
         "date_check": "未声明",
         "checked": "2026-12-27",
-        "change": "无可比样本",
+        "change": "样本未变",
         "reasons": []
       },
       {
@@ -885,7 +1006,7 @@
         "detail": "细节候选",
         "date_check": "未声明",
         "checked": "2026-12-27",
-        "change": "无可比样本",
+        "change": "样本未变",
         "reasons": []
       },
       {
@@ -910,28 +1031,8 @@
         "detail": "细节候选",
         "date_check": "未声明",
         "checked": "2026-12-27",
-        "change": "无可比样本",
+        "change": "样本未变",
         "reasons": []
-      },
-      {
-        "id": null,
-        "name": "cdn.lima-labs.com / tiles",
-        "kind": "首次发现",
-        "status": "初检失败",
-        "date_check": "未声明",
-        "reasons": [
-          "host_unreachable:network"
-        ]
-      },
-      {
-        "id": null,
-        "name": "Digitaal Vlaanderen GRB",
-        "kind": "首次发现",
-        "status": "初检失败",
-        "date_check": "未声明",
-        "reasons": [
-          "http_400"
-        ]
       },
       {
         "id": 555,
@@ -942,28 +1043,8 @@
         "detail": "细节候选",
         "date_check": "未声明",
         "checked": "2026-12-27",
-        "change": "无可比样本",
+        "change": "样本未变",
         "reasons": []
-      },
-      {
-        "id": null,
-        "name": "ODOT Road Inventory",
-        "kind": "首次发现",
-        "status": "初检失败",
-        "date_check": "未声明",
-        "reasons": [
-          "http_204"
-        ]
-      },
-      {
-        "id": null,
-        "name": "OSM_TMS_18",
-        "kind": "首次发现",
-        "status": "初检失败",
-        "date_check": "未声明",
-        "reasons": [
-          "host_unreachable:dns_or_refused"
-        ]
       },
       {
         "id": 565,
@@ -974,38 +1055,8 @@
         "detail": "细节候选",
         "date_check": "未声明",
         "checked": "2026-12-27",
-        "change": "无可比样本",
+        "change": "样本未变",
         "reasons": []
-      },
-      {
-        "id": 331,
-        "name": "高德路网标注（透明叠加）",
-        "kind": "持续在线",
-        "status": "宽限保留",
-        "date_check": "未声明",
-        "reasons": [
-          "timeout"
-        ]
-      },
-      {
-        "id": null,
-        "name": "天地图影像中文注记（透明叠加·WGS84）",
-        "kind": "首次发现",
-        "status": "初检失败",
-        "date_check": "未声明",
-        "reasons": [
-          "requires_api_key"
-        ]
-      },
-      {
-        "id": null,
-        "name": "天地图矢量中文注记（透明叠加·WGS84）",
-        "kind": "首次发现",
-        "status": "初检失败",
-        "date_check": "未声明",
-        "reasons": [
-          "requires_api_key"
-        ]
       },
       {
         "id": 346,
@@ -1016,7 +1067,7 @@
         "detail": "未验证",
         "date_check": "未声明",
         "checked": "2026-12-27",
-        "change": "无可比样本",
+        "change": "样本未变",
         "reasons": [
           "全透明"
         ]
@@ -1030,7 +1081,7 @@
         "detail": "未验证",
         "date_check": "未声明",
         "checked": "2026-12-27",
-        "change": "无可比样本",
+        "change": "样本未变",
         "reasons": [
           "全透明"
         ]
@@ -1044,7 +1095,7 @@
         "detail": "未验证",
         "date_check": "未声明",
         "checked": "2026-12-27",
-        "change": "无可比样本",
+        "change": "样本未变",
         "reasons": [
           "全透明"
         ]
@@ -1061,26 +1112,6 @@
         "change": "无可比样本",
         "reasons": [
           "重定向"
-        ]
-      },
-      {
-        "id": null,
-        "name": "onlinemap.bdimg.com / onlinelabel",
-        "kind": "首次发现",
-        "status": "初检失败",
-        "date_check": "未声明",
-        "reasons": [
-          "host_unreachable:dns_or_refused"
-        ]
-      },
-      {
-        "id": null,
-        "name": "Openstreetmap黑白",
-        "kind": "首次发现",
-        "status": "初检失败",
-        "date_check": "未声明",
-        "reasons": [
-          "host_unreachable:dns_or_refused"
         ]
       },
       {
@@ -1120,29 +1151,9 @@
         "detail": "未验证",
         "date_check": "未声明",
         "checked": "2026-12-27",
-        "change": "无可比样本",
+        "change": "样本未变",
         "reasons": [
           "全透明"
-        ]
-      },
-      {
-        "id": null,
-        "name": "智图暖色无标注",
-        "kind": "首次发现",
-        "status": "初检失败",
-        "date_check": "未声明",
-        "reasons": [
-          "http_499"
-        ]
-      },
-      {
-        "id": null,
-        "name": "智图暖色注记",
-        "kind": "首次发现",
-        "status": "初检失败",
-        "date_check": "未声明",
-        "reasons": [
-          "http_499"
         ]
       },
       {
@@ -1161,52 +1172,22 @@
       },
       {
         "id": null,
-        "name": "智图灰色无注记",
-        "kind": "首次发现",
-        "status": "初检失败",
-        "date_check": "未声明",
-        "reasons": [
-          "http_499"
-        ]
-      },
-      {
-        "id": null,
-        "name": "智图灰色注记",
-        "kind": "首次发现",
-        "status": "初检失败",
-        "date_check": "未声明",
-        "reasons": [
-          "http_499"
-        ]
-      },
-      {
-        "id": null,
-        "name": "智图蓝黑无标注",
-        "kind": "首次发现",
-        "status": "初检失败",
-        "date_check": "未声明",
-        "reasons": [
-          "http_499"
-        ]
-      },
-      {
-        "id": null,
-        "name": "智图蓝黑注记",
-        "kind": "首次发现",
-        "status": "初检失败",
-        "date_check": "未声明",
-        "reasons": [
-          "http_499"
-        ]
-      },
-      {
-        "id": null,
-        "name": "香港地政总署航拍影像（LandsD）",
+        "name": "香港地政总署矢量底图（LandsD）",
         "kind": "恢复候选",
         "status": "初检失败",
         "date_check": "未声明",
         "reasons": [
-          "http_404"
+          "http_204"
+        ]
+      },
+      {
+        "id": null,
+        "name": "香港地政总署中文标注（透明叠加）",
+        "kind": "恢复候选",
+        "status": "初检失败",
+        "date_check": "未声明",
+        "reasons": [
+          "http_204"
         ]
       },
       {
@@ -1218,188 +1199,8 @@
         "detail": "细节候选",
         "date_check": "未声明",
         "checked": "2026-12-27",
-        "change": "无可比样本",
+        "change": "样本未变",
         "reasons": []
-      },
-      {
-        "id": null,
-        "name": "云南森林资源一张图",
-        "kind": "首次发现",
-        "status": "初检失败",
-        "date_check": "未声明",
-        "reasons": [
-          "host_unreachable:network"
-        ]
-      },
-      {
-        "id": null,
-        "name": "云南省森林资源一张图数据影像注记13-18",
-        "kind": "首次发现",
-        "status": "初检失败",
-        "date_check": "未声明",
-        "reasons": [
-          "host_unreachable:network"
-        ]
-      },
-      {
-        "id": null,
-        "name": "天地图2015年吉林省矢量电子地图",
-        "kind": "首次发现",
-        "status": "初检失败",
-        "date_check": "未声明",
-        "reasons": [
-          "non_image_payload"
-        ]
-      },
-      {
-        "id": null,
-        "name": "天地图云南保山影像",
-        "kind": "首次发现",
-        "status": "初检失败",
-        "date_check": "未声明",
-        "reasons": [
-          "host_unreachable:network"
-        ]
-      },
-      {
-        "id": null,
-        "name": "天地图云南保山影像注记",
-        "kind": "首次发现",
-        "status": "初检失败",
-        "date_check": "未声明",
-        "reasons": [
-          "host_unreachable:network"
-        ]
-      },
-      {
-        "id": null,
-        "name": "天地图云南保山电子地图",
-        "kind": "首次发现",
-        "status": "初检失败",
-        "date_check": "未声明",
-        "reasons": [
-          "host_unreachable:network"
-        ]
-      },
-      {
-        "id": null,
-        "name": "天地图云南地形晕染",
-        "kind": "首次发现",
-        "status": "初检失败",
-        "date_check": "未声明",
-        "reasons": [
-          "host_unreachable:network"
-        ]
-      },
-      {
-        "id": null,
-        "name": "天地图吉林影像注记",
-        "kind": "首次发现",
-        "status": "初检失败",
-        "date_check": "未声明",
-        "reasons": [
-          "non_image_payload"
-        ]
-      },
-      {
-        "id": null,
-        "name": "天地图吉林省资源三号影像服务",
-        "kind": "首次发现",
-        "status": "初检失败",
-        "date_check": "未声明",
-        "reasons": [
-          "non_image_payload"
-        ]
-      },
-      {
-        "id": null,
-        "name": "天地图江苏省影像图",
-        "kind": "恢复候选",
-        "status": "初检失败",
-        "date_check": "未声明",
-        "reasons": [
-          "host_unreachable:network"
-        ]
-      },
-      {
-        "id": null,
-        "name": "天地图江苏省影像注记",
-        "kind": "恢复候选",
-        "status": "初检失败",
-        "date_check": "未声明",
-        "reasons": [
-          "host_unreachable:network"
-        ]
-      },
-      {
-        "id": null,
-        "name": "天地图迪庆影像",
-        "kind": "首次发现",
-        "status": "初检失败",
-        "date_check": "未声明",
-        "reasons": [
-          "host_unreachable:network"
-        ]
-      },
-      {
-        "id": null,
-        "name": "天地图迪庆影像注记",
-        "kind": "首次发现",
-        "status": "初检失败",
-        "date_check": "未声明",
-        "reasons": [
-          "host_unreachable:network"
-        ]
-      },
-      {
-        "id": null,
-        "name": "天地图迪庆影像道路注记",
-        "kind": "首次发现",
-        "status": "初检失败",
-        "date_check": "未声明",
-        "reasons": [
-          "host_unreachable:network"
-        ]
-      },
-      {
-        "id": null,
-        "name": "天地图迪庆电子地图注记",
-        "kind": "首次发现",
-        "status": "初检失败",
-        "date_check": "未声明",
-        "reasons": [
-          "host_unreachable:network"
-        ]
-      },
-      {
-        "id": null,
-        "name": "天地图迪庆矢量电子地图",
-        "kind": "首次发现",
-        "status": "初检失败",
-        "date_check": "未声明",
-        "reasons": [
-          "host_unreachable:network"
-        ]
-      },
-      {
-        "id": null,
-        "name": "智慧曲靖0.5米分辨率影像",
-        "kind": "首次发现",
-        "status": "初检失败",
-        "date_check": "未声明",
-        "reasons": [
-          "host_unreachable:network"
-        ]
-      },
-      {
-        "id": null,
-        "name": "智慧曲靖1米分辨率影像",
-        "kind": "首次发现",
-        "status": "初检失败",
-        "date_check": "未声明",
-        "reasons": [
-          "host_unreachable:network"
-        ]
       },
       {
         "id": 534,
@@ -1509,76 +1310,6 @@
         "reasons": []
       },
       {
-        "id": null,
-        "name": "[CH] Canton de Genève, Orthophoto 2016 (5cm) (SITG)",
-        "kind": "恢复候选",
-        "status": "初检失败",
-        "date_check": "历史日期可识别",
-        "reasons": [
-          "timeout"
-        ]
-      },
-      {
-        "id": null,
-        "name": "[CH] Canton de Genève, Orthophoto 2018 (20cm) (SITG)",
-        "kind": "恢复候选",
-        "status": "初检失败",
-        "date_check": "历史日期可识别",
-        "reasons": [
-          "timeout"
-        ]
-      },
-      {
-        "id": null,
-        "name": "[CH] Canton de Genève, Orthophoto 2019 (5cm) (SITG)",
-        "kind": "恢复候选",
-        "status": "初检失败",
-        "date_check": "历史日期可识别",
-        "reasons": [
-          "timeout"
-        ]
-      },
-      {
-        "id": null,
-        "name": "[CH] Canton de Genève, Orthophoto 2020 (10cm) (SITG)",
-        "kind": "恢复候选",
-        "status": "初检失败",
-        "date_check": "历史日期可识别",
-        "reasons": [
-          "timeout"
-        ]
-      },
-      {
-        "id": null,
-        "name": "[CH] Canton de Genève, Orthophoto 2021 (20cm) (SITG)",
-        "kind": "恢复候选",
-        "status": "初检失败",
-        "date_check": "历史日期可识别",
-        "reasons": [
-          "host_unreachable:timeout"
-        ]
-      },
-      {
-        "id": null,
-        "name": "[CH] Canton de Genève, Orthophoto 2023 (10cm) (SITG)",
-        "kind": "恢复候选",
-        "status": "初检失败",
-        "date_check": "历史日期可识别",
-        "reasons": [
-          "host_unreachable:timeout"
-        ]
-      },
-      {
-        "id": null,
-        "name": "[CH] Canton de Genève, Orthophoto 2024 (4cm) (SITG)",
-        "kind": "恢复候选",
-        "status": "初检失败",
-        "date_check": "历史日期可识别",
-        "reasons": [
-          "host_unreachable:timeout"
-        ]
-      },
-      {
         "id": 229,
         "name": "[CH] imagico.de: Central Alps in late September 2016",
         "kind": "持续在线",
@@ -1609,7 +1340,7 @@
         "detail": "细节候选",
         "date_check": "历史日期可识别",
         "checked": "2026-12-27",
-        "change": "无可比样本",
+        "change": "样本未变",
         "reasons": []
       },
       {
@@ -1621,7 +1352,7 @@
         "detail": "细节候选",
         "date_check": "历史日期可识别",
         "checked": "2026-12-27",
-        "change": "无可比样本",
+        "change": "样本未变",
         "reasons": []
       },
       {
@@ -1633,7 +1364,7 @@
         "detail": "疑似放大",
         "date_check": "历史日期可识别",
         "checked": "2026-12-27",
-        "change": "无可比样本",
+        "change": "样本未变",
         "reasons": []
       },
       {
@@ -1645,22 +1376,20 @@
         "detail": "疑似放大",
         "date_check": "历史日期可识别",
         "checked": "2026-12-27",
-        "change": "无可比样本",
+        "change": "样本未变",
         "reasons": []
       },
       {
         "id": 246,
         "name": "[DE] Berlin/Geoportal DOP20RGB (2018)",
         "kind": "持续在线",
-        "status": "存量待复核",
-        "highest": 12,
-        "detail": "未验证",
+        "status": "通过",
+        "highest": 20,
+        "detail": "疑似放大",
         "date_check": "历史日期可识别",
         "checked": "2026-12-27",
-        "change": "无可比样本",
-        "reasons": [
-          "HTTP 502"
-        ]
+        "change": "样本未变",
+        "reasons": []
       },
       {
         "id": 393,
@@ -1671,88 +1400,8 @@
         "detail": "细节候选",
         "date_check": "历史日期可识别",
         "checked": "2026-12-27",
-        "change": "无可比样本",
+        "change": "样本未变",
         "reasons": []
-      },
-      {
-        "id": null,
-        "name": "Arcgis_地球夜景2016",
-        "kind": "首次发现",
-        "status": "初检失败",
-        "date_check": "历史日期可识别",
-        "reasons": [
-          "non_image_payload"
-        ]
-      },
-      {
-        "id": null,
-        "name": "City of Cape Town Aerial Imagery (2021)",
-        "kind": "首次发现",
-        "status": "初检失败",
-        "date_check": "历史日期可识别",
-        "reasons": [
-          "http_400"
-        ]
-      },
-      {
-        "id": null,
-        "name": "云南省2018年国情监测影像",
-        "kind": "首次发现",
-        "status": "初检失败",
-        "date_check": "历史日期可识别",
-        "reasons": [
-          "host_unreachable:network"
-        ]
-      },
-      {
-        "id": null,
-        "name": "云南省2019年国情监测影像",
-        "kind": "首次发现",
-        "status": "初检失败",
-        "date_check": "历史日期可识别",
-        "reasons": [
-          "host_unreachable:network"
-        ]
-      },
-      {
-        "id": null,
-        "name": "云南省2021年2月影像（部分区域）",
-        "kind": "首次发现",
-        "status": "初检失败",
-        "date_check": "历史日期可识别",
-        "reasons": [
-          "host_unreachable:network"
-        ]
-      },
-      {
-        "id": null,
-        "name": "云南省影像服务2021年1月（部分区域）",
-        "kind": "首次发现",
-        "status": "初检失败",
-        "date_check": "历史日期可识别",
-        "reasons": [
-          "host_unreachable:network"
-        ]
-      },
-      {
-        "id": null,
-        "name": "云南省高分辨率影像（部分区域）2017",
-        "kind": "首次发现",
-        "status": "初检失败",
-        "date_check": "历史日期可识别",
-        "reasons": [
-          "host_unreachable:network"
-        ]
-      },
-      {
-        "id": null,
-        "name": "勐海县2020年影像",
-        "kind": "首次发现",
-        "status": "初检失败",
-        "date_check": "历史日期可识别",
-        "reasons": [
-          "host_unreachable:network"
-        ]
       },
       {
         "id": 407,
@@ -1763,141 +1412,11 @@
         "detail": "细节候选",
         "date_check": "历史日期可识别",
         "checked": "2026-12-27",
-        "change": "无可比样本",
+        "change": "样本未变",
         "reasons": []
-      },
-      {
-        "id": null,
-        "name": "天地图2008年吉林历史影像",
-        "kind": "首次发现",
-        "status": "初检失败",
-        "date_check": "历史日期可识别",
-        "reasons": [
-          "non_image_payload"
-        ]
-      },
-      {
-        "id": null,
-        "name": "天地图2015年吉林历史影像",
-        "kind": "首次发现",
-        "status": "初检失败",
-        "date_check": "历史日期可识别",
-        "reasons": [
-          "non_image_payload"
-        ]
-      },
-      {
-        "id": null,
-        "name": "天地图2017年吉林历史影像",
-        "kind": "首次发现",
-        "status": "初检失败",
-        "date_check": "历史日期可识别",
-        "reasons": [
-          "non_image_payload"
-        ]
-      },
-      {
-        "id": null,
-        "name": "天地图2019年吉林历史影像",
-        "kind": "首次发现",
-        "status": "初检失败",
-        "date_check": "历史日期可识别",
-        "reasons": [
-          "non_image_payload"
-        ]
-      },
-      {
-        "id": null,
-        "name": "天地图2020上半年吉林历史影像",
-        "kind": "首次发现",
-        "status": "初检失败",
-        "date_check": "历史日期可识别",
-        "reasons": [
-          "non_image_payload"
-        ]
-      },
-      {
-        "id": null,
-        "name": "天地图2021年吉林历史影像",
-        "kind": "首次发现",
-        "status": "初检失败",
-        "date_check": "历史日期可识别",
-        "reasons": [
-          "non_image_payload"
-        ]
-      },
-      {
-        "id": null,
-        "name": "天地图云南2016年影像",
-        "kind": "首次发现",
-        "status": "初检失败",
-        "date_check": "历史日期可识别",
-        "reasons": [
-          "host_unreachable:network"
-        ]
-      },
-      {
-        "id": null,
-        "name": "天地图云南2017年影像",
-        "kind": "首次发现",
-        "status": "初检失败",
-        "date_check": "历史日期可识别",
-        "reasons": [
-          "host_unreachable:network"
-        ]
-      },
-      {
-        "id": null,
-        "name": "天地图云南保山2016年影像",
-        "kind": "首次发现",
-        "status": "初检失败",
-        "date_check": "历史日期可识别",
-        "reasons": [
-          "host_unreachable:network"
-        ]
-      },
-      {
-        "id": null,
-        "name": "天地图云南保山2017年影像",
-        "kind": "首次发现",
-        "status": "初检失败",
-        "date_check": "历史日期可识别",
-        "reasons": [
-          "host_unreachable:network"
-        ]
-      },
-      {
-        "id": null,
-        "name": "天地图江苏省影像图2016",
-        "kind": "恢复候选",
-        "status": "初检失败",
-        "date_check": "历史日期可识别",
-        "reasons": [
-          "host_unreachable:network"
-        ]
-      },
-      {
-        "id": null,
-        "name": "天地图江苏省影像图2018",
-        "kind": "恢复候选",
-        "status": "初检失败",
-        "date_check": "历史日期可识别",
-        "reasons": [
-          "host_unreachable:network"
-        ]
-      },
-      {
-        "id": null,
-        "name": "天地图江苏省影像注记2016",
-        "kind": "首次发现",
-        "status": "初检失败",
-        "date_check": "历史日期可识别",
-        "reasons": [
-          "host_unreachable:network"
-        ]
       }
     ]
   },
   "mode": "live",
-  "generated_at": "2026-12-27T07:19:55Z"
+  "generated_at": "2026-12-27T11:40:45Z"
 }
