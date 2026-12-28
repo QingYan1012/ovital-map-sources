@@ -1,12 +1,12 @@
 {
   "mode": "live",
   "counts": {
-    "常规测活": 186,
-    "通过": 54,
-    "宽限保留": 2,
+    "常规测活": 203,
+    "通过": 36,
+    "宽限保留": 6,
     "存量待复核": 20,
     "隔离": 10,
-    "待验证": 19,
+    "待验证": 17,
     "初检失败": 33
   },
   "rows": [
@@ -261,7 +261,7 @@
           "y": 340,
           "z": 10,
           "size": 256,
-          "pixels": "3fa4c89742492d935da5a30356c1ac5ca84e4ed43da94065eb42798d34c09d97"
+          "pixels": "57d6b595738ff3ec0a84cddf41bb5b1ad8609d50939d8cdc61b69e5a69f592c1"
         },
         {
           "x": 52,
@@ -289,7 +289,7 @@
       "highest": 21,
       "detail": "细节候选",
       "checked": "2026-12-28",
-      "change": "样本未变",
+      "change": "像素已变化",
       "duplicates": [],
       "id": 211
     },
@@ -551,13 +551,42 @@
       "key": "87e754afdadb969e3ce4a1fb6b8fb08180fab68a8ba7fed621233b367153e93a",
       "name": "NOAA21 VIIRS 真彩色",
       "projection": 0,
-      "kind": "恢复上线",
-      "status": "通过",
-      "reasons": [],
-      "date_check": "产品日 · UTC 2026-12-28",
+      "kind": "持续在线",
+      "status": "宽限保留",
+      "reasons": [
+        "默认日期覆盖不足，近期影像有效"
+      ],
+      "date_check": "默认日期覆盖不足，最近有效对照 · UTC 2026-12-27",
       "daily": {
         "utc": "2026-12-28",
         "samples": [
+          {
+            "region": "洛杉矶",
+            "x": 43,
+            "y": 102,
+            "z": 8,
+            "requested": "default",
+            "http": 200,
+            "result": "black"
+          },
+          {
+            "region": "布宜诺斯艾利斯",
+            "x": 86,
+            "y": 154,
+            "z": 8,
+            "requested": "default",
+            "http": 200,
+            "result": "black"
+          },
+          {
+            "region": "伦敦",
+            "x": 127,
+            "y": 85,
+            "z": 8,
+            "requested": "default",
+            "http": 200,
+            "result": "black"
+          },
           {
             "region": "广州",
             "x": 417,
@@ -565,9 +594,7 @@
             "z": 9,
             "requested": "default",
             "http": 200,
-            "result": "image",
-            "actual": "2026-12-28",
-            "pixels": "8910dc7d661f7d2b8789801ede38758f9a42d57f3de70f6ff1108289daa96269"
+            "result": "black"
           },
           {
             "region": "北京",
@@ -576,42 +603,52 @@
             "z": 8,
             "requested": "default",
             "http": 200,
+            "result": "black"
+          },
+          {
+            "region": "上海",
+            "x": 428,
+            "y": 209,
+            "z": 9,
+            "requested": "default",
+            "http": 200,
+            "result": "black"
+          },
+          {
+            "region": "悉尼",
+            "x": 235,
+            "y": 153,
+            "z": 8,
+            "requested": "default",
+            "http": 200,
+            "result": "black"
+          },
+          {
+            "region": "北京",
+            "x": 210,
+            "y": 97,
+            "z": 8,
+            "requested": "2026-12-27",
+            "http": 200,
             "result": "image",
-            "actual": "2026-12-28",
-            "pixels": "642c6b98abfc47b5c266ffeaf704645d15569edf1f6f7e071b1a50e97c94b4aa"
+            "actual": "2026-12-27",
+            "pixels": "a01db30e60d26245af77d5dd23bebed2d08ec6e917535966c0fcb71e972b42d3"
+          },
+          {
+            "region": "上海",
+            "x": 428,
+            "y": 209,
+            "z": 9,
+            "requested": "2026-12-27",
+            "http": 200,
+            "result": "image",
+            "actual": "2026-12-27",
+            "pixels": "8e06b9520c0baf65c7e1b664f6e3de2539b1f151568dd527d1dda6e0adeb4fd2"
           }
         ],
-        "recent_date": null,
-        "product_date": "2026-12-28",
-        "previous_live": false
+        "recent_date": "2026-12-27",
+        "previous_live": true
       },
-      "samples": [
-        {
-          "region": "广州",
-          "x": 417,
-          "y": 222,
-          "z": 9,
-          "requested": "default",
-          "http": 200,
-          "result": "image",
-          "actual": "2026-12-28",
-          "pixels": "8910dc7d661f7d2b8789801ede38758f9a42d57f3de70f6ff1108289daa96269"
-        },
-        {
-          "region": "北京",
-          "x": 210,
-          "y": 97,
-          "z": 8,
-          "requested": "default",
-          "http": 200,
-          "result": "image",
-          "actual": "2026-12-28",
-          "pixels": "642c6b98abfc47b5c266ffeaf704645d15569edf1f6f7e071b1a50e97c94b4aa"
-        }
-      ],
-      "accepted": true,
-      "checked": "2026-12-28",
-      "highest": 9,
       "duplicates": [],
       "id": 583
     },
@@ -619,13 +656,42 @@
       "key": "06e7fd4baaf90f6fba296fa71a5fdcccce39b0cb213193aa12acc39b709f5335",
       "name": "NOAA21 VIIRS M11-I2-I1",
       "projection": 0,
-      "kind": "恢复上线",
-      "status": "通过",
-      "reasons": [],
-      "date_check": "产品日 · UTC 2026-12-28",
+      "kind": "持续在线",
+      "status": "宽限保留",
+      "reasons": [
+        "默认日期覆盖不足，近期影像有效"
+      ],
+      "date_check": "默认日期覆盖不足，最近有效对照 · UTC 2026-12-27",
       "daily": {
         "utc": "2026-12-28",
         "samples": [
+          {
+            "region": "洛杉矶",
+            "x": 43,
+            "y": 102,
+            "z": 8,
+            "requested": "default",
+            "http": 200,
+            "result": "black"
+          },
+          {
+            "region": "布宜诺斯艾利斯",
+            "x": 86,
+            "y": 154,
+            "z": 8,
+            "requested": "default",
+            "http": 200,
+            "result": "black"
+          },
+          {
+            "region": "伦敦",
+            "x": 127,
+            "y": 85,
+            "z": 8,
+            "requested": "default",
+            "http": 200,
+            "result": "black"
+          },
           {
             "region": "广州",
             "x": 417,
@@ -633,9 +699,7 @@
             "z": 9,
             "requested": "default",
             "http": 200,
-            "result": "image",
-            "actual": "2026-12-28",
-            "pixels": "2ae451d06f63589f092d89c7b2da7a29a4e6ed1f8fd4850e73529f053276bfba"
+            "result": "black"
           },
           {
             "region": "北京",
@@ -644,42 +708,52 @@
             "z": 8,
             "requested": "default",
             "http": 200,
+            "result": "black"
+          },
+          {
+            "region": "上海",
+            "x": 428,
+            "y": 209,
+            "z": 9,
+            "requested": "default",
+            "http": 200,
+            "result": "black"
+          },
+          {
+            "region": "悉尼",
+            "x": 235,
+            "y": 153,
+            "z": 8,
+            "requested": "default",
+            "http": 200,
+            "result": "black"
+          },
+          {
+            "region": "北京",
+            "x": 210,
+            "y": 97,
+            "z": 8,
+            "requested": "2026-12-27",
+            "http": 200,
             "result": "image",
-            "actual": "2026-12-28",
-            "pixels": "ea6d426f921673def6b71d703e80b240a3b3ed0badcba71cdf35186bcbb38aa4"
+            "actual": "2026-12-27",
+            "pixels": "af557c215263f024001fc7d302fe289b032c53f88ecd9f88635e8dc43529f32b"
+          },
+          {
+            "region": "上海",
+            "x": 428,
+            "y": 209,
+            "z": 9,
+            "requested": "2026-12-27",
+            "http": 200,
+            "result": "image",
+            "actual": "2026-12-27",
+            "pixels": "96b183f1ec051d5f1223bc5bb2814d519ca6577c2b6e218040ac5e2c957259b3"
           }
         ],
-        "recent_date": null,
-        "product_date": "2026-12-28",
-        "previous_live": false
+        "recent_date": "2026-12-27",
+        "previous_live": true
       },
-      "samples": [
-        {
-          "region": "广州",
-          "x": 417,
-          "y": 222,
-          "z": 9,
-          "requested": "default",
-          "http": 200,
-          "result": "image",
-          "actual": "2026-12-28",
-          "pixels": "2ae451d06f63589f092d89c7b2da7a29a4e6ed1f8fd4850e73529f053276bfba"
-        },
-        {
-          "region": "北京",
-          "x": 210,
-          "y": 97,
-          "z": 8,
-          "requested": "default",
-          "http": 200,
-          "result": "image",
-          "actual": "2026-12-28",
-          "pixels": "ea6d426f921673def6b71d703e80b240a3b3ed0badcba71cdf35186bcbb38aa4"
-        }
-      ],
-      "accepted": true,
-      "checked": "2026-12-28",
-      "highest": 9,
       "duplicates": [],
       "id": 584
     },
@@ -687,13 +761,42 @@
       "key": "76cdd4843c1ca2c5a8b4b8c705402f1c139dd1cb94f3cb80c43c083efb76fe95",
       "name": "NOAA21 VIIRS M3-I3-M11",
       "projection": 0,
-      "kind": "恢复上线",
-      "status": "通过",
-      "reasons": [],
-      "date_check": "产品日 · UTC 2026-12-28",
+      "kind": "持续在线",
+      "status": "宽限保留",
+      "reasons": [
+        "默认日期覆盖不足，近期影像有效"
+      ],
+      "date_check": "默认日期覆盖不足，最近有效对照 · UTC 2026-12-27",
       "daily": {
         "utc": "2026-12-28",
         "samples": [
+          {
+            "region": "洛杉矶",
+            "x": 43,
+            "y": 102,
+            "z": 8,
+            "requested": "default",
+            "http": 200,
+            "result": "black"
+          },
+          {
+            "region": "布宜诺斯艾利斯",
+            "x": 86,
+            "y": 154,
+            "z": 8,
+            "requested": "default",
+            "http": 200,
+            "result": "black"
+          },
+          {
+            "region": "伦敦",
+            "x": 127,
+            "y": 85,
+            "z": 8,
+            "requested": "default",
+            "http": 200,
+            "result": "black"
+          },
           {
             "region": "广州",
             "x": 417,
@@ -701,9 +804,7 @@
             "z": 9,
             "requested": "default",
             "http": 200,
-            "result": "image",
-            "actual": "2026-12-28",
-            "pixels": "9e0d22f17c419ca53acdc5633226ffe21c303f9052c89b0fe59fa4f74164c7a4"
+            "result": "black"
           },
           {
             "region": "北京",
@@ -712,42 +813,52 @@
             "z": 8,
             "requested": "default",
             "http": 200,
+            "result": "black"
+          },
+          {
+            "region": "上海",
+            "x": 428,
+            "y": 209,
+            "z": 9,
+            "requested": "default",
+            "http": 200,
+            "result": "black"
+          },
+          {
+            "region": "悉尼",
+            "x": 235,
+            "y": 153,
+            "z": 8,
+            "requested": "default",
+            "http": 200,
+            "result": "black"
+          },
+          {
+            "region": "北京",
+            "x": 210,
+            "y": 97,
+            "z": 8,
+            "requested": "2026-12-27",
+            "http": 200,
             "result": "image",
-            "actual": "2026-12-28",
-            "pixels": "a2876f65c1fd6d5c522c22e1cc7cba19dd7420068b02a309d5c83bec1dbf4e75"
+            "actual": "2026-12-27",
+            "pixels": "f3929ddd6b856e0170317a5ece128138479715634c1cae32a2470343acdfa5c9"
+          },
+          {
+            "region": "上海",
+            "x": 428,
+            "y": 209,
+            "z": 9,
+            "requested": "2026-12-27",
+            "http": 200,
+            "result": "image",
+            "actual": "2026-12-27",
+            "pixels": "737e5ef2498ef343b8fa0c746157daaef1153bf69a252e838ac3271029072329"
           }
         ],
-        "recent_date": null,
-        "product_date": "2026-12-28",
-        "previous_live": false
+        "recent_date": "2026-12-27",
+        "previous_live": true
       },
-      "samples": [
-        {
-          "region": "广州",
-          "x": 417,
-          "y": 222,
-          "z": 9,
-          "requested": "default",
-          "http": 200,
-          "result": "image",
-          "actual": "2026-12-28",
-          "pixels": "9e0d22f17c419ca53acdc5633226ffe21c303f9052c89b0fe59fa4f74164c7a4"
-        },
-        {
-          "region": "北京",
-          "x": 210,
-          "y": 97,
-          "z": 8,
-          "requested": "default",
-          "http": 200,
-          "result": "image",
-          "actual": "2026-12-28",
-          "pixels": "a2876f65c1fd6d5c522c22e1cc7cba19dd7420068b02a309d5c83bec1dbf4e75"
-        }
-      ],
-      "accepted": true,
-      "checked": "2026-12-28",
-      "highest": 9,
       "duplicates": [],
       "id": 585
     },
@@ -756,12 +867,41 @@
       "name": "NOAA20 VIIRS 真彩色",
       "projection": 0,
       "kind": "持续在线",
-      "status": "通过",
-      "reasons": [],
-      "date_check": "产品日 · UTC 2026-12-28",
+      "status": "宽限保留",
+      "reasons": [
+        "默认日期覆盖不足，近期影像有效"
+      ],
+      "date_check": "默认日期覆盖不足，最近有效对照 · UTC 2026-12-27",
       "daily": {
         "utc": "2026-12-28",
         "samples": [
+          {
+            "region": "洛杉矶",
+            "x": 43,
+            "y": 102,
+            "z": 8,
+            "requested": "default",
+            "http": 200,
+            "result": "black"
+          },
+          {
+            "region": "布宜诺斯艾利斯",
+            "x": 86,
+            "y": 154,
+            "z": 8,
+            "requested": "default",
+            "http": 200,
+            "result": "black"
+          },
+          {
+            "region": "伦敦",
+            "x": 127,
+            "y": 85,
+            "z": 8,
+            "requested": "default",
+            "http": 200,
+            "result": "black"
+          },
           {
             "region": "广州",
             "x": 417,
@@ -769,8 +909,7 @@
             "z": 9,
             "requested": "default",
             "http": 200,
-            "result": "black",
-            "actual": "2026-12-28"
+            "result": "black"
           },
           {
             "region": "北京",
@@ -779,9 +918,7 @@
             "z": 8,
             "requested": "default",
             "http": 200,
-            "result": "image",
-            "actual": "2026-12-28",
-            "pixels": "8a165db40a92ba3be3f4d1ff86762688705afdfbb45c5fb7aa32b170791f0928"
+            "result": "black"
           },
           {
             "region": "上海",
@@ -790,52 +927,43 @@
             "z": 9,
             "requested": "default",
             "http": 200,
+            "result": "black"
+          },
+          {
+            "region": "悉尼",
+            "x": 235,
+            "y": 153,
+            "z": 8,
+            "requested": "default",
+            "http": 200,
+            "result": "black"
+          },
+          {
+            "region": "北京",
+            "x": 210,
+            "y": 97,
+            "z": 8,
+            "requested": "2026-12-27",
+            "http": 200,
             "result": "image",
-            "actual": "2026-12-28",
-            "pixels": "db167377730a95357edab086f3d23f69d259866af7122bbff6c79a44faa184ea"
+            "actual": "2026-12-27",
+            "pixels": "0fc38927385f44eb54d41a3b1dfad1731f139535d2d674676e92d13076fec354"
+          },
+          {
+            "region": "上海",
+            "x": 428,
+            "y": 209,
+            "z": 9,
+            "requested": "2026-12-27",
+            "http": 200,
+            "result": "image",
+            "actual": "2026-12-27",
+            "pixels": "ced22779d74adffcb17bf1433a9d2002f179ad5abd31c284e160f563938eb8c8"
           }
         ],
-        "recent_date": null,
-        "product_date": "2026-12-28",
+        "recent_date": "2026-12-27",
         "previous_live": true
       },
-      "samples": [
-        {
-          "region": "广州",
-          "x": 417,
-          "y": 222,
-          "z": 9,
-          "requested": "default",
-          "http": 200,
-          "result": "black",
-          "actual": "2026-12-28"
-        },
-        {
-          "region": "北京",
-          "x": 210,
-          "y": 97,
-          "z": 8,
-          "requested": "default",
-          "http": 200,
-          "result": "image",
-          "actual": "2026-12-28",
-          "pixels": "8a165db40a92ba3be3f4d1ff86762688705afdfbb45c5fb7aa32b170791f0928"
-        },
-        {
-          "region": "上海",
-          "x": 428,
-          "y": 209,
-          "z": 9,
-          "requested": "default",
-          "http": 200,
-          "result": "image",
-          "actual": "2026-12-28",
-          "pixels": "db167377730a95357edab086f3d23f69d259866af7122bbff6c79a44faa184ea"
-        }
-      ],
-      "accepted": true,
-      "checked": "2026-12-28",
-      "highest": 9,
       "duplicates": [],
       "id": 586
     },
@@ -843,13 +971,42 @@
       "key": "0f29a54f991be95ea77b0df31106e1ef002cf2d9db58e4eec4d4c11eb386625e",
       "name": "NOAA20 VIIRS M11-I2-I1",
       "projection": 0,
-      "kind": "恢复上线",
-      "status": "通过",
-      "reasons": [],
-      "date_check": "产品日 · UTC 2026-12-28",
+      "kind": "持续在线",
+      "status": "宽限保留",
+      "reasons": [
+        "默认日期覆盖不足，近期影像有效"
+      ],
+      "date_check": "默认日期覆盖不足，最近有效对照 · UTC 2026-12-27",
       "daily": {
         "utc": "2026-12-28",
         "samples": [
+          {
+            "region": "洛杉矶",
+            "x": 43,
+            "y": 102,
+            "z": 8,
+            "requested": "default",
+            "http": 200,
+            "result": "black"
+          },
+          {
+            "region": "布宜诺斯艾利斯",
+            "x": 86,
+            "y": 154,
+            "z": 8,
+            "requested": "default",
+            "http": 200,
+            "result": "black"
+          },
+          {
+            "region": "伦敦",
+            "x": 127,
+            "y": 85,
+            "z": 8,
+            "requested": "default",
+            "http": 200,
+            "result": "black"
+          },
           {
             "region": "广州",
             "x": 417,
@@ -857,8 +1014,7 @@
             "z": 9,
             "requested": "default",
             "http": 200,
-            "result": "black",
-            "actual": "2026-12-28"
+            "result": "black"
           },
           {
             "region": "北京",
@@ -867,9 +1023,7 @@
             "z": 8,
             "requested": "default",
             "http": 200,
-            "result": "image",
-            "actual": "2026-12-28",
-            "pixels": "40abef8c13613ac3b204b528199054c486d2af1e269829ebc475f69f2d259de1"
+            "result": "black"
           },
           {
             "region": "上海",
@@ -878,52 +1032,43 @@
             "z": 9,
             "requested": "default",
             "http": 200,
+            "result": "black"
+          },
+          {
+            "region": "悉尼",
+            "x": 235,
+            "y": 153,
+            "z": 8,
+            "requested": "default",
+            "http": 200,
+            "result": "black"
+          },
+          {
+            "region": "北京",
+            "x": 210,
+            "y": 97,
+            "z": 8,
+            "requested": "2026-12-27",
+            "http": 200,
             "result": "image",
-            "actual": "2026-12-28",
-            "pixels": "b5ccc6259838c24752f25ef82a5970b0969e23cbb96cd273dd0920ac0fd6c1ff"
+            "actual": "2026-12-27",
+            "pixels": "76971c20b44b8f87ec8bd0366a2fa34cc778473e1be362bbcdad2ca6ed0a131b"
+          },
+          {
+            "region": "上海",
+            "x": 428,
+            "y": 209,
+            "z": 9,
+            "requested": "2026-12-27",
+            "http": 200,
+            "result": "image",
+            "actual": "2026-12-27",
+            "pixels": "b59e397fb99fd7be1738134376d70227c8d01f50951555d196fc1f471b91b064"
           }
         ],
-        "recent_date": null,
-        "product_date": "2026-12-28",
-        "previous_live": false
+        "recent_date": "2026-12-27",
+        "previous_live": true
       },
-      "samples": [
-        {
-          "region": "广州",
-          "x": 417,
-          "y": 222,
-          "z": 9,
-          "requested": "default",
-          "http": 200,
-          "result": "black",
-          "actual": "2026-12-28"
-        },
-        {
-          "region": "北京",
-          "x": 210,
-          "y": 97,
-          "z": 8,
-          "requested": "default",
-          "http": 200,
-          "result": "image",
-          "actual": "2026-12-28",
-          "pixels": "40abef8c13613ac3b204b528199054c486d2af1e269829ebc475f69f2d259de1"
-        },
-        {
-          "region": "上海",
-          "x": 428,
-          "y": 209,
-          "z": 9,
-          "requested": "default",
-          "http": 200,
-          "result": "image",
-          "actual": "2026-12-28",
-          "pixels": "b5ccc6259838c24752f25ef82a5970b0969e23cbb96cd273dd0920ac0fd6c1ff"
-        }
-      ],
-      "accepted": true,
-      "checked": "2026-12-28",
-      "highest": 9,
       "duplicates": [],
       "id": 587
     },
@@ -931,13 +1076,42 @@
       "key": "3854159d5c03b298262f27a2b34962fec58e77403752e51cbcc604b91c1764cd",
       "name": "NOAA20 VIIRS M3-I3-M11",
       "projection": 0,
-      "kind": "恢复上线",
-      "status": "通过",
-      "reasons": [],
-      "date_check": "产品日 · UTC 2026-12-28",
+      "kind": "持续在线",
+      "status": "宽限保留",
+      "reasons": [
+        "默认日期覆盖不足，近期影像有效"
+      ],
+      "date_check": "默认日期覆盖不足，最近有效对照 · UTC 2026-12-27",
       "daily": {
         "utc": "2026-12-28",
         "samples": [
+          {
+            "region": "洛杉矶",
+            "x": 43,
+            "y": 102,
+            "z": 8,
+            "requested": "default",
+            "http": 200,
+            "result": "black"
+          },
+          {
+            "region": "布宜诺斯艾利斯",
+            "x": 86,
+            "y": 154,
+            "z": 8,
+            "requested": "default",
+            "http": 200,
+            "result": "black"
+          },
+          {
+            "region": "伦敦",
+            "x": 127,
+            "y": 85,
+            "z": 8,
+            "requested": "default",
+            "http": 200,
+            "result": "black"
+          },
           {
             "region": "广州",
             "x": 417,
@@ -945,8 +1119,7 @@
             "z": 9,
             "requested": "default",
             "http": 200,
-            "result": "black",
-            "actual": "2026-12-28"
+            "result": "black"
           },
           {
             "region": "北京",
@@ -955,9 +1128,7 @@
             "z": 8,
             "requested": "default",
             "http": 200,
-            "result": "image",
-            "actual": "2026-12-28",
-            "pixels": "ab8559bad84feef77781a57a50adcbd66cc3684f7f856d004ecf28cbefb1db92"
+            "result": "black"
           },
           {
             "region": "上海",
@@ -966,52 +1137,43 @@
             "z": 9,
             "requested": "default",
             "http": 200,
+            "result": "black"
+          },
+          {
+            "region": "悉尼",
+            "x": 235,
+            "y": 153,
+            "z": 8,
+            "requested": "default",
+            "http": 200,
+            "result": "black"
+          },
+          {
+            "region": "北京",
+            "x": 210,
+            "y": 97,
+            "z": 8,
+            "requested": "2026-12-27",
+            "http": 200,
             "result": "image",
-            "actual": "2026-12-28",
-            "pixels": "8273865c6c837b37fd992ecbfdbb90899c19054f8db5c2c03cab651a947beaff"
+            "actual": "2026-12-27",
+            "pixels": "a8a0836b8f4bedbd11e0e99077ee98c7ddfccab81920effa31739584fc7200fb"
+          },
+          {
+            "region": "上海",
+            "x": 428,
+            "y": 209,
+            "z": 9,
+            "requested": "2026-12-27",
+            "http": 200,
+            "result": "image",
+            "actual": "2026-12-27",
+            "pixels": "76ea8c6146390b79246726b34c742c4ffc9a6897ca610b42cfb1d705258e27a4"
           }
         ],
-        "recent_date": null,
-        "product_date": "2026-12-28",
-        "previous_live": false
+        "recent_date": "2026-12-27",
+        "previous_live": true
       },
-      "samples": [
-        {
-          "region": "广州",
-          "x": 417,
-          "y": 222,
-          "z": 9,
-          "requested": "default",
-          "http": 200,
-          "result": "black",
-          "actual": "2026-12-28"
-        },
-        {
-          "region": "北京",
-          "x": 210,
-          "y": 97,
-          "z": 8,
-          "requested": "default",
-          "http": 200,
-          "result": "image",
-          "actual": "2026-12-28",
-          "pixels": "ab8559bad84feef77781a57a50adcbd66cc3684f7f856d004ecf28cbefb1db92"
-        },
-        {
-          "region": "上海",
-          "x": 428,
-          "y": 209,
-          "z": 9,
-          "requested": "default",
-          "http": 200,
-          "result": "image",
-          "actual": "2026-12-28",
-          "pixels": "8273865c6c837b37fd992ecbfdbb90899c19054f8db5c2c03cab651a947beaff"
-        }
-      ],
-      "accepted": true,
-      "checked": "2026-12-28",
-      "highest": 9,
       "duplicates": [],
       "id": 588
     },
@@ -1020,56 +1182,16 @@
       "name": "NASA Aqua 假彩色 721",
       "projection": 0,
       "kind": "持续在线",
-      "status": "宽限保留",
-      "reasons": [
-        "默认日期覆盖不足，近期影像有效"
-      ],
-      "date_check": "默认日期覆盖不足，最近有效对照 · UTC 2026-12-27",
+      "status": "通过",
+      "reasons": [],
+      "date_check": "产品日 · UTC 2026-12-28",
       "daily": {
         "utc": "2026-12-28",
         "samples": [
           {
-            "region": "广州",
-            "x": 417,
-            "y": 222,
-            "z": 9,
-            "requested": "default",
-            "http": 200,
-            "result": "black"
-          },
-          {
-            "region": "北京",
-            "x": 210,
-            "y": 97,
-            "z": 8,
-            "requested": "default",
-            "http": 200,
-            "result": "black"
-          },
-          {
-            "region": "上海",
-            "x": 428,
-            "y": 209,
-            "z": 9,
-            "requested": "default",
-            "http": 200,
-            "result": "black"
-          },
-          {
-            "region": "悉尼",
-            "x": 235,
-            "y": 153,
-            "z": 8,
-            "requested": "default",
-            "http": 200,
-            "result": "image",
-            "actual": "2026-12-28",
-            "pixels": "26d80fdc66aa13541aa741b018b57f1ff2c6b99a2bc75fce29fabcc24750b099"
-          },
-          {
-            "region": "伦敦",
-            "x": 127,
-            "y": 85,
+            "region": "洛杉矶",
+            "x": 43,
+            "y": 102,
             "z": 8,
             "requested": "default",
             "http": 200,
@@ -1085,40 +1207,77 @@
             "result": "black"
           },
           {
-            "region": "洛杉矶",
-            "x": 43,
-            "y": 102,
+            "region": "伦敦",
+            "x": 127,
+            "y": 85,
             "z": 8,
             "requested": "default",
             "http": 200,
-            "result": "black"
-          },
-          {
-            "region": "北京",
-            "x": 210,
-            "y": 97,
-            "z": 8,
-            "requested": "2026-12-27",
-            "http": 200,
             "result": "image",
-            "actual": "2026-12-27",
-            "pixels": "7f5b14b4fcef31c18afa6f570c895a2ad0b289466b3a253bc4433c04a71c36e2"
+            "actual": "2026-12-28",
+            "pixels": "1d21686dafb765b0205195a8e9832187da198c59051eb3c4485e6624d6f6bc35"
           },
           {
-            "region": "上海",
-            "x": 428,
-            "y": 209,
+            "region": "广州",
+            "x": 417,
+            "y": 222,
             "z": 9,
-            "requested": "2026-12-27",
+            "requested": "default",
             "http": 200,
             "result": "image",
-            "actual": "2026-12-27",
-            "pixels": "b8a0a94e42b5223db48dc33c6b3cdbae538b3a808cb1d33bb27b1000016ff2c4"
+            "actual": "2026-12-28",
+            "pixels": "dd3e28383b9116d0af90c837d767955c74309d1e41102af428718e91a66b01fe"
           }
         ],
-        "recent_date": "2026-12-27",
+        "recent_date": null,
+        "product_date": "2026-12-28",
         "previous_live": true
       },
+      "samples": [
+        {
+          "region": "洛杉矶",
+          "x": 43,
+          "y": 102,
+          "z": 8,
+          "requested": "default",
+          "http": 200,
+          "result": "black"
+        },
+        {
+          "region": "布宜诺斯艾利斯",
+          "x": 86,
+          "y": 154,
+          "z": 8,
+          "requested": "default",
+          "http": 200,
+          "result": "black"
+        },
+        {
+          "region": "伦敦",
+          "x": 127,
+          "y": 85,
+          "z": 8,
+          "requested": "default",
+          "http": 200,
+          "result": "image",
+          "actual": "2026-12-28",
+          "pixels": "1d21686dafb765b0205195a8e9832187da198c59051eb3c4485e6624d6f6bc35"
+        },
+        {
+          "region": "广州",
+          "x": 417,
+          "y": 222,
+          "z": 9,
+          "requested": "default",
+          "http": 200,
+          "result": "image",
+          "actual": "2026-12-28",
+          "pixels": "dd3e28383b9116d0af90c837d767955c74309d1e41102af428718e91a66b01fe"
+        }
+      ],
+      "accepted": true,
+      "checked": "2026-12-28",
+      "highest": 9,
       "duplicates": [],
       "id": 271
     },
@@ -1127,56 +1286,16 @@
       "name": "NASA Aqua 真彩色",
       "projection": 0,
       "kind": "持续在线",
-      "status": "宽限保留",
-      "reasons": [
-        "默认日期覆盖不足，近期影像有效"
-      ],
-      "date_check": "默认日期覆盖不足，最近有效对照 · UTC 2026-12-27",
+      "status": "通过",
+      "reasons": [],
+      "date_check": "产品日 · UTC 2026-12-28",
       "daily": {
         "utc": "2026-12-28",
         "samples": [
           {
-            "region": "广州",
-            "x": 417,
-            "y": 222,
-            "z": 9,
-            "requested": "default",
-            "http": 200,
-            "result": "black"
-          },
-          {
-            "region": "北京",
-            "x": 210,
-            "y": 97,
-            "z": 8,
-            "requested": "default",
-            "http": 200,
-            "result": "black"
-          },
-          {
-            "region": "上海",
-            "x": 428,
-            "y": 209,
-            "z": 9,
-            "requested": "default",
-            "http": 200,
-            "result": "black"
-          },
-          {
-            "region": "悉尼",
-            "x": 235,
-            "y": 153,
-            "z": 8,
-            "requested": "default",
-            "http": 200,
-            "result": "image",
-            "actual": "2026-12-28",
-            "pixels": "c23582138894c0745d9294bc8d8ee23fc9f8748266737ab60fa299a66768600b"
-          },
-          {
-            "region": "伦敦",
-            "x": 127,
-            "y": 85,
+            "region": "洛杉矶",
+            "x": 43,
+            "y": 102,
             "z": 8,
             "requested": "default",
             "http": 200,
@@ -1192,40 +1311,77 @@
             "result": "black"
           },
           {
-            "region": "洛杉矶",
-            "x": 43,
-            "y": 102,
+            "region": "伦敦",
+            "x": 127,
+            "y": 85,
             "z": 8,
             "requested": "default",
             "http": 200,
-            "result": "black"
-          },
-          {
-            "region": "北京",
-            "x": 210,
-            "y": 97,
-            "z": 8,
-            "requested": "2026-12-27",
-            "http": 200,
             "result": "image",
-            "actual": "2026-12-27",
-            "pixels": "145c749a93899770c43efb48b90b45b0fa25c2ddbb89f9b96240b34170292707"
+            "actual": "2026-12-28",
+            "pixels": "596032b7e933b6e9da7ebb2e0f9e9ffdf775740ce68904a13b893439aa062da8"
           },
           {
-            "region": "上海",
-            "x": 428,
-            "y": 209,
+            "region": "广州",
+            "x": 417,
+            "y": 222,
             "z": 9,
-            "requested": "2026-12-27",
+            "requested": "default",
             "http": 200,
             "result": "image",
-            "actual": "2026-12-27",
-            "pixels": "21bbb328fa60519a6faee4933eeddea1b193d2fd0733eccfa8735f221ad2d1f2"
+            "actual": "2026-12-28",
+            "pixels": "8d1b23ad5158eb0efa444a453209fe54709a41977a5c7889fddd512752bc703d"
           }
         ],
-        "recent_date": "2026-12-27",
+        "recent_date": null,
+        "product_date": "2026-12-28",
         "previous_live": true
       },
+      "samples": [
+        {
+          "region": "洛杉矶",
+          "x": 43,
+          "y": 102,
+          "z": 8,
+          "requested": "default",
+          "http": 200,
+          "result": "black"
+        },
+        {
+          "region": "布宜诺斯艾利斯",
+          "x": 86,
+          "y": 154,
+          "z": 8,
+          "requested": "default",
+          "http": 200,
+          "result": "black"
+        },
+        {
+          "region": "伦敦",
+          "x": 127,
+          "y": 85,
+          "z": 8,
+          "requested": "default",
+          "http": 200,
+          "result": "image",
+          "actual": "2026-12-28",
+          "pixels": "596032b7e933b6e9da7ebb2e0f9e9ffdf775740ce68904a13b893439aa062da8"
+        },
+        {
+          "region": "广州",
+          "x": 417,
+          "y": 222,
+          "z": 9,
+          "requested": "default",
+          "http": 200,
+          "result": "image",
+          "actual": "2026-12-28",
+          "pixels": "8d1b23ad5158eb0efa444a453209fe54709a41977a5c7889fddd512752bc703d"
+        }
+      ],
+      "accepted": true,
+      "checked": "2026-12-28",
+      "highest": 9,
       "duplicates": [],
       "id": 272
     },
@@ -1547,23 +1703,10 @@
       "id": 262
     },
     {
-      "key": "2a1de3402879057bb0900645c329a0a47ecae00871df153765256171909a082f",
-      "name": "gibs.earthdata.nasa.gov / 500m",
-      "projection": 0,
-      "kind": "路径或配置变更",
-      "status": "隔离",
-      "reasons": [
-        "极区投影 EPSG:3031 不支持"
-      ],
-      "date_check": "未声明",
-      "duplicates": [],
-      "id": null
-    },
-    {
       "key": "9f29adc6966ec045da03e801739bd1676122498b7f81c8c6805875c028a265d3",
       "name": "gibs.earthdata.nasa.gov / 500m",
       "projection": 0,
-      "kind": "路径或配置变更",
+      "kind": "恢复候选",
       "status": "隔离",
       "reasons": [
         "极区投影 EPSG:3413 不支持"
@@ -1573,10 +1716,10 @@
       "id": null
     },
     {
-      "key": "4452cfe7444eb24b1456cc721e11e94ad878aeb978cec5147b40e56864551d10",
+      "key": "2a1de3402879057bb0900645c329a0a47ecae00871df153765256171909a082f",
       "name": "gibs.earthdata.nasa.gov / 500m",
       "projection": 0,
-      "kind": "路径或配置变更",
+      "kind": "恢复候选",
       "status": "隔离",
       "reasons": [
         "极区投影 EPSG:3031 不支持"
@@ -1589,7 +1732,7 @@
       "key": "32cf150412182d4caa02c18bf3638454ca1d0b1677946bc9c0d1892c72ff5ef4",
       "name": "gibs.earthdata.nasa.gov / 500m",
       "projection": 0,
-      "kind": "路径或配置变更",
+      "kind": "恢复候选",
       "status": "隔离",
       "reasons": [
         "极区投影 EPSG:3413 不支持"
@@ -1599,10 +1742,23 @@
       "id": null
     },
     {
+      "key": "4452cfe7444eb24b1456cc721e11e94ad878aeb978cec5147b40e56864551d10",
+      "name": "gibs.earthdata.nasa.gov / 500m",
+      "projection": 0,
+      "kind": "恢复候选",
+      "status": "隔离",
+      "reasons": [
+        "极区投影 EPSG:3031 不支持"
+      ],
+      "date_check": "未声明",
+      "duplicates": [],
+      "id": null
+    },
+    {
       "key": "2032fd97a67e0de3b77fa24b72cca91b69a7c543ca7420a8ab0ca4f1959098a8",
       "name": "gibs.earthdata.nasa.gov / 500m",
       "projection": 0,
-      "kind": "路径或配置变更",
+      "kind": "恢复候选",
       "status": "隔离",
       "reasons": [
         "极区投影 EPSG:3031 不支持"
@@ -1615,7 +1771,7 @@
       "key": "0ff10836f3c5902850d569f0b3b0a7ab4d50210e39cf56a238f7e3c695a1f5bb",
       "name": "gibs.earthdata.nasa.gov / GoogleMapsCompatible_Level8",
       "projection": 0,
-      "kind": "路径或配置变更",
+      "kind": "恢复候选",
       "status": "待验证",
       "reasons": [
         "HTTP 400"
@@ -1658,7 +1814,7 @@
       "highest": 8,
       "detail": "未验证",
       "checked": "2026-12-28",
-      "change": "无可比样本",
+      "change": "样本未变",
       "duplicates": [],
       "id": null
     },
@@ -1666,11 +1822,9 @@
       "key": "5a41843d9a9af41a79a78cd9471bd1fbdb6591d56427de6210049fc7c11cbc39",
       "name": "gibs.earthdata.nasa.gov / GoogleMapsCompatible_Level9",
       "projection": 0,
-      "kind": "路径或配置变更",
-      "status": "通过",
-      "reasons": [
-        "HTTP 400"
-      ],
+      "kind": "持续在线",
+      "status": "常规测活",
+      "reasons": [],
       "date_check": "未声明",
       "samples": [
         {
@@ -1707,11 +1861,9 @@
           "error": "HTTP 400"
         }
       ],
-      "accepted": true,
       "highest": 9,
       "detail": "未验证",
       "checked": "2026-12-28",
-      "change": "无可比样本",
       "duplicates": [],
       "id": 274
     },
@@ -1928,8 +2080,8 @@
       "key": "f1aa7f1197d3e073bc309beb533207b65c7cae7d9a8c6fbbabd7404217a8f388",
       "name": "NASA VIIRS Black Marble",
       "projection": 0,
-      "kind": "首次发现",
-      "status": "通过",
+      "kind": "持续在线",
+      "status": "常规测活",
       "reasons": [],
       "date_check": "日期可识别",
       "samples": [
@@ -1962,11 +2114,9 @@
           "pixels": "a70f6f16019d4756ca2b30507042f1eb85af9cff32cecb7719bc1e70d9a0cf86"
         }
       ],
-      "accepted": true,
       "highest": 8,
       "detail": "细节候选",
       "checked": "2026-12-28",
-      "change": "无可比样本",
       "duplicates": [],
       "id": 589
     },
@@ -2051,8 +2201,8 @@
       "key": "97f8b844da1aa9fa397b41eb6ab412e425d0aff15129b0973045d2655f9d0017",
       "name": "tiles.maps.eox.at / g",
       "projection": 0,
-      "kind": "首次发现",
-      "status": "通过",
+      "kind": "持续在线",
+      "status": "常规测活",
       "reasons": [],
       "date_check": "未声明",
       "samples": [
@@ -2092,11 +2242,9 @@
           "pixels": "1a752a6d2ba2f5ed22200afd422f15d43e41a33bdfec7a87244b60565b80a828"
         }
       ],
-      "accepted": true,
       "highest": 18,
       "detail": "疑似放大",
       "checked": "2026-12-28",
-      "change": "无可比样本",
       "duplicates": [],
       "id": 590
     },
@@ -2104,8 +2252,8 @@
       "key": "c6f745979d424326b052a30bea0dea940c423a655b5e14ae8e6f2609ecc89adc",
       "name": "tiles.maps.eox.at / g",
       "projection": 0,
-      "kind": "首次发现",
-      "status": "通过",
+      "kind": "持续在线",
+      "status": "常规测活",
       "reasons": [],
       "date_check": "未声明",
       "samples": [
@@ -2145,11 +2293,9 @@
           "pixels": "cbd6e73627db6b5d2d2ab08d2a5f26cbfd6bd159269582841edbe17b37d29481"
         }
       ],
-      "accepted": true,
       "highest": 18,
       "detail": "疑似放大",
       "checked": "2026-12-28",
-      "change": "无可比样本",
       "duplicates": [],
       "id": 591
     },
@@ -2258,7 +2404,7 @@
           "y": 24,
           "z": 6,
           "size": 256,
-          "pixels": "bb15be796313860b57844b43271f5c93cb5a9c9e5f2315a4b0167f49931da46a"
+          "pixels": "9ebe2ef2ec47601c20461f13f19ab0e8b787321eefb8a73178f6f010fe16852e"
         },
         {
           "x": 431674,
@@ -2279,7 +2425,7 @@
       "highest": 20,
       "detail": "疑似放大",
       "checked": "2026-12-28",
-      "change": "样本未变",
+      "change": "像素已变化",
       "duplicates": [],
       "id": 280
     },
@@ -2447,14 +2593,14 @@
           "y": 388,
           "z": 10,
           "size": 256,
-          "pixels": "90706099b2a2806f9c2012ef20b3b6a13c4c9f8ad9d98283040994c1600c4029"
+          "pixels": "a75c3e749a792814b71902a4781b789c0c706e5a9ed1c4bc33a88238b5f945fd"
         },
         {
           "x": 511,
           "y": 340,
           "z": 10,
           "size": 256,
-          "pixels": "15f5a7262319f99aee1dfe85819fec8e19929b46ce5b82ec18599bb90bed5c14"
+          "pixels": "a7dd1498b836a885dad1fb8f96da4824075b32611ab9ff47428c38af1c496e8e"
         },
         {
           "x": 52,
@@ -2482,7 +2628,7 @@
       "highest": 18,
       "detail": "细节候选",
       "checked": "2026-12-28",
-      "change": "样本未变",
+      "change": "像素已变化",
       "duplicates": [],
       "id": 287
     },
@@ -2647,11 +2793,9 @@
       "key": "be394d45a146f0ed2ee9e9fd431e2a2dc2c1de965e537e30e9e87a99693d4e7e",
       "name": "gibs.earthdata.nasa.gov / GoogleMapsCompatible_Level12",
       "projection": 0,
-      "kind": "路径或配置变更",
-      "status": "通过",
-      "reasons": [
-        "HTTP 400"
-      ],
+      "kind": "持续在线",
+      "status": "常规测活",
+      "reasons": [],
       "date_check": "未声明",
       "samples": [
         {
@@ -2688,11 +2832,9 @@
           "error": "HTTP 400"
         }
       ],
-      "accepted": true,
       "highest": 9,
       "detail": "未验证",
       "checked": "2026-12-28",
-      "change": "无可比样本",
       "duplicates": [],
       "id": 293
     },
@@ -2866,7 +3008,7 @@
       "key": "762f88d90a3d976d127b6544a83834776992b874cfa5dfb640ac04ddfbcfc72b",
       "name": "server.arcgisonline.com / tile",
       "projection": 0,
-      "kind": "路径或配置变更",
+      "kind": "恢复候选",
       "status": "待验证",
       "reasons": [
         "跨瓦片内容重复"
@@ -2916,7 +3058,7 @@
       "highest": 10,
       "detail": "未验证",
       "checked": "2026-12-28",
-      "change": "无可比样本",
+      "change": "样本未变",
       "duplicates": [],
       "id": null
     },
@@ -2924,11 +3066,10 @@
       "key": "24cf7154965c8fc464fbf085a618349fe6724db73c980adc0a10fcb811b8476c",
       "name": "server.arcgisonline.com / tile",
       "projection": 0,
-      "kind": "路径或配置变更",
-      "status": "待验证",
+      "kind": "恢复上线",
+      "status": "通过",
       "reasons": [
-        "跨瓦片内容重复",
-        "同网格至少两块与其他路径完全相同"
+        "跨瓦片内容重复"
       ],
       "date_check": "未声明",
       "samples": [
@@ -2973,11 +3114,9 @@
       "highest": 17,
       "detail": "未验证",
       "checked": "2026-12-28",
-      "change": "无可比样本",
-      "duplicates": [
-        "3ecbe0007d84e27778206c9b90f5b1a6769394931fcfac152e0688c0c7c74e76"
-      ],
-      "id": null
+      "change": "样本未变",
+      "duplicates": [],
+      "id": 492
     },
     {
       "key": "bea1aef63a2c75dd107557649609cabf3de9f180f6eb07530cd91f1a7182d52f",
@@ -2996,11 +3135,9 @@
       "key": "9a826640dad479b8be0703b1aa5f844248c6e1b70bc73bfca6fee621d5bfcf1d",
       "name": "Tiles (C) Esri -- Source: Esri",
       "projection": 0,
-      "kind": "路径或配置变更",
-      "status": "通过",
-      "reasons": [
-        "跨瓦片内容重复"
-      ],
+      "kind": "持续在线",
+      "status": "常规测活",
+      "reasons": [],
       "date_check": "未声明",
       "samples": [
         {
@@ -3040,11 +3177,9 @@
           "error": "跨瓦片内容重复"
         }
       ],
-      "accepted": true,
       "highest": 17,
       "detail": "未验证",
       "checked": "2026-12-28",
-      "change": "无可比样本",
       "duplicates": [],
       "id": 491
     },
@@ -3052,7 +3187,7 @@
       "key": "396fc329d07e3945b13afd82fa00a1a7aea14e97c24f7a1483ec05e768140744",
       "name": "tiles.maps.eox.at / g",
       "projection": 0,
-      "kind": "首次发现",
+      "kind": "持续在线",
       "status": "通过",
       "reasons": [],
       "date_check": "未声明",
@@ -3097,16 +3232,69 @@
       "highest": 18,
       "detail": "疑似放大",
       "checked": "2026-12-28",
-      "change": "无可比样本",
+      "change": "样本未变",
       "duplicates": [],
       "id": 592
+    },
+    {
+      "key": "3ca847ea4b1b125e1dd162934e9a0fabcfa8fdd9bf8c194e8688ea33f4534ed5",
+      "name": "UN.ClearMap",
+      "projection": 0,
+      "kind": "恢复上线",
+      "status": "通过",
+      "reasons": [
+        "纯色或低纹理"
+      ],
+      "date_check": "未声明",
+      "samples": [
+        {
+          "x": 843,
+          "y": 388,
+          "z": 10,
+          "error": "纯色或低纹理"
+        },
+        {
+          "x": 511,
+          "y": 340,
+          "z": 10,
+          "size": 256,
+          "pixels": "bd859073d45105e12a3fb0bddf130ac4f351c6c7e831cc37b371c228b7498858"
+        },
+        {
+          "x": 52,
+          "y": 24,
+          "z": 6,
+          "size": 256,
+          "pixels": "d568b32d5a4a75367f2c286f317136cbaacb60263812853af273a8a0973c18fd"
+        },
+        {
+          "x": 107918,
+          "y": 49666,
+          "z": 17,
+          "size": 256,
+          "pixels": "c8c079aee3beaef5779c12d3e65b6a48f5369315ecc93c731cc7c58240876cf5"
+        },
+        {
+          "x": 215837,
+          "y": 99333,
+          "z": 18,
+          "size": 256,
+          "pixels": "7bc9a955d19922b7ae988136e74c624cda5f2096a0f0afd9077d19af5f068163"
+        }
+      ],
+      "accepted": true,
+      "highest": 18,
+      "detail": "细节候选",
+      "checked": "2026-12-28",
+      "duplicates": [],
+      "id": 294
     },
     {
       "key": "677cde2317dbd6b70d899908e5e17796e133a949fbf102ebd872218942940642",
       "name": "World Hillshade Dark",
       "projection": 0,
-      "kind": "首次发现",
-      "status": "通过",
+      "kind": "持续在线",
+      "status": "常规测活",
       "reasons": [],
       "date_check": "未声明",
       "samples": [
@@ -3146,11 +3334,9 @@
           "pixels": "a7e14adf9b73a96915bd31cf0133a616fe7e4dcc448ea576a7438dbd9d80df0d"
         }
       ],
-      "accepted": true,
       "highest": 16,
       "detail": "疑似放大",
       "checked": "2026-12-28",
-      "change": "无可比样本",
       "duplicates": [],
       "id": 593
     },
@@ -4275,8 +4461,8 @@
       "key": "1e77134229815c864f0ea29d71cc2f75d7ec2971e65f18cd11db1d633b2fd21e",
       "name": "Kaartgegevens (C) Kadaster",
       "projection": 0,
-      "kind": "首次发现",
-      "status": "通过",
+      "kind": "持续在线",
+      "status": "常规测活",
       "reasons": [],
       "date_check": "未声明",
       "samples": [
@@ -4316,11 +4502,9 @@
           "pixels": "647510c10d3842f92b94295125d7b612f94325fb6e0d8f689677365aaf4b37fc"
         }
       ],
-      "accepted": true,
       "highest": 18,
       "detail": "疑似放大",
       "checked": "2026-12-28",
-      "change": "无可比样本",
       "duplicates": [],
       "id": 594
     },
@@ -4328,7 +4512,7 @@
       "key": "3b66788c476e5e36888f2ca81b3cb2a00d89a3baaf0b81b236c73347778c7541",
       "name": "Kaartgegevens (C) Kadaster",
       "projection": 0,
-      "kind": "首次发现",
+      "kind": "持续在线",
       "status": "通过",
       "reasons": [],
       "date_check": "未声明",
@@ -4373,7 +4557,7 @@
       "highest": 18,
       "detail": "疑似放大",
       "checked": "2026-12-28",
-      "change": "无可比样本",
+      "change": "样本未变",
       "duplicates": [],
       "id": 595
     },
@@ -4381,8 +4565,8 @@
       "key": "b7c46f762a145756882f37f593e5d9f1f6b0297599cc8079e0b0cc1dc91b743d",
       "name": "Kaartgegevens (C) Kadaster",
       "projection": 0,
-      "kind": "首次发现",
-      "status": "通过",
+      "kind": "持续在线",
+      "status": "常规测活",
       "reasons": [],
       "date_check": "未声明",
       "samples": [
@@ -4422,11 +4606,9 @@
           "pixels": "1ee97d342c73cb4b8e6facacf207dd03953dd2dfd0ad2033ebd0d5a430d5cd60"
         }
       ],
-      "accepted": true,
       "highest": 18,
       "detail": "细节候选",
       "checked": "2026-12-28",
-      "change": "无可比样本",
       "duplicates": [],
       "id": 596
     },
@@ -4434,8 +4616,8 @@
       "key": "237a448e7cd4e2d2e3cb8ef685af70c71f43351e521fb0ef57fe45db31b4ab73",
       "name": "Kaartgegevens (C) Kadaster",
       "projection": 0,
-      "kind": "首次发现",
-      "status": "通过",
+      "kind": "持续在线",
+      "status": "常规测活",
       "reasons": [],
       "date_check": "未声明",
       "samples": [
@@ -4475,11 +4657,9 @@
           "pixels": "647510c10d3842f92b94295125d7b612f94325fb6e0d8f689677365aaf4b37fc"
         }
       ],
-      "accepted": true,
       "highest": 18,
       "detail": "疑似放大",
       "checked": "2026-12-28",
-      "change": "无可比样本",
       "duplicates": [],
       "id": 597
     },
@@ -4729,7 +4909,7 @@
       "key": "20720842f75ba0a2474c801f2dd765b36715a1f9ff0fedd4761affe399986133",
       "name": "server.arcgisonline.com / tile",
       "projection": 0,
-      "kind": "路径或配置变更",
+      "kind": "持续在线",
       "status": "通过",
       "reasons": [
         "跨瓦片内容重复"
@@ -4777,7 +4957,7 @@
       "highest": 17,
       "detail": "未验证",
       "checked": "2026-12-28",
-      "change": "无可比样本",
+      "change": "样本未变",
       "duplicates": [],
       "id": 463
     },
@@ -4785,11 +4965,9 @@
       "key": "638ff5423d09dd7230e3b405aeeefd54e433f049a7a1b8dee923eb1a72d5e55b",
       "name": "sgx.geodatenzentrum.de / WEBMERCATOR",
       "projection": 0,
-      "kind": "首次发现",
-      "status": "通过",
-      "reasons": [
-        "全透明"
-      ],
+      "kind": "持续在线",
+      "status": "常规测活",
+      "reasons": [],
       "date_check": "未声明",
       "samples": [
         {
@@ -4826,11 +5004,9 @@
           "error": "全透明"
         }
       ],
-      "accepted": true,
       "highest": 10,
       "detail": "未验证",
       "checked": "2026-12-28",
-      "change": "无可比样本",
       "duplicates": [],
       "id": 598
     },
@@ -5101,7 +5277,7 @@
       "highest": 10,
       "detail": "未验证",
       "checked": "2026-12-28",
-      "change": "无可比样本",
+      "change": "样本未变",
       "duplicates": [],
       "id": null
     },
@@ -5162,11 +5338,9 @@
       "key": "17bf929e60e00585f926f6b2ac00a49d0c474bad999f0336580ad58da7818c0d",
       "name": "tms-pnoa-ma.idee.es / pnoa-ma",
       "projection": 0,
-      "kind": "首次发现",
-      "status": "通过",
-      "reasons": [
-        "全透明"
-      ],
+      "kind": "持续在线",
+      "status": "常规测活",
+      "reasons": [],
       "date_check": "未声明",
       "samples": [
         {
@@ -5203,11 +5377,9 @@
           "error": "全透明"
         }
       ],
-      "accepted": true,
       "highest": 10,
       "detail": "未验证",
       "checked": "2026-12-28",
-      "change": "无可比样本",
       "duplicates": [],
       "id": 599
     },
@@ -5523,7 +5695,8 @@
       "kind": "持续在线",
       "status": "存量待复核",
       "reasons": [
-        "瓦片尺寸不符"
+        "瓦片尺寸不符",
+        "超时"
       ],
       "date_check": "未声明",
       "samples": [
@@ -5555,7 +5728,8 @@
           "x": 215837,
           "y": 99333,
           "z": 18,
-          "error": "瓦片尺寸不符"
+          "retry": "超时",
+          "error": "超时"
         }
       ],
       "accepted": false,
@@ -6066,7 +6240,7 @@
       "highest": 10,
       "detail": "未验证",
       "checked": "2026-12-28",
-      "change": "无可比样本",
+      "change": "样本未变",
       "duplicates": [],
       "id": null
     },
@@ -6151,11 +6325,9 @@
       "key": "a388a2024d7fcb44ebe62853c10eed1df3aa8db124587be3e115da1e8338d807",
       "name": "Dark Gray Reference",
       "projection": 0,
-      "kind": "路径或配置变更",
-      "status": "通过",
-      "reasons": [
-        "全透明"
-      ],
+      "kind": "持续在线",
+      "status": "常规测活",
+      "reasons": [],
       "date_check": "未声明",
       "samples": [
         {
@@ -6192,11 +6364,9 @@
           "error": "全透明"
         }
       ],
-      "accepted": true,
       "highest": 10,
       "detail": "未验证",
       "checked": "2026-12-28",
-      "change": "无可比样本",
       "duplicates": [],
       "id": 480
     },
@@ -6204,11 +6374,9 @@
       "key": "fcec109fc304df58077675b7e0d6e6c56e83146bdafc38f963cea5ef1285a878",
       "name": "EOX Overlay",
       "projection": 0,
-      "kind": "首次发现",
-      "status": "通过",
-      "reasons": [
-        "全透明"
-      ],
+      "kind": "持续在线",
+      "status": "常规测活",
+      "reasons": [],
       "date_check": "未声明",
       "samples": [
         {
@@ -6245,11 +6413,9 @@
           "pixels": "2418a63842a36c4f358dde1e146fe50f4914b7351cb49a1241666452aaee0a35"
         }
       ],
-      "accepted": true,
       "highest": 14,
       "detail": "未验证",
       "checked": "2026-12-28",
-      "change": "无可比样本",
       "duplicates": [],
       "id": 600
     },
@@ -6279,7 +6445,7 @@
       "key": "b6d3c927cc7273a6871fb28e41cec78c7a60a8bc5bdccbbd4b56b1dcea6026d7",
       "name": "https://labs.strava.com/heat",
       "projection": 0,
-      "kind": "路径或配置变更",
+      "kind": "恢复候选",
       "status": "待验证",
       "reasons": [
         "HTTP 403",
@@ -6319,17 +6485,15 @@
       "highest": 11,
       "detail": "未验证",
       "checked": "2026-12-28",
-      "change": "无可比样本",
-      "duplicates": [
-        "277a724fe470d421b45d691733d72835f802c84acd9dcd96dddb46ccc64133bc"
-      ],
+      "change": "样本未变",
+      "duplicates": [],
       "id": null
     },
     {
       "key": "ca7471b1288433502b7b715019189fbc02eb818db562ad4846d2a1960ba12c81",
       "name": "https://labs.strava.com/heat",
       "projection": 0,
-      "kind": "路径或配置变更",
+      "kind": "恢复候选",
       "status": "待验证",
       "reasons": [
         "HTTP 403",
@@ -6369,17 +6533,15 @@
       "highest": 11,
       "detail": "未验证",
       "checked": "2026-12-28",
-      "change": "无可比样本",
-      "duplicates": [
-        "17a3aee4ea08611000ab4da06eadf19ee43088f2c629a25050d51f56a65dd29c"
-      ],
+      "change": "样本未变",
+      "duplicates": [],
       "id": null
     },
     {
       "key": "f5530fa5c6fafbcda3102de4c2d1c7110989e9a06d80ffb2b7f000ee6394bff0",
       "name": "https://labs.strava.com/heat",
       "projection": 0,
-      "kind": "路径或配置变更",
+      "kind": "恢复候选",
       "status": "待验证",
       "reasons": [
         "瓦片尺寸不符",
@@ -6430,7 +6592,7 @@
       "key": "5c73293f22723305f57b4b05a8049c7214ff4b20f8c5a55d524fd3eda099eb85",
       "name": "https://labs.strava.com/heat",
       "projection": 0,
-      "kind": "路径或配置变更",
+      "kind": "恢复候选",
       "status": "待验证",
       "reasons": [
         "瓦片尺寸不符",
@@ -6481,7 +6643,7 @@
       "key": "7380019ba4e72936cd4f222f914857029575d648a72e9a2e85b90729249f0b79",
       "name": "https://labs.strava.com/heat",
       "projection": 0,
-      "kind": "路径或配置变更",
+      "kind": "恢复候选",
       "status": "待验证",
       "reasons": [
         "HTTP 404",
@@ -6533,11 +6695,10 @@
       "key": "7c5b4526c906d9503f78c3013c3c8613750fe09eae02b954506d37f5a8fc5859",
       "name": "Light Gray Reference",
       "projection": 0,
-      "kind": "路径或配置变更",
-      "status": "待验证",
+      "kind": "恢复上线",
+      "status": "通过",
       "reasons": [
-        "全透明",
-        "同网格至少两块与其他路径完全相同"
+        "全透明"
       ],
       "date_check": "未声明",
       "samples": [
@@ -6579,21 +6740,17 @@
       "highest": 13,
       "detail": "未验证",
       "checked": "2026-12-28",
-      "change": "无可比样本",
-      "duplicates": [
-        "c7f13d8312e9ac0513173b679eccf0c5f1e0f1edacc6a16fbfe8c5b663abe100"
-      ],
-      "id": null
+      "change": "样本未变",
+      "duplicates": [],
+      "id": 478
     },
     {
       "key": "abee32f39cc3295c1f99d84fd01e0d5287a2253d1363dba829d09b1dcfe49fa4",
       "name": "Ocean Reference",
       "projection": 0,
-      "kind": "路径或配置变更",
-      "status": "通过",
-      "reasons": [
-        "全透明"
-      ],
+      "kind": "持续在线",
+      "status": "常规测活",
+      "reasons": [],
       "date_check": "未声明",
       "samples": [
         {
@@ -6630,11 +6787,9 @@
           "error": "全透明"
         }
       ],
-      "accepted": true,
       "highest": 10,
       "detail": "未验证",
       "checked": "2026-12-28",
-      "change": "无可比样本",
       "duplicates": [],
       "id": 464
     },
@@ -6831,7 +6986,7 @@
       "highest": 6,
       "detail": "未验证",
       "checked": "2026-12-28",
-      "change": "无可比样本",
+      "change": "样本未变",
       "duplicates": [],
       "id": null
     },
@@ -7119,7 +7274,6 @@
       "change": "样本未变",
       "duplicates": [
         "537fc00509153496b2192ba1b2a0b4312eca52ab25152b1a285bd8d953748a70",
-        "64e4a9627a71793dd2dd96be5da53a4551b8755c941e42a995bdd77bc1567f3c",
         "840c531ecc0763e4c76bc31cb37ecbb4d2ed817f0f06e3614671a415d041bb21"
       ],
       "id": 357
@@ -7523,8 +7677,8 @@
       "key": "356ab3ef726a941e002d72a6fdc1b2bf8d8d617eda4f4e82463e69ffcbe29d74",
       "name": "cache.kartverket.no / webmercator",
       "projection": 0,
-      "kind": "首次发现",
-      "status": "通过",
+      "kind": "持续在线",
+      "status": "常规测活",
       "reasons": [],
       "date_check": "未声明",
       "samples": [
@@ -7564,11 +7718,9 @@
           "pixels": "cd125277dc26ebefd1d81681733181ae18824252c1d9fa7531130f66d4bc2040"
         }
       ],
-      "accepted": true,
       "highest": 18,
       "detail": "细节候选",
       "checked": "2026-12-28",
-      "change": "无可比样本",
       "duplicates": [],
       "id": 601
     },
@@ -7576,11 +7728,9 @@
       "key": "9c2d2d469d7d1a1e3f763498a43ea7d8e52316f6136c8bb044235e72311f41b6",
       "name": "cache.kartverket.no / webmercator",
       "projection": 0,
-      "kind": "首次发现",
-      "status": "通过",
-      "reasons": [
-        "HTTP 500"
-      ],
+      "kind": "持续在线",
+      "status": "常规测活",
+      "reasons": [],
       "date_check": "未声明",
       "samples": [
         {
@@ -7618,11 +7768,9 @@
           "error": "HTTP 500"
         }
       ],
-      "accepted": true,
       "highest": 17,
       "detail": "未验证",
       "checked": "2026-12-28",
-      "change": "无可比样本",
       "duplicates": [],
       "id": 602
     },
@@ -7641,7 +7789,7 @@
       "key": "537fc00509153496b2192ba1b2a0b4312eca52ab25152b1a285bd8d953748a70",
       "name": "wmts.nlsc.gov.tw / GoogleMapsCompatible",
       "projection": 0,
-      "kind": "路径或配置变更",
+      "kind": "恢复候选",
       "status": "待验证",
       "reasons": [
         "同网格至少两块与其他路径完全相同"
@@ -7688,10 +7836,9 @@
       "highest": 18,
       "detail": "细节候选",
       "checked": "2026-12-28",
-      "change": "无可比样本",
+      "change": "样本未变",
       "duplicates": [
         "00381efc820de1515f50405a467e05b2b25664707e50239a175a14c081a149f5",
-        "64e4a9627a71793dd2dd96be5da53a4551b8755c941e42a995bdd77bc1567f3c",
         "840c531ecc0763e4c76bc31cb37ecbb4d2ed817f0f06e3614671a415d041bb21"
       ],
       "id": null
@@ -7747,11 +7894,10 @@
       "highest": 18,
       "detail": "细节候选",
       "checked": "2026-12-28",
-      "change": "无可比样本",
+      "change": "样本未变",
       "duplicates": [
         "00381efc820de1515f50405a467e05b2b25664707e50239a175a14c081a149f5",
-        "537fc00509153496b2192ba1b2a0b4312eca52ab25152b1a285bd8d953748a70",
-        "64e4a9627a71793dd2dd96be5da53a4551b8755c941e42a995bdd77bc1567f3c"
+        "537fc00509153496b2192ba1b2a0b4312eca52ab25152b1a285bd8d953748a70"
       ],
       "id": null
     },
@@ -9539,7 +9685,14 @@
       "passed": 54,
       "pending": 19,
       "isolated": 10
+    },
+    {
+      "time": "2026-12-28T23:31:39+00:00",
+      "tested": 66,
+      "passed": 36,
+      "pending": 17,
+      "isolated": 10
     }
   ],
-  "deferred": 256
+  "deferred": 255
 }
