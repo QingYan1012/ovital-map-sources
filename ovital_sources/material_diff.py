@@ -31,7 +31,7 @@ VOLATILE_KEYS = frozenset(
 # Formats whose content is compared byte-for-byte (any change is material).
 BINARY_SUFFIXES = frozenset({".ovmap", ".png", ".jpg", ".jpeg", ".webp", ".gif", ".zip"})
 
-_ISO_RE = re.compile(r"\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}Z")
+_ISO_RE = re.compile(r"\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:\.\d+)?(?:Z|\+00:00)")
 _MS_RE = re.compile(r"\b\d{2,5}\s*ms\b", re.I)
 
 MARKER = Path(".material_change")
@@ -46,6 +46,7 @@ def strip_volatile(obj: Any) -> Any:
 
 
 def normalize_text(text: str) -> str:
+    text = re.sub(r"<!--perf-->.*?<!--/perf-->", "", text, flags=re.S)
     text = _ISO_RE.sub("<TS>", text)
     text = _MS_RE.sub("<MS>", text)
     return text
@@ -118,6 +119,8 @@ def _path_changed_materially(path: str, old_path: str | None = None) -> bool:
     new = p.read_bytes()
     if old is None:
         return True  # new / untracked file
+    if path == "dist/performance.json" and not old_path:
+        return False
     if new == old:
         return False
     suffix = p.suffix.lower()

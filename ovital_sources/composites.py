@@ -99,14 +99,16 @@ def resolve_composite_pack(
     Returns (spec_meta, resolved_sources, slot_audit_entries).
     """
     spec = json.loads(spec_path.read_text(encoding="utf-8"))
-    prober = probe_fn or (lambda src, t: probe_source(src, timeout=t))
+    from concurrent.futures import ThreadPoolExecutor
+    from .performance import Plan
+    prober = probe_fn or Plan({}).mirror
     resolved: list[MapSource] = []
     audits: list[dict[str, Any]] = []
 
-    for slot in spec.get("slots", []):
+    def resolve(slot):
         mirrors = list(slot.get("mirrors", []))
         if not mirrors:
-            continue
+            return None, None
 
         chosen: MapSource | None = None
         chosen_label = ""
@@ -156,7 +158,7 @@ def resolve_composite_pack(
             fallback_cand.alive = False
             fallback_cand.probe_error = attempts[-1]["error"] if attempts else "all_mirrors_failed"
             fallback_cand.verified_at = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
-            audits.append(
+            audit = (
                 {
                     "map_id": fallback_cand.map_id,
                     "name": fallback_cand.name,
@@ -166,15 +168,14 @@ def resolve_composite_pack(
                     "attempts": attempts,
                 }
             )
-            continue
+            return None, audit
 
         used_fallback = chosen_label != str(mirrors[0].get("label", "mirror-0"))
         if used_fallback:
             chosen.name = _fallback_display_name(str(slot.get("name", chosen.name)), chosen_label, chosen.host)
             # Keep notes honest about the active mirror
             chosen.notes = (chosen.notes + " | " if chosen.notes else "") + f"active_mirror={chosen_label}"
-        resolved.append(chosen)
-        audits.append(
+        audit = (
             {
                 "map_id": chosen.map_id,
                 "name": chosen.name,
@@ -189,6 +190,15 @@ def resolve_composite_pack(
             }
         )
 
+        return chosen, audit
+
+    slots = spec.get("slots", [])
+    with ThreadPoolExecutor(max_workers=min(11, len(slots) or 1)) as pool:
+        for source, row in pool.map(resolve, slots):
+            if source:
+                resolved.append(source)
+            if row:
+                audits.append(row)
     return spec, resolved, audits
 
 
@@ -201,9 +211,10 @@ def build_and_write_composite_pack(
     skip_probe: bool = False,
     probe_fn: Callable[[MapSource, float], ProbeResult] | None = None,
     live_versions: LiveVersions | None = None,
+    resolution=None,
 ) -> dict[str, Any]:
     """Resolve failover mirrors and write native .ovmap + dedicated JSON subscription feed."""
-    spec, resolved, audits = resolve_composite_pack(
+    spec, resolved, audits = resolution or resolve_composite_pack(
         spec_path=spec_path,
         probe_fn=probe_fn,
         timeout=timeout,
@@ -447,7 +458,9 @@ def write_proxy_qr_bundle(
         port=port,
     )
     out_dir.mkdir(parents=True, exist_ok=True)
-    prober = probe_fn or (lambda src, t: probe_source(src, timeout=t))
+    from concurrent.futures import ThreadPoolExecutor
+    from .performance import Plan
+    prober = probe_fn or Plan({}).mirror
 
     entries: list[dict[str, Any]] = []
     for src in sources:

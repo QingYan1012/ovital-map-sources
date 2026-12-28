@@ -11,7 +11,7 @@ from pathlib import Path
 from . import admission
 from .collector import collect_all, load_previous_live_sources
 from .intake import Intake
-from .composites import build_and_write_composite_pack, write_proxy_qr_bundle
+from .composites import resolve_composite_pack, build_and_write_composite_pack, write_proxy_qr_bundle
 from .deduplicator import assign_map_ids, deduplicate_sources, load_map_id_registry, save_map_id_registry
 from .health_tracker import load_health_ledger, partition_probe_targets, reconcile_health, save_health_ledger
 from .live_versions import apply_live_versions, refresh_live_versions, save_live_versions
@@ -51,6 +51,18 @@ def label_wayback(live) -> None:
 
 
 def cmd_build(args: argparse.Namespace) -> int:
+    from concurrent.futures import ThreadPoolExecutor
+    with ThreadPoolExecutor(2) as pool:
+        return _build(args, pool)
+
+
+def _build(args, pool):
+    from .performance import Plan, reuse_recent
+    from .discovery_cache import DiscoveryCache
+    if args.discover_max_repos is None:
+        args.discover_max_repos = {"quick": 6, "full": 24, "deep": 60}[args.mode]
+    if not 0 <= args.discover_max_repos <= 100:
+        raise ValueError("discover-max-repos must be in 0..100")
     root = Path(args.root).resolve()
     curated_path = root / "data" / "curated_sources.json"
     keyed_path = root / "data" / "keyed_templates.json"
@@ -62,7 +74,10 @@ def cmd_build(args: argparse.Namespace) -> int:
     extra_dir = Path(args.extra_ovmap_dir).resolve() if args.extra_ovmap_dir else None
 
     print("[0/4] Refreshing live upstream versions (Google kh/v, Bing g=, Sentinel-2)...", flush=True)
-    live_versions = refresh_live_versions(
+    ledger = load_health_ledger(health_path)
+    migrate_tencent_canonical_keys(ledger)
+    plan = Plan(ledger, args.max_per_host, args.workers)
+    live_versions = plan.timed("versions", refresh_live_versions,
         seed_path=versions_path,
         skip_probe=args.skip_probe,
         timeout=min(args.timeout, 6.0),
@@ -75,7 +90,12 @@ def cmd_build(args: argparse.Namespace) -> int:
 
     print("[1/4] Collecting & autonomously discovering latest public map sources...", flush=True)
     audit = Intake()
-    collected, origin_stats = collect_all(
+    audit.cache = DiscoveryCache(root, plan)
+    google_spec = root / "data" / "google_overlay_spec.json"
+    if google_spec.exists():
+        pack = pool.submit(plan.timed, "composite", resolve_composite_pack, google_spec,
+                           plan.mirror, args.timeout, args.skip_probe, live_versions)
+    collected, origin_stats = plan.timed("collect", collect_all,
         audit=audit,
         curated_path=curated_path,
         include_remote=not args.no_remote,
@@ -93,7 +113,10 @@ def cmd_build(args: argparse.Namespace) -> int:
     print(f"      Collected {len(collected)} raw sources (upgraded {upgraded} version-pinned URLs): {origin_stats}", flush=True)
 
     print("[2/4] Deduplicating and normalizing endpoints...", flush=True)
-    unique, removed = deduplicate_sources(collected)
+    unique, removed = plan.timed("dedup", deduplicate_sources, collected)
+    if not args.skip_probe and not args.no_remote:
+        from . import satellite
+        cities = pool.submit(plan.timed, "satellite", satellite.refresh, root, unique, persist=False)
     print(f"      Unique candidates: {len(unique)} (removed {removed} duplicates)", flush=True)
 
     prior = load_previous_live_sources(prev_sub_path)
@@ -103,7 +126,8 @@ def cmd_build(args: argparse.Namespace) -> int:
     history_path = root / "dist/admission.json"
     last = json.loads(history_path.read_text(encoding="utf8")) if history_path.exists() else {}
     outcomes = {}
-    ledger: dict = {}
+    reused = []
+    old_reviews = {r["key"]: r for r in last.get("rows", [])}
     if args.guard_publish and args.skip_probe:
         raise ValueError("--guard-publish requires live probing")
     if args.skip_probe:
@@ -111,11 +135,17 @@ def cmd_build(args: argparse.Namespace) -> int:
         for s in unique:
             s.alive = True
         live, dead = unique, []
-        ledger = load_health_ledger(health_path)
     else:
-        ledger = load_health_ledger(health_path)
-        migrate_tencent_canonical_keys(ledger)
         to_probe, deferred = partition_probe_targets(unique, ledger)
+        if args.mode == "deep":
+            protected = [s for s in deferred if any(v in s.probe_error for v in ("401", "429", "requires_api_key"))]
+            blocked = {id(s) for s in protected}
+            to_probe, deferred = [s for s in unique if id(s) not in blocked], protected
+        elif args.mode == "quick" and not args.fresh:
+            to_probe, reused = reuse_recent(to_probe, prior, ledger, prev_sub_path, reviews=old_reviews)
+        args.workers = plan.prepare(to_probe, args.workers)
+        plan.counts.update(workers=args.workers, reused=len(reused), deferred=len(deferred),
+                           tested=len(to_probe))
         print(
             f"[3/4] Live-probing {len(to_probe)}/{len(unique)} tile servers "
             f"(deferred {len(deferred)} chronic failures; workers={args.workers}, timeout={args.timeout}s)...",
@@ -128,19 +158,23 @@ def cmd_build(args: argparse.Namespace) -> int:
                 print(f"      [{done:3d}/{total}] {src.name[:32]:<32} -> {status}", flush=True)
 
         if to_probe:
-            probe_all(
-                to_probe,
+            plan.timed("probe", probe_all, to_probe, plan=plan,
                 max_workers=args.workers,
                 timeout=args.timeout,
                 max_per_host=args.max_per_host,
                 on_progress=_progress,
             )
-        reviews = admission.assess(to_probe, prior, ledger, map_id_registry["ids"], last,
-                                   args.timeout, args.workers)
+        reviews = plan.timed("admission", admission.assess, to_probe, prior, ledger,
+                             map_id_registry["ids"], last, args.timeout, args.workers,
+                             deep=args.mode == "deep")
         # Capture the actual probe decision before grace preservation changes alive.
         outcomes.update({id(s): "passed" if s.alive else "failed" for s in to_probe})
         outcomes.update({id(s): "deferred" for s in deferred})
         live, dead, hstats = reconcile_health(to_probe, ledger, previous=prior)
+        outcomes.update({id(s): "reused" for s in reused})
+        if reused:
+            keep = {id(s) for s in live + reused}
+            live = [s for s in unique if id(s) in keep]
         dead.extend(deferred)
         if args.guard_publish:
             check_publication(prev_sub_path, len(live), origin_stats)
@@ -156,6 +190,15 @@ def cmd_build(args: argparse.Namespace) -> int:
         if args.guard_publish:
             admission.guard_retention(prior, live)
         result = admission.report(to_probe, reviews, live, last)
+        for source in reused:
+            key = admission.fingerprint(source)
+            row = dict(old_reviews.get(key, {}))
+            row.update(key=key, id=source.map_id, name=source.name, kind="持续在线",
+                       status="复用实测", reasons=[], projection=source.projection)
+            result["rows"].append(row)
+        if reused:
+            result["counts"]["复用实测"] = len(reused)
+        plan.counts["recovered"] = sum(r["kind"] == "恢复上线" for r in result["rows"])
         result["deferred"] = len(deferred)
         intake["admission"] = admission.summary(result)
         save_health_ledger(health_path, ledger)
@@ -190,6 +233,7 @@ def cmd_build(args: argparse.Namespace) -> int:
         print("[3.5/4] Resolving self-healing Google+Road overlay composite pack...", flush=True)
         gfeed = build_and_write_composite_pack(
             root_dir=root,
+            resolution=pack.result(),
             spec_path=google_spec,
             repo_slug=args.repo,
             branch=args.branch,
@@ -217,12 +261,12 @@ def cmd_build(args: argparse.Namespace) -> int:
 
     if not args.skip_probe and not args.no_remote:
         from . import satellite
-        index = satellite.refresh(root, live)
+        index = cities.result()
         print("Sentinel-2 city catalogues:", sum(bool(c["items"]) for c in index["cities"]))
         from . import nasa_latest
         if set(nasa_latest.PRODUCTS).intersection(map_id_registry["ids"].values()):
             raise ValueError("NASA backup ID conflicts with a registered source")
-        snapshot = nasa_latest.scan(timeout=min(7, args.timeout))
+        snapshot = plan.timed("nasa", nasa_latest.scan, timeout=min(7, args.timeout))
         nasa_latest.write_outputs(root, snapshot)
         verified = [dict(s.to_subscription_dict(), imagery=satellite.annotation(s))
                     for s in live if s.daily_check and not s.probe_error]
@@ -246,6 +290,7 @@ def cmd_build(args: argparse.Namespace) -> int:
         extra_packs=extra_packs,
         live_versions=live_versions.to_dict(),
         health_ledger=ledger, intake=intake,
+        performance=None if args.skip_probe else (plan, args.mode),
     )
     if not args.skip_probe:
         if not args.no_remote:
@@ -365,11 +410,12 @@ def build_parser() -> argparse.ArgumentParser:
     p_build.add_argument("--guard-publish", action="store_true",
                          help="Require remote results and at least 80%% of previous live count")
     p_build.add_argument("--fresh", action="store_true", help="Ignore previous dist/subscription.json pool")
-    p_build.add_argument("--discover-max-repos", type=int, default=10, help="Max GitHub repos to crawl during discovery")
+    p_build.add_argument("--mode", choices=("quick", "full", "deep"), default="full")
+    p_build.add_argument("--discover-max-repos", type=int, default=None, help="Max GitHub repos to crawl during discovery")
     p_build.add_argument("--extra-ovmap-dir", default="", help="Optional directory of extra .ovmap files")
     p_build.add_argument("--skip-probe", action="store_true", help="Skip live HTTP tile probing")
-    p_build.add_argument("--workers", type=int, default=24, help="Concurrent probe worker threads")
-    p_build.add_argument("--max-per-host", type=int, default=2, help="Max concurrent probes per host")
+    p_build.add_argument("--workers", type=int, default=80, help="Concurrent probe worker threads")
+    p_build.add_argument("--max-per-host", type=int, default=4, help="Max concurrent probes per host")
     p_build.add_argument("--timeout", type=float, default=8.0, help="Per-request HTTP timeout in seconds")
     p_build.set_defaults(func=cmd_build)
 

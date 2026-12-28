@@ -232,7 +232,8 @@ def write_ovmap_file(path: Path, sources: Iterable[MapSource]) -> int:
     """Write an .ovmap binary file and return total bytes written."""
     blob = encode_ovmap(sources)
     path.parent.mkdir(parents=True, exist_ok=True)
-    path.write_bytes(blob)
+    if not path.exists() or path.read_bytes() != blob:
+        path.write_bytes(blob)
     return len(blob)
 
 

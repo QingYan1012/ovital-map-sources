@@ -47,6 +47,10 @@ def build_portal_html(
     """Render a compact, zero-dependency static HTML portal for GitHub Pages."""
     from .search_aliases import romanize
 
+    from .performance import panel
+    stats_path = folder / "performance.json" if folder else None
+    stats = panel(json.loads(stats_path.read_text(encoding="utf8")) if stats_path and stats_path.is_file() else [])
+
     def fragment(name):
         return (Path(__file__).with_name("templates") / name).read_text(encoding="utf8")
 
@@ -320,6 +324,11 @@ def build_portal_html(
 <body id="home">
 {fragment("workspace.html")}
 {fragment("satellite.html")}
+<dialog class="atlasDialog" id="perfDialog" aria-labelledby="perfHeading">
+  <form method="dialog"><button class="btn">关闭</button></form>
+  <h2 id="perfHeading">搜源统计</h2>
+  <!--perf-->{stats}<!--/perf-->
+</dialog>
 <div class="wrap">
   <header>
     <h1>奥维互动地图图源订阅中心</h1>
@@ -327,6 +336,7 @@ def build_portal_html(
       <a class="btn primary" href="#downloads">订阅下载</a>
       {buttons}
       <button class="btn" id="satLaunch">最新卫星影像</button>
+      <button class="btn" id="perfLaunch" onclick="document.getElementById('perfDialog').showModal()">搜源统计</button>
       <a class="btn" href="https://github.com/{html.escape(repo_slug)}" target="_blank" rel="noopener">GitHub ↗</a>
     </div>
     <div class="subtitle">

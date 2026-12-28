@@ -279,6 +279,7 @@ def should_defer_probe(entry: dict[str, Any], *, fail_threshold: int = 3,
         hours = 96
     elif any(code in error for code in ("timeout", "timed out", "500", "502", "503", "504")):
         hours = 24
+    hours = min(168, hours * 2 ** min(3, int(entry["streak_fail"]) - fail_threshold))
     return timedelta(0) <= elapsed < timedelta(hours=hours)
 
 
@@ -304,4 +305,3 @@ def partition_probe_targets(
         else:
             to_probe.append(src)
     return to_probe, deferred
-

@@ -496,6 +496,10 @@ def _png_chunk(tag: bytes, data: bytes) -> bytes:
     return struct.pack(">I", len(data)) + tag + data + struct.pack(">I", crc)
 
 
+from functools import lru_cache
+
+
+@lru_cache(maxsize=256)
 def render_qr_png(text: str, scale: int = 8, border: int = 4) -> bytes:
     """Render an ISO/IEC 18004 QR code as a compact 1-bit monochrome PNG (~6x smaller than 8-bit)."""
     mat = make_qr_matrix(text)
@@ -547,5 +551,6 @@ def write_ovobj_qr_png(path: Path, src: MapSource, scale: int = 8, border: int =
     payload = encode_ovobj_qr(src)
     png_bytes = render_qr_png(payload, scale=scale, border=border)
     path.parent.mkdir(parents=True, exist_ok=True)
-    path.write_bytes(png_bytes)
+    if not path.exists() or path.read_bytes() != png_bytes:
+        path.write_bytes(png_bytes)
     return payload

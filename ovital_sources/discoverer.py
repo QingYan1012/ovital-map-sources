@@ -70,7 +70,7 @@ BLOCKED_HOSTS = frozenset(
 )
 
 # File extensions worth inspecting inside discovered GitHub repositories
-_INSPECTABLE_TEXT_EXTS = (".xml", ".json", ".geojson", ".tilejson", ".qgs", ".py", ".js", ".md", ".txt", ".yaml", ".yml")
+_INSPECTABLE_TEXT_EXTS = (".xml", ".json", ".geojson", ".tilejson", ".qgs", ".py", ".js", ".mjs", ".ts", ".html", ".md", ".txt", ".yaml", ".yml")
 _MAX_TEXT_FILE_BYTES = 512 * 1024
 
 
@@ -221,6 +221,8 @@ def extract_sources_from_text(text: str, origin: str = "discover:text") -> list[
     sources: list[MapSource] = []
     seen_raw: set[str] = set()
 
+    text = re.sub(r"\$\{([xyz])\}", r"{\1}", text)
+    text = re.sub(r"""['"]\s*\+\s*([xyz])\s*\+\s*['"]""", r"{\1}", text)
     for line in text.replace(r"\/","/").splitlines():
         matches = _URL_CANDIDATE_RE.findall(line)
         if not matches:
@@ -253,6 +255,9 @@ def extract_sources_from_text(text: str, origin: str = "discover:text") -> list[
                     break
 
         for raw_url in matches:
+            if re.search(r"(?i)[?&]service=wms(?:&|$)|[?&]bbox=", raw_url):
+                reject("wms_requires_bbox")
+                continue
             # Strip trailing HTML entity or markdown punctuation
             clean_url = raw_url.replace("&amp;", "&").rstrip(".,;:)'\"`")
             if "{" not in clean_url and "%7b" not in clean_url.lower():
@@ -682,17 +687,18 @@ def search_github_candidate_repos(
 
         for item in data.get("items", []):
             fn = item.get("full_name", "")
-            if not fn or fn.casefold() in {x.casefold() for x in blocked_repos} or item.get("archived") or item.get("disabled"):
+            if not fn or fn.casefold() in {x.casefold() for x in blocked_repos} or item.get("private") or item.get("archived") or item.get("disabled"):
                 continue
             # Filter to repos likely containing map tile sources (avoid unrelated software)
             desc = (item.get("description") or "").lower()
             hay = f"{fn.lower()} {desc}"
             if not any(
                 kw in hay
-                for kw in ("ovmap", "ovital", "奥维", "图源", "tile", "xyz", "basemap", "qgis", "tms", "wmts", "卫星", "地图")
+                for kw in ("ovmap", "ovital", "奥维", "图源", "tile", "xyz", "basemap", "qgis", "tms", "wmts", "wms", "arcgis", "imagery", "卫星", "地图")
             ):
                 continue
-            candidates[fn] = {
+            candidates[fn.casefold()] = {
+                "license_hint": (item.get("license") or {}).get("spdx_id") or "unknown",
                 "full_name": fn,
                 "branch": item.get("default_branch", "main"),
                 "stars": item.get("stargazers_count", 0),
@@ -702,7 +708,7 @@ def search_github_candidate_repos(
 
     ranked = sorted(
         candidates.values(),
-        key=lambda r: (r.get("stars", 0), r.get("updated_at", "")),
+        key=lambda r: (r.get("updated_at", ""), r.get("stars", 0)),
         reverse=True,
     )
     return ranked[:max_repos]
@@ -713,6 +719,7 @@ def crawl_github_repo(
     branch: str = "main",
     max_files: int = 10,
     timeout: float = 12.0,
+    cache=None,
 ) -> list[MapSource]:
     """Inspect a discovered GitHub repo and extract .ovmap, QGIS XML, JSON, or text tile sources."""
     try:
@@ -726,6 +733,7 @@ def crawl_github_repo(
         reject("repository_tree_error")
         return []
 
+    revisions = {item.get("path"): item.get("sha") for item in tree}
     ovmap_files: list[str] = []
     text_files: list[tuple[int, str]] = []
     for item in tree:
@@ -757,13 +765,29 @@ def crawl_github_repo(
 
     def _fetch_and_parse(rel_path: str, is_ovmap: bool) -> list[MapSource]:
         raw_url = f"https://raw.githubusercontent.com/{full_name}/{branch}/{urllib.parse.quote(rel_path)}"
-        blob = _http_get(raw_url, timeout=timeout, retries=1)
         origin = f"discover:github:{full_name}/{rel_path}"
+
+        def fetch():
+            return _http_get(raw_url, timeout=timeout, retries=1)
+
+        def parse(blob):
+            return _parse(blob, origin, rel_path, is_ovmap)
+
+        if cache:
+            return cache.parse(origin, revisions.get(rel_path), fetch, parse)
+        return parse(fetch())
+
+    def _parse(blob, origin, rel_path, is_ovmap):
         if is_ovmap:
             return decode_ovmap(blob, origin=origin)
         text = blob.decode("utf-8", errors="replace")
         low = rel_path.lower()
         if low.endswith((".xml",".qgs")):
+            if "WMS_Capabilities" in text or "WMT_MS_Capabilities" in text:
+                reject("wms_requires_bbox")
+                return []
+            if "TileMatrixSet" in text and "Capabilities" in text:
+                return extract_wmts(text, origin=origin)
             return extract_sources_from_qgis_xml(text, origin=origin)
         if low.endswith((".json",".geojson",".tilejson")):
             return extract_sources_from_json(text, origin=origin)
@@ -776,7 +800,7 @@ def crawl_github_repo(
 
     with ThreadPoolExecutor(max_workers=4) as pool:
         futs = {pool.submit(copy_context().run, _fetch_and_parse, p, is_ov): p for p, is_ov in jobs}
-        for fut in as_completed(futs):
+        for fut in futs:
             try:
                 extracted.extend(fut.result())
             except Exception:
@@ -813,7 +837,11 @@ def select_repositories(registry, fresh, blocked, limit, slot=0):
                   if r.get("full_name") and r["full_name"].casefold() not in excluded}
     old = sorted((r for r in registry.values() if r.get("yield_count",0)>0 and r.get("full_name")
                   and r["full_name"].casefold() not in excluded),
-                 key=lambda r:(r.get("last_crawled_at",""),r["full_name"]))
+                 key=lambda r:(r.get("last_crawled_at",""), -r.get("yield_count", 0), r["full_name"]))
+    unique = {}
+    for repo in old:
+        unique.setdefault(repo["full_name"].casefold(), repo)
+    old = list(unique.values())
     known = [candidates.pop(r["full_name"].casefold(),r) for r in old]
     new = list(candidates.values())
     queues = [new,known] if slot%2==0 else [known,new]
@@ -841,7 +869,7 @@ def discover_web_sources(
         seeds = json.loads(seeds_path.read_text(encoding="utf-8"))
 
     blocked = set(seeds.get("blocked_repos", []))
-    queries = list(seeds.get("github_queries", []))
+    queries = list(dict.fromkeys(q.strip() for q in seeds.get("github_queries", []) if q.strip()))
     web_feeds = list(seeds.get("web_feeds", []))
     registry = load_upstream_registry(registry_path)
 
@@ -888,60 +916,66 @@ def discover_web_sources(
         reject("unsupported_feed")
         return []
 
-    if web_feeds:
-        with ThreadPoolExecutor(max_workers=min(6,len(web_feeds))) as pool:
-            tasks = {}
-            for feed in web_feeds:
-                key = "discover:"+feed.get("name",feed.get("type","unknown"))
-                tasks[key] = pool.submit(audit.run,key,_run_feed,feed)
-            for key,task in tasks.items():
-                batch = task.result()
-                discovered.extend(batch)
-                stats[key] = len(batch)
+    def _github():
+        # 2. Search GitHub dynamically + merge with previously productive tracked repos
+        # Rotate the query window within the existing request budget.
+        if queries and max_repos > 0:
+            slot = int(datetime.now(timezone.utc).timestamp() // 43200)
+            start = (slot*7) % len(queries)
+            window = (queries[start:] + queries[:start])[:4 if max_repos <= 6 else 10]
+            fresh_repos = search_github_candidate_repos(
+                queries=window, blocked_repos=blocked, max_repos=max_repos+len(registry), timeout=timeout)
+        else:
+            slot, fresh_repos = 0, []
+        crawl_list = select_repositories(registry, fresh_repos, blocked, max_repos, slot)
+        github_sources = []
+        if crawl_list:
+            with ThreadPoolExecutor(max_workers=4) as pool:
+                futs = {
+                    pool.submit(
+                        audit.run, "discover:github:"+r["full_name"], crawl_github_repo,
+                        r["full_name"],
+                        r.get("branch", "main"),
+                        max_files_per_repo,
+                        timeout,
+                        **({"cache": audit.cache} if getattr(audit, "cache", None) else {}),
+                    ): r
+                    for r in crawl_list
+                }
+                for fut,r in futs.items():
+                    fn = r["full_name"]
+                    try:
+                        batch = fut.result()
+                    except Exception:
+                        batch = []
+                    if fn in registry:
+                        registry[fn]["last_crawled_at"] = now_iso
+                    if batch:
+                        github_sources.extend(batch)
+                        registry[fn] = {
+                            "full_name": fn,
+                            "branch": r.get("branch", "main"),
+                            "stars": r.get("stars", 0),
+                            "yield_count": len(batch),
+                            "license_hint": r.get("license_hint", "unknown"),
+                            "tile_rights": "review_required",
+                            "last_crawled_at": now_iso,
+                        }
 
-    # 2. Search GitHub dynamically + merge with previously productive tracked repos
-    # Rotate the query window within the existing request budget.
-    if queries and max_repos > 0:
-        slot = int(datetime.now(timezone.utc).timestamp() // 43200)
-        start = (slot*7) % len(queries)
-        window = (queries[start:] + queries[:start])[:10]
-        fresh_repos = search_github_candidate_repos(
-            queries=window, blocked_repos=blocked, max_repos=max_repos+len(registry), timeout=timeout)
-    else:
-        slot, fresh_repos = 0, []
-    crawl_list = select_repositories(registry, fresh_repos, blocked, max_repos, slot)
-    gh_total = 0
-    if crawl_list:
-        with ThreadPoolExecutor(max_workers=4) as pool:
-            futs = {
-                pool.submit(
-                    audit.run, "discover:github:"+r["full_name"], crawl_github_repo,
-                    r["full_name"],
-                    r.get("branch", "main"),
-                    max_files_per_repo,
-                    timeout,
-                ): r
-                for r in crawl_list
-            }
-            for fut,r in futs.items():
-                fn = r["full_name"]
-                try:
-                    batch = fut.result()
-                except Exception:
-                    batch = []
-                if fn in registry:
-                    registry[fn]["last_crawled_at"] = now_iso
-                if batch:
-                    discovered.extend(batch)
-                    gh_total += len(batch)
-                    registry[fn] = {
-                        "full_name": fn,
-                        "branch": r.get("branch", "main"),
-                        "stars": r.get("stars", 0),
-                        "yield_count": len(batch),
-                        "last_crawled_at": now_iso,
-                    }
+        return github_sources
 
-    stats["discover:github-search"] = gh_total
+    with ThreadPoolExecutor(max_workers=1+min(6, len(web_feeds))) as pool:
+        github = pool.submit(_github)
+        tasks = {}
+        for feed in web_feeds:
+            key = "discover:"+feed.get("name",feed.get("type","unknown"))
+            tasks[key] = pool.submit(audit.run,key,_run_feed,feed)
+        for key,task in tasks.items():
+            batch = task.result()
+            discovered.extend(batch)
+            stats[key] = len(batch)
+        github_sources = github.result()
+        discovered.extend(github_sources)
+        stats["discover:github-search"] = len(github_sources)
     save_upstream_registry(registry_path, registry)
     return discovered, stats

@@ -344,6 +344,7 @@ def probe_source(
     max_per_host: int = 2,
     dead_hosts: dict[str, str] | None = None,
     host_timeouts: dict[str, int] | None = None,
+    plan=None,
 ) -> ProbeResult:
     """Verify live tile availability for a single MapSource by fetching a real raster tile."""
     now_iso = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
@@ -422,7 +423,8 @@ def probe_source(
 
             t0 = time.perf_counter()
             try:
-                status, body, tile_len = _read_probe_tile(req, timeout, ssl_strict)
+                status, body, tile_len = (plan.read(src, req, timeout, ssl_strict) if plan else
+                                          _read_probe_tile(req, timeout, ssl_strict))
             except urllib.error.URLError as exc:
                 # Some Chinese provincial government tile servers have legacy certs; retry once without strict verify
                 if isinstance(exc.reason, ssl.SSLError):
@@ -486,7 +488,7 @@ def probe_source(
             exc.close()
             last_status = exc.code
             last_err = f"http_{exc.code}"
-            if exc.code in (401, 403, 410):
+            if exc.code in (401, 403, 410, 429):
                 break
         except (TimeoutError, socket.timeout):
             last_err = "timeout"
@@ -546,6 +548,7 @@ def probe_all(
     timeout: float = 8.0,
     max_per_host: int = 2,
     on_progress: Callable[[int, int, MapSource], None] | None = None,
+    plan=None,
 ) -> list[MapSource]:
     """Concurrently verify liveness for all sources, mutating their health fields in-place."""
     host_semaphores: dict[str, threading.Semaphore] = {}
@@ -556,8 +559,9 @@ def probe_all(
     completed = 0
 
     with ThreadPoolExecutor(max_workers=max(1, max_workers)) as pool:
+        from .performance import fair_order
         future_map = {
-            pool.submit(
+            (pool.submit(plan.probe, src, timeout) if plan else pool.submit(
                 probe_source,
                 src,
                 timeout,
@@ -566,8 +570,8 @@ def probe_all(
                 max_per_host,
                 dead_hosts,
                 host_timeouts,
-            ): src
-            for src in sources
+            )): src
+            for src in fair_order(sources)
         }
         for future in as_completed(future_map):
             src = future_map[future]

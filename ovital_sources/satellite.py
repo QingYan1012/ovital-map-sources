@@ -82,7 +82,7 @@ def search(point, today, fetch=request):
         return dict(name=name, items=[], unavailable=True)
 
 
-def refresh(root, sources, today=None, fetch=request):
+def refresh(root, sources, today=None, fetch=request, persist=True):
     today = today or datetime.now(timezone.utc).date()
     path = root / "dist/satellite.json"
     old = json.loads(path.read_text(encoding="utf8")) if path.is_file() else {}
@@ -109,6 +109,8 @@ def refresh(root, sources, today=None, fetch=request):
             city.update(items=prior["items"], partial=prior.get("partial", False),
                         cached=prior.get("cached", old.get("date")))
     snapshot = dict(date=today.isoformat(), versions=versions, cities=cities)
+    if not persist:
+        return snapshot
     path.parent.mkdir(exist_ok=True, parents=True)
     path.write_text(json.dumps(snapshot, ensure_ascii=False, separators=(",",":"))+"\n", encoding="utf8")
     return snapshot

@@ -45,7 +45,9 @@ def gallery_files(root: Path, subscription: dict) -> dict:
                 and layer.get("projection_code") == 1 and layer.get("ovobj_qr")):
             path = Path("dist/qr/common/201.png")
             (root / path).parent.mkdir(parents=True, exist_ok=True)
-            (root / path).write_bytes(render_qr_png(layer["ovobj_qr"]))
+            png = render_qr_png(layer["ovobj_qr"])
+            if not (root / path).exists() or (root / path).read_bytes() != png:
+                (root / path).write_bytes(png)
             images[201] = _image(root, layer, path)
             break
     return {mid: entry for mid, entry in images.items() if entry}
