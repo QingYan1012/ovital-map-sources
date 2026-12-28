@@ -20,13 +20,15 @@ class Intake:
         self.errors = defaultdict(Counter)
         self.lock = Lock()
 
-    def run(self, label, fn, *args, **kwargs):
+    def run(self, label, fn, *args, propagate=False, **kwargs):
         token = _CURRENT.set((self, label))
         try:
             result = fn(*args, **kwargs)
             self.groups[label].extend(result)
             return result
         except Exception as exc:
+            if propagate:
+                raise
             reject("upstream_" + type(exc).__name__)
             self.groups.setdefault(label, [])
             return []
@@ -57,7 +59,7 @@ class Intake:
                       or k in ("file_read_or_decode", "no_matching_files", "repository_tree_error",
                                "wayback_unavailable", "unsupported_feed", "invalid_xml", "invalid_json")}
             rejected = sum(reasons.values()) - sum(events.values())
-            fields = ("retained", "duplicates", "excluded", "new", "passed", "failed", "deferred", "not_tested")
+            fields = ("retained", "duplicates", "excluded", "new", "passed", "failed", "deferred", "reused", "not_tested")
             feeds[name] = dict(parsed=len(batch), collected=len(batch)+rejected,
                                rejected=rejected, events=events,
                                reasons=dict(sorted(reasons.items())), **{k: counts[k] for k in fields})

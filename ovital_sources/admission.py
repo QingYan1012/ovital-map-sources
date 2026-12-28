@@ -219,7 +219,7 @@ def compare_sources(rows, previous):
         row["duplicates"] = sorted(k for k, count in matches.items() if count >= 2)
 
 
-def assess(sources, previous, ledger, registry, last, timeout, workers=4, checker=check, today=None):
+def assess(sources, previous, ledger, registry, last, timeout, workers=4, checker=check, today=None, deep=False):
     today = today or datetime.now(timezone.utc).date()
     prior = {identity(s): s for s in previous}
     known = {r["key"]: r for r in last.get("rows", [])}
@@ -261,7 +261,7 @@ def assess(sources, previous, ledger, registry, last, timeout, workers=4, checke
             row.update(s.endpoint_check["result"], checked=today.isoformat())
             continue
         # Rotate established sources weekly. New, changed and returning paths always run.
-        if kind == "持续在线" and int(key[:8], 16) % 7 != today.toordinal() % 7:
+        if not deep and kind == "持续在线" and int(key[:8], 16) % 7 != today.toordinal() % 7:
             row["status"] = "常规测活"
             if old.get("status") == "存量待复核":
                 row.update(status="存量待复核", reasons=old.get("reasons", []))

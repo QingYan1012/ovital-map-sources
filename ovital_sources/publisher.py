@@ -541,6 +541,7 @@ def publish_all(
     live_versions: dict[str, Any] | None = None,
     intake: dict | None = None,
     health_ledger: dict[str, dict[str, Any]] | None = None,
+    performance=None,
 ) -> dict[str, Any]:
     """Write all dist/ subscription artifacts, docs/index.html portal, changelog, and README.md."""
     dist_dir = root_dir / "dist"
@@ -815,10 +816,14 @@ def publish_all(
 
     # 5. Refresh shared QR assets before embedding them in the portal and README.
     qr_images = gallery_files(root_dir, subscription)
+    from .performance import record
+    if performance:
+        record(dist_dir / "performance.json", *performance, intake, changelog, dedup_removed_count)
     page = build_portal_html(subscription, keyed_templates, repo_slug=repo_slug, branch=branch,
                              report=quality_report, folder=dist_dir, root=root_dir)
     for output in (docs_dir/"index.html", docs_dir/"quality.html", dist_dir/"quality.html"):
-        output.write_text(page, encoding="utf-8")
+        if not output.exists() or output.read_bytes() != page.encode("utf8"):
+            output.write_text(page, encoding="utf-8")
     write_charts(root_dir, subscription)
     (root_dir / "README.md").write_text(
         build_readme(subscription, keyed_templates, origin_stats, repo_slug=repo_slug, branch=branch,

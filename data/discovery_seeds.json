@@ -15,7 +15,17 @@
     "QGIS xyztiles qgs",
     "ArcGIS MapServer tile",
     "奥维 卫星 瓦片",
-    "GeoJSON imagery tms"
+    "GeoJSON imagery tms",
+    "奥维 ovmap 卫星影像",
+    "地图 瓦片 WMTS",
+    "QGIS WMS basemap",
+    "ArcGIS ImageServer tiles",
+    "MapLibre raster sources",
+    "TMS XYZ basemaps",
+    "奥维 影像 路网",
+    "QGIS 在线地图",
+    "卫星影像 XYZ",
+    "OpenLayers WMTS map"
   ],
   "web_feeds": [
     {

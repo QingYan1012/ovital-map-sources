@@ -8,10 +8,15 @@ on:
     - cron: "43 13 * * *"
   workflow_dispatch:
     inputs:
+      mode:
+        description: "检测模式（快速 / 完整 / 深度）"
+        type: choice
+        options: [full, quick, deep]
+        default: full
       discover_max_repos:
-        description: "Max newly updated GitHub repos to crawl for map sources"
+        description: "仓库上限 0–100，留空按模式分配 6 / 24 / 60"
         required: false
-        default: "12"
+        default: ""
 
 permissions:
   contents: write
@@ -24,28 +29,51 @@ jobs:
   update:
     runs-on: ubuntu-latest
     timeout-minutes: 25
+    env:
+      MODE: ${{ inputs.mode || 'full' }}
+      MAX_REPOS: ${{ inputs.discover_max_repos }}
     steps:
       - uses: actions/checkout@v4
+      - uses: actions/cache@v4
+        with:
+          path: .ovital-cache
+          key: discovery-v1-${{ github.ref_name }}-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: |
+            discovery-v1-${{ github.ref_name }}-
+      - name: Skip repeated manual requests after a successful identical run
+        id: check
+        run: |
+          [[ -z "$MAX_REPOS" || "$MAX_REPOS" =~ ^([0-9]{1,2}|100)$ ]] || exit 2
+          key="$GITHUB_SHA-$MODE-$MAX_REPOS"
+          if [[ "$GITHUB_EVENT_NAME" == workflow_dispatch && -f .ovital-cache/success ]]; then
+            read -r last stamp < .ovital-cache/success
+            now=$(date +%s)
+            if [[ "$key" == "$last" && "$stamp" =~ ^[0-9]+$ ]] && (( now >= stamp && now - stamp < 60 )); then
+              echo "duplicate=true" >> "$GITHUB_OUTPUT"
+            fi
+          fi
       - uses: actions/setup-python@v5
+        if: steps.check.outputs.duplicate != 'true'
         with:
           python-version: "3.12"
       - name: Install image decoder for admission checks
+        if: steps.check.outputs.duplicate != 'true'
         run: python -m pip install "Pillow>=11.3"
       - name: Auto-discover, deduplicate, live-probe, and publish
+        if: steps.check.outputs.duplicate != 'true'
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          MAX_REPOS="${{ github.event.inputs.discover_max_repos || '12' }}"
+          opts=()
+          if [[ -n "$MAX_REPOS" ]]; then opts+=(--discover-max-repos "$MAX_REPOS"); fi
           python -m ovital_sources build \
-            --repo "${{ github.repository }}" \
-            --discover-max-repos "$MAX_REPOS" \
-            --guard-publish \
-            --workers 40 \
-            --max-per-host 3 \
-            --timeout 7
+            --repo "$GITHUB_REPOSITORY" --mode "$MODE" "${opts[@]}" \
+            --guard-publish --workers 80 --max-per-host 4 --timeout 7
       - name: Run unit tests
+        if: steps.check.outputs.duplicate != 'true'
         run: python -m unittest discover -s tests -v
       - name: Verify zero leaked private tokens in publishable outputs
+        if: steps.check.outputs.duplicate != 'true'
         run: |
           python - <<'PY'
           import pathlib, re, sys
@@ -65,6 +93,7 @@ jobs:
           print("Secret hygiene check passed: 0 matches.")
           PY
       - name: Commit updated subscription outputs and discovered upstream registry
+        if: steps.check.outputs.duplicate != 'true'
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
@@ -86,6 +115,20 @@ jobs:
           else
             SUMMARY=$(python -c "import json; print(json.load(open('dist/changelog.json', encoding='utf-8'))['summary'])")
             git commit -m "chore(sources): auto-discover & verify live sources [${SUMMARY}]" -m "Co-authored-by: chuxinbengui-hue <358106527+chuxinbengui-hue@users.noreply.github.com>"
-            if ! git pull --rebase --autostash origin main; then echo "Rebase conflict; aborting push so a human can merge." >&2; git rebase --abort || true; exit 1; fi
-            git push origin HEAD:main
+            base=$(git rev-parse HEAD^)
+            for attempt in 1 2 3; do
+              if git push origin HEAD:main; then break; fi
+              remote=$(git ls-remote --exit-code origin refs/heads/main | cut -f1) || remote=""
+              if [[ "$remote" == "$(git rev-parse HEAD)" ]]; then break; fi
+              if [[ -n "$remote" && "$remote" != "$base" ]]; then
+                echo "::error::main moved during verification. Rebuild from current main."
+                exit 1
+              fi
+              if [[ "$attempt" == 3 ]]; then exit 1; fi
+              sleep $((attempt * 2))
+            done
+          fi
+          if [[ "$GITHUB_EVENT_NAME" == workflow_dispatch ]]; then
+            mkdir -p .ovital-cache
+            echo "$GITHUB_SHA-$MODE-$MAX_REPOS $(date +%s)" > .ovital-cache/success
           fi

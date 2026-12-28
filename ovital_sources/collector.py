@@ -83,7 +83,7 @@ _KEY_PLACEHOLDER_RE = re.compile(
 def _http_get(url: str, timeout: float = 12.0, retries: int = 1) -> bytes:
     headers = dict(UA_HEADERS)
     token = os.environ.get("GITHUB_TOKEN") or os.environ.get("GH_TOKEN")
-    if token and "api.github.com" in url:
+    if token and url.startswith("https://api.github.com/"):
         headers["Authorization"] = f"Bearer {token}"
 
     # Build candidate URLs: if raw.githubusercontent.com fails, auto-fallback to jsDelivr CDN
@@ -518,7 +518,17 @@ def collect_all(
             "github:geopandas/xyzservices": lambda: collect_xyzservices(XYZSERVICES_RAW_URL),
             "github:htoooth/Leaflet.ChineseTmsProviders": lambda: collect_chinese_tms_providers(CHINESE_TMS_RAW_URL),
         }
-        with ThreadPoolExecutor(max_workers=len(remote_jobs)) as pool:
+        with ThreadPoolExecutor(max_workers=len(remote_jobs)+1) as pool:
+            discovery = None
+            if enable_discover and seeds_path and registry_path:
+                from .discoverer import discover_web_sources
+
+                discovery = pool.submit(discover_web_sources,
+                    seeds_path=seeds_path,
+                    registry_path=registry_path,
+                    max_repos=discover_max_repos,
+                    audit=audit,
+                )
             futs = {pool.submit(audit.run, name, fn): name for name, fn in remote_jobs.items()}
             for fut,name in futs.items():
                 try:
@@ -529,15 +539,8 @@ def collect_all(
                 collected.extend(batch)
                 stats[name] = len(batch)
 
-        if enable_discover and seeds_path and registry_path:
-            from .discoverer import discover_web_sources
-
-            disc_batch, disc_stats = discover_web_sources(
-                seeds_path=seeds_path,
-                registry_path=registry_path,
-                max_repos=discover_max_repos,
-                audit=audit,
-            )
+        if discovery:
+            disc_batch, disc_stats = discovery.result()
             collected.extend(disc_batch)
             stats.update(disc_stats)
 
