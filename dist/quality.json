@@ -11,9 +11,9 @@
       "group": "国内主流",
       "satellite": true,
       "overlay": false,
-      "score": 92.2,
+      "score": 92.3,
       "history": 1.0,
-      "samples": 41,
+      "samples": 42,
       "local": null,
       "cloud": {
         "time": "2026-12-22T10:40:47.067Z",
@@ -44,12 +44,12 @@
       "windows": {
         "7": {
           "days": 7,
-          "samples": 19,
+          "samples": 20,
           "rate": 1.0
         },
         "30": {
           "days": 7,
-          "samples": 19,
+          "samples": 20,
           "rate": 1.0
         }
       },
@@ -75,7 +75,7 @@
       "overlay": true,
       "score": 79.8,
       "history": 1.0,
-      "samples": 41,
+      "samples": 42,
       "local": null,
       "cloud": {
         "time": "2026-12-22T10:40:53.868Z",
@@ -106,12 +106,12 @@
       "windows": {
         "7": {
           "days": 7,
-          "samples": 19,
+          "samples": 20,
           "rate": 1.0
         },
         "30": {
           "days": 7,
-          "samples": 19,
+          "samples": 20,
           "rate": 1.0
         }
       }
@@ -123,9 +123,9 @@
       "group": "高清卫星",
       "satellite": true,
       "overlay": false,
-      "score": 79.0,
+      "score": 79.1,
       "history": 1.0,
-      "samples": 41,
+      "samples": 42,
       "local": null,
       "cloud": {
         "time": "2026-12-22T10:41:05.622Z",
@@ -275,12 +275,12 @@
       "windows": {
         "7": {
           "days": 7,
-          "samples": 19,
+          "samples": 20,
           "rate": 1.0
         },
         "30": {
           "days": 7,
-          "samples": 19,
+          "samples": 20,
           "rate": 1.0
         }
       },
@@ -306,7 +306,7 @@
       "overlay": false,
       "score": 97.7,
       "history": 1.0,
-      "samples": 41,
+      "samples": 42,
       "local": null,
       "cloud": {
         "time": "2026-12-20T03:20:53.100Z",
@@ -336,12 +336,12 @@
       "windows": {
         "7": {
           "days": 7,
-          "samples": 19,
+          "samples": 20,
           "rate": 1.0
         },
         "30": {
           "days": 7,
-          "samples": 19,
+          "samples": 20,
           "rate": 1.0
         }
       }
@@ -355,7 +355,7 @@
       "overlay": false,
       "score": 97.7,
       "history": 1.0,
-      "samples": 41,
+      "samples": 42,
       "local": null,
       "cloud": null,
       "regional": [],
@@ -376,12 +376,12 @@
       "windows": {
         "7": {
           "days": 7,
-          "samples": 19,
+          "samples": 20,
           "rate": 1.0
         },
         "30": {
           "days": 7,
-          "samples": 19,
+          "samples": 20,
           "rate": 1.0
         }
       }
@@ -395,7 +395,7 @@
       "overlay": false,
       "score": 97.7,
       "history": 1.0,
-      "samples": 41,
+      "samples": 42,
       "local": null,
       "cloud": null,
       "regional": [],
@@ -416,12 +416,12 @@
       "windows": {
         "7": {
           "days": 7,
-          "samples": 19,
+          "samples": 20,
           "rate": 1.0
         },
         "30": {
           "days": 7,
-          "samples": 19,
+          "samples": 20,
           "rate": 1.0
         }
       }
@@ -435,7 +435,7 @@
       "overlay": false,
       "score": 97.7,
       "history": 1.0,
-      "samples": 41,
+      "samples": 42,
       "local": null,
       "cloud": null,
       "regional": [],
@@ -456,12 +456,12 @@
       "windows": {
         "7": {
           "days": 7,
-          "samples": 19,
+          "samples": 20,
           "rate": 1.0
         },
         "30": {
           "days": 7,
-          "samples": 19,
+          "samples": 20,
           "rate": 1.0
         }
       }
@@ -475,7 +475,7 @@
       "overlay": false,
       "score": 97.7,
       "history": 1.0,
-      "samples": 41,
+      "samples": 42,
       "local": null,
       "cloud": null,
       "regional": [],
@@ -496,12 +496,12 @@
       "windows": {
         "7": {
           "days": 7,
-          "samples": 19,
+          "samples": 20,
           "rate": 1.0
         },
         "30": {
           "days": 7,
-          "samples": 19,
+          "samples": 20,
           "rate": 1.0
         }
       }
@@ -515,7 +515,7 @@
       "overlay": false,
       "score": 97.7,
       "history": 1.0,
-      "samples": 41,
+      "samples": 42,
       "local": null,
       "cloud": null,
       "regional": [],
@@ -536,12 +536,12 @@
       "windows": {
         "7": {
           "days": 7,
-          "samples": 19,
+          "samples": 20,
           "rate": 1.0
         },
         "30": {
           "days": 7,
-          "samples": 19,
+          "samples": 20,
           "rate": 1.0
         }
       }
@@ -555,7 +555,7 @@
       "overlay": false,
       "score": 97.7,
       "history": 1.0,
-      "samples": 41,
+      "samples": 42,
       "local": null,
       "cloud": null,
       "regional": [],
@@ -576,12 +576,12 @@
       "windows": {
         "7": {
           "days": 7,
-          "samples": 19,
+          "samples": 20,
           "rate": 1.0
         },
         "30": {
           "days": 7,
-          "samples": 19,
+          "samples": 20,
           "rate": 1.0
         }
       },
@@ -607,7 +607,7 @@
       "overlay": false,
       "score": 97.7,
       "history": 1.0,
-      "samples": 41,
+      "samples": 42,
       "local": null,
       "cloud": null,
       "regional": [],
@@ -634,12 +634,12 @@
       "windows": {
         "7": {
           "days": 7,
-          "samples": 19,
+          "samples": 20,
           "rate": 1.0
         },
         "30": {
           "days": 7,
-          "samples": 19,
+          "samples": 20,
           "rate": 1.0
         }
       }
@@ -653,7 +653,7 @@
       "overlay": false,
       "score": 97.7,
       "history": 1.0,
-      "samples": 41,
+      "samples": 42,
       "local": null,
       "cloud": null,
       "regional": [],
@@ -674,12 +674,12 @@
       "windows": {
         "7": {
           "days": 7,
-          "samples": 19,
+          "samples": 20,
           "rate": 1.0
         },
         "30": {
           "days": 7,
-          "samples": 19,
+          "samples": 20,
           "rate": 1.0
         }
       }
@@ -693,7 +693,7 @@
       "overlay": false,
       "score": 97.7,
       "history": 1.0,
-      "samples": 41,
+      "samples": 42,
       "local": null,
       "cloud": null,
       "regional": [],
@@ -714,12 +714,12 @@
       "windows": {
         "7": {
           "days": 7,
-          "samples": 19,
+          "samples": 20,
           "rate": 1.0
         },
         "30": {
           "days": 7,
-          "samples": 19,
+          "samples": 20,
           "rate": 1.0
         }
       }
@@ -733,7 +733,7 @@
       "overlay": false,
       "score": 97.7,
       "history": 1.0,
-      "samples": 41,
+      "samples": 42,
       "local": null,
       "cloud": {
         "time": "2026-12-20T03:20:13.690Z",
@@ -765,12 +765,12 @@
       "windows": {
         "7": {
           "days": 7,
-          "samples": 19,
+          "samples": 20,
           "rate": 1.0
         },
         "30": {
           "days": 7,
-          "samples": 19,
+          "samples": 20,
           "rate": 1.0
         }
       },
@@ -796,7 +796,7 @@
       "overlay": false,
       "score": 97.7,
       "history": 1.0,
-      "samples": 41,
+      "samples": 42,
       "local": null,
       "cloud": {
         "time": "2026-12-22T10:40:37.285Z",
@@ -988,12 +988,12 @@
       "windows": {
         "7": {
           "days": 7,
-          "samples": 19,
+          "samples": 20,
           "rate": 1.0
         },
         "30": {
           "days": 7,
-          "samples": 19,
+          "samples": 20,
           "rate": 1.0
         }
       },
@@ -1019,7 +1019,7 @@
       "overlay": false,
       "score": 97.7,
       "history": 1.0,
-      "samples": 41,
+      "samples": 42,
       "local": null,
       "cloud": null,
       "regional": [],
@@ -1040,12 +1040,12 @@
       "windows": {
         "7": {
           "days": 7,
-          "samples": 19,
+          "samples": 20,
           "rate": 1.0
         },
         "30": {
           "days": 7,
-          "samples": 19,
+          "samples": 20,
           "rate": 1.0
         }
       }
@@ -1059,7 +1059,7 @@
       "overlay": false,
       "score": 97.7,
       "history": 1.0,
-      "samples": 41,
+      "samples": 42,
       "local": null,
       "cloud": null,
       "regional": [],
@@ -1080,12 +1080,12 @@
       "windows": {
         "7": {
           "days": 7,
-          "samples": 19,
+          "samples": 20,
           "rate": 1.0
         },
         "30": {
           "days": 7,
-          "samples": 19,
+          "samples": 20,
           "rate": 1.0
         }
       }
@@ -1099,7 +1099,7 @@
       "overlay": false,
       "score": 97.7,
       "history": 1.0,
-      "samples": 41,
+      "samples": 42,
       "local": null,
       "cloud": null,
       "regional": [],
@@ -1120,12 +1120,12 @@
       "windows": {
         "7": {
           "days": 7,
-          "samples": 19,
+          "samples": 20,
           "rate": 1.0
         },
         "30": {
           "days": 7,
-          "samples": 19,
+          "samples": 20,
           "rate": 1.0
         }
       }
@@ -1139,7 +1139,7 @@
       "overlay": false,
       "score": 97.7,
       "history": 1.0,
-      "samples": 41,
+      "samples": 42,
       "local": null,
       "cloud": null,
       "regional": [],
@@ -1160,12 +1160,12 @@
       "windows": {
         "7": {
           "days": 7,
-          "samples": 19,
+          "samples": 20,
           "rate": 1.0
         },
         "30": {
           "days": 7,
-          "samples": 19,
+          "samples": 20,
           "rate": 1.0
         }
       }
@@ -1179,7 +1179,7 @@
       "overlay": false,
       "score": 97.7,
       "history": 1.0,
-      "samples": 41,
+      "samples": 42,
       "local": null,
       "cloud": null,
       "regional": [],
@@ -1200,12 +1200,12 @@
       "windows": {
         "7": {
           "days": 7,
-          "samples": 19,
+          "samples": 20,
           "rate": 1.0
         },
         "30": {
           "days": 7,
-          "samples": 19,
+          "samples": 20,
           "rate": 1.0
         }
       }
@@ -1219,7 +1219,7 @@
       "overlay": false,
       "score": 97.7,
       "history": 1.0,
-      "samples": 41,
+      "samples": 42,
       "local": null,
       "cloud": null,
       "regional": [],
@@ -1240,12 +1240,12 @@
       "windows": {
         "7": {
           "days": 7,
-          "samples": 19,
+          "samples": 20,
           "rate": 1.0
         },
         "30": {
           "days": 7,
-          "samples": 19,
+          "samples": 20,
           "rate": 1.0
         }
       }
@@ -1259,7 +1259,7 @@
       "overlay": false,
       "score": 97.7,
       "history": 1.0,
-      "samples": 41,
+      "samples": 42,
       "local": null,
       "cloud": null,
       "regional": [],
@@ -1280,12 +1280,12 @@
       "windows": {
         "7": {
           "days": 7,
-          "samples": 19,
+          "samples": 20,
           "rate": 1.0
         },
         "30": {
           "days": 7,
-          "samples": 19,
+          "samples": 20,
           "rate": 1.0
         }
       }
@@ -1299,7 +1299,7 @@
       "overlay": false,
       "score": 97.7,
       "history": 1.0,
-      "samples": 41,
+      "samples": 42,
       "local": null,
       "cloud": null,
       "regional": [],
@@ -1320,12 +1320,12 @@
       "windows": {
         "7": {
           "days": 7,
-          "samples": 19,
+          "samples": 20,
           "rate": 1.0
         },
         "30": {
           "days": 7,
-          "samples": 19,
+          "samples": 20,
           "rate": 1.0
         }
       }
@@ -1339,7 +1339,7 @@
       "overlay": false,
       "score": 97.7,
       "history": 1.0,
-      "samples": 41,
+      "samples": 42,
       "local": null,
       "cloud": null,
       "regional": [],
@@ -1360,12 +1360,12 @@
       "windows": {
         "7": {
           "days": 7,
-          "samples": 19,
+          "samples": 20,
           "rate": 1.0
         },
         "30": {
           "days": 7,
-          "samples": 19,
+          "samples": 20,
           "rate": 1.0
         }
       }
@@ -1379,7 +1379,7 @@
       "overlay": false,
       "score": 97.7,
       "history": 1.0,
-      "samples": 41,
+      "samples": 42,
       "local": null,
       "cloud": null,
       "regional": [],
@@ -1400,12 +1400,12 @@
       "windows": {
         "7": {
           "days": 7,
-          "samples": 19,
+          "samples": 20,
           "rate": 1.0
         },
         "30": {
           "days": 7,
-          "samples": 19,
+          "samples": 20,
           "rate": 1.0
         }
       }
@@ -1419,7 +1419,7 @@
       "overlay": false,
       "score": 97.7,
       "history": 1.0,
-      "samples": 41,
+      "samples": 42,
       "local": null,
       "cloud": null,
       "regional": [],
@@ -1440,12 +1440,12 @@
       "windows": {
         "7": {
           "days": 7,
-          "samples": 19,
+          "samples": 20,
           "rate": 1.0
         },
         "30": {
           "days": 7,
-          "samples": 19,
+          "samples": 20,
           "rate": 1.0
         }
       }
@@ -1459,7 +1459,7 @@
       "overlay": false,
       "score": 97.7,
       "history": 1.0,
-      "samples": 41,
+      "samples": 42,
       "local": null,
       "cloud": null,
       "regional": [],
@@ -1480,12 +1480,12 @@
       "windows": {
         "7": {
           "days": 7,
-          "samples": 19,
+          "samples": 20,
           "rate": 1.0
         },
         "30": {
           "days": 7,
-          "samples": 19,
+          "samples": 20,
           "rate": 1.0
         }
       }
@@ -1499,7 +1499,7 @@
       "overlay": false,
       "score": 97.7,
       "history": 1.0,
-      "samples": 41,
+      "samples": 42,
       "local": null,
       "cloud": null,
       "regional": [],
@@ -1520,12 +1520,12 @@
       "windows": {
         "7": {
           "days": 7,
-          "samples": 19,
+          "samples": 20,
           "rate": 1.0
         },
         "30": {
           "days": 7,
-          "samples": 19,
+          "samples": 20,
           "rate": 1.0
         }
       }
@@ -1539,7 +1539,7 @@
       "overlay": false,
       "score": 97.7,
       "history": 1.0,
-      "samples": 41,
+      "samples": 42,
       "local": null,
       "cloud": null,
       "regional": [],
@@ -1566,12 +1566,12 @@
       "windows": {
         "7": {
           "days": 7,
-          "samples": 19,
+          "samples": 20,
           "rate": 1.0
         },
         "30": {
           "days": 7,
-          "samples": 19,
+          "samples": 20,
           "rate": 1.0
         }
       }
@@ -1585,7 +1585,7 @@
       "overlay": false,
       "score": 97.7,
       "history": 1.0,
-      "samples": 41,
+      "samples": 42,
       "local": null,
       "cloud": null,
       "regional": [],
@@ -1606,12 +1606,12 @@
       "windows": {
         "7": {
           "days": 7,
-          "samples": 19,
+          "samples": 20,
           "rate": 1.0
         },
         "30": {
           "days": 7,
-          "samples": 19,
+          "samples": 20,
           "rate": 1.0
         }
       }
@@ -1625,7 +1625,7 @@
       "overlay": false,
       "score": 97.7,
       "history": 1.0,
-      "samples": 41,
+      "samples": 42,
       "local": null,
       "cloud": null,
       "regional": [],
@@ -1646,12 +1646,12 @@
       "windows": {
         "7": {
           "days": 7,
-          "samples": 19,
+          "samples": 20,
           "rate": 1.0
         },
         "30": {
           "days": 7,
-          "samples": 19,
+          "samples": 20,
           "rate": 1.0
         }
       }
@@ -1665,7 +1665,7 @@
       "overlay": false,
       "score": 97.7,
       "history": 1.0,
-      "samples": 41,
+      "samples": 42,
       "local": null,
       "cloud": null,
       "regional": [],
@@ -1686,12 +1686,12 @@
       "windows": {
         "7": {
           "days": 7,
-          "samples": 19,
+          "samples": 20,
           "rate": 1.0
         },
         "30": {
           "days": 7,
-          "samples": 19,
+          "samples": 20,
           "rate": 1.0
         }
       }
@@ -1705,7 +1705,7 @@
       "overlay": false,
       "score": 97.7,
       "history": 1.0,
-      "samples": 41,
+      "samples": 42,
       "local": null,
       "cloud": null,
       "regional": [],
@@ -1726,12 +1726,12 @@
       "windows": {
         "7": {
           "days": 7,
-          "samples": 19,
+          "samples": 20,
           "rate": 1.0
         },
         "30": {
           "days": 7,
-          "samples": 19,
+          "samples": 20,
           "rate": 1.0
         }
       }
@@ -1745,7 +1745,7 @@
       "overlay": false,
       "score": 97.7,
       "history": 1.0,
-      "samples": 41,
+      "samples": 42,
       "local": null,
       "cloud": null,
       "regional": [],
@@ -1766,12 +1766,12 @@
       "windows": {
         "7": {
           "days": 7,
-          "samples": 19,
+          "samples": 20,
           "rate": 1.0
         },
         "30": {
           "days": 7,
-          "samples": 19,
+          "samples": 20,
           "rate": 1.0
         }
       }
@@ -1785,7 +1785,7 @@
       "overlay": false,
       "score": 97.7,
       "history": 1.0,
-      "samples": 41,
+      "samples": 42,
       "local": null,
       "cloud": null,
       "regional": [],
@@ -1806,12 +1806,12 @@
       "windows": {
         "7": {
           "days": 7,
-          "samples": 19,
+          "samples": 20,
           "rate": 1.0
         },
         "30": {
           "days": 7,
-          "samples": 19,
+          "samples": 20,
           "rate": 1.0
         }
       }
@@ -1825,7 +1825,7 @@
       "overlay": false,
       "score": 97.7,
       "history": 1.0,
-      "samples": 41,
+      "samples": 42,
       "local": null,
       "cloud": null,
       "regional": [],
@@ -1846,12 +1846,12 @@
       "windows": {
         "7": {
           "days": 7,
-          "samples": 19,
+          "samples": 20,
           "rate": 1.0
         },
         "30": {
           "days": 7,
-          "samples": 19,
+          "samples": 20,
           "rate": 1.0
         }
       }
@@ -1865,7 +1865,7 @@
       "overlay": false,
       "score": 97.7,
       "history": 1.0,
-      "samples": 41,
+      "samples": 42,
       "local": null,
       "cloud": null,
       "regional": [],
@@ -1892,12 +1892,12 @@
       "windows": {
         "7": {
           "days": 7,
-          "samples": 19,
+          "samples": 20,
           "rate": 1.0
         },
         "30": {
           "days": 7,
-          "samples": 19,
+          "samples": 20,
           "rate": 1.0
         }
       }
@@ -1911,7 +1911,7 @@
       "overlay": false,
       "score": 97.7,
       "history": 1.0,
-      "samples": 41,
+      "samples": 42,
       "local": null,
       "cloud": null,
       "regional": [],
@@ -1932,12 +1932,12 @@
       "windows": {
         "7": {
           "days": 7,
-          "samples": 19,
+          "samples": 20,
           "rate": 1.0
         },
         "30": {
           "days": 7,
-          "samples": 19,
+          "samples": 20,
           "rate": 1.0
         }
       }
@@ -1951,7 +1951,7 @@
       "overlay": false,
       "score": 97.7,
       "history": 1.0,
-      "samples": 41,
+      "samples": 42,
       "local": null,
       "cloud": null,
       "regional": [],
@@ -1972,12 +1972,12 @@
       "windows": {
         "7": {
           "days": 7,
-          "samples": 19,
+          "samples": 20,
           "rate": 1.0
         },
         "30": {
           "days": 7,
-          "samples": 19,
+          "samples": 20,
           "rate": 1.0
         }
       }
@@ -1991,7 +1991,7 @@
       "overlay": false,
       "score": 97.7,
       "history": 1.0,
-      "samples": 41,
+      "samples": 42,
       "local": null,
       "cloud": null,
       "regional": [],
@@ -2012,12 +2012,12 @@
       "windows": {
         "7": {
           "days": 7,
-          "samples": 19,
+          "samples": 20,
           "rate": 1.0
         },
         "30": {
           "days": 7,
-          "samples": 19,
+          "samples": 20,
           "rate": 1.0
         }
       }
@@ -2031,7 +2031,7 @@
       "overlay": false,
       "score": 97.7,
       "history": 1.0,
-      "samples": 41,
+      "samples": 42,
       "local": null,
       "cloud": null,
       "regional": [],
@@ -2052,12 +2052,12 @@
       "windows": {
         "7": {
           "days": 7,
-          "samples": 19,
+          "samples": 20,
           "rate": 1.0
         },
         "30": {
           "days": 7,
-          "samples": 19,
+          "samples": 20,
           "rate": 1.0
         }
       }
@@ -2071,7 +2071,7 @@
       "overlay": false,
       "score": 97.7,
       "history": 1.0,
-      "samples": 41,
+      "samples": 42,
       "local": null,
       "cloud": null,
       "regional": [],
@@ -2092,12 +2092,12 @@
       "windows": {
         "7": {
           "days": 7,
-          "samples": 19,
+          "samples": 20,
           "rate": 1.0
         },
         "30": {
           "days": 7,
-          "samples": 19,
+          "samples": 20,
           "rate": 1.0
         }
       }
@@ -2111,7 +2111,7 @@
       "overlay": false,
       "score": 97.7,
       "history": 1.0,
-      "samples": 41,
+      "samples": 42,
       "local": null,
       "cloud": null,
       "regional": [],
@@ -2132,12 +2132,12 @@
       "windows": {
         "7": {
           "days": 7,
-          "samples": 19,
+          "samples": 20,
           "rate": 1.0
         },
         "30": {
           "days": 7,
-          "samples": 19,
+          "samples": 20,
           "rate": 1.0
         }
       }
@@ -2151,7 +2151,7 @@
       "overlay": false,
       "score": 97.7,
       "history": 1.0,
-      "samples": 41,
+      "samples": 42,
       "local": null,
       "cloud": null,
       "regional": [],
@@ -2172,12 +2172,12 @@
       "windows": {
         "7": {
           "days": 7,
-          "samples": 19,
+          "samples": 20,
           "rate": 1.0
         },
         "30": {
           "days": 7,
-          "samples": 19,
+          "samples": 20,
           "rate": 1.0
         }
       }
@@ -2191,7 +2191,7 @@
       "overlay": false,
       "score": 97.7,
       "history": 1.0,
-      "samples": 41,
+      "samples": 42,
       "local": null,
       "cloud": null,
       "regional": [],
@@ -2212,12 +2212,12 @@
       "windows": {
         "7": {
           "days": 7,
-          "samples": 19,
+          "samples": 20,
           "rate": 1.0
         },
         "30": {
           "days": 7,
-          "samples": 19,
+          "samples": 20,
           "rate": 1.0
         }
       }
@@ -2231,7 +2231,7 @@
       "overlay": false,
       "score": 97.7,
       "history": 1.0,
-      "samples": 41,
+      "samples": 42,
       "local": null,
       "cloud": null,
       "regional": [],
@@ -2252,12 +2252,12 @@
       "windows": {
         "7": {
           "days": 7,
-          "samples": 19,
+          "samples": 20,
           "rate": 1.0
         },
         "30": {
           "days": 7,
-          "samples": 19,
+          "samples": 20,
           "rate": 1.0
         }
       }
@@ -2271,7 +2271,7 @@
       "overlay": false,
       "score": 97.7,
       "history": 1.0,
-      "samples": 41,
+      "samples": 42,
       "local": null,
       "cloud": null,
       "regional": [],
@@ -2292,12 +2292,12 @@
       "windows": {
         "7": {
           "days": 7,
-          "samples": 19,
+          "samples": 20,
           "rate": 1.0
         },
         "30": {
           "days": 7,
-          "samples": 19,
+          "samples": 20,
           "rate": 1.0
         }
       }
@@ -2311,7 +2311,7 @@
       "overlay": false,
       "score": 97.7,
       "history": 1.0,
-      "samples": 41,
+      "samples": 42,
       "local": null,
       "cloud": null,
       "regional": [],
@@ -2332,12 +2332,12 @@
       "windows": {
         "7": {
           "days": 7,
-          "samples": 19,
+          "samples": 20,
           "rate": 1.0
         },
         "30": {
           "days": 7,
-          "samples": 19,
+          "samples": 20,
           "rate": 1.0
         }
       }
@@ -2351,7 +2351,7 @@
       "overlay": false,
       "score": 97.7,
       "history": 1.0,
-      "samples": 41,
+      "samples": 42,
       "local": null,
       "cloud": null,
       "regional": [],
@@ -2372,12 +2372,12 @@
       "windows": {
         "7": {
           "days": 7,
-          "samples": 19,
+          "samples": 20,
           "rate": 1.0
         },
         "30": {
           "days": 7,
-          "samples": 19,
+          "samples": 20,
           "rate": 1.0
         }
       }
@@ -2391,7 +2391,7 @@
       "overlay": false,
       "score": 97.7,
       "history": 1.0,
-      "samples": 41,
+      "samples": 42,
       "local": null,
       "cloud": null,
       "regional": [],
@@ -2412,12 +2412,12 @@
       "windows": {
         "7": {
           "days": 7,
-          "samples": 19,
+          "samples": 20,
           "rate": 1.0
         },
         "30": {
           "days": 7,
-          "samples": 19,
+          "samples": 20,
           "rate": 1.0
         }
       }
@@ -2431,7 +2431,7 @@
       "overlay": false,
       "score": 97.7,
       "history": 1.0,
-      "samples": 41,
+      "samples": 42,
       "local": null,
       "cloud": null,
       "regional": [],
@@ -2452,12 +2452,12 @@
       "windows": {
         "7": {
           "days": 7,
-          "samples": 19,
+          "samples": 20,
           "rate": 1.0
         },
         "30": {
           "days": 7,
-          "samples": 19,
+          "samples": 20,
           "rate": 1.0
         }
       }
@@ -2471,7 +2471,7 @@
       "overlay": false,
       "score": 97.7,
       "history": 1.0,
-      "samples": 41,
+      "samples": 42,
       "local": null,
       "cloud": null,
       "regional": [],
@@ -2492,12 +2492,12 @@
       "windows": {
         "7": {
           "days": 7,
-          "samples": 19,
+          "samples": 20,
           "rate": 1.0
         },
         "30": {
           "days": 7,
-          "samples": 19,
+          "samples": 20,
           "rate": 1.0
         }
       }
@@ -2511,7 +2511,7 @@
       "overlay": false,
       "score": 97.7,
       "history": 1.0,
-      "samples": 41,
+      "samples": 42,
       "local": null,
       "cloud": null,
       "regional": [],
@@ -2532,12 +2532,12 @@
       "windows": {
         "7": {
           "days": 7,
-          "samples": 19,
+          "samples": 20,
           "rate": 1.0
         },
         "30": {
           "days": 7,
-          "samples": 19,
+          "samples": 20,
           "rate": 1.0
         }
       }
@@ -2551,7 +2551,7 @@
       "overlay": false,
       "score": 97.7,
       "history": 1.0,
-      "samples": 41,
+      "samples": 42,
       "local": null,
       "cloud": null,
       "regional": [],
@@ -2572,12 +2572,12 @@
       "windows": {
         "7": {
           "days": 7,
-          "samples": 19,
+          "samples": 20,
           "rate": 1.0
         },
         "30": {
           "days": 7,
-          "samples": 19,
+          "samples": 20,
           "rate": 1.0
         }
       }
@@ -2591,7 +2591,7 @@
       "overlay": false,
       "score": 97.7,
       "history": 1.0,
-      "samples": 41,
+      "samples": 42,
       "local": null,
       "cloud": null,
       "regional": [],
@@ -2618,12 +2618,12 @@
       "windows": {
         "7": {
           "days": 7,
-          "samples": 19,
+          "samples": 20,
           "rate": 1.0
         },
         "30": {
           "days": 7,
-          "samples": 19,
+          "samples": 20,
           "rate": 1.0
         }
       }
@@ -2637,7 +2637,7 @@
       "overlay": false,
       "score": 97.7,
       "history": 1.0,
-      "samples": 41,
+      "samples": 42,
       "local": null,
       "cloud": null,
       "regional": [],
@@ -2664,12 +2664,12 @@
       "windows": {
         "7": {
           "days": 7,
-          "samples": 19,
+          "samples": 20,
           "rate": 1.0
         },
         "30": {
           "days": 7,
-          "samples": 19,
+          "samples": 20,
           "rate": 1.0
         }
       }
@@ -2683,7 +2683,7 @@
       "overlay": false,
       "score": 97.7,
       "history": 1.0,
-      "samples": 41,
+      "samples": 42,
       "local": null,
       "cloud": null,
       "regional": [],
@@ -2704,12 +2704,12 @@
       "windows": {
         "7": {
           "days": 7,
-          "samples": 19,
+          "samples": 20,
           "rate": 1.0
         },
         "30": {
           "days": 7,
-          "samples": 19,
+          "samples": 20,
           "rate": 1.0
         }
       }
@@ -2723,7 +2723,7 @@
       "overlay": false,
       "score": 97.7,
       "history": 1.0,
-      "samples": 41,
+      "samples": 42,
       "local": null,
       "cloud": null,
       "regional": [],
@@ -2744,12 +2744,12 @@
       "windows": {
         "7": {
           "days": 7,
-          "samples": 19,
+          "samples": 20,
           "rate": 1.0
         },
         "30": {
           "days": 7,
-          "samples": 19,
+          "samples": 20,
           "rate": 1.0
         }
       }
@@ -2763,7 +2763,7 @@
       "overlay": false,
       "score": 97.7,
       "history": 1.0,
-      "samples": 41,
+      "samples": 42,
       "local": null,
       "cloud": null,
       "regional": [],
@@ -2784,12 +2784,12 @@
       "windows": {
         "7": {
           "days": 7,
-          "samples": 19,
+          "samples": 20,
           "rate": 1.0
         },
         "30": {
           "days": 7,
-          "samples": 19,
+          "samples": 20,
           "rate": 1.0
         }
       }
@@ -2803,7 +2803,7 @@
       "overlay": false,
       "score": 97.7,
       "history": 1.0,
-      "samples": 41,
+      "samples": 42,
       "local": null,
       "cloud": null,
       "regional": [],
@@ -2830,12 +2830,12 @@
       "windows": {
         "7": {
           "days": 7,
-          "samples": 19,
+          "samples": 20,
           "rate": 1.0
         },
         "30": {
           "days": 7,
-          "samples": 19,
+          "samples": 20,
           "rate": 1.0
         }
       }
@@ -2849,7 +2849,7 @@
       "overlay": false,
       "score": 97.7,
       "history": 1.0,
-      "samples": 41,
+      "samples": 42,
       "local": null,
       "cloud": null,
       "regional": [],
@@ -2870,12 +2870,12 @@
       "windows": {
         "7": {
           "days": 7,
-          "samples": 19,
+          "samples": 20,
           "rate": 1.0
         },
         "30": {
           "days": 7,
-          "samples": 19,
+          "samples": 20,
           "rate": 1.0
         }
       }
@@ -2889,7 +2889,7 @@
       "overlay": false,
       "score": 97.7,
       "history": 1.0,
-      "samples": 41,
+      "samples": 42,
       "local": null,
       "cloud": null,
       "regional": [],
@@ -2918,12 +2918,12 @@
       "windows": {
         "7": {
           "days": 7,
-          "samples": 19,
+          "samples": 20,
           "rate": 1.0
         },
         "30": {
           "days": 7,
-          "samples": 19,
+          "samples": 20,
           "rate": 1.0
         }
       }
@@ -2937,7 +2937,7 @@
       "overlay": false,
       "score": 97.7,
       "history": 1.0,
-      "samples": 41,
+      "samples": 42,
       "local": null,
       "cloud": null,
       "regional": [],
@@ -2958,12 +2958,12 @@
       "windows": {
         "7": {
           "days": 7,
-          "samples": 19,
+          "samples": 20,
           "rate": 1.0
         },
         "30": {
           "days": 7,
-          "samples": 19,
+          "samples": 20,
           "rate": 1.0
         }
       }
@@ -2977,7 +2977,7 @@
       "overlay": false,
       "score": 97.7,
       "history": 1.0,
-      "samples": 41,
+      "samples": 42,
       "local": null,
       "cloud": null,
       "regional": [],
@@ -2998,12 +2998,12 @@
       "windows": {
         "7": {
           "days": 7,
-          "samples": 19,
+          "samples": 20,
           "rate": 1.0
         },
         "30": {
           "days": 7,
-          "samples": 19,
+          "samples": 20,
           "rate": 1.0
         }
       }
@@ -3017,7 +3017,7 @@
       "overlay": false,
       "score": 97.7,
       "history": 1.0,
-      "samples": 41,
+      "samples": 42,
       "local": null,
       "cloud": null,
       "regional": [],
@@ -3038,12 +3038,12 @@
       "windows": {
         "7": {
           "days": 7,
-          "samples": 19,
+          "samples": 20,
           "rate": 1.0
         },
         "30": {
           "days": 7,
-          "samples": 19,
+          "samples": 20,
           "rate": 1.0
         }
       }
@@ -3057,7 +3057,7 @@
       "overlay": false,
       "score": 97.7,
       "history": 1.0,
-      "samples": 41,
+      "samples": 42,
       "local": null,
       "cloud": null,
       "regional": [],
@@ -3078,12 +3078,12 @@
       "windows": {
         "7": {
           "days": 7,
-          "samples": 19,
+          "samples": 20,
           "rate": 1.0
         },
         "30": {
           "days": 7,
-          "samples": 19,
+          "samples": 20,
           "rate": 1.0
         }
       }
@@ -3097,7 +3097,7 @@
       "overlay": false,
       "score": 97.7,
       "history": 1.0,
-      "samples": 41,
+      "samples": 42,
       "local": null,
       "cloud": null,
       "regional": [],
@@ -3124,12 +3124,12 @@
       "windows": {
         "7": {
           "days": 7,
-          "samples": 19,
+          "samples": 20,
           "rate": 1.0
         },
         "30": {
           "days": 7,
-          "samples": 19,
+          "samples": 20,
           "rate": 1.0
         }
       }
@@ -3143,7 +3143,7 @@
       "overlay": false,
       "score": 97.7,
       "history": 1.0,
-      "samples": 41,
+      "samples": 42,
       "local": null,
       "cloud": null,
       "regional": [],
@@ -3164,12 +3164,12 @@
       "windows": {
         "7": {
           "days": 7,
-          "samples": 19,
+          "samples": 20,
           "rate": 1.0
         },
         "30": {
           "days": 7,
-          "samples": 19,
+          "samples": 20,
           "rate": 1.0
         }
       }
@@ -3183,7 +3183,7 @@
       "overlay": true,
       "score": 97.7,
       "history": 1.0,
-      "samples": 41,
+      "samples": 42,
       "local": null,
       "cloud": null,
       "regional": [],
@@ -3204,12 +3204,12 @@
       "windows": {
         "7": {
           "days": 7,
-          "samples": 19,
+          "samples": 20,
           "rate": 1.0
         },
         "30": {
           "days": 7,
-          "samples": 19,
+          "samples": 20,
           "rate": 1.0
         }
       }
@@ -3223,7 +3223,7 @@
       "overlay": false,
       "score": 97.7,
       "history": 1.0,
-      "samples": 41,
+      "samples": 42,
       "local": null,
       "cloud": null,
       "regional": [],
@@ -3244,12 +3244,12 @@
       "windows": {
         "7": {
           "days": 7,
-          "samples": 19,
+          "samples": 20,
           "rate": 1.0
         },
         "30": {
           "days": 7,
-          "samples": 19,
+          "samples": 20,
           "rate": 1.0
         }
       }
@@ -3263,7 +3263,7 @@
       "overlay": false,
       "score": 97.7,
       "history": 1.0,
-      "samples": 41,
+      "samples": 42,
       "local": null,
       "cloud": null,
       "regional": [],
@@ -3284,12 +3284,12 @@
       "windows": {
         "7": {
           "days": 7,
-          "samples": 19,
+          "samples": 20,
           "rate": 1.0
         },
         "30": {
           "days": 7,
-          "samples": 19,
+          "samples": 20,
           "rate": 1.0
         }
       }
@@ -3303,7 +3303,7 @@
       "overlay": true,
       "score": 97.7,
       "history": 1.0,
-      "samples": 41,
+      "samples": 42,
       "local": null,
       "cloud": null,
       "regional": [],
@@ -3324,12 +3324,12 @@
       "windows": {
         "7": {
           "days": 7,
-          "samples": 19,
+          "samples": 20,
           "rate": 1.0
         },
         "30": {
           "days": 7,
-          "samples": 19,
+          "samples": 20,
           "rate": 1.0
         }
       }
@@ -3343,7 +3343,7 @@
       "overlay": false,
       "score": 97.7,
       "history": 1.0,
-      "samples": 41,
+      "samples": 42,
       "local": null,
       "cloud": null,
       "regional": [],
@@ -3364,12 +3364,12 @@
       "windows": {
         "7": {
           "days": 7,
-          "samples": 19,
+          "samples": 20,
           "rate": 1.0
         },
         "30": {
           "days": 7,
-          "samples": 19,
+          "samples": 20,
           "rate": 1.0
         }
       }
@@ -3383,7 +3383,7 @@
       "overlay": false,
       "score": 97.7,
       "history": 1.0,
-      "samples": 41,
+      "samples": 42,
       "local": null,
       "cloud": null,
       "regional": [],
@@ -3404,12 +3404,12 @@
       "windows": {
         "7": {
           "days": 7,
-          "samples": 19,
+          "samples": 20,
           "rate": 1.0
         },
         "30": {
           "days": 7,
-          "samples": 19,
+          "samples": 20,
           "rate": 1.0
         }
       }
@@ -3423,7 +3423,7 @@
       "overlay": false,
       "score": 97.7,
       "history": 1.0,
-      "samples": 41,
+      "samples": 42,
       "local": null,
       "cloud": null,
       "regional": [],
@@ -3444,12 +3444,12 @@
       "windows": {
         "7": {
           "days": 7,
-          "samples": 19,
+          "samples": 20,
           "rate": 1.0
         },
         "30": {
           "days": 7,
-          "samples": 19,
+          "samples": 20,
           "rate": 1.0
         }
       }
@@ -3463,7 +3463,7 @@
       "overlay": false,
       "score": 97.7,
       "history": 1.0,
-      "samples": 41,
+      "samples": 42,
       "local": null,
       "cloud": null,
       "regional": [],
@@ -3484,12 +3484,12 @@
       "windows": {
         "7": {
           "days": 7,
-          "samples": 19,
+          "samples": 20,
           "rate": 1.0
         },
         "30": {
           "days": 7,
-          "samples": 19,
+          "samples": 20,
           "rate": 1.0
         }
       }
@@ -3503,7 +3503,7 @@
       "overlay": false,
       "score": 97.7,
       "history": 1.0,
-      "samples": 41,
+      "samples": 42,
       "local": null,
       "cloud": null,
       "regional": [],
@@ -3530,12 +3530,12 @@
       "windows": {
         "7": {
           "days": 7,
-          "samples": 19,
+          "samples": 20,
           "rate": 1.0
         },
         "30": {
           "days": 7,
-          "samples": 19,
+          "samples": 20,
           "rate": 1.0
         }
       }
@@ -3549,7 +3549,7 @@
       "overlay": false,
       "score": 97.7,
       "history": 1.0,
-      "samples": 41,
+      "samples": 42,
       "local": null,
       "cloud": null,
       "regional": [],
@@ -3570,12 +3570,12 @@
       "windows": {
         "7": {
           "days": 7,
-          "samples": 19,
+          "samples": 20,
           "rate": 1.0
         },
         "30": {
           "days": 7,
-          "samples": 19,
+          "samples": 20,
           "rate": 1.0
         }
       }
@@ -3589,7 +3589,7 @@
       "overlay": false,
       "score": 97.7,
       "history": 1.0,
-      "samples": 41,
+      "samples": 42,
       "local": null,
       "cloud": null,
       "regional": [],
@@ -3610,12 +3610,12 @@
       "windows": {
         "7": {
           "days": 7,
-          "samples": 19,
+          "samples": 20,
           "rate": 1.0
         },
         "30": {
           "days": 7,
-          "samples": 19,
+          "samples": 20,
           "rate": 1.0
         }
       }
@@ -3629,7 +3629,7 @@
       "overlay": false,
       "score": 97.7,
       "history": 1.0,
-      "samples": 41,
+      "samples": 42,
       "local": null,
       "cloud": null,
       "regional": [],
@@ -3650,12 +3650,12 @@
       "windows": {
         "7": {
           "days": 7,
-          "samples": 19,
+          "samples": 20,
           "rate": 1.0
         },
         "30": {
           "days": 7,
-          "samples": 19,
+          "samples": 20,
           "rate": 1.0
         }
       }
@@ -3669,7 +3669,7 @@
       "overlay": false,
       "score": 97.7,
       "history": 1.0,
-      "samples": 41,
+      "samples": 42,
       "local": null,
       "cloud": null,
       "regional": [],
@@ -3690,12 +3690,12 @@
       "windows": {
         "7": {
           "days": 7,
-          "samples": 19,
+          "samples": 20,
           "rate": 1.0
         },
         "30": {
           "days": 7,
-          "samples": 19,
+          "samples": 20,
           "rate": 1.0
         }
       }
@@ -3709,7 +3709,7 @@
       "overlay": false,
       "score": 97.7,
       "history": 1.0,
-      "samples": 41,
+      "samples": 42,
       "local": null,
       "cloud": null,
       "regional": [],
@@ -3730,12 +3730,12 @@
       "windows": {
         "7": {
           "days": 7,
-          "samples": 19,
+          "samples": 20,
           "rate": 1.0
         },
         "30": {
           "days": 7,
-          "samples": 19,
+          "samples": 20,
           "rate": 1.0
         }
       }
@@ -3749,7 +3749,7 @@
       "overlay": false,
       "score": 97.7,
       "history": 1.0,
-      "samples": 41,
+      "samples": 42,
       "local": null,
       "cloud": null,
       "regional": [],
@@ -3770,12 +3770,12 @@
       "windows": {
         "7": {
           "days": 7,
-          "samples": 19,
+          "samples": 20,
           "rate": 1.0
         },
         "30": {
           "days": 7,
-          "samples": 19,
+          "samples": 20,
           "rate": 1.0
         }
       }
@@ -3789,7 +3789,7 @@
       "overlay": false,
       "score": 97.7,
       "history": 1.0,
-      "samples": 41,
+      "samples": 42,
       "local": null,
       "cloud": null,
       "regional": [],
@@ -3810,12 +3810,12 @@
       "windows": {
         "7": {
           "days": 7,
-          "samples": 19,
+          "samples": 20,
           "rate": 1.0
         },
         "30": {
           "days": 7,
-          "samples": 19,
+          "samples": 20,
           "rate": 1.0
         }
       }
@@ -3829,7 +3829,7 @@
       "overlay": false,
       "score": 97.7,
       "history": 1.0,
-      "samples": 41,
+      "samples": 42,
       "local": null,
       "cloud": null,
       "regional": [],
@@ -3850,12 +3850,12 @@
       "windows": {
         "7": {
           "days": 7,
-          "samples": 19,
+          "samples": 20,
           "rate": 1.0
         },
         "30": {
           "days": 7,
-          "samples": 19,
+          "samples": 20,
           "rate": 1.0
         }
       }
@@ -3869,7 +3869,7 @@
       "overlay": false,
       "score": 97.7,
       "history": 1.0,
-      "samples": 41,
+      "samples": 42,
       "local": null,
       "cloud": null,
       "regional": [],
@@ -3890,12 +3890,12 @@
       "windows": {
         "7": {
           "days": 7,
-          "samples": 19,
+          "samples": 20,
           "rate": 1.0
         },
         "30": {
           "days": 7,
-          "samples": 19,
+          "samples": 20,
           "rate": 1.0
         }
       }
@@ -3909,7 +3909,7 @@
       "overlay": false,
       "score": 97.7,
       "history": 1.0,
-      "samples": 41,
+      "samples": 42,
       "local": null,
       "cloud": null,
       "regional": [],
@@ -3930,12 +3930,12 @@
       "windows": {
         "7": {
           "days": 7,
-          "samples": 19,
+          "samples": 20,
           "rate": 1.0
         },
         "30": {
           "days": 7,
-          "samples": 19,
+          "samples": 20,
           "rate": 1.0
         }
       }
@@ -3949,7 +3949,7 @@
       "overlay": false,
       "score": 97.7,
       "history": 1.0,
-      "samples": 41,
+      "samples": 42,
       "local": null,
       "cloud": null,
       "regional": [],
@@ -3970,12 +3970,12 @@
       "windows": {
         "7": {
           "days": 7,
-          "samples": 19,
+          "samples": 20,
           "rate": 1.0
         },
         "30": {
           "days": 7,
-          "samples": 19,
+          "samples": 20,
           "rate": 1.0
         }
       }
@@ -3989,7 +3989,7 @@
       "overlay": true,
       "score": 97.7,
       "history": 1.0,
-      "samples": 41,
+      "samples": 42,
       "local": null,
       "cloud": null,
       "regional": [],
@@ -4010,12 +4010,12 @@
       "windows": {
         "7": {
           "days": 7,
-          "samples": 19,
+          "samples": 20,
           "rate": 1.0
         },
         "30": {
           "days": 7,
-          "samples": 19,
+          "samples": 20,
           "rate": 1.0
         }
       }
@@ -4029,7 +4029,7 @@
       "overlay": false,
       "score": 97.7,
       "history": 1.0,
-      "samples": 41,
+      "samples": 42,
       "local": null,
       "cloud": null,
       "regional": [],
@@ -4056,12 +4056,12 @@
       "windows": {
         "7": {
           "days": 7,
-          "samples": 19,
+          "samples": 20,
           "rate": 1.0
         },
         "30": {
           "days": 7,
-          "samples": 19,
+          "samples": 20,
           "rate": 1.0
         }
       }
@@ -4075,7 +4075,7 @@
       "overlay": false,
       "score": 97.7,
       "history": 1.0,
-      "samples": 41,
+      "samples": 42,
       "local": null,
       "cloud": null,
       "regional": [],
@@ -4096,12 +4096,12 @@
       "windows": {
         "7": {
           "days": 7,
-          "samples": 19,
+          "samples": 20,
           "rate": 1.0
         },
         "30": {
           "days": 7,
-          "samples": 19,
+          "samples": 20,
           "rate": 1.0
         }
       }
@@ -4115,7 +4115,7 @@
       "overlay": false,
       "score": 97.7,
       "history": 1.0,
-      "samples": 41,
+      "samples": 42,
       "local": null,
       "cloud": null,
       "regional": [],
@@ -4136,12 +4136,12 @@
       "windows": {
         "7": {
           "days": 7,
-          "samples": 19,
+          "samples": 20,
           "rate": 1.0
         },
         "30": {
           "days": 7,
-          "samples": 19,
+          "samples": 20,
           "rate": 1.0
         }
       }
@@ -4155,7 +4155,7 @@
       "overlay": false,
       "score": 97.7,
       "history": 1.0,
-      "samples": 41,
+      "samples": 42,
       "local": null,
       "cloud": null,
       "regional": [],
@@ -4176,12 +4176,12 @@
       "windows": {
         "7": {
           "days": 7,
-          "samples": 19,
+          "samples": 20,
           "rate": 1.0
         },
         "30": {
           "days": 7,
-          "samples": 19,
+          "samples": 20,
           "rate": 1.0
         }
       }
@@ -4195,7 +4195,7 @@
       "overlay": false,
       "score": 97.7,
       "history": 1.0,
-      "samples": 41,
+      "samples": 42,
       "local": null,
       "cloud": null,
       "regional": [],
@@ -4216,12 +4216,12 @@
       "windows": {
         "7": {
           "days": 7,
-          "samples": 19,
+          "samples": 20,
           "rate": 1.0
         },
         "30": {
           "days": 7,
-          "samples": 19,
+          "samples": 20,
           "rate": 1.0
         }
       }
@@ -4235,7 +4235,7 @@
       "overlay": false,
       "score": 97.7,
       "history": 1.0,
-      "samples": 41,
+      "samples": 42,
       "local": null,
       "cloud": null,
       "regional": [],
@@ -4256,12 +4256,12 @@
       "windows": {
         "7": {
           "days": 7,
-          "samples": 19,
+          "samples": 20,
           "rate": 1.0
         },
         "30": {
           "days": 7,
-          "samples": 19,
+          "samples": 20,
           "rate": 1.0
         }
       }
@@ -4275,7 +4275,7 @@
       "overlay": false,
       "score": 97.7,
       "history": 1.0,
-      "samples": 41,
+      "samples": 42,
       "local": null,
       "cloud": null,
       "regional": [],
@@ -4296,12 +4296,12 @@
       "windows": {
         "7": {
           "days": 7,
-          "samples": 19,
+          "samples": 20,
           "rate": 1.0
         },
         "30": {
           "days": 7,
-          "samples": 19,
+          "samples": 20,
           "rate": 1.0
         }
       }
@@ -4315,7 +4315,7 @@
       "overlay": false,
       "score": 97.7,
       "history": 1.0,
-      "samples": 41,
+      "samples": 42,
       "local": null,
       "cloud": null,
       "regional": [],
@@ -4342,12 +4342,12 @@
       "windows": {
         "7": {
           "days": 7,
-          "samples": 19,
+          "samples": 20,
           "rate": 1.0
         },
         "30": {
           "days": 7,
-          "samples": 19,
+          "samples": 20,
           "rate": 1.0
         }
       }
@@ -4361,7 +4361,7 @@
       "overlay": false,
       "score": 97.7,
       "history": 1.0,
-      "samples": 41,
+      "samples": 42,
       "local": null,
       "cloud": null,
       "regional": [],
@@ -4382,12 +4382,12 @@
       "windows": {
         "7": {
           "days": 7,
-          "samples": 19,
+          "samples": 20,
           "rate": 1.0
         },
         "30": {
           "days": 7,
-          "samples": 19,
+          "samples": 20,
           "rate": 1.0
         }
       }
@@ -4401,7 +4401,7 @@
       "overlay": false,
       "score": 97.7,
       "history": 1.0,
-      "samples": 41,
+      "samples": 42,
       "local": null,
       "cloud": null,
       "regional": [],
@@ -4422,12 +4422,12 @@
       "windows": {
         "7": {
           "days": 7,
-          "samples": 19,
+          "samples": 20,
           "rate": 1.0
         },
         "30": {
           "days": 7,
-          "samples": 19,
+          "samples": 20,
           "rate": 1.0
         }
       }
@@ -4441,7 +4441,7 @@
       "overlay": false,
       "score": 97.7,
       "history": 1.0,
-      "samples": 41,
+      "samples": 42,
       "local": null,
       "cloud": null,
       "regional": [],
@@ -4462,12 +4462,12 @@
       "windows": {
         "7": {
           "days": 7,
-          "samples": 19,
+          "samples": 20,
           "rate": 1.0
         },
         "30": {
           "days": 7,
-          "samples": 19,
+          "samples": 20,
           "rate": 1.0
         }
       }
@@ -4481,7 +4481,7 @@
       "overlay": false,
       "score": 97.7,
       "history": 1.0,
-      "samples": 41,
+      "samples": 42,
       "local": null,
       "cloud": null,
       "regional": [],
@@ -4502,12 +4502,12 @@
       "windows": {
         "7": {
           "days": 7,
-          "samples": 19,
+          "samples": 20,
           "rate": 1.0
         },
         "30": {
           "days": 7,
-          "samples": 19,
+          "samples": 20,
           "rate": 1.0
         }
       }
@@ -4521,7 +4521,7 @@
       "overlay": false,
       "score": 97.7,
       "history": 1.0,
-      "samples": 41,
+      "samples": 42,
       "local": null,
       "cloud": null,
       "regional": [],
@@ -4542,12 +4542,12 @@
       "windows": {
         "7": {
           "days": 7,
-          "samples": 19,
+          "samples": 20,
           "rate": 1.0
         },
         "30": {
           "days": 7,
-          "samples": 19,
+          "samples": 20,
           "rate": 1.0
         }
       }
@@ -4561,7 +4561,7 @@
       "overlay": false,
       "score": 97.7,
       "history": 1.0,
-      "samples": 41,
+      "samples": 42,
       "local": null,
       "cloud": null,
       "regional": [],
@@ -4582,12 +4582,12 @@
       "windows": {
         "7": {
           "days": 7,
-          "samples": 19,
+          "samples": 20,
           "rate": 1.0
         },
         "30": {
           "days": 7,
-          "samples": 19,
+          "samples": 20,
           "rate": 1.0
         }
       }
@@ -4601,7 +4601,7 @@
       "overlay": false,
       "score": 97.7,
       "history": 1.0,
-      "samples": 41,
+      "samples": 42,
       "local": null,
       "cloud": null,
       "regional": [],
@@ -4622,12 +4622,12 @@
       "windows": {
         "7": {
           "days": 7,
-          "samples": 19,
+          "samples": 20,
           "rate": 1.0
         },
         "30": {
           "days": 7,
-          "samples": 19,
+          "samples": 20,
           "rate": 1.0
         }
       }
@@ -4641,7 +4641,7 @@
       "overlay": false,
       "score": 97.7,
       "history": 1.0,
-      "samples": 41,
+      "samples": 42,
       "local": null,
       "cloud": null,
       "regional": [],
@@ -4662,12 +4662,12 @@
       "windows": {
         "7": {
           "days": 7,
-          "samples": 19,
+          "samples": 20,
           "rate": 1.0
         },
         "30": {
           "days": 7,
-          "samples": 19,
+          "samples": 20,
           "rate": 1.0
         }
       }
@@ -4681,7 +4681,7 @@
       "overlay": false,
       "score": 97.7,
       "history": 1.0,
-      "samples": 41,
+      "samples": 42,
       "local": null,
       "cloud": null,
       "regional": [],
@@ -4708,12 +4708,12 @@
       "windows": {
         "7": {
           "days": 7,
-          "samples": 19,
+          "samples": 20,
           "rate": 1.0
         },
         "30": {
           "days": 7,
-          "samples": 19,
+          "samples": 20,
           "rate": 1.0
         }
       }
@@ -4727,7 +4727,7 @@
       "overlay": false,
       "score": 97.7,
       "history": 1.0,
-      "samples": 41,
+      "samples": 42,
       "local": null,
       "cloud": null,
       "regional": [],
@@ -4748,12 +4748,12 @@
       "windows": {
         "7": {
           "days": 7,
-          "samples": 19,
+          "samples": 20,
           "rate": 1.0
         },
         "30": {
           "days": 7,
-          "samples": 19,
+          "samples": 20,
           "rate": 1.0
         }
       }
@@ -4767,7 +4767,7 @@
       "overlay": false,
       "score": 97.7,
       "history": 1.0,
-      "samples": 41,
+      "samples": 42,
       "local": null,
       "cloud": null,
       "regional": [],
@@ -4789,12 +4789,12 @@
       "windows": {
         "7": {
           "days": 7,
-          "samples": 19,
+          "samples": 20,
           "rate": 1.0
         },
         "30": {
           "days": 7,
-          "samples": 19,
+          "samples": 20,
           "rate": 1.0
         }
       }
@@ -4808,7 +4808,7 @@
       "overlay": false,
       "score": 97.7,
       "history": 1.0,
-      "samples": 41,
+      "samples": 42,
       "local": null,
       "cloud": null,
       "regional": [],
@@ -4829,12 +4829,12 @@
       "windows": {
         "7": {
           "days": 7,
-          "samples": 19,
+          "samples": 20,
           "rate": 1.0
         },
         "30": {
           "days": 7,
-          "samples": 19,
+          "samples": 20,
           "rate": 1.0
         }
       }
@@ -4848,7 +4848,7 @@
       "overlay": true,
       "score": 97.7,
       "history": 1.0,
-      "samples": 41,
+      "samples": 42,
       "local": null,
       "cloud": null,
       "regional": [],
@@ -4869,12 +4869,12 @@
       "windows": {
         "7": {
           "days": 7,
-          "samples": 19,
+          "samples": 20,
           "rate": 1.0
         },
         "30": {
           "days": 7,
-          "samples": 19,
+          "samples": 20,
           "rate": 1.0
         }
       }
@@ -4888,7 +4888,7 @@
       "overlay": true,
       "score": 97.7,
       "history": 1.0,
-      "samples": 41,
+      "samples": 42,
       "local": null,
       "cloud": null,
       "regional": [],
@@ -4909,12 +4909,12 @@
       "windows": {
         "7": {
           "days": 7,
-          "samples": 19,
+          "samples": 20,
           "rate": 1.0
         },
         "30": {
           "days": 7,
-          "samples": 19,
+          "samples": 20,
           "rate": 1.0
         }
       }
@@ -4928,7 +4928,7 @@
       "overlay": true,
       "score": 97.7,
       "history": 1.0,
-      "samples": 41,
+      "samples": 42,
       "local": null,
       "cloud": null,
       "regional": [],
@@ -4949,12 +4949,12 @@
       "windows": {
         "7": {
           "days": 7,
-          "samples": 19,
+          "samples": 20,
           "rate": 1.0
         },
         "30": {
           "days": 7,
-          "samples": 19,
+          "samples": 20,
           "rate": 1.0
         }
       }
@@ -4968,7 +4968,7 @@
       "overlay": true,
       "score": 97.7,
       "history": 1.0,
-      "samples": 41,
+      "samples": 42,
       "local": null,
       "cloud": null,
       "regional": [],
@@ -4989,12 +4989,12 @@
       "windows": {
         "7": {
           "days": 7,
-          "samples": 19,
+          "samples": 20,
           "rate": 1.0
         },
         "30": {
           "days": 7,
-          "samples": 19,
+          "samples": 20,
           "rate": 1.0
         }
       }
@@ -5008,7 +5008,7 @@
       "overlay": true,
       "score": 97.7,
       "history": 1.0,
-      "samples": 41,
+      "samples": 42,
       "local": null,
       "cloud": null,
       "regional": [],
@@ -5029,12 +5029,12 @@
       "windows": {
         "7": {
           "days": 7,
-          "samples": 19,
+          "samples": 20,
           "rate": 1.0
         },
         "30": {
           "days": 7,
-          "samples": 19,
+          "samples": 20,
           "rate": 1.0
         }
       }
@@ -5048,7 +5048,7 @@
       "overlay": true,
       "score": 97.7,
       "history": 1.0,
-      "samples": 41,
+      "samples": 42,
       "local": null,
       "cloud": null,
       "regional": [],
@@ -5069,12 +5069,12 @@
       "windows": {
         "7": {
           "days": 7,
-          "samples": 19,
+          "samples": 20,
           "rate": 1.0
         },
         "30": {
           "days": 7,
-          "samples": 19,
+          "samples": 20,
           "rate": 1.0
         }
       }
@@ -5088,7 +5088,7 @@
       "overlay": true,
       "score": 97.7,
       "history": 1.0,
-      "samples": 41,
+      "samples": 42,
       "local": null,
       "cloud": null,
       "regional": [],
@@ -5109,12 +5109,12 @@
       "windows": {
         "7": {
           "days": 7,
-          "samples": 19,
+          "samples": 20,
           "rate": 1.0
         },
         "30": {
           "days": 7,
-          "samples": 19,
+          "samples": 20,
           "rate": 1.0
         }
       }
@@ -5128,7 +5128,7 @@
       "overlay": true,
       "score": 97.7,
       "history": 1.0,
-      "samples": 41,
+      "samples": 42,
       "local": null,
       "cloud": null,
       "regional": [],
@@ -5149,12 +5149,12 @@
       "windows": {
         "7": {
           "days": 7,
-          "samples": 19,
+          "samples": 20,
           "rate": 1.0
         },
         "30": {
           "days": 7,
-          "samples": 19,
+          "samples": 20,
           "rate": 1.0
         }
       }
@@ -5168,7 +5168,7 @@
       "overlay": true,
       "score": 97.7,
       "history": 1.0,
-      "samples": 41,
+      "samples": 42,
       "local": null,
       "cloud": null,
       "regional": [],
@@ -5189,12 +5189,12 @@
       "windows": {
         "7": {
           "days": 7,
-          "samples": 19,
+          "samples": 20,
           "rate": 1.0
         },
         "30": {
           "days": 7,
-          "samples": 19,
+          "samples": 20,
           "rate": 1.0
         }
       }
@@ -5208,7 +5208,7 @@
       "overlay": true,
       "score": 97.7,
       "history": 1.0,
-      "samples": 41,
+      "samples": 42,
       "local": null,
       "cloud": null,
       "regional": [],
@@ -5229,12 +5229,12 @@
       "windows": {
         "7": {
           "days": 7,
-          "samples": 19,
+          "samples": 20,
           "rate": 1.0
         },
         "30": {
           "days": 7,
-          "samples": 19,
+          "samples": 20,
           "rate": 1.0
         }
       }
@@ -5248,7 +5248,7 @@
       "overlay": true,
       "score": 97.7,
       "history": 1.0,
-      "samples": 41,
+      "samples": 42,
       "local": null,
       "cloud": null,
       "regional": [],
@@ -5269,12 +5269,12 @@
       "windows": {
         "7": {
           "days": 7,
-          "samples": 19,
+          "samples": 20,
           "rate": 1.0
         },
         "30": {
           "days": 7,
-          "samples": 19,
+          "samples": 20,
           "rate": 1.0
         }
       }
@@ -5288,7 +5288,7 @@
       "overlay": true,
       "score": 97.7,
       "history": 1.0,
-      "samples": 41,
+      "samples": 42,
       "local": null,
       "cloud": null,
       "regional": [],
@@ -5309,12 +5309,12 @@
       "windows": {
         "7": {
           "days": 7,
-          "samples": 19,
+          "samples": 20,
           "rate": 1.0
         },
         "30": {
           "days": 7,
-          "samples": 19,
+          "samples": 20,
           "rate": 1.0
         }
       }
@@ -5328,7 +5328,7 @@
       "overlay": true,
       "score": 97.7,
       "history": 1.0,
-      "samples": 41,
+      "samples": 42,
       "local": null,
       "cloud": null,
       "regional": [],
@@ -5349,12 +5349,12 @@
       "windows": {
         "7": {
           "days": 7,
-          "samples": 19,
+          "samples": 20,
           "rate": 1.0
         },
         "30": {
           "days": 7,
-          "samples": 19,
+          "samples": 20,
           "rate": 1.0
         }
       }
@@ -5368,7 +5368,7 @@
       "overlay": false,
       "score": 97.7,
       "history": 1.0,
-      "samples": 41,
+      "samples": 42,
       "local": null,
       "cloud": null,
       "regional": [],
@@ -5389,12 +5389,12 @@
       "windows": {
         "7": {
           "days": 7,
-          "samples": 19,
+          "samples": 20,
           "rate": 1.0
         },
         "30": {
           "days": 7,
-          "samples": 19,
+          "samples": 20,
           "rate": 1.0
         }
       }
@@ -5408,7 +5408,7 @@
       "overlay": false,
       "score": 97.7,
       "history": 1.0,
-      "samples": 41,
+      "samples": 42,
       "local": null,
       "cloud": null,
       "regional": [],
@@ -5429,12 +5429,12 @@
       "windows": {
         "7": {
           "days": 7,
-          "samples": 19,
+          "samples": 20,
           "rate": 1.0
         },
         "30": {
           "days": 7,
-          "samples": 19,
+          "samples": 20,
           "rate": 1.0
         }
       }
@@ -5448,7 +5448,7 @@
       "overlay": true,
       "score": 97.7,
       "history": 1.0,
-      "samples": 41,
+      "samples": 42,
       "local": null,
       "cloud": null,
       "regional": [],
@@ -5469,12 +5469,12 @@
       "windows": {
         "7": {
           "days": 7,
-          "samples": 19,
+          "samples": 20,
           "rate": 1.0
         },
         "30": {
           "days": 7,
-          "samples": 19,
+          "samples": 20,
           "rate": 1.0
         }
       }
@@ -5488,7 +5488,7 @@
       "overlay": false,
       "score": 97.7,
       "history": 1.0,
-      "samples": 41,
+      "samples": 42,
       "local": null,
       "cloud": null,
       "regional": [],
@@ -5509,12 +5509,12 @@
       "windows": {
         "7": {
           "days": 7,
-          "samples": 19,
+          "samples": 20,
           "rate": 1.0
         },
         "30": {
           "days": 7,
-          "samples": 19,
+          "samples": 20,
           "rate": 1.0
         }
       }
@@ -5528,7 +5528,7 @@
       "overlay": true,
       "score": 97.7,
       "history": 1.0,
-      "samples": 41,
+      "samples": 42,
       "local": null,
       "cloud": null,
       "regional": [],
@@ -5549,12 +5549,12 @@
       "windows": {
         "7": {
           "days": 7,
-          "samples": 19,
+          "samples": 20,
           "rate": 1.0
         },
         "30": {
           "days": 7,
-          "samples": 19,
+          "samples": 20,
           "rate": 1.0
         }
       }
@@ -5568,7 +5568,7 @@
       "overlay": true,
       "score": 97.7,
       "history": 1.0,
-      "samples": 41,
+      "samples": 42,
       "local": null,
       "cloud": null,
       "regional": [],
@@ -5589,12 +5589,12 @@
       "windows": {
         "7": {
           "days": 7,
-          "samples": 19,
+          "samples": 20,
           "rate": 1.0
         },
         "30": {
           "days": 7,
-          "samples": 19,
+          "samples": 20,
           "rate": 1.0
         }
       }
@@ -5608,7 +5608,7 @@
       "overlay": true,
       "score": 97.7,
       "history": 1.0,
-      "samples": 41,
+      "samples": 42,
       "local": null,
       "cloud": null,
       "regional": [],
@@ -5637,12 +5637,12 @@
       "windows": {
         "7": {
           "days": 7,
-          "samples": 19,
+          "samples": 20,
           "rate": 1.0
         },
         "30": {
           "days": 7,
-          "samples": 19,
+          "samples": 20,
           "rate": 1.0
         }
       }
@@ -5656,7 +5656,7 @@
       "overlay": true,
       "score": 97.7,
       "history": 1.0,
-      "samples": 41,
+      "samples": 42,
       "local": null,
       "cloud": null,
       "regional": [],
@@ -5677,12 +5677,12 @@
       "windows": {
         "7": {
           "days": 7,
-          "samples": 19,
+          "samples": 20,
           "rate": 1.0
         },
         "30": {
           "days": 7,
-          "samples": 19,
+          "samples": 20,
           "rate": 1.0
         }
       }
@@ -5696,7 +5696,7 @@
       "overlay": false,
       "score": 97.7,
       "history": 1.0,
-      "samples": 41,
+      "samples": 42,
       "local": null,
       "cloud": null,
       "regional": [],
@@ -5717,12 +5717,12 @@
       "windows": {
         "7": {
           "days": 7,
-          "samples": 19,
+          "samples": 20,
           "rate": 1.0
         },
         "30": {
           "days": 7,
-          "samples": 19,
+          "samples": 20,
           "rate": 1.0
         }
       }
@@ -5736,7 +5736,7 @@
       "overlay": false,
       "score": 97.7,
       "history": 1.0,
-      "samples": 41,
+      "samples": 42,
       "local": null,
       "cloud": null,
       "regional": [],
@@ -5763,12 +5763,12 @@
       "windows": {
         "7": {
           "days": 7,
-          "samples": 19,
+          "samples": 20,
           "rate": 1.0
         },
         "30": {
           "days": 7,
-          "samples": 19,
+          "samples": 20,
           "rate": 1.0
         }
       }
@@ -5782,7 +5782,7 @@
       "overlay": false,
       "score": 97.7,
       "history": 1.0,
-      "samples": 41,
+      "samples": 42,
       "local": null,
       "cloud": null,
       "regional": [],
@@ -5809,12 +5809,12 @@
       "windows": {
         "7": {
           "days": 7,
-          "samples": 19,
+          "samples": 20,
           "rate": 1.0
         },
         "30": {
           "days": 7,
-          "samples": 19,
+          "samples": 20,
           "rate": 1.0
         }
       }
@@ -5828,7 +5828,7 @@
       "overlay": false,
       "score": 97.7,
       "history": 1.0,
-      "samples": 41,
+      "samples": 42,
       "local": null,
       "cloud": null,
       "regional": [],
@@ -5849,12 +5849,12 @@
       "windows": {
         "7": {
           "days": 7,
-          "samples": 19,
+          "samples": 20,
           "rate": 1.0
         },
         "30": {
           "days": 7,
-          "samples": 19,
+          "samples": 20,
           "rate": 1.0
         }
       }
@@ -5868,7 +5868,7 @@
       "overlay": false,
       "score": 97.7,
       "history": 1.0,
-      "samples": 41,
+      "samples": 42,
       "local": null,
       "cloud": null,
       "regional": [],
@@ -5889,12 +5889,12 @@
       "windows": {
         "7": {
           "days": 7,
-          "samples": 19,
+          "samples": 20,
           "rate": 1.0
         },
         "30": {
           "days": 7,
-          "samples": 19,
+          "samples": 20,
           "rate": 1.0
         }
       }
@@ -5908,7 +5908,7 @@
       "overlay": false,
       "score": 97.7,
       "history": 1.0,
-      "samples": 41,
+      "samples": 42,
       "local": null,
       "cloud": null,
       "regional": [],
@@ -5929,12 +5929,12 @@
       "windows": {
         "7": {
           "days": 7,
-          "samples": 19,
+          "samples": 20,
           "rate": 1.0
         },
         "30": {
           "days": 7,
-          "samples": 19,
+          "samples": 20,
           "rate": 1.0
         }
       }
@@ -5948,7 +5948,7 @@
       "overlay": false,
       "score": 97.7,
       "history": 1.0,
-      "samples": 41,
+      "samples": 42,
       "local": null,
       "cloud": null,
       "regional": [],
@@ -5969,12 +5969,12 @@
       "windows": {
         "7": {
           "days": 7,
-          "samples": 19,
+          "samples": 20,
           "rate": 1.0
         },
         "30": {
           "days": 7,
-          "samples": 19,
+          "samples": 20,
           "rate": 1.0
         }
       }
@@ -5988,7 +5988,7 @@
       "overlay": false,
       "score": 97.7,
       "history": 1.0,
-      "samples": 41,
+      "samples": 42,
       "local": null,
       "cloud": null,
       "regional": [],
@@ -6009,12 +6009,12 @@
       "windows": {
         "7": {
           "days": 7,
-          "samples": 19,
+          "samples": 20,
           "rate": 1.0
         },
         "30": {
           "days": 7,
-          "samples": 19,
+          "samples": 20,
           "rate": 1.0
         }
       }
@@ -6028,7 +6028,7 @@
       "overlay": false,
       "score": 97.7,
       "history": 1.0,
-      "samples": 41,
+      "samples": 42,
       "local": null,
       "cloud": null,
       "regional": [],
@@ -6055,12 +6055,12 @@
       "windows": {
         "7": {
           "days": 7,
-          "samples": 19,
+          "samples": 20,
           "rate": 1.0
         },
         "30": {
           "days": 7,
-          "samples": 19,
+          "samples": 20,
           "rate": 1.0
         }
       }
@@ -6074,7 +6074,7 @@
       "overlay": true,
       "score": 97.7,
       "history": 1.0,
-      "samples": 41,
+      "samples": 42,
       "local": null,
       "cloud": null,
       "regional": [],
@@ -6095,12 +6095,12 @@
       "windows": {
         "7": {
           "days": 7,
-          "samples": 19,
+          "samples": 20,
           "rate": 1.0
         },
         "30": {
           "days": 7,
-          "samples": 19,
+          "samples": 20,
           "rate": 1.0
         }
       }
@@ -6114,7 +6114,7 @@
       "overlay": false,
       "score": 97.7,
       "history": 1.0,
-      "samples": 41,
+      "samples": 42,
       "local": null,
       "cloud": null,
       "regional": [],
@@ -6143,12 +6143,12 @@
       "windows": {
         "7": {
           "days": 7,
-          "samples": 19,
+          "samples": 20,
           "rate": 1.0
         },
         "30": {
           "days": 7,
-          "samples": 19,
+          "samples": 20,
           "rate": 1.0
         }
       }
@@ -6162,7 +6162,7 @@
       "overlay": false,
       "score": 97.7,
       "history": 1.0,
-      "samples": 41,
+      "samples": 42,
       "local": null,
       "cloud": null,
       "regional": [],
@@ -6183,12 +6183,12 @@
       "windows": {
         "7": {
           "days": 7,
-          "samples": 19,
+          "samples": 20,
           "rate": 1.0
         },
         "30": {
           "days": 7,
-          "samples": 19,
+          "samples": 20,
           "rate": 1.0
         }
       }
@@ -6202,7 +6202,7 @@
       "overlay": false,
       "score": 97.7,
       "history": 1.0,
-      "samples": 41,
+      "samples": 42,
       "local": null,
       "cloud": null,
       "regional": [],
@@ -6223,12 +6223,12 @@
       "windows": {
         "7": {
           "days": 7,
-          "samples": 19,
+          "samples": 20,
           "rate": 1.0
         },
         "30": {
           "days": 7,
-          "samples": 19,
+          "samples": 20,
           "rate": 1.0
         }
       }
@@ -6242,7 +6242,7 @@
       "overlay": false,
       "score": 97.7,
       "history": 1.0,
-      "samples": 41,
+      "samples": 42,
       "local": null,
       "cloud": null,
       "regional": [],
@@ -6263,12 +6263,12 @@
       "windows": {
         "7": {
           "days": 7,
-          "samples": 19,
+          "samples": 20,
           "rate": 1.0
         },
         "30": {
           "days": 7,
-          "samples": 19,
+          "samples": 20,
           "rate": 1.0
         }
       }
@@ -6282,7 +6282,7 @@
       "overlay": false,
       "score": 97.7,
       "history": 1.0,
-      "samples": 41,
+      "samples": 42,
       "local": null,
       "cloud": null,
       "regional": [],
@@ -6303,12 +6303,12 @@
       "windows": {
         "7": {
           "days": 7,
-          "samples": 19,
+          "samples": 20,
           "rate": 1.0
         },
         "30": {
           "days": 7,
-          "samples": 19,
+          "samples": 20,
           "rate": 1.0
         }
       }
@@ -6322,7 +6322,7 @@
       "overlay": false,
       "score": 97.7,
       "history": 1.0,
-      "samples": 41,
+      "samples": 42,
       "local": null,
       "cloud": null,
       "regional": [],
@@ -6343,12 +6343,12 @@
       "windows": {
         "7": {
           "days": 7,
-          "samples": 19,
+          "samples": 20,
           "rate": 1.0
         },
         "30": {
           "days": 7,
-          "samples": 19,
+          "samples": 20,
           "rate": 1.0
         }
       }
@@ -6362,7 +6362,7 @@
       "overlay": false,
       "score": 97.7,
       "history": 1.0,
-      "samples": 41,
+      "samples": 42,
       "local": null,
       "cloud": null,
       "regional": [],
@@ -6383,12 +6383,12 @@
       "windows": {
         "7": {
           "days": 7,
-          "samples": 19,
+          "samples": 20,
           "rate": 1.0
         },
         "30": {
           "days": 7,
-          "samples": 19,
+          "samples": 20,
           "rate": 1.0
         }
       }
@@ -6402,7 +6402,7 @@
       "overlay": false,
       "score": 97.7,
       "history": 1.0,
-      "samples": 41,
+      "samples": 42,
       "local": null,
       "cloud": null,
       "regional": [],
@@ -6423,12 +6423,12 @@
       "windows": {
         "7": {
           "days": 7,
-          "samples": 19,
+          "samples": 20,
           "rate": 1.0
         },
         "30": {
           "days": 7,
-          "samples": 19,
+          "samples": 20,
           "rate": 1.0
         }
       }
@@ -6442,7 +6442,7 @@
       "overlay": false,
       "score": 97.7,
       "history": 1.0,
-      "samples": 41,
+      "samples": 42,
       "local": null,
       "cloud": null,
       "regional": [],
@@ -6463,12 +6463,12 @@
       "windows": {
         "7": {
           "days": 7,
-          "samples": 19,
+          "samples": 20,
           "rate": 1.0
         },
         "30": {
           "days": 7,
-          "samples": 19,
+          "samples": 20,
           "rate": 1.0
         }
       }
@@ -6482,7 +6482,7 @@
       "overlay": false,
       "score": 97.7,
       "history": 1.0,
-      "samples": 41,
+      "samples": 42,
       "local": null,
       "cloud": null,
       "regional": [],
@@ -6503,12 +6503,12 @@
       "windows": {
         "7": {
           "days": 7,
-          "samples": 19,
+          "samples": 20,
           "rate": 1.0
         },
         "30": {
           "days": 7,
-          "samples": 19,
+          "samples": 20,
           "rate": 1.0
         }
       }
@@ -6522,7 +6522,7 @@
       "overlay": false,
       "score": 97.7,
       "history": 1.0,
-      "samples": 41,
+      "samples": 42,
       "local": null,
       "cloud": null,
       "regional": [],
@@ -6543,12 +6543,12 @@
       "windows": {
         "7": {
           "days": 7,
-          "samples": 19,
+          "samples": 20,
           "rate": 1.0
         },
         "30": {
           "days": 7,
-          "samples": 19,
+          "samples": 20,
           "rate": 1.0
         }
       }
@@ -6562,7 +6562,7 @@
       "overlay": false,
       "score": 97.7,
       "history": 1.0,
-      "samples": 41,
+      "samples": 42,
       "local": null,
       "cloud": null,
       "regional": [],
@@ -6589,12 +6589,12 @@
       "windows": {
         "7": {
           "days": 7,
-          "samples": 19,
+          "samples": 20,
           "rate": 1.0
         },
         "30": {
           "days": 7,
-          "samples": 19,
+          "samples": 20,
           "rate": 1.0
         }
       }
@@ -6608,7 +6608,7 @@
       "overlay": false,
       "score": 97.7,
       "history": 1.0,
-      "samples": 41,
+      "samples": 42,
       "local": null,
       "cloud": null,
       "regional": [],
@@ -6635,12 +6635,12 @@
       "windows": {
         "7": {
           "days": 7,
-          "samples": 19,
+          "samples": 20,
           "rate": 1.0
         },
         "30": {
           "days": 7,
-          "samples": 19,
+          "samples": 20,
           "rate": 1.0
         }
       }
@@ -6654,7 +6654,7 @@
       "overlay": false,
       "score": 97.7,
       "history": 1.0,
-      "samples": 41,
+      "samples": 42,
       "local": null,
       "cloud": null,
       "regional": [],
@@ -6675,12 +6675,12 @@
       "windows": {
         "7": {
           "days": 7,
-          "samples": 19,
+          "samples": 20,
           "rate": 1.0
         },
         "30": {
           "days": 7,
-          "samples": 19,
+          "samples": 20,
           "rate": 1.0
         }
       }
@@ -6694,7 +6694,7 @@
       "overlay": false,
       "score": 97.7,
       "history": 1.0,
-      "samples": 41,
+      "samples": 42,
       "local": null,
       "cloud": null,
       "regional": [],
@@ -6715,12 +6715,12 @@
       "windows": {
         "7": {
           "days": 7,
-          "samples": 19,
+          "samples": 20,
           "rate": 1.0
         },
         "30": {
           "days": 7,
-          "samples": 19,
+          "samples": 20,
           "rate": 1.0
         }
       }
@@ -6734,7 +6734,7 @@
       "overlay": false,
       "score": 97.7,
       "history": 1.0,
-      "samples": 41,
+      "samples": 42,
       "local": null,
       "cloud": null,
       "regional": [],
@@ -6755,12 +6755,12 @@
       "windows": {
         "7": {
           "days": 7,
-          "samples": 19,
+          "samples": 20,
           "rate": 1.0
         },
         "30": {
           "days": 7,
-          "samples": 19,
+          "samples": 20,
           "rate": 1.0
         }
       }
@@ -6774,7 +6774,7 @@
       "overlay": false,
       "score": 97.7,
       "history": 1.0,
-      "samples": 41,
+      "samples": 42,
       "local": null,
       "cloud": null,
       "regional": [],
@@ -6795,12 +6795,12 @@
       "windows": {
         "7": {
           "days": 7,
-          "samples": 19,
+          "samples": 20,
           "rate": 1.0
         },
         "30": {
           "days": 7,
-          "samples": 19,
+          "samples": 20,
           "rate": 1.0
         }
       }
@@ -6814,7 +6814,7 @@
       "overlay": false,
       "score": 97.7,
       "history": 1.0,
-      "samples": 41,
+      "samples": 42,
       "local": null,
       "cloud": null,
       "regional": [],
@@ -6835,12 +6835,12 @@
       "windows": {
         "7": {
           "days": 7,
-          "samples": 19,
+          "samples": 20,
           "rate": 1.0
         },
         "30": {
           "days": 7,
-          "samples": 19,
+          "samples": 20,
           "rate": 1.0
         }
       }
@@ -6854,7 +6854,7 @@
       "overlay": false,
       "score": 97.7,
       "history": 1.0,
-      "samples": 41,
+      "samples": 42,
       "local": null,
       "cloud": null,
       "regional": [],
@@ -6875,12 +6875,12 @@
       "windows": {
         "7": {
           "days": 7,
-          "samples": 19,
+          "samples": 20,
           "rate": 1.0
         },
         "30": {
           "days": 7,
-          "samples": 19,
+          "samples": 20,
           "rate": 1.0
         }
       }
@@ -6894,7 +6894,7 @@
       "overlay": false,
       "score": 97.7,
       "history": 1.0,
-      "samples": 41,
+      "samples": 42,
       "local": null,
       "cloud": null,
       "regional": [],
@@ -6915,12 +6915,12 @@
       "windows": {
         "7": {
           "days": 7,
-          "samples": 19,
+          "samples": 20,
           "rate": 1.0
         },
         "30": {
           "days": 7,
-          "samples": 19,
+          "samples": 20,
           "rate": 1.0
         }
       }
@@ -6934,7 +6934,7 @@
       "overlay": false,
       "score": 97.7,
       "history": 1.0,
-      "samples": 41,
+      "samples": 42,
       "local": null,
       "cloud": null,
       "regional": [],
@@ -6955,12 +6955,12 @@
       "windows": {
         "7": {
           "days": 7,
-          "samples": 19,
+          "samples": 20,
           "rate": 1.0
         },
         "30": {
           "days": 7,
-          "samples": 19,
+          "samples": 20,
           "rate": 1.0
         }
       }
@@ -6974,7 +6974,7 @@
       "overlay": false,
       "score": 97.7,
       "history": 1.0,
-      "samples": 41,
+      "samples": 42,
       "local": null,
       "cloud": null,
       "regional": [],
@@ -6995,12 +6995,12 @@
       "windows": {
         "7": {
           "days": 7,
-          "samples": 19,
+          "samples": 20,
           "rate": 1.0
         },
         "30": {
           "days": 7,
-          "samples": 19,
+          "samples": 20,
           "rate": 1.0
         }
       }
@@ -7014,7 +7014,7 @@
       "overlay": false,
       "score": 97.7,
       "history": 1.0,
-      "samples": 41,
+      "samples": 42,
       "local": null,
       "cloud": null,
       "regional": [],
@@ -7035,12 +7035,12 @@
       "windows": {
         "7": {
           "days": 7,
-          "samples": 19,
+          "samples": 20,
           "rate": 1.0
         },
         "30": {
           "days": 7,
-          "samples": 19,
+          "samples": 20,
           "rate": 1.0
         }
       }
@@ -7054,7 +7054,7 @@
       "overlay": false,
       "score": 97.7,
       "history": 1.0,
-      "samples": 41,
+      "samples": 42,
       "local": null,
       "cloud": null,
       "regional": [],
@@ -7081,12 +7081,12 @@
       "windows": {
         "7": {
           "days": 7,
-          "samples": 19,
+          "samples": 20,
           "rate": 1.0
         },
         "30": {
           "days": 7,
-          "samples": 19,
+          "samples": 20,
           "rate": 1.0
         }
       }
@@ -7100,7 +7100,7 @@
       "overlay": false,
       "score": 97.7,
       "history": 1.0,
-      "samples": 41,
+      "samples": 42,
       "local": null,
       "cloud": null,
       "regional": [],
@@ -7121,12 +7121,12 @@
       "windows": {
         "7": {
           "days": 7,
-          "samples": 19,
+          "samples": 20,
           "rate": 1.0
         },
         "30": {
           "days": 7,
-          "samples": 19,
+          "samples": 20,
           "rate": 1.0
         }
       }
@@ -7140,7 +7140,7 @@
       "overlay": true,
       "score": 97.7,
       "history": 1.0,
-      "samples": 41,
+      "samples": 42,
       "local": null,
       "cloud": null,
       "regional": [],
@@ -7161,12 +7161,12 @@
       "windows": {
         "7": {
           "days": 7,
-          "samples": 19,
+          "samples": 20,
           "rate": 1.0
         },
         "30": {
           "days": 7,
-          "samples": 19,
+          "samples": 20,
           "rate": 1.0
         }
       }
@@ -7180,7 +7180,7 @@
       "overlay": false,
       "score": 97.7,
       "history": 1.0,
-      "samples": 41,
+      "samples": 42,
       "local": null,
       "cloud": null,
       "regional": [],
@@ -7201,12 +7201,12 @@
       "windows": {
         "7": {
           "days": 7,
-          "samples": 19,
+          "samples": 20,
           "rate": 1.0
         },
         "30": {
           "days": 7,
-          "samples": 19,
+          "samples": 20,
           "rate": 1.0
         }
       }
@@ -7220,7 +7220,7 @@
       "overlay": true,
       "score": 97.7,
       "history": 1.0,
-      "samples": 41,
+      "samples": 42,
       "local": null,
       "cloud": null,
       "regional": [],
@@ -7241,12 +7241,12 @@
       "windows": {
         "7": {
           "days": 7,
-          "samples": 19,
+          "samples": 20,
           "rate": 1.0
         },
         "30": {
           "days": 7,
-          "samples": 19,
+          "samples": 20,
           "rate": 1.0
         }
       }
@@ -7260,7 +7260,7 @@
       "overlay": false,
       "score": 97.7,
       "history": 1.0,
-      "samples": 41,
+      "samples": 42,
       "local": null,
       "cloud": null,
       "regional": [],
@@ -7281,12 +7281,12 @@
       "windows": {
         "7": {
           "days": 7,
-          "samples": 19,
+          "samples": 20,
           "rate": 1.0
         },
         "30": {
           "days": 7,
-          "samples": 19,
+          "samples": 20,
           "rate": 1.0
         }
       }
@@ -7300,7 +7300,7 @@
       "overlay": false,
       "score": 97.7,
       "history": 1.0,
-      "samples": 41,
+      "samples": 42,
       "local": null,
       "cloud": null,
       "regional": [],
@@ -7321,12 +7321,12 @@
       "windows": {
         "7": {
           "days": 7,
-          "samples": 19,
+          "samples": 20,
           "rate": 1.0
         },
         "30": {
           "days": 7,
-          "samples": 19,
+          "samples": 20,
           "rate": 1.0
         }
       }
@@ -7340,7 +7340,7 @@
       "overlay": false,
       "score": 97.7,
       "history": 1.0,
-      "samples": 41,
+      "samples": 42,
       "local": null,
       "cloud": null,
       "regional": [],
@@ -7369,12 +7369,12 @@
       "windows": {
         "7": {
           "days": 7,
-          "samples": 19,
+          "samples": 20,
           "rate": 1.0
         },
         "30": {
           "days": 7,
-          "samples": 19,
+          "samples": 20,
           "rate": 1.0
         }
       }
@@ -7388,7 +7388,7 @@
       "overlay": true,
       "score": 97.7,
       "history": 1.0,
-      "samples": 41,
+      "samples": 42,
       "local": null,
       "cloud": null,
       "regional": [],
@@ -7409,12 +7409,12 @@
       "windows": {
         "7": {
           "days": 7,
-          "samples": 19,
+          "samples": 20,
           "rate": 1.0
         },
         "30": {
           "days": 7,
-          "samples": 19,
+          "samples": 20,
           "rate": 1.0
         }
       }
@@ -7428,7 +7428,7 @@
       "overlay": true,
       "score": 97.7,
       "history": 1.0,
-      "samples": 41,
+      "samples": 42,
       "local": null,
       "cloud": null,
       "regional": [],
@@ -7449,12 +7449,12 @@
       "windows": {
         "7": {
           "days": 7,
-          "samples": 19,
+          "samples": 20,
           "rate": 1.0
         },
         "30": {
           "days": 7,
-          "samples": 19,
+          "samples": 20,
           "rate": 1.0
         }
       }
@@ -7468,7 +7468,7 @@
       "overlay": true,
       "score": 97.7,
       "history": 1.0,
-      "samples": 41,
+      "samples": 42,
       "local": null,
       "cloud": null,
       "regional": [],
@@ -7489,12 +7489,12 @@
       "windows": {
         "7": {
           "days": 7,
-          "samples": 19,
+          "samples": 20,
           "rate": 1.0
         },
         "30": {
           "days": 7,
-          "samples": 19,
+          "samples": 20,
           "rate": 1.0
         }
       }
@@ -7508,7 +7508,7 @@
       "overlay": true,
       "score": 97.7,
       "history": 1.0,
-      "samples": 41,
+      "samples": 42,
       "local": null,
       "cloud": null,
       "regional": [],
@@ -7529,12 +7529,12 @@
       "windows": {
         "7": {
           "days": 7,
-          "samples": 19,
+          "samples": 20,
           "rate": 1.0
         },
         "30": {
           "days": 7,
-          "samples": 19,
+          "samples": 20,
           "rate": 1.0
         }
       }
@@ -7548,7 +7548,7 @@
       "overlay": false,
       "score": 97.7,
       "history": 1.0,
-      "samples": 41,
+      "samples": 42,
       "local": null,
       "cloud": null,
       "regional": [],
@@ -7569,12 +7569,12 @@
       "windows": {
         "7": {
           "days": 7,
-          "samples": 19,
+          "samples": 20,
           "rate": 1.0
         },
         "30": {
           "days": 7,
-          "samples": 19,
+          "samples": 20,
           "rate": 1.0
         }
       }
@@ -7588,7 +7588,7 @@
       "overlay": false,
       "score": 97.7,
       "history": 1.0,
-      "samples": 41,
+      "samples": 42,
       "local": null,
       "cloud": null,
       "regional": [],
@@ -7609,12 +7609,12 @@
       "windows": {
         "7": {
           "days": 7,
-          "samples": 19,
+          "samples": 20,
           "rate": 1.0
         },
         "30": {
           "days": 7,
-          "samples": 19,
+          "samples": 20,
           "rate": 1.0
         }
       }
@@ -7628,7 +7628,7 @@
       "overlay": false,
       "score": 97.7,
       "history": 1.0,
-      "samples": 41,
+      "samples": 42,
       "local": null,
       "cloud": null,
       "regional": [],
@@ -7649,12 +7649,12 @@
       "windows": {
         "7": {
           "days": 7,
-          "samples": 19,
+          "samples": 20,
           "rate": 1.0
         },
         "30": {
           "days": 7,
-          "samples": 19,
+          "samples": 20,
           "rate": 1.0
         }
       }
@@ -7666,9 +7666,9 @@
       "group": "生态与空域",
       "satellite": false,
       "overlay": true,
-      "score": 97.6,
+      "score": 97.7,
       "history": 1.0,
-      "samples": 40,
+      "samples": 41,
       "local": null,
       "cloud": null,
       "regional": [],
@@ -7689,12 +7689,12 @@
       "windows": {
         "7": {
           "days": 7,
-          "samples": 19,
+          "samples": 20,
           "rate": 1.0
         },
         "30": {
           "days": 7,
-          "samples": 19,
+          "samples": 20,
           "rate": 1.0
         }
       }
@@ -7708,7 +7708,7 @@
       "overlay": false,
       "score": 97.6,
       "history": 1.0,
-      "samples": 39,
+      "samples": 40,
       "local": null,
       "cloud": null,
       "regional": [],
@@ -7729,12 +7729,12 @@
       "windows": {
         "7": {
           "days": 7,
-          "samples": 19,
+          "samples": 20,
           "rate": 1.0
         },
         "30": {
           "days": 7,
-          "samples": 19,
+          "samples": 20,
           "rate": 1.0
         }
       }
@@ -7748,7 +7748,7 @@
       "overlay": false,
       "score": 97.6,
       "history": 1.0,
-      "samples": 39,
+      "samples": 40,
       "local": null,
       "cloud": null,
       "regional": [],
@@ -7769,12 +7769,12 @@
       "windows": {
         "7": {
           "days": 7,
-          "samples": 19,
+          "samples": 20,
           "rate": 1.0
         },
         "30": {
           "days": 7,
-          "samples": 19,
+          "samples": 20,
           "rate": 1.0
         }
       }
@@ -7786,9 +7786,9 @@
       "group": "高清卫星",
       "satellite": true,
       "overlay": false,
-      "score": 97.4,
+      "score": 97.5,
       "history": 1.0,
-      "samples": 37,
+      "samples": 38,
       "local": null,
       "cloud": null,
       "regional": [],
@@ -7809,12 +7809,12 @@
       "windows": {
         "7": {
           "days": 7,
-          "samples": 19,
+          "samples": 20,
           "rate": 1.0
         },
         "30": {
           "days": 7,
-          "samples": 19,
+          "samples": 20,
           "rate": 1.0
         }
       }
@@ -7826,9 +7826,9 @@
       "group": "高清卫星",
       "satellite": true,
       "overlay": false,
-      "score": 97.4,
+      "score": 97.5,
       "history": 1.0,
-      "samples": 37,
+      "samples": 38,
       "local": null,
       "cloud": null,
       "regional": [],
@@ -7849,12 +7849,12 @@
       "windows": {
         "7": {
           "days": 7,
-          "samples": 19,
+          "samples": 20,
           "rate": 1.0
         },
         "30": {
           "days": 7,
-          "samples": 19,
+          "samples": 20,
           "rate": 1.0
         }
       }
@@ -7866,9 +7866,9 @@
       "group": "NextGIS-QMS",
       "satellite": true,
       "overlay": false,
-      "score": 97.4,
+      "score": 97.5,
       "history": 1.0,
-      "samples": 37,
+      "samples": 38,
       "local": null,
       "cloud": null,
       "regional": [],
@@ -7889,12 +7889,12 @@
       "windows": {
         "7": {
           "days": 7,
-          "samples": 19,
+          "samples": 20,
           "rate": 1.0
         },
         "30": {
           "days": 7,
-          "samples": 19,
+          "samples": 20,
           "rate": 1.0
         }
       }
@@ -7906,9 +7906,9 @@
       "group": "全球矢量",
       "satellite": false,
       "overlay": false,
-      "score": 97.4,
+      "score": 97.5,
       "history": 1.0,
-      "samples": 37,
+      "samples": 38,
       "local": null,
       "cloud": null,
       "regional": [],
@@ -7929,12 +7929,12 @@
       "windows": {
         "7": {
           "days": 7,
-          "samples": 19,
+          "samples": 20,
           "rate": 1.0
         },
         "30": {
           "days": 7,
-          "samples": 19,
+          "samples": 20,
           "rate": 1.0
         }
       }
@@ -7946,9 +7946,9 @@
       "group": "高清卫星",
       "satellite": true,
       "overlay": false,
-      "score": 96.9,
+      "score": 97.0,
       "history": 1.0,
-      "samples": 30,
+      "samples": 31,
       "local": null,
       "cloud": null,
       "regional": [],
@@ -7969,12 +7969,12 @@
       "windows": {
         "7": {
           "days": 7,
-          "samples": 19,
+          "samples": 20,
           "rate": 1.0
         },
         "30": {
           "days": 7,
-          "samples": 19,
+          "samples": 20,
           "rate": 1.0
         }
       }
@@ -7986,9 +7986,9 @@
       "group": "NextGIS-QMS",
       "satellite": true,
       "overlay": false,
-      "score": 96.4,
+      "score": 96.6,
       "history": 1.0,
-      "samples": 26,
+      "samples": 27,
       "local": null,
       "cloud": null,
       "regional": [],
@@ -8009,12 +8009,12 @@
       "windows": {
         "7": {
           "days": 7,
-          "samples": 19,
+          "samples": 20,
           "rate": 1.0
         },
         "30": {
           "days": 7,
-          "samples": 19,
+          "samples": 20,
           "rate": 1.0
         }
       }
@@ -8026,9 +8026,9 @@
       "group": "历史影像",
       "satellite": true,
       "overlay": false,
-      "score": 96.4,
+      "score": 96.6,
       "history": 1.0,
-      "samples": 26,
+      "samples": 27,
       "local": null,
       "cloud": null,
       "regional": [],
@@ -8049,12 +8049,12 @@
       "windows": {
         "7": {
           "days": 7,
-          "samples": 19,
+          "samples": 20,
           "rate": 1.0
         },
         "30": {
           "days": 7,
-          "samples": 19,
+          "samples": 20,
           "rate": 1.0
         }
       }
@@ -8066,9 +8066,9 @@
       "group": "历史影像",
       "satellite": true,
       "overlay": false,
-      "score": 96.4,
+      "score": 96.6,
       "history": 1.0,
-      "samples": 26,
+      "samples": 27,
       "local": null,
       "cloud": null,
       "regional": [],
@@ -8089,12 +8089,12 @@
       "windows": {
         "7": {
           "days": 7,
-          "samples": 19,
+          "samples": 20,
           "rate": 1.0
         },
         "30": {
           "days": 7,
-          "samples": 19,
+          "samples": 20,
           "rate": 1.0
         }
       }
@@ -8106,9 +8106,9 @@
       "group": "历史影像",
       "satellite": true,
       "overlay": false,
-      "score": 96.4,
+      "score": 96.6,
       "history": 1.0,
-      "samples": 26,
+      "samples": 27,
       "local": null,
       "cloud": null,
       "regional": [],
@@ -8129,12 +8129,12 @@
       "windows": {
         "7": {
           "days": 7,
-          "samples": 19,
+          "samples": 20,
           "rate": 1.0
         },
         "30": {
           "days": 7,
-          "samples": 19,
+          "samples": 20,
           "rate": 1.0
         }
       }
@@ -8146,9 +8146,9 @@
       "group": "历史影像",
       "satellite": true,
       "overlay": false,
-      "score": 96.4,
+      "score": 96.6,
       "history": 1.0,
-      "samples": 26,
+      "samples": 27,
       "local": null,
       "cloud": null,
       "regional": [],
@@ -8169,12 +8169,12 @@
       "windows": {
         "7": {
           "days": 7,
-          "samples": 19,
+          "samples": 20,
           "rate": 1.0
         },
         "30": {
           "days": 7,
-          "samples": 19,
+          "samples": 20,
           "rate": 1.0
         }
       }
@@ -8186,9 +8186,9 @@
       "group": "历史影像",
       "satellite": true,
       "overlay": false,
-      "score": 96.4,
+      "score": 96.6,
       "history": 1.0,
-      "samples": 26,
+      "samples": 27,
       "local": null,
       "cloud": null,
       "regional": [],
@@ -8209,12 +8209,12 @@
       "windows": {
         "7": {
           "days": 7,
-          "samples": 19,
+          "samples": 20,
           "rate": 1.0
         },
         "30": {
           "days": 7,
-          "samples": 19,
+          "samples": 20,
           "rate": 1.0
         }
       }
@@ -8226,9 +8226,9 @@
       "group": "自动发现·GIBS",
       "satellite": true,
       "overlay": false,
-      "score": 96.0,
+      "score": 96.2,
       "history": 1.0,
-      "samples": 23,
+      "samples": 24,
       "local": null,
       "cloud": null,
       "regional": [],
@@ -8255,12 +8255,12 @@
       "windows": {
         "7": {
           "days": 7,
-          "samples": 19,
+          "samples": 20,
           "rate": 1.0
         },
         "30": {
           "days": 7,
-          "samples": 19,
+          "samples": 20,
           "rate": 1.0
         }
       }
@@ -8272,9 +8272,9 @@
       "group": "自动发现·GIBS",
       "satellite": true,
       "overlay": false,
-      "score": 96.0,
+      "score": 96.2,
       "history": 1.0,
-      "samples": 23,
+      "samples": 24,
       "local": null,
       "cloud": null,
       "regional": [],
@@ -8301,12 +8301,12 @@
       "windows": {
         "7": {
           "days": 7,
-          "samples": 19,
+          "samples": 20,
           "rate": 1.0
         },
         "30": {
           "days": 7,
-          "samples": 19,
+          "samples": 20,
           "rate": 1.0
         }
       }
@@ -8318,9 +8318,9 @@
       "group": "自动发现·GIBS",
       "satellite": true,
       "overlay": false,
-      "score": 96.0,
+      "score": 96.2,
       "history": 1.0,
-      "samples": 23,
+      "samples": 24,
       "local": null,
       "cloud": null,
       "regional": [],
@@ -8341,12 +8341,12 @@
       "windows": {
         "7": {
           "days": 7,
-          "samples": 19,
+          "samples": 20,
           "rate": 1.0
         },
         "30": {
           "days": 7,
-          "samples": 19,
+          "samples": 20,
           "rate": 1.0
         }
       }
@@ -8358,9 +8358,9 @@
       "group": "自动发现·GIBS",
       "satellite": false,
       "overlay": false,
-      "score": 96.0,
+      "score": 96.2,
       "history": 1.0,
-      "samples": 23,
+      "samples": 24,
       "local": null,
       "cloud": null,
       "regional": [],
@@ -8381,12 +8381,12 @@
       "windows": {
         "7": {
           "days": 7,
-          "samples": 19,
+          "samples": 20,
           "rate": 1.0
         },
         "30": {
           "days": 7,
-          "samples": 19,
+          "samples": 20,
           "rate": 1.0
         }
       }
@@ -8398,9 +8398,9 @@
       "group": "自动发现·MT1",
       "satellite": false,
       "overlay": false,
-      "score": 96.0,
+      "score": 96.2,
       "history": 1.0,
-      "samples": 23,
+      "samples": 24,
       "local": null,
       "cloud": null,
       "regional": [],
@@ -8429,12 +8429,12 @@
       "windows": {
         "7": {
           "days": 7,
-          "samples": 19,
+          "samples": 20,
           "rate": 1.0
         },
         "30": {
           "days": 7,
-          "samples": 19,
+          "samples": 20,
           "rate": 1.0
         }
       }
@@ -8446,9 +8446,9 @@
       "group": "自动发现·MT1",
       "satellite": true,
       "overlay": false,
-      "score": 96.0,
+      "score": 96.2,
       "history": 1.0,
-      "samples": 23,
+      "samples": 24,
       "local": null,
       "cloud": null,
       "regional": [],
@@ -8469,12 +8469,12 @@
       "windows": {
         "7": {
           "days": 7,
-          "samples": 19,
+          "samples": 20,
           "rate": 1.0
         },
         "30": {
           "days": 7,
-          "samples": 19,
+          "samples": 20,
           "rate": 1.0
         }
       }
@@ -8486,9 +8486,9 @@
       "group": "自动发现·TILE",
       "satellite": false,
       "overlay": false,
-      "score": 96.0,
+      "score": 96.2,
       "history": 1.0,
-      "samples": 23,
+      "samples": 24,
       "local": null,
       "cloud": null,
       "regional": [],
@@ -8509,12 +8509,12 @@
       "windows": {
         "7": {
           "days": 7,
-          "samples": 19,
+          "samples": 20,
           "rate": 1.0
         },
         "30": {
           "days": 7,
-          "samples": 19,
+          "samples": 20,
           "rate": 1.0
         }
       }
@@ -8526,9 +8526,9 @@
       "group": "自动发现·BASEMAPS",
       "satellite": false,
       "overlay": false,
-      "score": 96.0,
+      "score": 96.2,
       "history": 1.0,
-      "samples": 23,
+      "samples": 24,
       "local": null,
       "cloud": null,
       "regional": [],
@@ -8549,12 +8549,12 @@
       "windows": {
         "7": {
           "days": 7,
-          "samples": 19,
+          "samples": 20,
           "rate": 1.0
         },
         "30": {
           "days": 7,
-          "samples": 19,
+          "samples": 20,
           "rate": 1.0
         }
       }
@@ -8566,9 +8566,9 @@
       "group": "自动发现·BASEMAPS",
       "satellite": false,
       "overlay": false,
-      "score": 96.0,
+      "score": 96.2,
       "history": 1.0,
-      "samples": 23,
+      "samples": 24,
       "local": null,
       "cloud": null,
       "regional": [],
@@ -8589,12 +8589,12 @@
       "windows": {
         "7": {
           "days": 7,
-          "samples": 19,
+          "samples": 20,
           "rate": 1.0
         },
         "30": {
           "days": 7,
-          "samples": 19,
+          "samples": 20,
           "rate": 1.0
         }
       }
@@ -8606,9 +8606,9 @@
       "group": "自动发现·MT1",
       "satellite": false,
       "overlay": false,
-      "score": 96.0,
+      "score": 96.2,
       "history": 1.0,
-      "samples": 23,
+      "samples": 24,
       "local": null,
       "cloud": null,
       "regional": [],
@@ -8629,12 +8629,12 @@
       "windows": {
         "7": {
           "days": 7,
-          "samples": 19,
+          "samples": 20,
           "rate": 1.0
         },
         "30": {
           "days": 7,
-          "samples": 19,
+          "samples": 20,
           "rate": 1.0
         }
       }
@@ -8646,9 +8646,9 @@
       "group": "自动发现·BASEMAPS",
       "satellite": false,
       "overlay": true,
-      "score": 96.0,
+      "score": 96.2,
       "history": 1.0,
-      "samples": 23,
+      "samples": 24,
       "local": null,
       "cloud": null,
       "regional": [],
@@ -8669,12 +8669,12 @@
       "windows": {
         "7": {
           "days": 7,
-          "samples": 19,
+          "samples": 20,
           "rate": 1.0
         },
         "30": {
           "days": 7,
-          "samples": 19,
+          "samples": 20,
           "rate": 1.0
         }
       }
@@ -8686,9 +8686,9 @@
       "group": "自动发现·BASEMAPS",
       "satellite": false,
       "overlay": true,
-      "score": 96.0,
+      "score": 96.2,
       "history": 1.0,
-      "samples": 23,
+      "samples": 24,
       "local": null,
       "cloud": null,
       "regional": [],
@@ -8709,12 +8709,12 @@
       "windows": {
         "7": {
           "days": 7,
-          "samples": 19,
+          "samples": 20,
           "rate": 1.0
         },
         "30": {
           "days": 7,
-          "samples": 19,
+          "samples": 20,
           "rate": 1.0
         }
       }
@@ -8726,9 +8726,9 @@
       "group": "自动发现·HEATMAP-EXTERNAL-B",
       "satellite": false,
       "overlay": false,
-      "score": 96.0,
+      "score": 96.2,
       "history": 1.0,
-      "samples": 23,
+      "samples": 24,
       "local": null,
       "cloud": null,
       "regional": [],
@@ -8749,12 +8749,12 @@
       "windows": {
         "7": {
           "days": 7,
-          "samples": 19,
+          "samples": 20,
           "rate": 1.0
         },
         "30": {
           "days": 7,
-          "samples": 19,
+          "samples": 20,
           "rate": 1.0
         }
       }
@@ -8766,9 +8766,9 @@
       "group": "自动发现·HEATMAP-EXTERNAL-B",
       "satellite": false,
       "overlay": false,
-      "score": 96.0,
+      "score": 96.2,
       "history": 1.0,
-      "samples": 23,
+      "samples": 24,
       "local": null,
       "cloud": null,
       "regional": [],
@@ -8789,12 +8789,12 @@
       "windows": {
         "7": {
           "days": 7,
-          "samples": 19,
+          "samples": 20,
           "rate": 1.0
         },
         "30": {
           "days": 7,
-          "samples": 19,
+          "samples": 20,
           "rate": 1.0
         }
       }
@@ -8806,9 +8806,9 @@
       "group": "NextGIS-QMS",
       "satellite": false,
       "overlay": false,
-      "score": 95.3,
-      "history": 0.9756,
-      "samples": 41,
+      "score": 95.5,
+      "history": 0.9762,
+      "samples": 42,
       "local": null,
       "cloud": null,
       "regional": [],
@@ -8829,12 +8829,12 @@
       "windows": {
         "7": {
           "days": 7,
-          "samples": 19,
+          "samples": 20,
           "rate": 1.0
         },
         "30": {
           "days": 7,
-          "samples": 19,
+          "samples": 20,
           "rate": 1.0
         }
       }
@@ -8846,9 +8846,9 @@
       "group": "自动发现·TILE",
       "satellite": false,
       "overlay": false,
-      "score": 95.3,
-      "history": 0.9756,
-      "samples": 41,
+      "score": 95.5,
+      "history": 0.9762,
+      "samples": 42,
       "local": null,
       "cloud": null,
       "regional": [],
@@ -8869,12 +8869,12 @@
       "windows": {
         "7": {
           "days": 7,
-          "samples": 19,
+          "samples": 20,
           "rate": 1.0
         },
         "30": {
           "days": 7,
-          "samples": 19,
+          "samples": 20,
           "rate": 1.0
         }
       }
@@ -8886,9 +8886,9 @@
       "group": "OSM-ELI·CH",
       "satellite": true,
       "overlay": false,
-      "score": 81.4,
-      "history": 0.8293,
-      "samples": 41,
+      "score": 81.8,
+      "history": 0.8333,
+      "samples": 42,
       "local": null,
       "cloud": null,
       "regional": [],
@@ -8915,13 +8915,13 @@
       "windows": {
         "7": {
           "days": 7,
-          "samples": 19,
-          "rate": 0.7368
+          "samples": 20,
+          "rate": 0.75
         },
         "30": {
           "days": 7,
-          "samples": 19,
-          "rate": 0.7368
+          "samples": 20,
+          "rate": 0.75
         }
       }
     },
@@ -8932,9 +8932,9 @@
       "group": "OSM-ELI·CH",
       "satellite": true,
       "overlay": false,
-      "score": 79.1,
-      "history": 0.8049,
-      "samples": 41,
+      "score": 79.5,
+      "history": 0.8095,
+      "samples": 42,
       "local": null,
       "cloud": null,
       "regional": [],
@@ -8961,13 +8961,13 @@
       "windows": {
         "7": {
           "days": 7,
-          "samples": 19,
-          "rate": 0.7368
+          "samples": 20,
+          "rate": 0.75
         },
         "30": {
           "days": 7,
-          "samples": 19,
-          "rate": 0.7368
+          "samples": 20,
+          "rate": 0.75
         }
       }
     },
@@ -8978,9 +8978,9 @@
       "group": "OSM-ELI·AT",
       "satellite": true,
       "overlay": false,
-      "score": 76.7,
-      "history": 0.7805,
-      "samples": 41,
+      "score": 77.3,
+      "history": 0.7857,
+      "samples": 42,
       "local": null,
       "cloud": null,
       "regional": [],
@@ -9007,13 +9007,13 @@
       "windows": {
         "7": {
           "days": 7,
-          "samples": 19,
-          "rate": 0.7368
+          "samples": 20,
+          "rate": 0.75
         },
         "30": {
           "days": 7,
-          "samples": 19,
-          "rate": 0.7368
+          "samples": 20,
+          "rate": 0.75
         }
       }
     },
@@ -9024,9 +9024,9 @@
       "group": "国内主流",
       "satellite": true,
       "overlay": false,
-      "score": 74.4,
-      "history": 0.7561,
-      "samples": 41,
+      "score": 75.0,
+      "history": 0.7619,
+      "samples": 42,
       "local": null,
       "cloud": {
         "time": "2026-12-20T03:20:33.617Z",
@@ -9058,13 +9058,13 @@
       "windows": {
         "7": {
           "days": 7,
-          "samples": 19,
-          "rate": 0.6316
+          "samples": 20,
+          "rate": 0.65
         },
         "30": {
           "days": 7,
-          "samples": 19,
-          "rate": 0.6316
+          "samples": 20,
+          "rate": 0.65
         }
       },
       "levels": {
@@ -9087,9 +9087,9 @@
       "group": "透明叠加",
       "satellite": false,
       "overlay": true,
-      "score": 74.4,
-      "history": 0.7561,
-      "samples": 41,
+      "score": 75.0,
+      "history": 0.7619,
+      "samples": 42,
       "local": null,
       "cloud": null,
       "regional": [],
@@ -9110,13 +9110,13 @@
       "windows": {
         "7": {
           "days": 7,
-          "samples": 19,
-          "rate": 0.6842
+          "samples": 20,
+          "rate": 0.7
         },
         "30": {
           "days": 7,
-          "samples": 19,
-          "rate": 0.6842
+          "samples": 20,
+          "rate": 0.7
         }
       }
     },
@@ -9127,9 +9127,9 @@
       "group": "高德系列",
       "satellite": false,
       "overlay": false,
-      "score": 74.4,
-      "history": 0.7561,
-      "samples": 41,
+      "score": 75.0,
+      "history": 0.7619,
+      "samples": 42,
       "local": null,
       "cloud": null,
       "regional": [],
@@ -9150,13 +9150,13 @@
       "windows": {
         "7": {
           "days": 7,
-          "samples": 19,
-          "rate": 0.6316
+          "samples": 20,
+          "rate": 0.65
         },
         "30": {
           "days": 7,
-          "samples": 19,
-          "rate": 0.6316
+          "samples": 20,
+          "rate": 0.65
         }
       }
     },
@@ -9167,9 +9167,9 @@
       "group": "自动发现·KTGIS",
       "satellite": false,
       "overlay": false,
-      "score": 58.3,
-      "history": 0.5882,
-      "samples": 34,
+      "score": 59.5,
+      "history": 0.6,
+      "samples": 35,
       "local": null,
       "cloud": null,
       "regional": [],
@@ -9190,12 +9190,12 @@
       "windows": {
         "7": {
           "days": 7,
-          "samples": 19,
+          "samples": 20,
           "rate": 1.0
         },
         "30": {
           "days": 7,
-          "samples": 19,
+          "samples": 20,
           "rate": 1.0
         }
       }
@@ -9207,9 +9207,9 @@
       "group": "自动发现·KTGIS",
       "satellite": false,
       "overlay": false,
-      "score": 58.3,
-      "history": 0.5882,
-      "samples": 34,
+      "score": 59.5,
+      "history": 0.6,
+      "samples": 35,
       "local": null,
       "cloud": null,
       "regional": [],
@@ -9230,12 +9230,12 @@
       "windows": {
         "7": {
           "days": 7,
-          "samples": 19,
+          "samples": 20,
           "rate": 1.0
         },
         "30": {
           "days": 7,
-          "samples": 19,
+          "samples": 20,
           "rate": 1.0
         }
       }
@@ -9247,9 +9247,9 @@
       "group": "自动发现·KTGIS",
       "satellite": false,
       "overlay": false,
-      "score": 58.3,
-      "history": 0.5882,
-      "samples": 34,
+      "score": 59.5,
+      "history": 0.6,
+      "samples": 35,
       "local": null,
       "cloud": null,
       "regional": [],
@@ -9270,12 +9270,12 @@
       "windows": {
         "7": {
           "days": 7,
-          "samples": 19,
+          "samples": 20,
           "rate": 1.0
         },
         "30": {
           "days": 7,
-          "samples": 19,
+          "samples": 20,
           "rate": 1.0
         }
       }
@@ -9287,9 +9287,9 @@
       "group": "自动发现·KTGIS",
       "satellite": false,
       "overlay": false,
-      "score": 58.3,
-      "history": 0.5882,
-      "samples": 34,
+      "score": 59.5,
+      "history": 0.6,
+      "samples": 35,
       "local": null,
       "cloud": null,
       "regional": [],
@@ -9310,12 +9310,12 @@
       "windows": {
         "7": {
           "days": 7,
-          "samples": 19,
+          "samples": 20,
           "rate": 1.0
         },
         "30": {
           "days": 7,
-          "samples": 19,
+          "samples": 20,
           "rate": 1.0
         }
       }
@@ -9327,9 +9327,9 @@
       "group": "自动发现·KTGIS",
       "satellite": false,
       "overlay": false,
-      "score": 58.3,
-      "history": 0.5882,
-      "samples": 34,
+      "score": 59.5,
+      "history": 0.6,
+      "samples": 35,
       "local": null,
       "cloud": null,
       "regional": [],
@@ -9350,12 +9350,12 @@
       "windows": {
         "7": {
           "days": 7,
-          "samples": 19,
+          "samples": 20,
           "rate": 1.0
         },
         "30": {
           "days": 7,
-          "samples": 19,
+          "samples": 20,
           "rate": 1.0
         }
       }
@@ -9367,9 +9367,9 @@
       "group": "自动发现·KTGIS",
       "satellite": false,
       "overlay": false,
-      "score": 58.3,
-      "history": 0.5882,
-      "samples": 34,
+      "score": 59.5,
+      "history": 0.6,
+      "samples": 35,
       "local": null,
       "cloud": null,
       "regional": [],
@@ -9396,12 +9396,12 @@
       "windows": {
         "7": {
           "days": 7,
-          "samples": 19,
+          "samples": 20,
           "rate": 1.0
         },
         "30": {
           "days": 7,
-          "samples": 19,
+          "samples": 20,
           "rate": 1.0
         }
       }
@@ -9413,9 +9413,9 @@
       "group": "自动发现·KTGIS",
       "satellite": false,
       "overlay": false,
-      "score": 58.3,
-      "history": 0.5882,
-      "samples": 34,
+      "score": 59.5,
+      "history": 0.6,
+      "samples": 35,
       "local": null,
       "cloud": null,
       "regional": [],
@@ -9436,12 +9436,12 @@
       "windows": {
         "7": {
           "days": 7,
-          "samples": 19,
+          "samples": 20,
           "rate": 1.0
         },
         "30": {
           "days": 7,
-          "samples": 19,
+          "samples": 20,
           "rate": 1.0
         }
       }
@@ -9453,9 +9453,9 @@
       "group": "自动发现·KTGIS",
       "satellite": false,
       "overlay": false,
-      "score": 58.3,
-      "history": 0.5882,
-      "samples": 34,
+      "score": 59.5,
+      "history": 0.6,
+      "samples": 35,
       "local": null,
       "cloud": null,
       "regional": [],
@@ -9476,12 +9476,12 @@
       "windows": {
         "7": {
           "days": 7,
-          "samples": 19,
+          "samples": 20,
           "rate": 1.0
         },
         "30": {
           "days": 7,
-          "samples": 19,
+          "samples": 20,
           "rate": 1.0
         }
       }
@@ -9493,9 +9493,9 @@
       "group": "自动发现·KTGIS",
       "satellite": false,
       "overlay": false,
-      "score": 58.3,
-      "history": 0.5882,
-      "samples": 34,
+      "score": 59.5,
+      "history": 0.6,
+      "samples": 35,
       "local": null,
       "cloud": null,
       "regional": [],
@@ -9516,12 +9516,12 @@
       "windows": {
         "7": {
           "days": 7,
-          "samples": 19,
+          "samples": 20,
           "rate": 1.0
         },
         "30": {
           "days": 7,
-          "samples": 19,
+          "samples": 20,
           "rate": 1.0
         }
       }
@@ -9533,9 +9533,9 @@
       "group": "OSM-ELI·JP",
       "satellite": true,
       "overlay": false,
-      "score": 58.3,
-      "history": 0.5882,
-      "samples": 34,
+      "score": 59.5,
+      "history": 0.6,
+      "samples": 35,
       "local": null,
       "cloud": null,
       "regional": [],
@@ -9556,12 +9556,12 @@
       "windows": {
         "7": {
           "days": 7,
-          "samples": 19,
+          "samples": 20,
           "rate": 1.0
         },
         "30": {
           "days": 7,
-          "samples": 19,
+          "samples": 20,
           "rate": 1.0
         }
       }
@@ -9575,7 +9575,7 @@
       "overlay": false,
       "score": 97.7,
       "history": 1.0,
-      "samples": 41,
+      "samples": 42,
       "local": null,
       "cloud": null,
       "regional": [],
@@ -9610,12 +9610,12 @@
       "windows": {
         "7": {
           "days": 7,
-          "samples": 19,
+          "samples": 20,
           "rate": 1.0
         },
         "30": {
           "days": 7,
-          "samples": 19,
+          "samples": 20,
           "rate": 1.0
         }
       }
@@ -9629,7 +9629,7 @@
       "overlay": false,
       "score": 97.7,
       "history": 1.0,
-      "samples": 41,
+      "samples": 42,
       "local": null,
       "cloud": null,
       "regional": [],
@@ -9652,12 +9652,12 @@
       "windows": {
         "7": {
           "days": 7,
-          "samples": 19,
+          "samples": 20,
           "rate": 1.0
         },
         "30": {
           "days": 7,
-          "samples": 19,
+          "samples": 20,
           "rate": 1.0
         }
       }
@@ -9671,7 +9671,7 @@
       "overlay": false,
       "score": 97.7,
       "history": 1.0,
-      "samples": 41,
+      "samples": 42,
       "local": null,
       "cloud": null,
       "regional": [],
@@ -9694,12 +9694,12 @@
       "windows": {
         "7": {
           "days": 7,
-          "samples": 19,
+          "samples": 20,
           "rate": 1.0
         },
         "30": {
           "days": 7,
-          "samples": 19,
+          "samples": 20,
           "rate": 1.0
         }
       }
@@ -9713,7 +9713,7 @@
       "overlay": false,
       "score": 97.7,
       "history": 1.0,
-      "samples": 41,
+      "samples": 42,
       "local": null,
       "cloud": null,
       "regional": [],
@@ -9736,12 +9736,12 @@
       "windows": {
         "7": {
           "days": 7,
-          "samples": 19,
+          "samples": 20,
           "rate": 1.0
         },
         "30": {
           "days": 7,
-          "samples": 19,
+          "samples": 20,
           "rate": 1.0
         }
       }
@@ -9755,7 +9755,7 @@
       "overlay": false,
       "score": 97.7,
       "history": 1.0,
-      "samples": 41,
+      "samples": 42,
       "local": null,
       "cloud": null,
       "regional": [],
@@ -9796,12 +9796,12 @@
       "windows": {
         "7": {
           "days": 7,
-          "samples": 19,
+          "samples": 20,
           "rate": 1.0
         },
         "30": {
           "days": 7,
-          "samples": 19,
+          "samples": 20,
           "rate": 1.0
         }
       }
@@ -9815,7 +9815,7 @@
       "overlay": false,
       "score": 97.7,
       "history": 1.0,
-      "samples": 41,
+      "samples": 42,
       "local": null,
       "cloud": null,
       "regional": [],
@@ -9856,12 +9856,12 @@
       "windows": {
         "7": {
           "days": 7,
-          "samples": 19,
+          "samples": 20,
           "rate": 1.0
         },
         "30": {
           "days": 7,
-          "samples": 19,
+          "samples": 20,
           "rate": 1.0
         }
       }
@@ -9875,7 +9875,7 @@
       "overlay": false,
       "score": 97.7,
       "history": 1.0,
-      "samples": 41,
+      "samples": 42,
       "local": null,
       "cloud": null,
       "regional": [],
@@ -9906,12 +9906,12 @@
       "windows": {
         "7": {
           "days": 7,
-          "samples": 19,
+          "samples": 20,
           "rate": 1.0
         },
         "30": {
           "days": 7,
-          "samples": 19,
+          "samples": 20,
           "rate": 1.0
         }
       }
@@ -9925,7 +9925,7 @@
       "overlay": false,
       "score": 97.7,
       "history": 1.0,
-      "samples": 41,
+      "samples": 42,
       "local": null,
       "cloud": null,
       "regional": [],
@@ -9956,12 +9956,12 @@
       "windows": {
         "7": {
           "days": 7,
-          "samples": 19,
+          "samples": 20,
           "rate": 1.0
         },
         "30": {
           "days": 7,
-          "samples": 19,
+          "samples": 20,
           "rate": 1.0
         }
       }
@@ -9975,7 +9975,7 @@
       "overlay": false,
       "score": 97.7,
       "history": 1.0,
-      "samples": 41,
+      "samples": 42,
       "local": null,
       "cloud": null,
       "regional": [],
@@ -10006,12 +10006,12 @@
       "windows": {
         "7": {
           "days": 7,
-          "samples": 19,
+          "samples": 20,
           "rate": 1.0
         },
         "30": {
           "days": 7,
-          "samples": 19,
+          "samples": 20,
           "rate": 1.0
         }
       }
@@ -10025,7 +10025,7 @@
       "overlay": false,
       "score": 97.7,
       "history": 1.0,
-      "samples": 41,
+      "samples": 42,
       "local": null,
       "cloud": null,
       "regional": [],
@@ -10058,12 +10058,12 @@
       "windows": {
         "7": {
           "days": 7,
-          "samples": 19,
+          "samples": 20,
           "rate": 1.0
         },
         "30": {
           "days": 7,
-          "samples": 19,
+          "samples": 20,
           "rate": 1.0
         }
       }
@@ -10077,7 +10077,7 @@
       "overlay": true,
       "score": 97.7,
       "history": 1.0,
-      "samples": 41,
+      "samples": 42,
       "local": null,
       "cloud": null,
       "regional": [],
@@ -10108,12 +10108,12 @@
       "windows": {
         "7": {
           "days": 7,
-          "samples": 19,
+          "samples": 20,
           "rate": 1.0
         },
         "30": {
           "days": 7,
-          "samples": 19,
+          "samples": 20,
           "rate": 1.0
         }
       }
@@ -10127,7 +10127,7 @@
       "overlay": false,
       "score": 97.7,
       "history": 1.0,
-      "samples": 41,
+      "samples": 42,
       "local": null,
       "cloud": null,
       "regional": [],
@@ -10158,12 +10158,12 @@
       "windows": {
         "7": {
           "days": 7,
-          "samples": 19,
+          "samples": 20,
           "rate": 1.0
         },
         "30": {
           "days": 7,
-          "samples": 19,
+          "samples": 20,
           "rate": 1.0
         }
       }
@@ -10177,7 +10177,7 @@
       "overlay": false,
       "score": 97.7,
       "history": 1.0,
-      "samples": 41,
+      "samples": 42,
       "local": null,
       "cloud": null,
       "regional": [],
@@ -10212,12 +10212,12 @@
       "windows": {
         "7": {
           "days": 7,
-          "samples": 19,
+          "samples": 20,
           "rate": 1.0
         },
         "30": {
           "days": 7,
-          "samples": 19,
+          "samples": 20,
           "rate": 1.0
         }
       }
@@ -10231,7 +10231,7 @@
       "overlay": false,
       "score": 97.7,
       "history": 1.0,
-      "samples": 41,
+      "samples": 42,
       "local": null,
       "cloud": null,
       "regional": [],
@@ -10266,12 +10266,12 @@
       "windows": {
         "7": {
           "days": 7,
-          "samples": 19,
+          "samples": 20,
           "rate": 1.0
         },
         "30": {
           "days": 7,
-          "samples": 19,
+          "samples": 20,
           "rate": 1.0
         }
       }
@@ -10285,7 +10285,7 @@
       "overlay": false,
       "score": 97.7,
       "history": 1.0,
-      "samples": 41,
+      "samples": 42,
       "local": null,
       "cloud": null,
       "regional": [],
@@ -10317,12 +10317,12 @@
       "windows": {
         "7": {
           "days": 7,
-          "samples": 19,
+          "samples": 20,
           "rate": 1.0
         },
         "30": {
           "days": 7,
-          "samples": 19,
+          "samples": 20,
           "rate": 1.0
         }
       }
@@ -10336,7 +10336,7 @@
       "overlay": true,
       "score": 97.7,
       "history": 1.0,
-      "samples": 41,
+      "samples": 42,
       "local": null,
       "cloud": null,
       "regional": [],
@@ -10367,12 +10367,12 @@
       "windows": {
         "7": {
           "days": 7,
-          "samples": 19,
+          "samples": 20,
           "rate": 1.0
         },
         "30": {
           "days": 7,
-          "samples": 19,
+          "samples": 20,
           "rate": 1.0
         }
       }
@@ -10384,9 +10384,9 @@
       "group": "生态与空域",
       "satellite": false,
       "overlay": true,
-      "score": 97.6,
+      "score": 97.7,
       "history": 1.0,
-      "samples": 40,
+      "samples": 41,
       "local": null,
       "cloud": null,
       "regional": [],
@@ -10417,12 +10417,12 @@
       "windows": {
         "7": {
           "days": 7,
-          "samples": 19,
+          "samples": 20,
           "rate": 1.0
         },
         "30": {
           "days": 7,
-          "samples": 19,
+          "samples": 20,
           "rate": 1.0
         }
       }
@@ -10434,9 +10434,9 @@
       "group": "生态与空域",
       "satellite": false,
       "overlay": true,
-      "score": 97.6,
+      "score": 97.7,
       "history": 1.0,
-      "samples": 40,
+      "samples": 41,
       "local": null,
       "cloud": null,
       "regional": [],
@@ -10467,12 +10467,12 @@
       "windows": {
         "7": {
           "days": 7,
-          "samples": 19,
+          "samples": 20,
           "rate": 1.0
         },
         "30": {
           "days": 7,
-          "samples": 19,
+          "samples": 20,
           "rate": 1.0
         }
       }
@@ -10484,9 +10484,9 @@
       "group": "历史影像",
       "satellite": true,
       "overlay": false,
-      "score": 96.4,
+      "score": 96.6,
       "history": 1.0,
-      "samples": 26,
+      "samples": 27,
       "local": null,
       "cloud": null,
       "regional": [],
@@ -10521,12 +10521,12 @@
       "windows": {
         "7": {
           "days": 7,
-          "samples": 19,
+          "samples": 20,
           "rate": 1.0
         },
         "30": {
           "days": 7,
-          "samples": 19,
+          "samples": 20,
           "rate": 1.0
         }
       }
@@ -10538,9 +10538,9 @@
       "group": "历史影像",
       "satellite": true,
       "overlay": false,
-      "score": 96.4,
+      "score": 96.6,
       "history": 1.0,
-      "samples": 26,
+      "samples": 27,
       "local": null,
       "cloud": null,
       "regional": [],
@@ -10574,12 +10574,12 @@
       "windows": {
         "7": {
           "days": 7,
-          "samples": 19,
+          "samples": 20,
           "rate": 1.0
         },
         "30": {
           "days": 7,
-          "samples": 19,
+          "samples": 20,
           "rate": 1.0
         }
       }
@@ -10591,9 +10591,9 @@
       "group": "历史影像",
       "satellite": true,
       "overlay": false,
-      "score": 96.4,
+      "score": 96.6,
       "history": 1.0,
-      "samples": 26,
+      "samples": 27,
       "local": null,
       "cloud": null,
       "regional": [],
@@ -10629,12 +10629,12 @@
       "windows": {
         "7": {
           "days": 7,
-          "samples": 19,
+          "samples": 20,
           "rate": 1.0
         },
         "30": {
           "days": 7,
-          "samples": 19,
+          "samples": 20,
           "rate": 1.0
         }
       }
@@ -10646,9 +10646,9 @@
       "group": "历史影像",
       "satellite": true,
       "overlay": false,
-      "score": 96.4,
+      "score": 96.6,
       "history": 1.0,
-      "samples": 26,
+      "samples": 27,
       "local": null,
       "cloud": null,
       "regional": [],
@@ -10684,12 +10684,12 @@
       "windows": {
         "7": {
           "days": 7,
-          "samples": 19,
+          "samples": 20,
           "rate": 1.0
         },
         "30": {
           "days": 7,
-          "samples": 19,
+          "samples": 20,
           "rate": 1.0
         }
       }
@@ -10701,9 +10701,9 @@
       "group": "历史影像",
       "satellite": true,
       "overlay": false,
-      "score": 96.4,
+      "score": 96.6,
       "history": 1.0,
-      "samples": 26,
+      "samples": 27,
       "local": null,
       "cloud": null,
       "regional": [],
@@ -10738,12 +10738,12 @@
       "windows": {
         "7": {
           "days": 7,
-          "samples": 19,
+          "samples": 20,
           "rate": 1.0
         },
         "30": {
           "days": 7,
-          "samples": 19,
+          "samples": 20,
           "rate": 1.0
         }
       }
@@ -10755,9 +10755,9 @@
       "group": "历史影像",
       "satellite": true,
       "overlay": false,
-      "score": 96.4,
+      "score": 96.6,
       "history": 1.0,
-      "samples": 26,
+      "samples": 27,
       "local": null,
       "cloud": null,
       "regional": [],
@@ -10793,12 +10793,12 @@
       "windows": {
         "7": {
           "days": 7,
-          "samples": 19,
+          "samples": 20,
           "rate": 1.0
         },
         "30": {
           "days": 7,
-          "samples": 19,
+          "samples": 20,
           "rate": 1.0
         }
       }
@@ -10810,9 +10810,9 @@
       "group": "历史影像",
       "satellite": true,
       "overlay": false,
-      "score": 96.4,
+      "score": 96.6,
       "history": 1.0,
-      "samples": 26,
+      "samples": 27,
       "local": null,
       "cloud": null,
       "regional": [],
@@ -10847,12 +10847,12 @@
       "windows": {
         "7": {
           "days": 7,
-          "samples": 19,
+          "samples": 20,
           "rate": 1.0
         },
         "30": {
           "days": 7,
-          "samples": 19,
+          "samples": 20,
           "rate": 1.0
         }
       }
@@ -10864,9 +10864,9 @@
       "group": "透明叠加",
       "satellite": false,
       "overlay": true,
-      "score": 93.0,
-      "history": 0.9512,
-      "samples": 41,
+      "score": 93.2,
+      "history": 0.9524,
+      "samples": 42,
       "local": null,
       "cloud": null,
       "regional": [],
@@ -10897,13 +10897,13 @@
       "windows": {
         "7": {
           "days": 7,
-          "samples": 19,
-          "rate": 0.9474
+          "samples": 20,
+          "rate": 0.95
         },
         "30": {
           "days": 7,
-          "samples": 19,
-          "rate": 0.9474
+          "samples": 20,
+          "rate": 0.95
         }
       }
     },
@@ -10914,9 +10914,9 @@
       "group": "自动发现·TILE",
       "satellite": false,
       "overlay": false,
-      "score": 73.2,
-      "history": 0.7436,
-      "samples": 39,
+      "score": 73.8,
+      "history": 0.75,
+      "samples": 40,
       "local": null,
       "cloud": null,
       "regional": [],
@@ -10947,12 +10947,12 @@
       "windows": {
         "7": {
           "days": 7,
-          "samples": 19,
+          "samples": 20,
           "rate": 1.0
         },
         "30": {
           "days": 7,
-          "samples": 19,
+          "samples": 20,
           "rate": 1.0
         }
       }
@@ -10964,9 +10964,9 @@
       "group": "每日卫星影像",
       "satellite": true,
       "overlay": false,
-      "score": 64.1,
-      "history": 0.6486,
-      "samples": 37,
+      "score": 62.5,
+      "history": 0.6316,
+      "samples": 38,
       "local": null,
       "cloud": null,
       "regional": [],
@@ -10995,13 +10995,13 @@
       "windows": {
         "7": {
           "days": 5,
-          "samples": 15,
-          "rate": 0.4
+          "samples": 16,
+          "rate": 0.375
         },
         "30": {
           "days": 5,
-          "samples": 15,
-          "rate": 0.4
+          "samples": 16,
+          "rate": 0.375
         }
       }
     },
@@ -11012,9 +11012,9 @@
       "group": "每日卫星影像",
       "satellite": true,
       "overlay": false,
-      "score": 64.1,
-      "history": 0.6486,
-      "samples": 37,
+      "score": 62.5,
+      "history": 0.6316,
+      "samples": 38,
       "local": null,
       "cloud": null,
       "regional": [],
@@ -11043,61 +11043,13 @@
       "windows": {
         "7": {
           "days": 5,
-          "samples": 15,
-          "rate": 0.4
+          "samples": 16,
+          "rate": 0.375
         },
         "30": {
           "days": 5,
-          "samples": 15,
-          "rate": 0.4
-        }
-      }
-    },
-    {
-      "id": 586,
-      "name": "NOAA20 VIIRS 真彩色",
-      "projection": "WGS84 (WebMercator)",
-      "group": "每日卫星影像",
-      "satellite": true,
-      "overlay": false,
-      "score": 60.0,
-      "history": 0.6667,
-      "samples": 3,
-      "local": null,
-      "cloud": null,
-      "regional": [],
-      "issues": [
-        "未通过本轮独立验证"
-      ],
-      "offsets_m": [],
-      "zoom": 9,
-      "preview": "https://gibs.earthdata.nasa.gov/wmts/epsg3857/best/VIIRS_NOAA20_CorrectedReflectance_TrueColor/default//GoogleMapsCompatible_Level9/9/194/421.jpeg",
-      "road": "https://server.arcgisonline.com/ArcGIS/rest/services/Reference/World_Transportation/MapServer/tile/9/194/421",
-      "center": [
-        39.9042,
-        116.4074
-      ],
-      "host": "gibs.earthdata.nasa.gov",
-      "recommended": false,
-      "review": {
-        "status": "宽限保留",
-        "reasons": [
-          "默认日期覆盖不足，近期影像有效"
-        ]
-      },
-      "grade": "异常",
-      "region": "global",
-      "declared": 9,
-      "windows": {
-        "7": {
-          "days": 2,
-          "samples": 3,
-          "rate": 0.6667
-        },
-        "30": {
-          "days": 2,
-          "samples": 3,
-          "rate": 0.6667
+          "samples": 16,
+          "rate": 0.375
         }
       }
     },
@@ -11108,9 +11060,9 @@
       "group": "NASAGIBS",
       "satellite": true,
       "overlay": false,
-      "score": 58.3,
-      "history": 0.5882,
-      "samples": 34,
+      "score": 59.5,
+      "history": 0.6,
+      "samples": 35,
       "local": null,
       "cloud": null,
       "regional": [],
@@ -11151,12 +11103,12 @@
       "windows": {
         "7": {
           "days": 7,
-          "samples": 19,
+          "samples": 20,
           "rate": 1.0
         },
         "30": {
           "days": 7,
-          "samples": 19,
+          "samples": 20,
           "rate": 1.0
         }
       }
@@ -11168,9 +11120,9 @@
       "group": "NASAGIBS",
       "satellite": true,
       "overlay": false,
-      "score": 58.3,
-      "history": 0.5882,
-      "samples": 34,
+      "score": 59.5,
+      "history": 0.6,
+      "samples": 35,
       "local": null,
       "cloud": null,
       "regional": [],
@@ -11211,12 +11163,12 @@
       "windows": {
         "7": {
           "days": 7,
-          "samples": 19,
+          "samples": 20,
           "rate": 1.0
         },
         "30": {
           "days": 7,
-          "samples": 19,
+          "samples": 20,
           "rate": 1.0
         }
       }
@@ -11228,9 +11180,9 @@
       "group": "NASAGIBS",
       "satellite": true,
       "overlay": false,
-      "score": 58.3,
-      "history": 0.5882,
-      "samples": 34,
+      "score": 59.5,
+      "history": 0.6,
+      "samples": 35,
       "local": null,
       "cloud": null,
       "regional": [],
@@ -11271,12 +11223,12 @@
       "windows": {
         "7": {
           "days": 7,
-          "samples": 19,
+          "samples": 20,
           "rate": 1.0
         },
         "30": {
           "days": 7,
-          "samples": 19,
+          "samples": 20,
           "rate": 1.0
         }
       }
@@ -11288,9 +11240,9 @@
       "group": "NASAGIBS",
       "satellite": true,
       "overlay": false,
-      "score": 58.3,
-      "history": 0.5882,
-      "samples": 34,
+      "score": 59.5,
+      "history": 0.6,
+      "samples": 35,
       "local": null,
       "cloud": null,
       "regional": [],
@@ -11331,26 +11283,26 @@
       "windows": {
         "7": {
           "days": 7,
-          "samples": 19,
+          "samples": 20,
           "rate": 1.0
         },
         "30": {
           "days": 7,
-          "samples": 19,
+          "samples": 20,
           "rate": 1.0
         }
       }
     },
     {
-      "id": 583,
-      "name": "NOAA21 VIIRS 真彩色",
+      "id": 586,
+      "name": "NOAA20 VIIRS 真彩色",
       "projection": "WGS84 (WebMercator)",
       "group": "每日卫星影像",
       "satellite": true,
       "overlay": false,
-      "score": 40.0,
-      "history": 0.3333,
-      "samples": 3,
+      "score": 50.0,
+      "history": 0.5,
+      "samples": 4,
       "local": null,
       "cloud": null,
       "regional": [],
@@ -11359,7 +11311,7 @@
       ],
       "offsets_m": [],
       "zoom": 9,
-      "preview": "https://gibs.earthdata.nasa.gov/wmts/epsg3857/best/VIIRS_NOAA21_CorrectedReflectance_TrueColor/default//GoogleMapsCompatible_Level9/9/194/421.jpeg",
+      "preview": "https://gibs.earthdata.nasa.gov/wmts/epsg3857/best/VIIRS_NOAA20_CorrectedReflectance_TrueColor/default//GoogleMapsCompatible_Level9/9/194/421.jpeg",
       "road": "https://server.arcgisonline.com/ArcGIS/rest/services/Reference/World_Transportation/MapServer/tile/9/194/421",
       "center": [
         39.9042,
@@ -11379,205 +11331,13 @@
       "windows": {
         "7": {
           "days": 2,
-          "samples": 3,
-          "rate": 0.3333
+          "samples": 4,
+          "rate": 0.5
         },
         "30": {
           "days": 2,
-          "samples": 3,
-          "rate": 0.3333
-        }
-      }
-    },
-    {
-      "id": 584,
-      "name": "NOAA21 VIIRS M11-I2-I1",
-      "projection": "WGS84 (WebMercator)",
-      "group": "每日卫星影像",
-      "satellite": true,
-      "overlay": false,
-      "score": 40.0,
-      "history": 0.3333,
-      "samples": 3,
-      "local": null,
-      "cloud": null,
-      "regional": [],
-      "issues": [
-        "未通过本轮独立验证"
-      ],
-      "offsets_m": [],
-      "zoom": 9,
-      "preview": "https://gibs.earthdata.nasa.gov/wmts/epsg3857/best/VIIRS_NOAA21_CorrectedReflectance_BandsM11-I2-I1/default//GoogleMapsCompatible_Level9/9/194/421.jpeg",
-      "road": "https://server.arcgisonline.com/ArcGIS/rest/services/Reference/World_Transportation/MapServer/tile/9/194/421",
-      "center": [
-        39.9042,
-        116.4074
-      ],
-      "host": "gibs.earthdata.nasa.gov",
-      "recommended": false,
-      "review": {
-        "status": "宽限保留",
-        "reasons": [
-          "默认日期覆盖不足，近期影像有效"
-        ]
-      },
-      "grade": "异常",
-      "region": "global",
-      "declared": 9,
-      "windows": {
-        "7": {
-          "days": 2,
-          "samples": 3,
-          "rate": 0.3333
-        },
-        "30": {
-          "days": 2,
-          "samples": 3,
-          "rate": 0.3333
-        }
-      }
-    },
-    {
-      "id": 585,
-      "name": "NOAA21 VIIRS M3-I3-M11",
-      "projection": "WGS84 (WebMercator)",
-      "group": "每日卫星影像",
-      "satellite": true,
-      "overlay": false,
-      "score": 40.0,
-      "history": 0.3333,
-      "samples": 3,
-      "local": null,
-      "cloud": null,
-      "regional": [],
-      "issues": [
-        "未通过本轮独立验证"
-      ],
-      "offsets_m": [],
-      "zoom": 9,
-      "preview": "https://gibs.earthdata.nasa.gov/wmts/epsg3857/best/VIIRS_NOAA21_CorrectedReflectance_BandsM3-I3-M11/default//GoogleMapsCompatible_Level9/9/194/421.jpeg",
-      "road": "https://server.arcgisonline.com/ArcGIS/rest/services/Reference/World_Transportation/MapServer/tile/9/194/421",
-      "center": [
-        39.9042,
-        116.4074
-      ],
-      "host": "gibs.earthdata.nasa.gov",
-      "recommended": false,
-      "review": {
-        "status": "宽限保留",
-        "reasons": [
-          "默认日期覆盖不足，近期影像有效"
-        ]
-      },
-      "grade": "异常",
-      "region": "global",
-      "declared": 9,
-      "windows": {
-        "7": {
-          "days": 2,
-          "samples": 3,
-          "rate": 0.3333
-        },
-        "30": {
-          "days": 2,
-          "samples": 3,
-          "rate": 0.3333
-        }
-      }
-    },
-    {
-      "id": 587,
-      "name": "NOAA20 VIIRS M11-I2-I1",
-      "projection": "WGS84 (WebMercator)",
-      "group": "每日卫星影像",
-      "satellite": true,
-      "overlay": false,
-      "score": 40.0,
-      "history": 0.3333,
-      "samples": 3,
-      "local": null,
-      "cloud": null,
-      "regional": [],
-      "issues": [
-        "未通过本轮独立验证"
-      ],
-      "offsets_m": [],
-      "zoom": 9,
-      "preview": "https://gibs.earthdata.nasa.gov/wmts/epsg3857/best/VIIRS_NOAA20_CorrectedReflectance_BandsM11-I2-I1/default//GoogleMapsCompatible_Level9/9/194/421.jpeg",
-      "road": "https://server.arcgisonline.com/ArcGIS/rest/services/Reference/World_Transportation/MapServer/tile/9/194/421",
-      "center": [
-        39.9042,
-        116.4074
-      ],
-      "host": "gibs.earthdata.nasa.gov",
-      "recommended": false,
-      "review": {
-        "status": "宽限保留",
-        "reasons": [
-          "默认日期覆盖不足，近期影像有效"
-        ]
-      },
-      "grade": "异常",
-      "region": "global",
-      "declared": 9,
-      "windows": {
-        "7": {
-          "days": 2,
-          "samples": 3,
-          "rate": 0.3333
-        },
-        "30": {
-          "days": 2,
-          "samples": 3,
-          "rate": 0.3333
-        }
-      }
-    },
-    {
-      "id": 588,
-      "name": "NOAA20 VIIRS M3-I3-M11",
-      "projection": "WGS84 (WebMercator)",
-      "group": "每日卫星影像",
-      "satellite": true,
-      "overlay": false,
-      "score": 40.0,
-      "history": 0.3333,
-      "samples": 3,
-      "local": null,
-      "cloud": null,
-      "regional": [],
-      "issues": [
-        "未通过本轮独立验证"
-      ],
-      "offsets_m": [],
-      "zoom": 9,
-      "preview": "https://gibs.earthdata.nasa.gov/wmts/epsg3857/best/VIIRS_NOAA20_CorrectedReflectance_BandsM3-I3-M11/default//GoogleMapsCompatible_Level9/9/194/421.jpeg",
-      "road": "https://server.arcgisonline.com/ArcGIS/rest/services/Reference/World_Transportation/MapServer/tile/9/194/421",
-      "center": [
-        39.9042,
-        116.4074
-      ],
-      "host": "gibs.earthdata.nasa.gov",
-      "recommended": false,
-      "review": {
-        "status": "宽限保留",
-        "reasons": [
-          "默认日期覆盖不足，近期影像有效"
-        ]
-      },
-      "grade": "异常",
-      "region": "global",
-      "declared": 9,
-      "windows": {
-        "7": {
-          "days": 2,
-          "samples": 3,
-          "rate": 0.3333
-        },
-        "30": {
-          "days": 2,
-          "samples": 3,
-          "rate": 0.3333
+          "samples": 4,
+          "rate": 0.5
         }
       }
     }
@@ -11585,7 +11345,7 @@
   "grades": {
     "A": 208,
     "C": 16,
-    "异常": 39
+    "异常": 34
   },
   "admission": {
     "mode": "live",
@@ -11680,12 +11440,20 @@
         "passed": 29,
         "pending": 0,
         "isolated": 0
+      },
+      {
+        "time": "2026-12-28T02:59:15+00:00",
+        "tested": 38,
+        "passed": 29,
+        "pending": 0,
+        "isolated": 0
       }
     ],
     "counts": {
       "常规测活": 198,
       "通过": 29,
-      "宽限保留": 8,
+      "初检失败": 5,
+      "宽限保留": 3,
       "存量待复核": 28
     },
     "rows": [
@@ -11698,7 +11466,7 @@
         "detail": "细节候选",
         "date_check": "未声明",
         "checked": "2026-12-28",
-        "change": "无可比样本",
+        "change": "样本未变",
         "reasons": []
       },
       {
@@ -11710,16 +11478,16 @@
         "detail": "未验证",
         "date_check": "未声明",
         "checked": "2026-12-28",
-        "change": "无可比样本",
+        "change": "样本未变",
         "reasons": [
           "重定向"
         ]
       },
       {
-        "id": 583,
+        "id": null,
         "name": "NOAA21 VIIRS 真彩色",
         "kind": "持续在线",
-        "status": "宽限保留",
+        "status": "初检失败",
         "date_check": "产品日 · UTC 未核实",
         "reasons": [
           "默认日期覆盖不足，近期影像有效"
@@ -11818,10 +11586,10 @@
         }
       },
       {
-        "id": 584,
+        "id": null,
         "name": "NOAA21 VIIRS M11-I2-I1",
         "kind": "持续在线",
-        "status": "宽限保留",
+        "status": "初检失败",
         "date_check": "产品日 · UTC 未核实",
         "reasons": [
           "默认日期覆盖不足，近期影像有效"
@@ -11920,10 +11688,10 @@
         }
       },
       {
-        "id": 585,
+        "id": null,
         "name": "NOAA21 VIIRS M3-I3-M11",
         "kind": "持续在线",
-        "status": "宽限保留",
+        "status": "初检失败",
         "date_check": "产品日 · UTC 未核实",
         "reasons": [
           "默认日期覆盖不足，近期影像有效"
@@ -12124,10 +11892,10 @@
         }
       },
       {
-        "id": 587,
+        "id": null,
         "name": "NOAA20 VIIRS M11-I2-I1",
         "kind": "持续在线",
-        "status": "宽限保留",
+        "status": "初检失败",
         "date_check": "产品日 · UTC 未核实",
         "reasons": [
           "默认日期覆盖不足，近期影像有效"
@@ -12226,10 +11994,10 @@
         }
       },
       {
-        "id": 588,
+        "id": null,
         "name": "NOAA20 VIIRS M3-I3-M11",
         "kind": "持续在线",
-        "status": "宽限保留",
+        "status": "初检失败",
         "date_check": "产品日 · UTC 未核实",
         "reasons": [
           "默认日期覆盖不足，近期影像有效"
@@ -12346,7 +12114,8 @@
               "z": 8,
               "requested": "default",
               "http": 200,
-              "result": "black"
+              "result": "date_mismatch",
+              "actual": "2026-12-27"
             },
             {
               "region": "上海",
@@ -12364,7 +12133,8 @@
               "z": 9,
               "requested": "default",
               "http": 200,
-              "result": "black"
+              "result": "date_mismatch",
+              "actual": "2026-12-27"
             },
             {
               "region": "悉尼",
@@ -12448,7 +12218,8 @@
               "z": 8,
               "requested": "default",
               "http": 200,
-              "result": "black"
+              "result": "date_mismatch",
+              "actual": "2026-12-27"
             },
             {
               "region": "上海",
@@ -12502,7 +12273,8 @@
               "z": 8,
               "requested": "default",
               "http": 200,
-              "result": "black"
+              "result": "date_mismatch",
+              "actual": "2026-12-27"
             },
             {
               "region": "北京",
@@ -12540,7 +12312,7 @@
         "detail": "细节候选",
         "date_check": "未声明",
         "checked": "2026-12-28",
-        "change": "无可比样本",
+        "change": "样本未变",
         "reasons": []
       },
       {
@@ -12552,7 +12324,7 @@
         "detail": "细节候选",
         "date_check": "未声明",
         "checked": "2026-12-28",
-        "change": "无可比样本",
+        "change": "样本未变",
         "reasons": []
       },
       {
@@ -12664,7 +12436,7 @@
         "detail": "细节候选",
         "date_check": "未声明",
         "checked": "2026-12-28",
-        "change": "无可比样本",
+        "change": "样本未变",
         "reasons": []
       },
       {
@@ -12676,7 +12448,7 @@
         "detail": "疑似放大",
         "date_check": "未声明",
         "checked": "2026-12-28",
-        "change": "无可比样本",
+        "change": "样本未变",
         "reasons": []
       },
       {
@@ -12688,7 +12460,7 @@
         "detail": "未验证",
         "date_check": "未声明",
         "checked": "2026-12-28",
-        "change": "无可比样本",
+        "change": "样本未变",
         "reasons": [
           "跨瓦片内容重复"
         ]
@@ -12702,7 +12474,7 @@
         "detail": "细节候选",
         "date_check": "未声明",
         "checked": "2026-12-28",
-        "change": "无可比样本",
+        "change": "样本未变",
         "reasons": []
       },
       {
@@ -12727,7 +12499,7 @@
         "detail": "未验证",
         "date_check": "未声明",
         "checked": "2026-12-28",
-        "change": "无可比样本",
+        "change": "样本未变",
         "reasons": [
           "纯色或低纹理"
         ]
@@ -12741,7 +12513,7 @@
         "detail": "细节候选",
         "date_check": "未声明",
         "checked": "2026-12-28",
-        "change": "无可比样本",
+        "change": "样本未变",
         "reasons": []
       },
       {
@@ -12753,7 +12525,7 @@
         "detail": "未验证",
         "date_check": "未声明",
         "checked": "2026-12-28",
-        "change": "无可比样本",
+        "change": "样本未变",
         "reasons": [
           "跨瓦片内容重复"
         ]
@@ -12767,7 +12539,7 @@
         "detail": "未验证",
         "date_check": "未声明",
         "checked": "2026-12-28",
-        "change": "无可比样本",
+        "change": "样本未变",
         "reasons": [
           "跨瓦片内容重复"
         ]
@@ -12794,7 +12566,7 @@
         "detail": "未验证",
         "date_check": "未声明",
         "checked": "2026-12-28",
-        "change": "无可比样本",
+        "change": "样本未变",
         "reasons": [
           "跨瓦片内容重复"
         ]
@@ -12808,7 +12580,7 @@
         "detail": "疑似放大",
         "date_check": "未声明",
         "checked": "2026-12-28",
-        "change": "无可比样本",
+        "change": "样本未变",
         "reasons": []
       },
       {
@@ -12820,7 +12592,7 @@
         "detail": "细节候选",
         "date_check": "未声明",
         "checked": "2026-12-28",
-        "change": "无可比样本",
+        "change": "样本未变",
         "reasons": []
       },
       {
@@ -12832,7 +12604,7 @@
         "detail": "未验证",
         "date_check": "未声明",
         "checked": "2026-12-28",
-        "change": "无可比样本",
+        "change": "样本未变",
         "reasons": [
           "纯色或低纹理"
         ]
@@ -12846,7 +12618,7 @@
         "detail": "细节候选",
         "date_check": "未声明",
         "checked": "2026-12-28",
-        "change": "无可比样本",
+        "change": "样本未变",
         "reasons": []
       },
       {
@@ -12858,7 +12630,7 @@
         "detail": "细节候选",
         "date_check": "未声明",
         "checked": "2026-12-28",
-        "change": "无可比样本",
+        "change": "样本未变",
         "reasons": []
       },
       {
@@ -12980,7 +12752,7 @@
         "detail": "未验证",
         "date_check": "未声明",
         "checked": "2026-12-28",
-        "change": "无可比样本",
+        "change": "样本未变",
         "reasons": [
           "HTTP 404"
         ]
@@ -12994,7 +12766,7 @@
         "detail": "疑似放大",
         "date_check": "未声明",
         "checked": "2026-12-28",
-        "change": "无可比样本",
+        "change": "样本未变",
         "reasons": [
           "同网格至少两块与其他路径完全相同"
         ]
@@ -13008,7 +12780,7 @@
         "detail": "细节候选",
         "date_check": "未声明",
         "checked": "2026-12-28",
-        "change": "无可比样本",
+        "change": "样本未变",
         "reasons": []
       },
       {
@@ -13020,7 +12792,7 @@
         "detail": "细节候选",
         "date_check": "未声明",
         "checked": "2026-12-28",
-        "change": "无可比样本",
+        "change": "样本未变",
         "reasons": []
       },
       {
@@ -13032,7 +12804,7 @@
         "detail": "疑似放大",
         "date_check": "未声明",
         "checked": "2026-12-28",
-        "change": "无可比样本",
+        "change": "样本未变",
         "reasons": []
       },
       {
@@ -13044,7 +12816,7 @@
         "detail": "未验证",
         "date_check": "未声明",
         "checked": "2026-12-28",
-        "change": "无可比样本",
+        "change": "样本未变",
         "reasons": [
           "HTTP 404"
         ]
@@ -13058,7 +12830,7 @@
         "detail": "细节候选",
         "date_check": "未声明",
         "checked": "2026-12-28",
-        "change": "无可比样本",
+        "change": "样本未变",
         "reasons": []
       },
       {
@@ -13070,7 +12842,7 @@
         "detail": "细节候选",
         "date_check": "未声明",
         "checked": "2026-12-28",
-        "change": "无可比样本",
+        "change": "样本未变",
         "reasons": []
       },
       {
@@ -13082,7 +12854,7 @@
         "detail": "疑似放大",
         "date_check": "未声明",
         "checked": "2026-12-28",
-        "change": "无可比样本",
+        "change": "样本未变",
         "reasons": []
       },
       {
@@ -13125,7 +12897,7 @@
         "detail": "未验证",
         "date_check": "历史日期可识别",
         "checked": "2026-12-28",
-        "change": "无可比样本",
+        "change": "样本未变",
         "reasons": [
           "历史版本回退 28163 → 31144",
           "HTTP 404"
@@ -13251,7 +13023,7 @@
         "detail": "疑似放大",
         "date_check": "历史日期可识别",
         "checked": "2026-12-28",
-        "change": "无可比样本",
+        "change": "样本未变",
         "reasons": []
       },
       {
@@ -13263,7 +13035,7 @@
         "detail": "疑似放大",
         "date_check": "历史日期可识别",
         "checked": "2026-12-28",
-        "change": "无可比样本",
+        "change": "样本未变",
         "reasons": []
       }
     ]
@@ -13284,7 +13056,7 @@
   ],
   "nasa_latest": {
     "meta": {
-      "checked": "2026-12-28T02:53:40+00:00",
+      "checked": "2026-12-28T02:59:16+00:00",
       "days": 7,
       "timezone": "UTC"
     },
@@ -13320,11 +13092,11 @@
         "notes": "对应动态源 271，影像日期 2026-12-27 UTC，固定日期",
         "health": {
           "alive": true,
-          "latency_ms": 200,
+          "latency_ms": 300,
           "http_status": 200,
           "mime": "image/jpeg",
           "tile_bytes": 9645,
-          "verified_at": "2026-12-28T02:53:40+00:00"
+          "verified_at": "2026-12-28T02:59:16+00:00"
         },
         "imagery_date": "2026-12-27",
         "dynamic_id": 271,
@@ -13365,11 +13137,11 @@
         "notes": "对应动态源 272，影像日期 2026-12-27 UTC，固定日期",
         "health": {
           "alive": true,
-          "latency_ms": 200,
+          "latency_ms": 300,
           "http_status": 200,
           "mime": "image/jpeg",
           "tile_bytes": 7077,
-          "verified_at": "2026-12-28T02:53:40+00:00"
+          "verified_at": "2026-12-28T02:59:16+00:00"
         },
         "imagery_date": "2026-12-27",
         "dynamic_id": 272,

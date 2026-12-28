@@ -3,7 +3,8 @@
   "counts": {
     "常规测活": 198,
     "通过": 29,
-    "宽限保留": 8,
+    "初检失败": 5,
+    "宽限保留": 3,
     "存量待复核": 28
   },
   "rows": [
@@ -286,7 +287,7 @@
       "highest": 21,
       "detail": "细节候选",
       "checked": "2026-12-28",
-      "change": "无可比样本",
+      "change": "样本未变",
       "duplicates": [],
       "id": 211
     },
@@ -423,7 +424,7 @@
       "highest": 10,
       "detail": "未验证",
       "checked": "2026-12-28",
-      "change": "无可比样本",
+      "change": "样本未变",
       "duplicates": [],
       "id": 216
     },
@@ -549,7 +550,7 @@
       "name": "NOAA21 VIIRS 真彩色",
       "projection": 0,
       "kind": "持续在线",
-      "status": "宽限保留",
+      "status": "初检失败",
       "reasons": [
         "默认日期覆盖不足，近期影像有效"
       ],
@@ -647,14 +648,14 @@
         "previous_live": true
       },
       "duplicates": [],
-      "id": 583
+      "id": null
     },
     {
       "key": "06e7fd4baaf90f6fba296fa71a5fdcccce39b0cb213193aa12acc39b709f5335",
       "name": "NOAA21 VIIRS M11-I2-I1",
       "projection": 0,
       "kind": "持续在线",
-      "status": "宽限保留",
+      "status": "初检失败",
       "reasons": [
         "默认日期覆盖不足，近期影像有效"
       ],
@@ -752,14 +753,14 @@
         "previous_live": true
       },
       "duplicates": [],
-      "id": 584
+      "id": null
     },
     {
       "key": "76cdd4843c1ca2c5a8b4b8c705402f1c139dd1cb94f3cb80c43c083efb76fe95",
       "name": "NOAA21 VIIRS M3-I3-M11",
       "projection": 0,
       "kind": "持续在线",
-      "status": "宽限保留",
+      "status": "初检失败",
       "reasons": [
         "默认日期覆盖不足，近期影像有效"
       ],
@@ -857,7 +858,7 @@
         "previous_live": true
       },
       "duplicates": [],
-      "id": 585
+      "id": null
     },
     {
       "key": "62521252720331d05f53e10cd6ba3c97330e35cc4f3d7bc6b1f58972676399a5",
@@ -969,7 +970,7 @@
       "name": "NOAA20 VIIRS M11-I2-I1",
       "projection": 0,
       "kind": "持续在线",
-      "status": "宽限保留",
+      "status": "初检失败",
       "reasons": [
         "默认日期覆盖不足，近期影像有效"
       ],
@@ -1067,14 +1068,14 @@
         "previous_live": true
       },
       "duplicates": [],
-      "id": 587
+      "id": null
     },
     {
       "key": "3854159d5c03b298262f27a2b34962fec58e77403752e51cbcc604b91c1764cd",
       "name": "NOAA20 VIIRS M3-I3-M11",
       "projection": 0,
       "kind": "持续在线",
-      "status": "宽限保留",
+      "status": "初检失败",
       "reasons": [
         "默认日期覆盖不足，近期影像有效"
       ],
@@ -1172,7 +1173,7 @@
         "previous_live": true
       },
       "duplicates": [],
-      "id": 588
+      "id": null
     },
     {
       "key": "09a747eba66a39a4f2f3eaba7513deefc618d8d195bc8f3ee32de887ce63f0b6",
@@ -1194,7 +1195,8 @@
             "z": 8,
             "requested": "default",
             "http": 200,
-            "result": "black"
+            "result": "date_mismatch",
+            "actual": "2026-12-27"
           },
           {
             "region": "上海",
@@ -1212,7 +1214,8 @@
             "z": 9,
             "requested": "default",
             "http": 200,
-            "result": "black"
+            "result": "date_mismatch",
+            "actual": "2026-12-27"
           },
           {
             "region": "悉尼",
@@ -1299,7 +1302,8 @@
             "z": 8,
             "requested": "default",
             "http": 200,
-            "result": "black"
+            "result": "date_mismatch",
+            "actual": "2026-12-27"
           },
           {
             "region": "上海",
@@ -1353,7 +1357,8 @@
             "z": 8,
             "requested": "default",
             "http": 200,
-            "result": "black"
+            "result": "date_mismatch",
+            "actual": "2026-12-27"
           },
           {
             "region": "北京",
@@ -1627,7 +1632,7 @@
       "highest": 8,
       "detail": "细节候选",
       "checked": "2026-12-28",
-      "change": "无可比样本",
+      "change": "样本未变",
       "duplicates": [],
       "id": 546
     },
@@ -1673,7 +1678,7 @@
       "highest": 8,
       "detail": "细节候选",
       "checked": "2026-12-28",
-      "change": "无可比样本",
+      "change": "样本未变",
       "duplicates": [],
       "id": 547
     },
@@ -1982,7 +1987,7 @@
       "highest": 18,
       "detail": "细节候选",
       "checked": "2026-12-28",
-      "change": "无可比样本",
+      "change": "样本未变",
       "duplicates": [],
       "id": 275
     },
@@ -2112,7 +2117,7 @@
       "highest": 20,
       "detail": "疑似放大",
       "checked": "2026-12-28",
-      "change": "无可比样本",
+      "change": "样本未变",
       "duplicates": [],
       "id": 280
     },
@@ -2179,7 +2184,7 @@
       "highest": 15,
       "detail": "未验证",
       "checked": "2026-12-28",
-      "change": "无可比样本",
+      "change": "样本未变",
       "duplicates": [],
       "id": 282
     },
@@ -2315,7 +2320,7 @@
       "highest": 18,
       "detail": "细节候选",
       "checked": "2026-12-28",
-      "change": "无可比样本",
+      "change": "样本未变",
       "duplicates": [],
       "id": 287
     },
@@ -2619,7 +2624,7 @@
       "highest": 18,
       "detail": "未验证",
       "checked": "2026-12-28",
-      "change": "无可比样本",
+      "change": "样本未变",
       "duplicates": [],
       "id": 550
     },
@@ -2840,7 +2845,7 @@
       "highest": 19,
       "detail": "细节候选",
       "checked": "2026-12-28",
-      "change": "无可比样本",
+      "change": "样本未变",
       "duplicates": [],
       "id": 301
     },
@@ -2972,7 +2977,7 @@
       "highest": 10,
       "detail": "未验证",
       "checked": "2026-12-28",
-      "change": "无可比样本",
+      "change": "样本未变",
       "duplicates": [],
       "id": 305
     },
@@ -3031,7 +3036,7 @@
       "highest": 10,
       "detail": "未验证",
       "checked": "2026-12-28",
-      "change": "无可比样本",
+      "change": "样本未变",
       "duplicates": [],
       "id": 306
     },
@@ -3282,7 +3287,7 @@
       "highest": 21,
       "detail": "未验证",
       "checked": "2026-12-28",
-      "change": "无可比样本",
+      "change": "样本未变",
       "duplicates": [],
       "id": 476
     },
@@ -3419,7 +3424,7 @@
       "highest": 16,
       "detail": "疑似放大",
       "checked": "2026-12-28",
-      "change": "无可比样本",
+      "change": "样本未变",
       "duplicates": [],
       "id": 318
     },
@@ -3589,7 +3594,7 @@
       "highest": 19,
       "detail": "细节候选",
       "checked": "2026-12-28",
-      "change": "无可比样本",
+      "change": "样本未变",
       "duplicates": [],
       "id": 325
     },
@@ -3663,7 +3668,7 @@
       "highest": 10,
       "detail": "未验证",
       "checked": "2026-12-28",
-      "change": "无可比样本",
+      "change": "样本未变",
       "duplicates": [],
       "id": 329
     },
@@ -3873,7 +3878,7 @@
       "highest": 18,
       "detail": "细节候选",
       "checked": "2026-12-28",
-      "change": "无可比样本",
+      "change": "样本未变",
       "duplicates": [],
       "id": 338
     },
@@ -4021,7 +4026,7 @@
       "highest": 16,
       "detail": "细节候选",
       "checked": "2026-12-28",
-      "change": "无可比样本",
+      "change": "样本未变",
       "duplicates": [],
       "id": 569
     },
@@ -5160,7 +5165,7 @@
       "highest": 10,
       "detail": "未验证",
       "checked": "2026-12-28",
-      "change": "无可比样本",
+      "change": "样本未变",
       "duplicates": [],
       "id": 372
     },
@@ -5226,7 +5231,7 @@
       "highest": 20,
       "detail": "疑似放大",
       "checked": "2026-12-28",
-      "change": "无可比样本",
+      "change": "样本未变",
       "duplicates": [
         "64e4a9627a71793dd2dd96be5da53a4551b8755c941e42a995bdd77bc1567f3c"
       ],
@@ -5292,7 +5297,7 @@
       "highest": 18,
       "detail": "细节候选",
       "checked": "2026-12-28",
-      "change": "无可比样本",
+      "change": "样本未变",
       "duplicates": [],
       "id": 378
     },
@@ -5345,7 +5350,7 @@
       "highest": 18,
       "detail": "细节候选",
       "checked": "2026-12-28",
-      "change": "无可比样本",
+      "change": "样本未变",
       "duplicates": [],
       "id": 379
     },
@@ -5453,7 +5458,7 @@
       "highest": 20,
       "detail": "疑似放大",
       "checked": "2026-12-28",
-      "change": "无可比样本",
+      "change": "样本未变",
       "duplicates": [],
       "id": 386
     },
@@ -5517,7 +5522,7 @@
       "highest": 12,
       "detail": "未验证",
       "checked": "2026-12-28",
-      "change": "无可比样本",
+      "change": "样本未变",
       "duplicates": [],
       "id": 388
     },
@@ -5727,7 +5732,7 @@
       "highest": 11,
       "detail": "细节候选",
       "checked": "2026-12-28",
-      "change": "无可比样本",
+      "change": "样本未变",
       "duplicates": [],
       "id": 399
     },
@@ -5773,7 +5778,7 @@
       "highest": 14,
       "detail": "细节候选",
       "checked": "2026-12-28",
-      "change": "无可比样本",
+      "change": "样本未变",
       "duplicates": [],
       "id": 400
     },
@@ -5859,7 +5864,7 @@
       "highest": 15,
       "detail": "疑似放大",
       "checked": "2026-12-28",
-      "change": "无可比样本",
+      "change": "样本未变",
       "duplicates": [],
       "id": 411
     },
@@ -6036,7 +6041,7 @@
       "highest": 15,
       "detail": "未验证",
       "checked": "2026-12-28",
-      "change": "无可比样本",
+      "change": "样本未变",
       "duplicates": [],
       "id": 535
     },
@@ -6699,7 +6704,7 @@
       "highest": 19,
       "detail": "疑似放大",
       "checked": "2026-12-28",
-      "change": "无可比样本",
+      "change": "样本未变",
       "duplicates": [],
       "id": 237
     },
@@ -7014,7 +7019,7 @@
       "highest": 20,
       "detail": "疑似放大",
       "checked": "2026-12-28",
-      "change": "无可比样本",
+      "change": "样本未变",
       "duplicates": [],
       "id": 245
     },
@@ -7458,6 +7463,13 @@
     },
     {
       "time": "2026-12-28T02:53:40+00:00",
+      "tested": 38,
+      "passed": 29,
+      "pending": 0,
+      "isolated": 0
+    },
+    {
+      "time": "2026-12-28T02:59:15+00:00",
       "tested": 38,
       "passed": 29,
       "pending": 0,

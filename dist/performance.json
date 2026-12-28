@@ -28,5 +28,36 @@
     "deferred": 256,
     "tested": 263,
     "recovered": 0
+  },
+  {
+    "time": "2026-12-28T02:59:20Z",
+    "mode": "full",
+    "repos": 6,
+    "duplicates": 479,
+    "added": 0,
+    "removed": 5,
+    "rate": 97.0,
+    "seconds": {
+      "versions": 5.886,
+      "composite": 2.103,
+      "collect": 9.243,
+      "dedup": 0.023,
+      "satellite": 59.113,
+      "probe": 101.745,
+      "admission": 15.125,
+      "nasa": 4.267
+    },
+    "elapsed": 137.05,
+    "passed": 255,
+    "failed": 8,
+    "new": 256,
+    "rejected": 90,
+    "tile_hits": 8,
+    "file_hits": 30,
+    "workers": 67,
+    "reused": 0,
+    "deferred": 256,
+    "tested": 263,
+    "recovered": 0
   }
 ]
