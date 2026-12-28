@@ -2,8 +2,8 @@
 import json
 import threading
 import time
-from collections import Counter, OrderedDict, defaultdict
-from concurrent.futures import Future
+from collections import Counter, OrderedDict, defaultdict, deque
+from concurrent.futures import FIRST_COMPLETED, Future, wait
 from datetime import datetime, timezone
 from urllib.error import HTTPError, URLError
 
@@ -11,12 +11,29 @@ from .deduplicator import canonical_key
 from . import prober
 
 
-def fair_order(sources):
-    queues = defaultdict(list)
+def scheduled(pool, sources, submit, workers, limit):
+    """Keep host backlogs outside worker threads. Start long queues early."""
+    queues = defaultdict(deque)
     for source in sources:
         queues[source.host.lower()].append(source)
-    from itertools import zip_longest
-    return [s for row in zip_longest(*queues.values()) for s in row if s is not None]
+    ready = deque(sorted(queues, key=lambda h: len(queues[h])/limit(h), reverse=True))
+    active = Counter()
+    pending = {}
+    while ready or pending:
+        while ready and len(pending) < workers:
+            host = ready.popleft()
+            source = queues[host].popleft()
+            pending[submit(pool, source)] = (host, source)
+            active[host] += 1
+            if queues[host] and active[host] < limit(host):
+                ready.append(host)
+        done, _ = wait(pending, return_when=FIRST_COMPLETED)
+        for task in done:
+            host, source = pending.pop(task)
+            if active[host] == limit(host) and queues[host]:
+                ready.append(host)
+            active[host] -= 1
+            yield source, task.result()
 
 
 class Plan:
@@ -41,18 +58,40 @@ class Plan:
         return result
 
     def prepare(self, sources, workers):
+        from . import nasa_daily
         slow = 0
+        groups = defaultdict(list)
         for s in sources:
             rec = self.ledger.get(canonical_key(s), {})
             ms = rec.get("avg_ms") or 0
             limit = 1 if rec.get("streak_fail") or ms > 3000 else (
                 4 if 0 < ms < 750 else 2 if ms > 1500 else 3)
+            if nasa_daily.matches(s) and rec.get("last_error") in (nasa_daily.WAIT, nasa_daily.BLANK):
+                limit = 3
+            if "429" in str(rec.get("last_error", "")):
+                self.limits[s.host.lower()] = 1
             slow += limit == 1
             host = s.host.lower()
-            self.limits[host] = min(self.limits.get(host, self.cap), limit)
+            groups[host].append(limit)
+        for host, values in groups.items():
+            # A single slow layer should not serialize an otherwise healthy host.
+            values.sort()
+            self.limits[host] = min(self.limits.get(host, self.cap), values[(len(values)-1)//2])
         with self.capacity:
             self.workers = max(1, min(workers, self.workers, 48 + len(self.limits)//4 + slow//8))
             return self.workers
+
+    def limit(self, host):
+        return 1 if host == "imagico.de" else self.limits.get(host, min(self.cap, 3))
+
+    def review(self, checker, source, timeout):
+        host = source.host.lower()
+        with self.lock:
+            if host not in self.hosts:
+                self.hosts[host] = threading.Semaphore(self.limit(host))
+            sem = self.hosts[host]
+        with sem:
+            return checker(source, timeout)
 
     def probe(self, source, timeout, composite=False):
         # Share host capacity, but keep mirror failures out of the main circuit breaker.
@@ -62,7 +101,7 @@ class Plan:
             self.active += 1
         try:
             return prober.probe_source(source, timeout, self.hosts, self.lock,
-                                       self.limits.get(host, min(self.cap, 3)),
+                                       self.limit(host),
                                        None if composite else self.dead,
                                        None if composite else self.errors, plan=self)
         finally:
@@ -77,17 +116,28 @@ class Plan:
         headers = tuple(sorted(req.header_items()))
         if any(k.lower() in ("cookie", "authorization") for k, _ in headers):
             return prober._read_probe_tile(req, timeout, context)
+        start = time.perf_counter()
         key = (req.full_url, headers, timeout)
         with self.lock:
+            self.counts["tile_lookups"] += 1
             future = self.pending.get(key)
             if future is None:
                 self.pending[key] = future = Future()
                 owner = True
+                self.counts["tile_fetches"] += 1
             else:
                 owner = False
                 self.counts["tile_hits"] += 1
         if not owner:
-            return future.result()
+            try:
+                result, cost = future.result()
+            except Exception:
+                with self.lock:
+                    self.counts["tile_shared_errors"] += 1
+                raise
+            with self.lock:
+                self.counts["tile_saved_ms"] += max(0, cost - round((time.perf_counter()-start)*1000))
+            return result
         try:
             ms = self.ledger.get(canonical_key(source), {}).get("avg_ms") or 0
             first = min(timeout, max(3, ms / 250)) if ms else timeout
@@ -104,7 +154,7 @@ class Plan:
                     self.counts["retries"] += 1
                 time.sleep(0.15)
                 result = prober._read_probe_tile(req, timeout, context)
-            future.set_result(result)
+            future.set_result((result, round((time.perf_counter()-start)*1000)))
             with self.lock:
                 if result[0] != 200 or not result[1]:
                     self.pending.pop(key, None)
@@ -159,7 +209,7 @@ def record(path, plan, mode, intake, changes, duplicates):
     feeds = intake["feeds"]
     totals = Counter()
     for feed in feeds.values():
-        totals.update({k: feed.get(k, 0) for k in ("passed", "failed", "new", "rejected")})
+        totals.update({k: feed.get(k, 0) for k in ("passed", "failed", "new", "historical", "rejected")})
     n = totals["passed"] + totals["failed"]
     row = dict(time=changes["generated_at"], mode=mode,
                repos=sum(k.startswith("discover:github:") for k in feeds),
@@ -167,6 +217,14 @@ def record(path, plan, mode, intake, changes, duplicates):
                rate=round(100 * totals["passed"]/n, 1) if n else None,
                seconds=plan.seconds, elapsed=round(time.perf_counter()-plan.started, 2),
                **totals, **plan.counts)
+    for kind in ("file", "tile"):
+        lookups = row.setdefault(kind+"_lookups", 0)
+        hits = row.setdefault(kind+"_hits", 0)
+        row[kind+"_hit_rate"] = round(100*hits/lookups, 2) if lookups else None
+        row.setdefault(kind+"_fetches", 0)
+    row["tile_fetches"] += row.get("retries", 0)
+    row["productive_repos"] = sum(k.startswith("discover:github:") and v["parsed"] > 0
+                                  for k, v in feeds.items())
     previous = json.loads(path.read_text(encoding="utf8")) if path.exists() else []
     history = previous[-29:] + [row]
     path.write_text(json.dumps(history, ensure_ascii=False, indent=2)+"\n", encoding="utf8")
@@ -179,11 +237,26 @@ def panel(history):
     if not history:
         return "<p>完成首次在线检测后显示统计。</p>"
     r = history[-1]
-    fields = (("repos", "扫描仓库"), ("new", "新候选"), ("duplicates", "去重"),
+    candidates = (("new", "首次发现"), ("historical", "历史候选")) if "historical" in r else (
+        ("new", "上轮订阅外候选"),)
+    fields = (("repos", "扫描仓库"), *candidates, ("duplicates", "去重及排除"),
               ("rejected", "规则拒绝"), ("tested", "安排检测"), ("deferred", "延期"),
               ("reused", "复用实测"), ("file_hits", "省去文件下载"), ("tile_hits", "省去瓦片请求"),
               ("retries", "重试"), ("added", "新增（含恢复）"), ("recovered", "恢复"), ("removed", "移除"))
     cards = " · ".join(f"{label} {int(r.get(key, 0))}" for key, label in fields)
+    cache_info = ""
+    if "tile_lookups" in r:
+        details = []
+        for kind, title in (("file", "仓库文件"), ("tile", "普通测活瓦片")):
+            rate = r[kind+"_hit_rate"]
+            percent = "—" if rate is None else f"{float(rate):g}%"
+            details.append(f"{title}命中 {int(r[kind+'_hits'])}/{int(r[kind+'_lookups'])}"
+                           f"（{percent}），发起请求 {int(r[kind+'_fetches'])} 次")
+        saved = (r.get("file_saved_ms", 0) + r.get("tile_saved_ms", 0)) / 1000
+        cache_info = ("<p>" + " · ".join(details) + "</p>"
+                      f"<p>有解析结果的仓库 {int(r.get('productive_repos', 0))} 个。"
+                      f"按原请求耗时估算，累计节省 {saved:.2f} 秒，含并行请求。"
+                      "仅统计进入缓存的任务，不含专项检测及上游内部重试。</p>")
     stages = dict(versions="版本", collect="采集", dedup="去重", probe="测活",
                   admission="复核", composite="组合", satellite="卫星索引", nasa="NASA")
     timing = " · ".join(f"{label} {float(r['seconds'][key]):.1f}s"
@@ -198,7 +271,7 @@ def panel(history):
         rows.append(f'<tr><td>{stamp}</td><td>{modes.get(item["mode"], "—")}</td>'
                     f'<td>{rate}</td><td>+{int(item["added"])} / −{int(item["removed"])}</td>'
                     f'<td><meter max="{peak}" value="{t}"></meter> {t:.1f}s</td></tr>')
-    return (f"<p>{cards}</p><p>{timing}</p><h3>最近 {len(history)} 次检测</h3>"
+    return (f"<p>{cards}</p>{cache_info}<p>{timing}</p><h3>最近 {len(history)} 次检测</h3>"
             '<div style="overflow:auto"><table style="width:100%;white-space:nowrap;text-align:left">'
             '<thead><tr><th>时间（UTC）</th><th>模式</th><th>通过率</th><th>增减</th><th>耗时</th></tr></thead>'
             f'<tbody>{"".join(rows)}</tbody></table></div>'

@@ -40,6 +40,8 @@ class SpeedTests(unittest.TestCase):
         second = cache.parse(origin, sha, lambda: self.fail("refetched"), parse)
         self.assertFalse(second[0].alive)
         self.assertEqual(self.plan.counts["file_hits"], 1)
+        self.assertEqual(self.plan.counts["file_lookups"], 2)
+        self.assertEqual(self.plan.counts["file_fetches"], 1)
         self.assertFalse(cache.parse(origin, "new", lambda: b"", parse))
 
     def test_cache_does_not_hide_errors_or_secrets(self):
@@ -62,6 +64,9 @@ class SpeedTests(unittest.TestCase):
             self.assertEqual(mock.call_count, 1)
             self.plan.read(self.s, Request(self.url, headers={"Referer": "other"}), 7, None)
             self.assertEqual(mock.call_count, 2)
+        self.assertEqual(self.plan.counts["tile_lookups"], 9)
+        self.assertEqual(self.plan.counts["tile_hits"], 7)
+        self.assertEqual(self.plan.counts["tile_fetches"], 2)
 
     def test_timeout_retry_and_no_failed_cache(self):
         self.plan.ledger[canonical_key(self.s)] = {"avg_ms": 120}
@@ -90,7 +95,13 @@ class SpeedTests(unittest.TestCase):
 
     def test_host_caps_and_fairness(self):
         other = discoverer.extract_sources_from_text(self.url.replace("tile.", "tiles."))[0]
-        self.assertEqual(performance.fair_order([self.s, self.s, other]), [self.s, other, self.s])
+        with ThreadPoolExecutor(2) as pool:
+            order = []
+            def submit(pool, src):
+                order.append(src)
+                return pool.submit(lambda: True)
+            list(performance.scheduled(pool, [self.s, self.s, other], submit, 2, lambda host: 1))
+            self.assertEqual(order, [self.s, other, self.s])
         self.plan.ledger[canonical_key(self.s)] = {"streak_fail": 2}
         self.assertEqual(self.plan.prepare([self.s, other], 4), 4)
         self.assertEqual(self.plan.limits[self.s.host], 1)
@@ -144,3 +155,57 @@ class SpeedTests(unittest.TestCase):
         self.assertEqual(len(rows), 30)
         self.assertIn("快速", performance.panel(rows[-1:]))
         self.assertEqual(normalize_text("a<!--perf-->1<!--/perf-->"), "a")
+
+    def test_cache_report_denominators_and_legacy_rows(self):
+        file = self.root / "perf.json"
+        self.plan.counts.update(tile_lookups=10, tile_hits=4, tile_fetches=6, retries=2)
+        changes = dict(generated_at="2026-12-28T00:00:00Z", added_count=0, removed_count=0)
+        with patch("builtins.print"):
+            history = performance.record(file, self.plan, "full", {"feeds": {}}, changes, 0)
+        row = history[-1]
+        self.assertIsNone(row["file_hit_rate"])
+        self.assertEqual(row["tile_hit_rate"], 40)
+        self.assertEqual(row["tile_fetches"], 8)
+        self.assertIn("4/10", performance.panel(history))
+        del row["tile_lookups"]
+        self.assertNotIn("4/10", performance.panel(history))
+
+    def test_history_and_new_are_disjoint(self):
+        audit = Intake()
+        rows = [discoverer.extract_sources_from_text(self.url.replace("tile.", name+"."))[0]
+                for name in ("prior", "first", "deferred", "recovery")]
+        audit.groups["previous_live_pool"] = [rows[0]]
+        audit.groups["other"] = rows[1:]
+        feed = audit.results(rows, {id(rows[2]): "deferred"},
+                             {admission.identity(rows[3])})["feeds"]["other"]
+        self.assertEqual((feed["new"], feed["historical"], feed["deferred"]), (1, 2, 1))
+
+    def test_search_rotation_keeps_budget(self):
+        queries = ["specific" + str(i) for i in range(24)]
+        a = discoverer.search_window(queries, 0, 24)
+        b = discoverer.search_window(queries, 1, 24)
+        self.assertNotEqual(a, b)
+        self.assertIn("ovmap", a)
+        self.assertEqual(len(set(a)), 10)
+        self.assertEqual(len(discoverer.search_window(queries, 0, 6)), 4)
+        self.assertFalse(discoverer.search_window([], 1, 24))
+
+    def test_public_topics_and_private_exclusion(self):
+        items = [dict(full_name="one/urls", topics=["xyz"]), dict(full_name="one/tiles", private=True)]
+        with patch.object(discoverer, "_http_get", return_value=json.dumps(dict(items=items)).encode()):
+            found = discoverer.search_github_candidate_repos(["xyz"], set())
+        self.assertEqual([r["full_name"] for r in found], ["one/urls"])
+
+    def test_host_dispatch_multiple_limits(self):
+        sources = [discoverer.extract_sources_from_text(self.url.replace("tile.", host+"."))[0]
+                   for host in ("sample", "test", "third") for i in range(11)]
+        with ThreadPoolExecutor(5) as pool:
+            out = list(performance.scheduled(pool, sources, lambda p, s: p.submit(id, s),
+                                             5, lambda h: 1 if h.startswith("test.") else 3))
+        self.assertCountEqual([id(s) for s in sources], [result for _, result in out])
+        self.assertTrue(all(id(s) == result for s, result in out))
+
+    def test_host_backoff_respects_rate_limit(self):
+        self.plan.ledger[canonical_key(self.s)] = dict(last_error="http_429")
+        self.plan.prepare([self.s], 80)
+        self.assertEqual(self.plan.limit(self.s.host), 1)

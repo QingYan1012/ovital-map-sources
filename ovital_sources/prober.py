@@ -22,7 +22,7 @@ import threading
 import time
 import urllib.error
 import urllib.request
-from concurrent.futures import ThreadPoolExecutor, as_completed
+from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timezone
 from typing import Callable
 
@@ -558,24 +558,22 @@ def probe_all(
     total = len(sources)
     completed = 0
 
-    with ThreadPoolExecutor(max_workers=max(1, max_workers)) as pool:
-        from .performance import fair_order
-        future_map = {
-            (pool.submit(plan.probe, src, timeout) if plan else pool.submit(
-                probe_source,
-                src,
-                timeout,
-                host_semaphores,
-                sem_lock,
-                max_per_host,
-                dead_hosts,
-                host_timeouts,
-            )): src
-            for src in fair_order(sources)
-        }
-        for future in as_completed(future_map):
-            src = future_map[future]
-            res = future.result()
+    from .performance import scheduled
+
+    def submit(pool, source):
+        if plan:
+            return pool.submit(plan.probe, source, timeout)
+        return pool.submit(probe_source, source, timeout, host_semaphores, sem_lock,
+                           max_per_host, dead_hosts, host_timeouts)
+
+    def limit(host):
+        if plan:
+            return plan.limit(host)
+        return 1 if host == "imagico.de" else max(1, max_per_host)
+
+    workers = max(1, max_workers)
+    with ThreadPoolExecutor(max_workers=workers) as pool:
+        for src, res in scheduled(pool, sources, submit, workers, limit):
             src.alive = res.alive
             src.latency_ms = res.latency_ms
             src.http_status = res.http_status
