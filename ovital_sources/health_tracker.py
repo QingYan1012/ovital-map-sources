@@ -175,7 +175,6 @@ def reconcile_health(
             live.append(src)
             continue
 
-        rec["last_error"] = src.probe_error or ""
         # Probe failed
         fail_cnt += 1
         streak_fail += 1
@@ -212,6 +211,7 @@ def reconcile_health(
                                                  "http_502", "http_503", "http_504"})
         if alpine_layer(src) and src.probe_error in {"redirect", "service_error"}:
             can_grace = False
+        rec["last_error"] = src.probe_error or ""
         if can_grace:
             src.alive = True
             if src.latency_ms is None and avg_ms is not None:

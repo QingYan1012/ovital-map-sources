@@ -37,6 +37,54 @@ def pending(url, timeout):
 
 
 class DailyTests(TestCase):
+    def test_same_day_repeat_keeps_recent_layer_but_cannot_reinstate(self):
+        s = source()
+        key = admission.identity(s)
+        iso = "2026-12-26T04:00:00Z"
+        ledger = {key: dict(streak_ok=4, streak_fail=2, grace=True, last_error=daily.WAIT,
+                            last_ok="2026-12-25T11:00:00Z", last_seen="2026-12-26T03:50:00Z")}
+        s.probe_error = daily.probe(s, 1, iso, pending).error
+        s.daily_check["previous_live"] = True
+        live, _, _ = health.reconcile_health([s], ledger, now_iso=iso, prune_days=99999)
+        self.assertEqual(live, [s])
+        self.assertEqual(ledger[key]["streak_fail"], 3)
+        self.assertEqual(ledger[key]["last_ok"], "2026-12-25T11:00:00Z")
+        self.assertFalse(daily.may_preserve(s, ledger[key], "2026-12-27T00:00:00Z"))
+        self.assertFalse(daily.may_preserve(s, dict(ledger[key], last_error="http_429"), iso))
+        self.assertFalse(daily.may_preserve(s, dict(ledger[key], last_ok="2026-12-24T01:00:00Z"), iso))
+        s.daily_check["previous_live"] = False
+        self.assertFalse(daily.may_preserve(s, ledger[key], iso))
+
+    def test_daylight_priority_preserves_all_regions(self):
+        early = daily.coverage_points(NOW.replace(hour=3))
+        late = daily.coverage_points(NOW.replace(hour=22))
+        self.assertCountEqual(early, daily.POINTS)
+        self.assertNotEqual(early[0], late[0])
+
+    def test_control_label_never_claims_default_coverage(self):
+        s = source()
+        s.probe_error = daily.probe(s, 1, NOW.isoformat(), pending).error
+        row = admission.assess([s], [], {}, {}, {}, 1)[0]
+        self.assertIn("2026-12-25", row["date_check"])
+        self.assertNotIn("product_date", s.daily_check)
+        self.assertFalse(s.alive)
+
+    def test_newer_partial_control_uses_remaining_regions_first(self):
+        s = source()
+        calls = []
+        def partial(url, timeout):
+            if "/2026-12-25/" in url:
+                calls.append(url)
+                if len(calls) == 5:
+                    return 200, A, "2026-12-25"
+                if len(calls) == 6:
+                    return 200, B, "2026-12-25"
+            return 200, BLACK, ""
+        result = daily.probe(s, 1, NOW.isoformat(), partial)
+        self.assertEqual(result.error, daily.WAIT)
+        self.assertEqual(s.daily_check["recent_date"], "2026-12-25")
+        self.assertNotIn("product_date", s.daily_check)
+
     def test_scope(self):
         self.assertTrue(daily.matches(source("Bands721")))
         self.assertFalse(daily.matches(source("Other")))

@@ -1,6 +1,7 @@
 """Local cache of public, parsed GitHub blobs keyed by revision and parser."""
 import hashlib
 import json
+import time
 from dataclasses import asdict
 from pathlib import Path
 
@@ -25,6 +26,9 @@ class DiscoveryCache:
                     and not contains_private_secret(json.dumps(asdict(s)))
                     and not has_embedded_api_key_query(s.full_ovital_url))
 
+        start = time.perf_counter()
+        with self.plan.lock:
+            self.plan.counts["file_lookups"] += 1
         key = hashlib.sha256((self.schema + origin).encode()).hexdigest()
         path = self.path / (key + ".json")
         if revision and path.is_file():
@@ -38,9 +42,17 @@ class DiscoveryCache:
                                 reject(reason)
                         with self.plan.lock:
                             self.plan.counts["file_hits"] += 1
+                            baseline = record.get("cost_ms")
+                            if isinstance(baseline, int) and baseline >= 0:
+                                self.plan.counts["file_timed_hits"] += 1
+                                self.plan.counts["file_saved_ms"] += max(
+                                    0, baseline - round((time.perf_counter()-start)*1000))
                         return rows
             except (ValueError, TypeError, KeyError, OSError, AttributeError):
                 pass
+        with self.plan.lock:
+            self.plan.counts["file_fetches"] += 1
+        start = time.perf_counter()
         blob = fetch()
         audit = Intake()
         rows = audit.run(origin, parse, blob, propagate=True)
@@ -52,6 +64,7 @@ class DiscoveryCache:
         if (revision and hashlib.sha1(git_blob, usedforsecurity=False).hexdigest() == revision
                 and all(safe(s) for s in rows)):
             record = dict(revision=revision, sources=[asdict(s) for s in rows],
+                          cost_ms=round((time.perf_counter()-start)*1000),
                           errors=audit.errors[origin])
             try:
                 self.path.mkdir(exist_ok=True)

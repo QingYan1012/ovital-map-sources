@@ -35,7 +35,8 @@ class Intake:
         finally:
             _CURRENT.reset(token)
 
-    def results(self, unique, outcomes):
+    def results(self, unique, outcomes, known=()):
+        from .admission import identity
         from .deduplicator import canonical_key
         winners = {id(s) for s in unique}
         accepted = {canonical_key(s) for s in unique}
@@ -52,14 +53,15 @@ class Intake:
                 else:
                     counts["retained"] += 1
                     if key not in previous:
-                        counts["new"] += 1
+                        returning = identity(src) in known or outcomes.get(id(src)) == "deferred"
+                        counts["historical" if returning else "new"] += 1
                     counts[outcomes.get(id(src), "not_tested")] += 1
             reasons = self.errors[name]
             events = {k: v for k, v in reasons.items() if k.startswith(("upstream_", "qms_"))
                       or k in ("file_read_or_decode", "no_matching_files", "repository_tree_error",
                                "wayback_unavailable", "unsupported_feed", "invalid_xml", "invalid_json")}
             rejected = sum(reasons.values()) - sum(events.values())
-            fields = ("retained", "duplicates", "excluded", "new", "passed", "failed", "deferred", "reused", "not_tested")
+            fields = ("retained", "duplicates", "excluded", "new", "historical", "passed", "failed", "deferred", "reused", "not_tested")
             feeds[name] = dict(parsed=len(batch), collected=len(batch)+rejected,
                                rejected=rejected, events=events,
                                reasons=dict(sorted(reasons.items())), **{k: counts[k] for k in fields})

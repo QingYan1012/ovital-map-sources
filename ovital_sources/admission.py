@@ -219,7 +219,7 @@ def compare_sources(rows, previous):
         row["duplicates"] = sorted(k for k, count in matches.items() if count >= 2)
 
 
-def assess(sources, previous, ledger, registry, last, timeout, workers=4, checker=check, today=None, deep=False):
+def assess(sources, previous, ledger, registry, last, timeout, workers=4, checker=check, today=None, deep=False, plan=None):
     today = today or datetime.now(timezone.utc).date()
     prior = {identity(s): s for s in previous}
     known = {r["key"]: r for r in last.get("rows", [])}
@@ -238,6 +238,8 @@ def assess(sources, previous, ledger, registry, last, timeout, workers=4, checke
             row["daily"] = s.daily_check
             row["date_check"] = "产品日 · UTC " + (s.daily_check.get("product_date") or "未核实")
         if not s.alive:
+            if s.probe_error == nasa_daily.WAIT and row.get("daily", {}).get("recent_date"):
+                row["date_check"] = "默认日期覆盖不足，最近有效对照 · UTC " + row["daily"]["recent_date"]
             reason = {nasa_daily.WAIT: "默认日期覆盖不足，近期影像有效",
                       nasa_daily.BLANK: "默认日期与历史对照均未通过"}.get(s.probe_error, s.probe_error)
             row.update(status="初检失败", reasons=[reason or "连接失败"])
@@ -273,7 +275,10 @@ def assess(sources, previous, ledger, registry, last, timeout, workers=4, checke
 
     def run(group):
         for s, row, old in group:
-            result = checker(s, timeout)
+            if plan:
+                result = plan.review(checker, s, timeout)
+            else:
+                result = checker(s, timeout)
             row.update(result, checked=today.isoformat())
             past = {(t["x"], t["y"], t["z"]): t["pixels"] for t in old.get("samples", [])
                     if "pixels" in t and "error" not in t}
@@ -286,8 +291,12 @@ def assess(sources, previous, ledger, registry, last, timeout, workers=4, checke
                 hard = {"图片损坏或不支持", "地址或模板不符", "瓦片尺寸不符", "叠加层不透明"}
                 row["status"] = "隔离" if errors and errors <= hard else "待验证"
 
-    with ThreadPoolExecutor(max_workers=max(1, min(6, workers))) as pool:
-        list(pool.map(run, jobs.values()))
+    groups = []
+    for host, group in jobs.items():
+        lanes = min(2, plan.limit(host), len(group)) if plan else 1
+        groups.extend(group[i::lanes] for i in range(lanes))
+    with ThreadPoolExecutor(max_workers=max(1, min(10 if plan else 6, workers))) as pool:
+        list(pool.map(run, sorted(groups, key=len, reverse=True)))
     compare_sources(rows, list(known.values()))
     for s, row in zip(sources, rows):
         if row["duplicates"] and row["status"] == "通过":

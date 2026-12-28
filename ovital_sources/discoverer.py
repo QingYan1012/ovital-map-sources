@@ -667,6 +667,18 @@ def discover_nextgis_qms(
     return sources
 
 
+def search_window(queries, slot, limit):
+    """Mix broad tile-provider searches with rotating specialist queries."""
+    if not queries or limit <= 0:
+        return []
+    anchors = ["ovmap", "奥维 图源", "xyz tiles", "qgis basemaps", "wmts tiles", "raster tiles"]
+    budget = 4 if limit <= 6 else 10
+    start = slot * 7 % len(queries)
+    rotated = queries[start:] + queries[:start]
+    fixed = anchors[:2 if budget == 4 else 5]
+    return list(dict.fromkeys(fixed + rotated + anchors))[:budget]
+
+
 def search_github_candidate_repos(
     queries: list[str],
     blocked_repos: set[str],
@@ -691,7 +703,7 @@ def search_github_candidate_repos(
                 continue
             # Filter to repos likely containing map tile sources (avoid unrelated software)
             desc = (item.get("description") or "").lower()
-            hay = f"{fn.lower()} {desc}"
+            hay = f"{fn.lower()} {desc} " + " ".join(item.get("topics") or []).lower()
             if not any(
                 kw in hay
                 for kw in ("ovmap", "ovital", "奥维", "图源", "tile", "xyz", "basemap", "qgis", "tms", "wmts", "wms", "arcgis", "imagery", "卫星", "地图")
@@ -753,6 +765,9 @@ def crawl_github_repo(
                 score += 1
             if low == "readme.md":
                 score += 1
+            if low.endswith((".js", ".mjs", ".ts")) and any(
+                    name in low for name in ("layer", "baselayer", "leaflet", "wmts", "tms")):
+                score += 2
             if score > 0:
                 text_files.append((score, path))
 
@@ -921,13 +936,16 @@ def discover_web_sources(
         # Rotate the query window within the existing request budget.
         if queries and max_repos > 0:
             slot = int(datetime.now(timezone.utc).timestamp() // 43200)
-            start = (slot*7) % len(queries)
-            window = (queries[start:] + queries[:start])[:4 if max_repos <= 6 else 10]
+            window = search_window(queries, slot, max_repos)
             fresh_repos = search_github_candidate_repos(
-                queries=window, blocked_repos=blocked, max_repos=max_repos+len(registry), timeout=timeout)
+                queries=window, blocked_repos=blocked, max_repos=max_repos+len(registry),
+                per_query=min(50, max(12, max_repos)), timeout=timeout)
         else:
             slot, fresh_repos = 0, []
         crawl_list = select_repositories(registry, fresh_repos, blocked, max_repos, slot)
+        cache = getattr(audit, "cache", None)
+        if cache:
+            cache.plan.counts.update(repo_limit=max_repos, search_candidates=len(fresh_repos))
         github_sources = []
         if crawl_list:
             with ThreadPoolExecutor(max_workers=4) as pool:

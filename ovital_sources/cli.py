@@ -125,6 +125,8 @@ def _build(args, pool):
     migrate_tencent_canonical_keys(map_id_registry.setdefault("ids", {}))
     history_path = root / "dist/admission.json"
     last = json.loads(history_path.read_text(encoding="utf8")) if history_path.exists() else {}
+    # Snapshot before reconciliation adds first-seen candidates to the ledger.
+    known_keys = set(ledger) | set(map_id_registry["ids"]) | {admission.identity(s) for s in prior}
     outcomes = {}
     reused = []
     old_reviews = {r["key"]: r for r in last.get("rows", [])}
@@ -166,7 +168,7 @@ def _build(args, pool):
             )
         reviews = plan.timed("admission", admission.assess, to_probe, prior, ledger,
                              map_id_registry["ids"], last, args.timeout, args.workers,
-                             deep=args.mode == "deep")
+                             deep=args.mode == "deep", plan=plan)
         # Capture the actual probe decision before grace preservation changes alive.
         outcomes.update({id(s): "passed" if s.alive else "failed" for s in to_probe})
         outcomes.update({id(s): "deferred" for s in deferred})
@@ -183,7 +185,7 @@ def _build(args, pool):
             f"{len(dead)} dead (health ledger: {hstats['tracked_total']} tracked)"
         )
 
-    intake = audit.results(unique, outcomes)
+    intake = audit.results(unique, outcomes, known_keys)
     label_wayback(live)
     assign_map_ids(live, registry=map_id_registry)
     if not args.skip_probe:

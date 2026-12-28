@@ -71,11 +71,21 @@ def inspect(body):
     return "image", hashlib.sha256(rgb.tobytes()).hexdigest()
 
 
+def coverage_points(utc):
+    """Try regions that have had a local morning since UTC midnight first."""
+    hour = utc.hour + utc.minute / 60
+    def priority(point):
+        local = hour + point[2] / 15
+        return (local < 10, abs(local - 14))
+    return sorted(POINTS, key=priority)
+
+
 def probe(s, timeout, now, reader=read_tile):
     from .prober import latlon_to_xyz, render_tile_url
     if not matches(s):
         raise ValueError("Unsupported daily imagery endpoint")
-    today = datetime.fromisoformat(now.replace("Z", "+00:00")).astimezone(timezone.utc).date()
+    utc = datetime.fromisoformat(now.replace("Z", "+00:00")).astimezone(timezone.utc)
+    today = utc.date()
     evidence = dict(utc=today.isoformat(), samples=[], recent_date=None)
     s.daily_check = evidence
     def fail(reason):
@@ -86,7 +96,9 @@ def probe(s, timeout, now, reader=read_tile):
         day = (today - timedelta(days=age)).isoformat()
         distinct = set()
         # The original URL is always checked first. Control dates never replace it.
-        points = POINTS if not age else (POINTS[0], POINTS[1], POINTS[3], POINTS[4])
+        # Try the usual control sites first, then expand to the other regions
+        # before declaring the newer date unavailable.
+        points = coverage_points(utc) if not age else [POINTS[i] for i in (0, 1, 3, 4, 2, 5, 6)]
         for region, lat, lon, z in points:
             x, y = latlon_to_xyz(lat, lon, z)
             url = render_tile_url(s, x, y, z)
@@ -144,11 +156,17 @@ def probe(s, timeout, now, reader=read_tile):
 def may_preserve(s, rec, now):
     if (not matches(s) or s.probe_error != WAIT or not s.daily_check
             or not s.daily_check.get("previous_live") or not s.daily_check.get("recent_date")
-            or rec.get("streak_ok", 0) < 1 or rec.get("streak_fail", 0) >= 2):
+            or rec.get("streak_ok", 0) < 1):
         return False
     try:
         elapsed = datetime.fromisoformat(now.replace("Z", "+00:00")) - datetime.fromisoformat(
             rec["last_ok"].replace("Z", "+00:00"))
     except (KeyError, TypeError, ValueError):
         return False
+    # Keep every failure in the ledger. Rechecking the same pending UTC day
+    # must not shorten the absolute grace window or restore removed layers.
+    if rec.get("streak_fail", 0) >= 2:
+        if not (rec.get("grace") and rec.get("last_error") == WAIT
+                and rec.get("last_seen", "")[:10] == s.daily_check.get("utc") == now[:10]):
+            return False
     return timedelta(0) <= elapsed <= timedelta(hours=36)
