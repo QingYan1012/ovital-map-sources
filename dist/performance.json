@@ -1,0 +1,32 @@
+[
+  {
+    "time": "2026-12-28T02:53:43Z",
+    "mode": "full",
+    "repos": 6,
+    "duplicates": 479,
+    "added": 0,
+    "removed": 0,
+    "rate": 97.0,
+    "seconds": {
+      "versions": 1.823,
+      "collect": 9.229,
+      "dedup": 0.015,
+      "satellite": 41.063,
+      "probe": 107.05,
+      "composite": 116.775,
+      "admission": 16.027,
+      "nasa": 2.729
+    },
+    "elapsed": 137.39,
+    "passed": 255,
+    "failed": 8,
+    "new": 256,
+    "rejected": 90,
+    "tile_hits": 8,
+    "workers": 66,
+    "reused": 0,
+    "deferred": 256,
+    "tested": 263,
+    "recovered": 0
+  }
+]
