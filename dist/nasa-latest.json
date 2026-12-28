@@ -1,6 +1,6 @@
 {
   "meta": {
-    "checked": "2026-12-28T02:59:16+00:00",
+    "checked": "2026-12-28T08:06:29+00:00",
     "days": 7,
     "timezone": "UTC"
   },
@@ -40,7 +40,7 @@
         "http_status": 200,
         "mime": "image/jpeg",
         "tile_bytes": 9645,
-        "verified_at": "2026-12-28T02:59:16+00:00"
+        "verified_at": "2026-12-28T08:06:29+00:00"
       },
       "imagery_date": "2026-12-27",
       "dynamic_id": 271,
@@ -81,11 +81,11 @@
       "notes": "对应动态源 272，影像日期 2026-12-27 UTC，固定日期",
       "health": {
         "alive": true,
-        "latency_ms": 300,
+        "latency_ms": 150,
         "http_status": 200,
         "mime": "image/jpeg",
         "tile_bytes": 7077,
-        "verified_at": "2026-12-28T02:59:16+00:00"
+        "verified_at": "2026-12-28T08:06:29+00:00"
       },
       "imagery_date": "2026-12-27",
       "dynamic_id": 272,
@@ -131,7 +131,9 @@
             "x": 235,
             "y": 153,
             "http": 200,
-            "result": "black"
+            "result": "image",
+            "actual": "2026-12-28",
+            "pixels": "26d80fdc66aa13541aa741b018b57f1ff2c6b99a2bc75fce29fabcc24750b099"
           },
           {
             "region": "伦敦",
@@ -219,7 +221,9 @@
             "x": 235,
             "y": 153,
             "http": 200,
-            "result": "black"
+            "result": "image",
+            "actual": "2026-12-28",
+            "pixels": "c23582138894c0745d9294bc8d8ee23fc9f8748266737ab60fa299a66768600b"
           },
           {
             "region": "伦敦",
