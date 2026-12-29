@@ -1,6 +1,6 @@
 {
   "meta": {
-    "checked": "2026-12-28T23:31:39+00:00",
+    "checked": "2026-12-29T08:21:01+00:00",
     "days": 7,
     "timezone": "UTC"
   },
@@ -36,19 +36,19 @@
       "notes": "对应动态源 271，影像日期 2026-12-28 UTC，固定日期",
       "health": {
         "alive": true,
-        "latency_ms": 300,
+        "latency_ms": 200,
         "http_status": 200,
         "mime": "image/jpeg",
-        "tile_bytes": 10505,
-        "verified_at": "2026-12-28T23:31:39+00:00"
+        "tile_bytes": 13266,
+        "verified_at": "2026-12-29T08:21:01+00:00"
       },
       "imagery_date": "2026-12-28",
       "dynamic_id": 271,
       "regions": [
         "北京",
-        "上海"
+        "广州"
       ],
-      "preview": "https://gibs.earthdata.nasa.gov/wmts/epsg3857/best/MODIS_Aqua_CorrectedReflectance_Bands721/default/2026-12-28/GoogleMapsCompatible_Level9/9/209/428.jpeg"
+      "preview": "https://gibs.earthdata.nasa.gov/wmts/epsg3857/best/MODIS_Aqua_CorrectedReflectance_Bands721/default/2026-12-28/GoogleMapsCompatible_Level9/9/222/417.jpeg"
     },
     {
       "map_id": 582,
@@ -81,11 +81,11 @@
       "notes": "对应动态源 272，影像日期 2026-12-28 UTC，固定日期",
       "health": {
         "alive": true,
-        "latency_ms": 200,
+        "latency_ms": 100,
         "http_status": 200,
         "mime": "image/jpeg",
         "tile_bytes": 9004,
-        "verified_at": "2026-12-28T23:31:39+00:00"
+        "verified_at": "2026-12-29T08:21:01+00:00"
       },
       "imagery_date": "2026-12-28",
       "dynamic_id": 272,
@@ -98,6 +98,69 @@
   ],
   "checks": {
     "581": [
+      {
+        "date": "2026-12-29",
+        "checks": [
+          {
+            "region": "北京",
+            "z": 8,
+            "x": 210,
+            "y": 97,
+            "http": 200,
+            "result": "black"
+          },
+          {
+            "region": "上海",
+            "z": 9,
+            "x": 428,
+            "y": 209,
+            "http": 200,
+            "result": "black"
+          },
+          {
+            "region": "广州",
+            "z": 9,
+            "x": 417,
+            "y": 222,
+            "http": 200,
+            "result": "black"
+          },
+          {
+            "region": "悉尼",
+            "z": 8,
+            "x": 235,
+            "y": 153,
+            "http": 200,
+            "result": "image",
+            "actual": "2026-12-29",
+            "pixels": "7b1a324867715f138cb511d58229b9022979d91282c2c9f577b9b738f70eac60"
+          },
+          {
+            "region": "伦敦",
+            "z": 8,
+            "x": 127,
+            "y": 85,
+            "http": 200,
+            "result": "black"
+          },
+          {
+            "region": "洛杉矶",
+            "z": 8,
+            "x": 43,
+            "y": 102,
+            "http": 200,
+            "result": "black"
+          },
+          {
+            "region": "布宜诺斯艾利斯",
+            "z": 8,
+            "x": 86,
+            "y": 154,
+            "http": 200,
+            "result": "black"
+          }
+        ]
+      },
       {
         "date": "2026-12-28",
         "checks": [
@@ -116,15 +179,86 @@
             "z": 9,
             "x": 428,
             "y": 209,
+            "http": 0,
+            "result": "network"
+          },
+          {
+            "region": "广州",
+            "z": 9,
+            "x": 417,
+            "y": 222,
             "http": 200,
             "result": "image",
             "actual": "2026-12-28",
-            "pixels": "f36aaa09b42c9852a492177a0d39df97972c17f16aec31be5d62e1c857a186bb"
+            "pixels": "dd3e28383b9116d0af90c837d767955c74309d1e41102af428718e91a66b01fe"
           }
         ]
       }
     ],
     "582": [
+      {
+        "date": "2026-12-29",
+        "checks": [
+          {
+            "region": "北京",
+            "z": 8,
+            "x": 210,
+            "y": 97,
+            "http": 200,
+            "result": "black"
+          },
+          {
+            "region": "上海",
+            "z": 9,
+            "x": 428,
+            "y": 209,
+            "http": 200,
+            "result": "black"
+          },
+          {
+            "region": "广州",
+            "z": 9,
+            "x": 417,
+            "y": 222,
+            "http": 200,
+            "result": "black"
+          },
+          {
+            "region": "悉尼",
+            "z": 8,
+            "x": 235,
+            "y": 153,
+            "http": 200,
+            "result": "image",
+            "actual": "2026-12-29",
+            "pixels": "92619251e9e950980c599ea6d9e634a6d8a3031b3d6c554c33bc7e952c50de77"
+          },
+          {
+            "region": "伦敦",
+            "z": 8,
+            "x": 127,
+            "y": 85,
+            "http": 200,
+            "result": "black"
+          },
+          {
+            "region": "洛杉矶",
+            "z": 8,
+            "x": 43,
+            "y": 102,
+            "http": 200,
+            "result": "black"
+          },
+          {
+            "region": "布宜诺斯艾利斯",
+            "z": 8,
+            "x": 86,
+            "y": 154,
+            "http": 200,
+            "result": "black"
+          }
+        ]
+      },
       {
         "date": "2026-12-28",
         "checks": [
