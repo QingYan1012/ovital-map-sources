@@ -1,6 +1,6 @@
 {
   "previous_pool": true,
-  "unique": 585,
+  "unique": 599,
   "feeds": {
     "curated_2026": {
       "parsed": 76,
@@ -12,9 +12,9 @@
       "duplicates": 0,
       "excluded": 0,
       "new": 0,
-      "historical": 6,
-      "passed": 68,
-      "failed": 2,
+      "historical": 8,
+      "passed": 62,
+      "failed": 8,
       "deferred": 6,
       "reused": 0,
       "not_tested": 0
@@ -70,6 +70,26 @@
       "reused": 0,
       "not_tested": 0
     },
+    "discover:github:Aroharyo/indonesia-gis-rest-servers": {
+      "parsed": 23,
+      "collected": 193,
+      "rejected": 170,
+      "events": {},
+      "reasons": {
+        "unsupported_template": 3,
+        "wms_requires_bbox": 167
+      },
+      "retained": 14,
+      "duplicates": 9,
+      "excluded": 0,
+      "new": 14,
+      "historical": 0,
+      "passed": 2,
+      "failed": 12,
+      "deferred": 0,
+      "reused": 0,
+      "not_tested": 0
+    },
     "discover:github:AshtonAU/bom-radar-card": {
       "parsed": 0,
       "collected": 0,
@@ -87,12 +107,14 @@
       "reused": 0,
       "not_tested": 0
     },
-    "discover:github:Interpiggie/salt-lake-atlas-backend": {
+    "discover:github:BruTile/BruTile": {
       "parsed": 0,
-      "collected": 0,
-      "rejected": 0,
+      "collected": 5,
+      "rejected": 5,
       "events": {},
-      "reasons": {},
+      "reasons": {
+        "wms_requires_bbox": 5
+      },
       "retained": 0,
       "duplicates": 0,
       "excluded": 0,
@@ -140,7 +162,7 @@
       "reused": 0,
       "not_tested": 0
     },
-    "discover:github:Wgiswu/sparrow-map-kit": {
+    "discover:github:afds/cm93-charts-server": {
       "parsed": 0,
       "collected": 0,
       "rejected": 0,
@@ -157,12 +179,16 @@
       "reused": 0,
       "not_tested": 0
     },
-    "discover:github:afds/cm93-charts-server": {
+    "discover:github:ferhatduman700-creator/Balik": {
       "parsed": 0,
       "collected": 0,
       "rejected": 0,
-      "events": {},
-      "reasons": {},
+      "events": {
+        "repository_tree_error": 1
+      },
+      "reasons": {
+        "repository_tree_error": 1
+      },
       "retained": 0,
       "duplicates": 0,
       "excluded": 0,
@@ -329,8 +355,8 @@
       "new": 0,
       "historical": 53,
       "passed": 0,
-      "failed": 0,
-      "deferred": 53,
+      "failed": 1,
+      "deferred": 52,
       "reused": 0,
       "not_tested": 0
     },
@@ -385,29 +411,12 @@
       "new": 0,
       "historical": 5,
       "passed": 0,
-      "failed": 5,
-      "deferred": 0,
+      "failed": 0,
+      "deferred": 5,
       "reused": 0,
       "not_tested": 0
     },
     "discover:github:s3457173417-stack/usgs-dem-tile-finder": {
-      "parsed": 0,
-      "collected": 0,
-      "rejected": 0,
-      "events": {},
-      "reasons": {},
-      "retained": 0,
-      "duplicates": 0,
-      "excluded": 0,
-      "new": 0,
-      "historical": 0,
-      "passed": 0,
-      "failed": 0,
-      "deferred": 0,
-      "reused": 0,
-      "not_tested": 0
-    },
-    "discover:github:sworduck/TileMap": {
       "parsed": 0,
       "collected": 0,
       "rejected": 0,
@@ -661,18 +670,18 @@
       "not_tested": 0
     },
     "previous_live_pool": {
-      "parsed": 265,
-      "collected": 265,
+      "parsed": 263,
+      "collected": 263,
       "rejected": 0,
       "events": {},
       "reasons": {},
       "retained": 195,
-      "duplicates": 70,
+      "duplicates": 68,
       "excluded": 0,
       "new": 0,
       "historical": 0,
-      "passed": 194,
-      "failed": 1,
+      "passed": 193,
+      "failed": 2,
       "deferred": 0,
       "reused": 0,
       "not_tested": 0
@@ -813,14 +822,22 @@
         "passed": 31,
         "pending": 0,
         "isolated": 0
+      },
+      {
+        "time": "2026-12-30T20:27:40+00:00",
+        "tested": 43,
+        "passed": 28,
+        "pending": 5,
+        "isolated": 0
       }
     ],
     "counts": {
-      "常规测活": 192,
-      "通过": 31,
+      "常规测活": 190,
+      "通过": 28,
+      "初检失败": 10,
       "存量待复核": 39,
-      "初检失败": 7,
-      "宽限保留": 1
+      "宽限保留": 8,
+      "待验证": 5
     },
     "rows": [
       {
@@ -832,8 +849,18 @@
         "detail": "细节候选",
         "date_check": "未声明",
         "checked": "2026-12-30",
-        "change": "无可比样本",
+        "change": "样本未变",
         "reasons": []
+      },
+      {
+        "id": null,
+        "name": "openinframap.org / power",
+        "kind": "首次发现",
+        "status": "初检失败",
+        "date_check": "未声明",
+        "reasons": [
+          "non_image_payload"
+        ]
       },
       {
         "id": 209,
@@ -858,7 +885,7 @@
         "detail": "未验证",
         "date_check": "未声明",
         "checked": "2026-12-30",
-        "change": "无可比样本",
+        "change": "样本未变",
         "reasons": [
           "纯色或低纹理"
         ]
@@ -872,7 +899,7 @@
         "detail": "细节候选",
         "date_check": "未声明",
         "checked": "2026-12-30",
-        "change": "无可比样本",
+        "change": "样本未变",
         "reasons": [
           "同网格至少两块与其他路径完全相同"
         ]
@@ -886,21 +913,48 @@
         "detail": "细节候选",
         "date_check": "未声明",
         "checked": "2026-12-30",
-        "change": "无可比样本",
+        "change": "样本未变",
         "reasons": []
       },
       {
         "id": 583,
         "name": "NOAA21 VIIRS 真彩色",
         "kind": "持续在线",
-        "status": "通过",
-        "highest": 9,
-        "date_check": "产品日 · UTC 2026-12-30",
-        "checked": "2026-12-30",
-        "reasons": [],
+        "status": "宽限保留",
+        "date_check": "默认日期覆盖不足，最近有效对照 · UTC 2026-12-29",
+        "reasons": [
+          "默认日期覆盖不足，近期影像有效"
+        ],
         "daily": {
           "utc": "2026-12-30",
           "samples": [
+            {
+              "region": "洛杉矶",
+              "x": 43,
+              "y": 102,
+              "z": 8,
+              "requested": "default",
+              "http": 200,
+              "result": "black"
+            },
+            {
+              "region": "布宜诺斯艾利斯",
+              "x": 86,
+              "y": 154,
+              "z": 8,
+              "requested": "default",
+              "http": 200,
+              "result": "black"
+            },
+            {
+              "region": "伦敦",
+              "x": 127,
+              "y": 85,
+              "z": 8,
+              "requested": "default",
+              "http": 200,
+              "result": "black"
+            },
             {
               "region": "广州",
               "x": 417,
@@ -908,9 +962,7 @@
               "z": 9,
               "requested": "default",
               "http": 200,
-              "result": "image",
-              "actual": "2026-12-30",
-              "pixels": "9b198ac6f44bdb27f230e4d53ba4dc66d1af46b8c748bac88bc984858bf66e1e"
+              "result": "black"
             },
             {
               "region": "北京",
@@ -919,13 +971,50 @@
               "z": 8,
               "requested": "default",
               "http": 200,
+              "result": "black"
+            },
+            {
+              "region": "上海",
+              "x": 428,
+              "y": 209,
+              "z": 9,
+              "requested": "default",
+              "http": 200,
+              "result": "black"
+            },
+            {
+              "region": "悉尼",
+              "x": 235,
+              "y": 153,
+              "z": 8,
+              "requested": "default",
+              "http": 200,
+              "result": "black"
+            },
+            {
+              "region": "北京",
+              "x": 210,
+              "y": 97,
+              "z": 8,
+              "requested": "2026-12-29",
+              "http": 200,
               "result": "image",
-              "actual": "2026-12-30",
-              "pixels": "81101438c3ec127e815e00917d5f388b579ef0c608e088504f9975d2345ce8b4"
+              "actual": "2026-12-29",
+              "pixels": "103628f0b46d1d570323148fc28145df1a1440d646396da1b864f0fb9ea6c283"
+            },
+            {
+              "region": "上海",
+              "x": 428,
+              "y": 209,
+              "z": 9,
+              "requested": "2026-12-29",
+              "http": 200,
+              "result": "image",
+              "actual": "2026-12-29",
+              "pixels": "25997424cb794bd23064a176a0228f58a712107317c17467745e8f45278c030c"
             }
           ],
-          "recent_date": null,
-          "product_date": "2026-12-30",
+          "recent_date": "2026-12-29",
           "previous_live": true
         }
       },
@@ -933,14 +1022,41 @@
         "id": 584,
         "name": "NOAA21 VIIRS M11-I2-I1",
         "kind": "持续在线",
-        "status": "通过",
-        "highest": 9,
-        "date_check": "产品日 · UTC 2026-12-30",
-        "checked": "2026-12-30",
-        "reasons": [],
+        "status": "宽限保留",
+        "date_check": "默认日期覆盖不足，最近有效对照 · UTC 2026-12-29",
+        "reasons": [
+          "默认日期覆盖不足，近期影像有效"
+        ],
         "daily": {
           "utc": "2026-12-30",
           "samples": [
+            {
+              "region": "洛杉矶",
+              "x": 43,
+              "y": 102,
+              "z": 8,
+              "requested": "default",
+              "http": 200,
+              "result": "black"
+            },
+            {
+              "region": "布宜诺斯艾利斯",
+              "x": 86,
+              "y": 154,
+              "z": 8,
+              "requested": "default",
+              "http": 200,
+              "result": "black"
+            },
+            {
+              "region": "伦敦",
+              "x": 127,
+              "y": 85,
+              "z": 8,
+              "requested": "default",
+              "http": 200,
+              "result": "black"
+            },
             {
               "region": "广州",
               "x": 417,
@@ -948,9 +1064,7 @@
               "z": 9,
               "requested": "default",
               "http": 200,
-              "result": "image",
-              "actual": "2026-12-30",
-              "pixels": "4ce0b3bdeaf8728d556518a6c63e39e5c25f2aacbd474f9eaa62c38e8c227fdd"
+              "result": "black"
             },
             {
               "region": "北京",
@@ -959,13 +1073,50 @@
               "z": 8,
               "requested": "default",
               "http": 200,
+              "result": "black"
+            },
+            {
+              "region": "上海",
+              "x": 428,
+              "y": 209,
+              "z": 9,
+              "requested": "default",
+              "http": 200,
+              "result": "black"
+            },
+            {
+              "region": "悉尼",
+              "x": 235,
+              "y": 153,
+              "z": 8,
+              "requested": "default",
+              "http": 200,
+              "result": "black"
+            },
+            {
+              "region": "北京",
+              "x": 210,
+              "y": 97,
+              "z": 8,
+              "requested": "2026-12-29",
+              "http": 200,
               "result": "image",
-              "actual": "2026-12-30",
-              "pixels": "4fa08f0c2b4311459dd988db3f916fc7e71e1e4d0353d75ff2ade01be3ac4647"
+              "actual": "2026-12-29",
+              "pixels": "2c57aac7e82241245c447bee63b4289f51902c3b321114e20bd0cb91d750da5d"
+            },
+            {
+              "region": "上海",
+              "x": 428,
+              "y": 209,
+              "z": 9,
+              "requested": "2026-12-29",
+              "http": 200,
+              "result": "image",
+              "actual": "2026-12-29",
+              "pixels": "83de0aeb5b18100ce1d01e7022e60188bf0f8814203375e94ea3b3d87345d1d1"
             }
           ],
-          "recent_date": null,
-          "product_date": "2026-12-30",
+          "recent_date": "2026-12-29",
           "previous_live": true
         }
       },
@@ -973,14 +1124,41 @@
         "id": 585,
         "name": "NOAA21 VIIRS M3-I3-M11",
         "kind": "持续在线",
-        "status": "通过",
-        "highest": 9,
-        "date_check": "产品日 · UTC 2026-12-30",
-        "checked": "2026-12-30",
-        "reasons": [],
+        "status": "宽限保留",
+        "date_check": "默认日期覆盖不足，最近有效对照 · UTC 2026-12-29",
+        "reasons": [
+          "默认日期覆盖不足，近期影像有效"
+        ],
         "daily": {
           "utc": "2026-12-30",
           "samples": [
+            {
+              "region": "洛杉矶",
+              "x": 43,
+              "y": 102,
+              "z": 8,
+              "requested": "default",
+              "http": 200,
+              "result": "black"
+            },
+            {
+              "region": "布宜诺斯艾利斯",
+              "x": 86,
+              "y": 154,
+              "z": 8,
+              "requested": "default",
+              "http": 200,
+              "result": "black"
+            },
+            {
+              "region": "伦敦",
+              "x": 127,
+              "y": 85,
+              "z": 8,
+              "requested": "default",
+              "http": 200,
+              "result": "black"
+            },
             {
               "region": "广州",
               "x": 417,
@@ -988,9 +1166,7 @@
               "z": 9,
               "requested": "default",
               "http": 200,
-              "result": "image",
-              "actual": "2026-12-30",
-              "pixels": "0f5cf7f8aaca2e542d334b6a38933e58d2e45f8b993063db075d7bce8ba897ce"
+              "result": "black"
             },
             {
               "region": "北京",
@@ -999,13 +1175,50 @@
               "z": 8,
               "requested": "default",
               "http": 200,
+              "result": "black"
+            },
+            {
+              "region": "上海",
+              "x": 428,
+              "y": 209,
+              "z": 9,
+              "requested": "default",
+              "http": 200,
+              "result": "black"
+            },
+            {
+              "region": "悉尼",
+              "x": 235,
+              "y": 153,
+              "z": 8,
+              "requested": "default",
+              "http": 200,
+              "result": "black"
+            },
+            {
+              "region": "北京",
+              "x": 210,
+              "y": 97,
+              "z": 8,
+              "requested": "2026-12-29",
+              "http": 200,
               "result": "image",
-              "actual": "2026-12-30",
-              "pixels": "25999b44d2eea307a25863a88a2e75740e6a71bdf5fd32140976b3233aa53097"
+              "actual": "2026-12-29",
+              "pixels": "3e5478fd6846296faa03009cc5045997f9d9032b0ea157b102a134740a73d0e5"
+            },
+            {
+              "region": "上海",
+              "x": 428,
+              "y": 209,
+              "z": 9,
+              "requested": "2026-12-29",
+              "http": 200,
+              "result": "image",
+              "actual": "2026-12-29",
+              "pixels": "82a6cd33bc5edd24745e25297d6011b24c7bcc2322db3b55862ec88fc45b844d"
             }
           ],
-          "recent_date": null,
-          "product_date": "2026-12-30",
+          "recent_date": "2026-12-29",
           "previous_live": true
         }
       },
@@ -1013,14 +1226,41 @@
         "id": 586,
         "name": "NOAA20 VIIRS 真彩色",
         "kind": "持续在线",
-        "status": "通过",
-        "highest": 9,
-        "date_check": "产品日 · UTC 2026-12-30",
-        "checked": "2026-12-30",
-        "reasons": [],
+        "status": "宽限保留",
+        "date_check": "默认日期覆盖不足，最近有效对照 · UTC 2026-12-29",
+        "reasons": [
+          "默认日期覆盖不足，近期影像有效"
+        ],
         "daily": {
           "utc": "2026-12-30",
           "samples": [
+            {
+              "region": "洛杉矶",
+              "x": 43,
+              "y": 102,
+              "z": 8,
+              "requested": "default",
+              "http": 200,
+              "result": "black"
+            },
+            {
+              "region": "布宜诺斯艾利斯",
+              "x": 86,
+              "y": 154,
+              "z": 8,
+              "requested": "default",
+              "http": 200,
+              "result": "black"
+            },
+            {
+              "region": "伦敦",
+              "x": 127,
+              "y": 85,
+              "z": 8,
+              "requested": "default",
+              "http": 200,
+              "result": "black"
+            },
             {
               "region": "广州",
               "x": 417,
@@ -1037,9 +1277,7 @@
               "z": 8,
               "requested": "default",
               "http": 200,
-              "result": "image",
-              "actual": "2026-12-30",
-              "pixels": "3bc44dc3f76822ef1738ac7ee8bce6a084b151c8ee16f4e488feb46561a86a71"
+              "result": "black"
             },
             {
               "region": "上海",
@@ -1048,13 +1286,41 @@
               "z": 9,
               "requested": "default",
               "http": 200,
+              "result": "black"
+            },
+            {
+              "region": "悉尼",
+              "x": 235,
+              "y": 153,
+              "z": 8,
+              "requested": "default",
+              "http": 200,
+              "result": "black"
+            },
+            {
+              "region": "北京",
+              "x": 210,
+              "y": 97,
+              "z": 8,
+              "requested": "2026-12-29",
+              "http": 200,
               "result": "image",
-              "actual": "2026-12-30",
-              "pixels": "185ea57ab20cae758118e97daa6c419268a29c33207e1c063361682564b8cc39"
+              "actual": "2026-12-29",
+              "pixels": "97bb698d5fb7b9e0d948c4421e953c695b8838ae587b5fffdb0e55442939c8bf"
+            },
+            {
+              "region": "上海",
+              "x": 428,
+              "y": 209,
+              "z": 9,
+              "requested": "2026-12-29",
+              "http": 200,
+              "result": "image",
+              "actual": "2026-12-29",
+              "pixels": "e9b15038ea59cc1d9fa5f56a9a59a5f196cf75e5d7f4d801b61412907c537333"
             }
           ],
-          "recent_date": null,
-          "product_date": "2026-12-30",
+          "recent_date": "2026-12-29",
           "previous_live": true
         }
       },
@@ -1062,14 +1328,41 @@
         "id": 587,
         "name": "NOAA20 VIIRS M11-I2-I1",
         "kind": "持续在线",
-        "status": "通过",
-        "highest": 9,
-        "date_check": "产品日 · UTC 2026-12-30",
-        "checked": "2026-12-30",
-        "reasons": [],
+        "status": "宽限保留",
+        "date_check": "默认日期覆盖不足，最近有效对照 · UTC 2026-12-29",
+        "reasons": [
+          "默认日期覆盖不足，近期影像有效"
+        ],
         "daily": {
           "utc": "2026-12-30",
           "samples": [
+            {
+              "region": "洛杉矶",
+              "x": 43,
+              "y": 102,
+              "z": 8,
+              "requested": "default",
+              "http": 200,
+              "result": "black"
+            },
+            {
+              "region": "布宜诺斯艾利斯",
+              "x": 86,
+              "y": 154,
+              "z": 8,
+              "requested": "default",
+              "http": 200,
+              "result": "black"
+            },
+            {
+              "region": "伦敦",
+              "x": 127,
+              "y": 85,
+              "z": 8,
+              "requested": "default",
+              "http": 200,
+              "result": "black"
+            },
             {
               "region": "广州",
               "x": 417,
@@ -1086,9 +1379,7 @@
               "z": 8,
               "requested": "default",
               "http": 200,
-              "result": "image",
-              "actual": "2026-12-30",
-              "pixels": "cb088402fced6169fb1fe74884b7d53a822981f110451a99a0d1f448a0a3bdd1"
+              "result": "black"
             },
             {
               "region": "上海",
@@ -1097,13 +1388,41 @@
               "z": 9,
               "requested": "default",
               "http": 200,
+              "result": "black"
+            },
+            {
+              "region": "悉尼",
+              "x": 235,
+              "y": 153,
+              "z": 8,
+              "requested": "default",
+              "http": 200,
+              "result": "black"
+            },
+            {
+              "region": "北京",
+              "x": 210,
+              "y": 97,
+              "z": 8,
+              "requested": "2026-12-29",
+              "http": 200,
               "result": "image",
-              "actual": "2026-12-30",
-              "pixels": "046dbb4301bc9609f9105abc2b61204e824b37a09766c2889e745a34bc9a39dc"
+              "actual": "2026-12-29",
+              "pixels": "de1023e9766e0a9f99906c01ccda15581f093707fed50598890a9b3ffbac95a2"
+            },
+            {
+              "region": "上海",
+              "x": 428,
+              "y": 209,
+              "z": 9,
+              "requested": "2026-12-29",
+              "http": 200,
+              "result": "image",
+              "actual": "2026-12-29",
+              "pixels": "40c05c2cb0aa20ce8d656749edd4e6083fbfd12ea2d39bcd332e2a946a2d4cf0"
             }
           ],
-          "recent_date": null,
-          "product_date": "2026-12-30",
+          "recent_date": "2026-12-29",
           "previous_live": true
         }
       },
@@ -1111,14 +1430,41 @@
         "id": 588,
         "name": "NOAA20 VIIRS M3-I3-M11",
         "kind": "持续在线",
-        "status": "通过",
-        "highest": 9,
-        "date_check": "产品日 · UTC 2026-12-30",
-        "checked": "2026-12-30",
-        "reasons": [],
+        "status": "宽限保留",
+        "date_check": "默认日期覆盖不足，最近有效对照 · UTC 2026-12-29",
+        "reasons": [
+          "默认日期覆盖不足，近期影像有效"
+        ],
         "daily": {
           "utc": "2026-12-30",
           "samples": [
+            {
+              "region": "洛杉矶",
+              "x": 43,
+              "y": 102,
+              "z": 8,
+              "requested": "default",
+              "http": 200,
+              "result": "black"
+            },
+            {
+              "region": "布宜诺斯艾利斯",
+              "x": 86,
+              "y": 154,
+              "z": 8,
+              "requested": "default",
+              "http": 200,
+              "result": "black"
+            },
+            {
+              "region": "伦敦",
+              "x": 127,
+              "y": 85,
+              "z": 8,
+              "requested": "default",
+              "http": 200,
+              "result": "black"
+            },
             {
               "region": "广州",
               "x": 417,
@@ -1135,9 +1481,7 @@
               "z": 8,
               "requested": "default",
               "http": 200,
-              "result": "image",
-              "actual": "2026-12-30",
-              "pixels": "a9e5417061b45256abd5940bcc51b9078abb4239b2c46f8bde24e529cc499c02"
+              "result": "black"
             },
             {
               "region": "上海",
@@ -1146,70 +1490,62 @@
               "z": 9,
               "requested": "default",
               "http": 200,
+              "result": "black"
+            },
+            {
+              "region": "悉尼",
+              "x": 235,
+              "y": 153,
+              "z": 8,
+              "requested": "default",
+              "http": 200,
+              "result": "black"
+            },
+            {
+              "region": "北京",
+              "x": 210,
+              "y": 97,
+              "z": 8,
+              "requested": "2026-12-29",
+              "http": 200,
               "result": "image",
-              "actual": "2026-12-30",
-              "pixels": "c4734e8530efba4e5bc47b619152c7904f999f06e32dc3642c0e4322d6068366"
+              "actual": "2026-12-29",
+              "pixels": "30ae99a1e84e055e54a3595e618eadb79ffbbe3ad35e05169fd91c70879aceb3"
+            },
+            {
+              "region": "上海",
+              "x": 428,
+              "y": 209,
+              "z": 9,
+              "requested": "2026-12-29",
+              "http": 200,
+              "result": "image",
+              "actual": "2026-12-29",
+              "pixels": "5125b79b774acf51cdb2e2aa44141b584c42347f0d4507e058f73b5173d46486"
             }
           ],
-          "recent_date": null,
-          "product_date": "2026-12-30",
+          "recent_date": "2026-12-29",
           "previous_live": true
         }
       },
       {
         "id": null,
         "name": "NASA Aqua 假彩色 721",
-        "kind": "持续在线",
-        "status": "初检失败",
-        "date_check": "默认日期覆盖不足，最近有效对照 · UTC 2026-12-29",
+        "kind": "恢复候选",
+        "status": "待验证",
+        "highest": 9,
+        "date_check": "产品日 · UTC 2026-12-30",
+        "checked": "2026-12-30",
         "reasons": [
-          "默认日期覆盖不足，近期影像有效"
+          "有效区域不足，等待下一轮"
         ],
         "daily": {
           "utc": "2026-12-30",
           "samples": [
             {
-              "region": "广州",
-              "x": 417,
-              "y": 222,
-              "z": 9,
-              "requested": "default",
-              "http": 200,
-              "result": "black"
-            },
-            {
-              "region": "北京",
-              "x": 210,
-              "y": 97,
-              "z": 8,
-              "requested": "default",
-              "http": 200,
-              "result": "black"
-            },
-            {
-              "region": "上海",
-              "x": 428,
-              "y": 209,
-              "z": 9,
-              "requested": "default",
-              "http": 200,
-              "result": "black"
-            },
-            {
-              "region": "悉尼",
-              "x": 235,
-              "y": 153,
-              "z": 8,
-              "requested": "default",
-              "http": 200,
-              "result": "image",
-              "actual": "2026-12-30",
-              "pixels": "acd8def89986d3981e263e2ad03fc8622e82902114c7726ad7aad2acdebde046"
-            },
-            {
-              "region": "伦敦",
-              "x": 127,
-              "y": 85,
+              "region": "洛杉矶",
+              "x": 43,
+              "y": 102,
               "z": 8,
               "requested": "default",
               "http": 200,
@@ -1225,95 +1561,70 @@
               "result": "black"
             },
             {
-              "region": "洛杉矶",
-              "x": 43,
-              "y": 102,
+              "region": "伦敦",
+              "x": 127,
+              "y": 85,
               "z": 8,
               "requested": "default",
               "http": 200,
               "result": "black"
             },
             {
+              "region": "广州",
+              "x": 417,
+              "y": 222,
+              "z": 9,
+              "requested": "default",
+              "http": 200,
+              "result": "black",
+              "actual": "2026-12-30"
+            },
+            {
               "region": "北京",
               "x": 210,
               "y": 97,
               "z": 8,
-              "requested": "2026-12-29",
+              "requested": "default",
               "http": 200,
               "result": "image",
-              "actual": "2026-12-29",
-              "pixels": "f4302fe09ec5e1b5d42cc81406321a124132b5591622d7763e222da15b0ae432"
+              "actual": "2026-12-30",
+              "pixels": "11de7c1861d3e1843551a493561524dd19898db006ddde5430a5ba8ae3b54ccd"
             },
             {
               "region": "上海",
               "x": 428,
               "y": 209,
               "z": 9,
-              "requested": "2026-12-29",
+              "requested": "default",
               "http": 200,
               "result": "image",
-              "actual": "2026-12-29",
-              "pixels": "423c49e9121b970164dcf5a5949a19ad7f5e99cb3e9f2655c10223c3a7867b28"
+              "actual": "2026-12-30",
+              "pixels": "2a80cd2b8250536e0049307d91ff9c9810ae2d50aac450e1b69135c219e7ce74"
             }
           ],
-          "recent_date": "2026-12-29",
-          "previous_live": true
+          "recent_date": null,
+          "product_date": "2026-12-30",
+          "previous_live": false
         }
       },
       {
         "id": null,
         "name": "NASA Aqua 真彩色",
-        "kind": "持续在线",
-        "status": "初检失败",
-        "date_check": "默认日期覆盖不足，最近有效对照 · UTC 2026-12-29",
+        "kind": "恢复候选",
+        "status": "待验证",
+        "highest": 9,
+        "date_check": "产品日 · UTC 2026-12-30",
+        "checked": "2026-12-30",
         "reasons": [
-          "默认日期覆盖不足，近期影像有效"
+          "有效区域不足，等待下一轮"
         ],
         "daily": {
           "utc": "2026-12-30",
           "samples": [
             {
-              "region": "广州",
-              "x": 417,
-              "y": 222,
-              "z": 9,
-              "requested": "default",
-              "http": 200,
-              "result": "black"
-            },
-            {
-              "region": "北京",
-              "x": 210,
-              "y": 97,
-              "z": 8,
-              "requested": "default",
-              "http": 200,
-              "result": "black"
-            },
-            {
-              "region": "上海",
-              "x": 428,
-              "y": 209,
-              "z": 9,
-              "requested": "default",
-              "http": 200,
-              "result": "black"
-            },
-            {
-              "region": "悉尼",
-              "x": 235,
-              "y": 153,
-              "z": 8,
-              "requested": "default",
-              "http": 200,
-              "result": "image",
-              "actual": "2026-12-30",
-              "pixels": "8ac2cef3bab5cf36ab2749cb3e57d579f7df473aff9b46967810bae2595aafce"
-            },
-            {
-              "region": "伦敦",
-              "x": 127,
-              "y": 85,
+              "region": "洛杉矶",
+              "x": 43,
+              "y": 102,
               "z": 8,
               "requested": "default",
               "http": 200,
@@ -1329,50 +1640,63 @@
               "result": "black"
             },
             {
-              "region": "洛杉矶",
-              "x": 43,
-              "y": 102,
+              "region": "伦敦",
+              "x": 127,
+              "y": 85,
               "z": 8,
               "requested": "default",
               "http": 200,
               "result": "black"
             },
             {
+              "region": "广州",
+              "x": 417,
+              "y": 222,
+              "z": 9,
+              "requested": "default",
+              "http": 200,
+              "result": "black",
+              "actual": "2026-12-30"
+            },
+            {
               "region": "北京",
               "x": 210,
               "y": 97,
               "z": 8,
-              "requested": "2026-12-29",
+              "requested": "default",
               "http": 200,
               "result": "image",
-              "actual": "2026-12-29",
-              "pixels": "a0952366dceddfc5ddfa64093368213b794b39b5977a887e8e273413f1dd4e1e"
+              "actual": "2026-12-30",
+              "pixels": "ba9b5b28d3e748a131c75e19a81ba712418f17eae24b795246179229e35e66d1"
             },
             {
               "region": "上海",
               "x": 428,
               "y": 209,
               "z": 9,
-              "requested": "2026-12-29",
+              "requested": "default",
               "http": 200,
               "result": "image",
-              "actual": "2026-12-29",
-              "pixels": "730012854f70cd9ed1b084dbc78c0e8b74e57415313b29c6754c376233088fda"
+              "actual": "2026-12-30",
+              "pixels": "b81cde6a720a0766e8ed5be56c773a98147dfaa9de256efbaf0d13b71ff174e1"
             }
           ],
-          "recent_date": "2026-12-29",
-          "previous_live": true
+          "recent_date": null,
+          "product_date": "2026-12-30",
+          "previous_live": false
         }
       },
       {
         "id": 253,
         "name": "[DE] Berlin/Geoportal DOP20RGB (2025)",
         "kind": "持续在线",
-        "status": "宽限保留",
+        "status": "通过",
+        "highest": 20,
+        "detail": "疑似放大",
         "date_check": "未声明",
-        "reasons": [
-          "http_502"
-        ]
+        "checked": "2026-12-30",
+        "change": "无可比样本",
+        "reasons": []
       },
       {
         "id": 262,
@@ -1393,7 +1717,7 @@
         "detail": "细节候选",
         "date_check": "未声明",
         "checked": "2026-12-30",
-        "change": "无可比样本",
+        "change": "样本未变",
         "reasons": [
           "同网格至少两块与其他路径完全相同"
         ]
@@ -1407,7 +1731,7 @@
         "detail": "细节候选",
         "date_check": "未声明",
         "checked": "2026-12-30",
-        "change": "无可比样本",
+        "change": "像素已变化",
         "reasons": []
       },
       {
@@ -1424,6 +1748,20 @@
         ]
       },
       {
+        "id": null,
+        "name": "map1.vis.earthdata.nasa.gov / GoogleMapsCompatible_Level8",
+        "kind": "首次发现",
+        "status": "待验证",
+        "highest": null,
+        "detail": "未验证",
+        "date_check": "未声明",
+        "checked": "2026-12-30",
+        "change": "无可比样本",
+        "reasons": [
+          "重定向"
+        ]
+      },
+      {
         "id": 281,
         "name": "Esri World Topo 全球地形图",
         "kind": "持续在线",
@@ -1432,7 +1770,7 @@
         "detail": "未验证",
         "date_check": "未声明",
         "checked": "2026-12-30",
-        "change": "无可比样本",
+        "change": "样本未变",
         "reasons": [
           "跨瓦片内容重复"
         ]
@@ -1446,7 +1784,7 @@
         "detail": "疑似放大",
         "date_check": "未声明",
         "checked": "2026-12-30",
-        "change": "无可比样本",
+        "change": "样本未变",
         "reasons": []
       },
       {
@@ -1487,26 +1825,6 @@
         "checked": "2026-12-27",
         "reasons": [
           "瓦片尺寸不符"
-        ]
-      },
-      {
-        "id": null,
-        "name": "Natural Earth Tiles",
-        "kind": "首次发现",
-        "status": "初检失败",
-        "date_check": "未声明",
-        "reasons": [
-          "host_unreachable:dns_or_refused"
-        ]
-      },
-      {
-        "id": null,
-        "name": "stamen-tiles.a.ssl.fastly.net / terrain",
-        "kind": "首次发现",
-        "status": "初检失败",
-        "date_check": "未声明",
-        "reasons": [
-          "http_503"
         ]
       },
       {
@@ -1570,7 +1888,7 @@
         "detail": "细节候选",
         "date_check": "未声明",
         "checked": "2026-12-30",
-        "change": "无可比样本",
+        "change": "样本未变",
         "reasons": []
       },
       {
@@ -1596,7 +1914,7 @@
         "detail": "未验证",
         "date_check": "未声明",
         "checked": "2026-12-30",
-        "change": "无可比样本",
+        "change": "样本未变",
         "reasons": [
           "跨瓦片内容重复"
         ]
@@ -1610,7 +1928,7 @@
         "detail": "未验证",
         "date_check": "未声明",
         "checked": "2026-12-30",
-        "change": "无可比样本",
+        "change": "样本未变",
         "reasons": [
           "跨瓦片内容重复"
         ]
@@ -1630,12 +1948,72 @@
       },
       {
         "id": null,
-        "name": "gis.apfo.usda.gov / tile",
+        "name": "geoservices.big.go.id / tile",
         "kind": "首次发现",
         "status": "初检失败",
         "date_check": "未声明",
         "reasons": [
-          "[errno 104] connection reset by peer"
+          "http_404"
+        ]
+      },
+      {
+        "id": null,
+        "name": "geoservices.big.go.id / tile",
+        "kind": "首次发现",
+        "status": "初检失败",
+        "date_check": "未声明",
+        "reasons": [
+          "http_404"
+        ]
+      },
+      {
+        "id": null,
+        "name": "geoservices.big.go.id / tile",
+        "kind": "首次发现",
+        "status": "初检失败",
+        "date_check": "未声明",
+        "reasons": [
+          "http_404"
+        ]
+      },
+      {
+        "id": null,
+        "name": "geoservices.big.go.id / tile",
+        "kind": "首次发现",
+        "status": "初检失败",
+        "date_check": "未声明",
+        "reasons": [
+          "http_404"
+        ]
+      },
+      {
+        "id": null,
+        "name": "geoservices.big.go.id / tile",
+        "kind": "首次发现",
+        "status": "初检失败",
+        "date_check": "未声明",
+        "reasons": [
+          "http_404"
+        ]
+      },
+      {
+        "id": null,
+        "name": "geospasial.bappenas.go.id / tile",
+        "kind": "首次发现",
+        "status": "初检失败",
+        "date_check": "未声明",
+        "reasons": [
+          "http_404"
+        ]
+      },
+      {
+        "id": null,
+        "name": "geospasial.bappenas.go.id / tile",
+        "kind": "首次发现",
+        "status": "初检失败",
+        "date_check": "未声明",
+        "reasons": [
+          "http_404"
         ]
       },
       {
@@ -1664,6 +2042,16 @@
         "reasons": []
       },
       {
+        "id": null,
+        "name": "kspservices.big.go.id / tile",
+        "kind": "首次发现",
+        "status": "初检失败",
+        "date_check": "未声明",
+        "reasons": [
+          "http_404"
+        ]
+      },
+      {
         "id": 324,
         "name": "map.atownsend.org.uk / hot",
         "kind": "持续在线",
@@ -1672,9 +2060,23 @@
         "detail": "未验证",
         "date_check": "未声明",
         "checked": "2026-12-30",
-        "change": "无可比样本",
+        "change": "样本未变",
         "reasons": [
           "纯色或低纹理"
+        ]
+      },
+      {
+        "id": 603,
+        "name": "s3.amazonaws.com / terrarium",
+        "kind": "首次发现",
+        "status": "通过",
+        "highest": 10,
+        "detail": "未验证",
+        "date_check": "未声明",
+        "checked": "2026-12-30",
+        "change": "无可比样本",
+        "reasons": [
+          "HTTP 404"
         ]
       },
       {
@@ -1692,23 +2094,17 @@
         ]
       },
       {
-        "id": null,
-        "name": "stamen-tiles.a.ssl.fastly.net / toner",
+        "id": 604,
+        "name": "storage.googleapis.com / occurrence",
         "kind": "首次发现",
-        "status": "初检失败",
+        "status": "通过",
+        "highest": 10,
+        "detail": "未验证",
         "date_check": "未声明",
+        "checked": "2026-12-30",
+        "change": "无可比样本",
         "reasons": [
-          "http_503"
-        ]
-      },
-      {
-        "id": null,
-        "name": "stamen-tiles.a.ssl.fastly.net / watercolor",
-        "kind": "首次发现",
-        "status": "初检失败",
-        "date_check": "未声明",
-        "reasons": [
-          "http_503"
+          "HTTP 404"
         ]
       },
       {
@@ -1748,6 +2144,64 @@
         "checked": "2026-12-29",
         "reasons": [
           "同网格至少两块与其他路径完全相同"
+        ]
+      },
+      {
+        "id": null,
+        "name": "tiles.globalforestwatch.org / default",
+        "kind": "首次发现",
+        "status": "待验证",
+        "highest": null,
+        "detail": "未验证",
+        "date_check": "未声明",
+        "checked": "2026-12-30",
+        "change": "无可比样本",
+        "reasons": [
+          "重定向"
+        ]
+      },
+      {
+        "id": null,
+        "name": "tiles.globalforestwatch.org / default",
+        "kind": "首次发现",
+        "status": "待验证",
+        "highest": null,
+        "detail": "未验证",
+        "date_check": "未声明",
+        "checked": "2026-12-30",
+        "change": "无可比样本",
+        "reasons": [
+          "重定向"
+        ]
+      },
+      {
+        "id": null,
+        "name": "tiles.globalforestwatch.org / default",
+        "kind": "首次发现",
+        "status": "初检失败",
+        "date_check": "未声明",
+        "reasons": [
+          "http_500"
+        ]
+      },
+      {
+        "id": 340,
+        "name": "東京図測量原図(農林機構)",
+        "kind": "持续在线",
+        "status": "宽限保留",
+        "date_check": "未声明",
+        "reasons": [
+          "timeout"
+        ]
+      },
+      {
+        "id": 341,
+        "name": "迅速測図(農林機構)",
+        "kind": "持续在线",
+        "status": "宽限保留",
+        "date_check": "未声明",
+        "reasons": [
+          "timeout"
         ]
       },
       {
@@ -1812,7 +2266,7 @@
         "detail": "未验证",
         "date_check": "未声明",
         "checked": "2026-12-30",
-        "change": "无可比样本",
+        "change": "样本未变",
         "reasons": []
       },
       {
@@ -1904,7 +2358,7 @@
         "detail": "细节候选",
         "date_check": "未声明",
         "checked": "2026-12-30",
-        "change": "无可比样本",
+        "change": "样本未变",
         "reasons": []
       },
       {
@@ -1916,7 +2370,7 @@
         "detail": "细节候选",
         "date_check": "未声明",
         "checked": "2026-12-30",
-        "change": "无可比样本",
+        "change": "样本未变",
         "reasons": []
       },
       {
@@ -1928,7 +2382,7 @@
         "detail": "细节候选",
         "date_check": "未声明",
         "checked": "2026-12-30",
-        "change": "无可比样本",
+        "change": "样本未变",
         "reasons": []
       },
       {
@@ -1940,7 +2394,7 @@
         "detail": "细节候选",
         "date_check": "未声明",
         "checked": "2026-12-30",
-        "change": "无可比样本",
+        "change": "样本未变",
         "reasons": []
       },
       {
@@ -1952,7 +2406,7 @@
         "detail": "细节候选",
         "date_check": "未声明",
         "checked": "2026-12-30",
-        "change": "无可比样本",
+        "change": "样本未变",
         "reasons": []
       },
       {
@@ -1964,7 +2418,7 @@
         "detail": "细节候选",
         "date_check": "未声明",
         "checked": "2026-12-30",
-        "change": "无可比样本",
+        "change": "样本未变",
         "reasons": []
       },
       {
@@ -2094,13 +2548,11 @@
         "name": "[AT] imagico.de: Eastern Alps autumn colors 2019",
         "kind": "持续在线",
         "status": "通过",
-        "highest": 12,
-        "detail": "未验证",
+        "highest": 13,
+        "detail": "细节候选",
         "date_check": "历史日期可识别",
         "checked": "2026-12-30",
-        "reasons": [
-          "http_503"
-        ]
+        "reasons": []
       },
       {
         "id": 228,
@@ -2111,7 +2563,7 @@
         "detail": "疑似放大",
         "date_check": "历史日期可识别",
         "checked": "2026-12-30",
-        "change": "无可比样本",
+        "change": "样本未变",
         "reasons": []
       },
       {
@@ -2145,7 +2597,7 @@
         "detail": "疑似放大",
         "date_check": "历史日期可识别",
         "checked": "2026-12-30",
-        "change": "无可比样本",
+        "change": "样本未变",
         "reasons": []
       },
       {
@@ -2157,7 +2609,7 @@
         "detail": "疑似放大",
         "date_check": "历史日期可识别",
         "checked": "2026-12-30",
-        "change": "无可比样本",
+        "change": "样本未变",
         "reasons": []
       },
       {
@@ -2169,7 +2621,7 @@
         "detail": "疑似放大",
         "date_check": "历史日期可识别",
         "checked": "2026-12-30",
-        "change": "无可比样本",
+        "change": "样本未变",
         "reasons": []
       },
       {
@@ -2181,7 +2633,7 @@
         "detail": "未验证",
         "date_check": "历史日期可识别",
         "checked": "2026-12-30",
-        "change": "无可比样本",
+        "change": "样本未变",
         "reasons": [
           "HTTP 404"
         ]
@@ -2195,11 +2647,11 @@
         "detail": "细节候选",
         "date_check": "历史日期可识别",
         "checked": "2026-12-30",
-        "change": "无可比样本",
+        "change": "样本未变",
         "reasons": []
       }
     ]
   },
   "mode": "live",
-  "generated_at": "2026-12-30T07:55:52Z"
+  "generated_at": "2026-12-30T20:27:41Z"
 }

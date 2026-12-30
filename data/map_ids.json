@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0",
-  "next_id_hint": 603,
+  "next_id_hint": 605,
   "ids": {
     "webst{s}.is.autonavi.com/appmaptile?style=6&x={x}&y={y}&z={z}": 200,
     "webrd{s}.is.autonavi.com/appmaptile?lang=zh_cn&scale=1&size=1&style=8&x={x}&y={y}&z={z}": 201,
@@ -295,6 +295,8 @@
     "tiles.maps.eox.at/wmts/1.0.0/overlay_3857/default/g/{z}/{y}/{x}.png": 600,
     "cache.kartverket.no/v1/wmts/1.0.0/topo/default/webmercator/{z}/{y}/{x}.png": 601,
     "cache.kartverket.no/v1/wmts/1.0.0/topograatone/default/webmercator/{z}/{y}/{x}.png": 602,
+    "s{s}.amazonaws.com/elevation-tiles-prod/terrarium/{z}/{x}/{y}.png": 603,
+    "storage.googleapis.com/global-surface-water/tiles2021/occurrence/{z}/{x}/{y}.png": 604,
     "__reserved_composite_800__": 800,
     "__reserved_composite_801__": 801,
     "__reserved_composite_802__": 802,
