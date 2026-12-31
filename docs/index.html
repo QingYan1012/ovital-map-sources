@@ -3228,6 +3228,24 @@ const MULTI_GROUPS = [{"id":"global-wgs84-hd","title":"🌍 全球超清多重�
 const CAT_LABELS = {"china-mainstream":"国内主流（高德 / 腾讯 / 百度）","satellite-imagery":"高清卫星与遥感影像","outdoor-topo":"户外地形 / 等高线 / 徒步骑行","vector-street":"全球矢量底图 / 暗黑极简","overlays-thematic":"透明叠加图层（路网 / 铁路 / 海图 / 境界）","asia-pacific-official":"港澳台与亚太 / 欧美官方测绘","tianditu-provincial":"天地图与国内省市政务节点","historical-imagery":"历史影像图源"};
 const SOURCE_BY_ID = Object.fromEntries(SOURCES.map(s => [s.map_id, s]));
 const ROAD_OVERLAYS = SOURCES.filter(s => s.is_road_overlay);
+const ROAD_PLAN = {"global": [346, 361, 350, 348], "labels": [349, 348], "night": [347], "china": [331, 344], "plain": [342, 343], "china_google": [345], "bing": [350, 346, 361, 348], "tencent": [344, 331]};
+// Keep manual choices available after the health-checked candidates.
+function orderRoads(rows, base) {
+  const route = document.getElementById('routeFilter').value;
+  const p = ROAD_PLAN;
+  let ids = [];
+  if (base.projection_code === 0) {
+    const roads = base.map_id === 219 ? p.bing : p.global;
+    ids = [...roads, ...p.labels, ...p.night];
+    if (route === 'china-direct') ids = ids.filter(id => SOURCE_BY_ID[id].network_route === route);
+  } else if (base.projection_code === 1 && base.region === 'china') {
+    const roads = base.map_id === 203 ? p.tencent : p.china;
+    ids = route === 'overseas' ? [...p.china_google, ...roads, ...p.plain] : [...roads, ...p.plain];
+  }
+  const rank = row => ids.includes(row.map_id) ? ids.indexOf(row.map_id) : Infinity;
+  rows.sort((a,b) => rank(a) - rank(b));
+  return rows.find(row => ids.includes(row.map_id))?.map_id || 0;
+}
 const selectedSources = new Set();
 let currentModalSource = null;
 let currentModalMultiIds = null;
@@ -3419,7 +3437,10 @@ function openSourceQr(mapId) {
       o.map_id !== src.map_id && ['global',src.region].includes(o.region) &&
       Math.max(o.min_zoom,src.min_zoom)<=Math.min(o.max_zoom,src.max_zoom));
 
-    const defaultOv = src.overlay_id_2 || src.overlay_id_1 || 0;
+    const first = orderRoads(sameProj, src);
+    const bound = src.overlay_id_2 || src.overlay_id_1 || 0;
+    const route = document.getElementById('routeFilter').value;
+    const defaultOv = route && src.is_satellite && bound && first ? first : bound;
     let htmlOpts = `<option value="0"${defaultOv === 0 ? ' selected' : ''}>🚫 不叠加路网（仅纯底图）</option>`;
     if (sameProj.length) {
       htmlOpts += `<optgroup label="✅ 相同坐标系推荐（${esc(src.projection)}）">`;
@@ -4777,7 +4798,9 @@ window.atlas = (() => {
   function roadOptions(){
     syncExtras();
     const a=layer('baseA'),b=layer('baseB');
-    choose('road',SOURCES.filter(s=>(s.is_overlay||quality(s.map_id)?.heatmap)&&mappable(s)&&[a,b].filter(Boolean).every(x=>s!==x&&compatible(x,s)&&['global',x.region].includes(s.region))),'不叠加',layer('road')?.map_id);
+    const overlays=SOURCES.filter(s=>(s.is_overlay||quality(s.map_id)?.heatmap)&&mappable(s)&&[a,b].filter(Boolean).every(x=>s!==x&&compatible(x,s)&&['global',x.region].includes(s.region)));
+    orderRoads(overlays,a);
+    choose('road',overlays,'不叠加',layer('road')?.map_id);
   }
   function splitMap(){
     $('mapB').style.clipPath='none';

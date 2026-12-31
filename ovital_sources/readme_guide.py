@@ -19,7 +19,81 @@ def safe_name(row):
     return escape(row["name"]).replace("|", "&#124;").replace("\n", " ")
 
 
-def picks(rows, quality, portal):
+def network_guide(rows, report, templates):
+    from .network_overlays import available, order
+
+    valid = available(rows, report)
+
+    short = {
+        331: "高德路网", 344: "腾讯路网", 342: "高德道路", 343: "腾讯道路",
+        345: "Google 路网", 346: "Google 路网", 361: "Google Roads",
+        348: "CARTO Voyager", 349: "Esri 地名境界", 350: "Esri 交通", 347: "CARTO Dark",
+        210: "Google 卫星", 213: "Google Earth", 264: "Google Satellite",
+        215: "Esri 全球影像", 219: "Bing 卫星", 200: "高德卫星", 203: "腾讯卫星",
+    }
+
+    def label(mid):
+        return f"{mid} · {short.get(mid) or safe_name(valid[mid])}"
+
+    lines = [
+        '<a id="network-overlays"></a>', "", "## 🛣️ 按网络选择叠加层", "",
+        "先核对底图坐标系、覆盖范围和缩放层级，再按当前网络选择服务。海外访问中国区域的 GCJ-02 底图时，仍须配 GCJ-02 路网。",
+        "", "以下使用**全量订阅编号**。扫码导入请看[常用二维码](#common-qr)，组合包有独立编号。", "",
+    ]
+    for title, groups in [
+        ("海外网络 · 全球 WGS84 底图", [("路网", "global"), ("地名与境界", "labels"), ("夜间注记", "night")]),
+        ("国内网络 · 中国区域 GCJ-02 底图", [("道路与地名", "china"), ("无文字路网", "plain")]),
+    ]:
+        lines += [f"### {title}", "", "| 用途 | 首选 | 备用（按顺序） |", "| --- | --- | --- |"]
+        for use, group in groups:
+            names = [label(mid) for mid in order(valid, group)]
+            lines.append(f'| {use} | {names[0] if names else "暂无可用推荐"} | {"<br>".join(names[1:]) or "—"} |')
+        lines.append("")
+    extra = order(valid, "china_google")
+    if extra:
+        lines += [f"海外网络访问中国区域 GCJ-02 底图可选 {label(extra[0])}。", ""]
+    lines += [
+        "<details><summary>推荐依据与自动替补规则</summary>", "",
+        "每次发布排除失效、宽限期和质量异常的图源。海外参考历史检测，国内参考有效城市抽测，缺少国内样本时按服务商顺序选择。"
+        "至少 5 个样本且成功率达到 95% 的图层优先。同档全球路网优先 Google，缺失时改用 Esri 或 CARTO。同优先级比较成功率和延迟。",
+        "", "</details>", "", "### 卫星底图搭配", "",
+        "在管理页选择同坐标系的叠加层。以下是手动搭配建议，导入包的原有绑定保持不变。", "",
+        "| 底图 | 叠加层 | 层级 |", "| --- | --- | --- |",
+    ]
+    google = next((mid for mid in (210, 213, 264) if mid in valid), None)
+    wayback = max((mid for mid, r in valid.items() if "esri wayback" in r["name"].lower()
+                   and r.get("is_satellite") and r.get("projection_code") == 0),
+                  key=lambda mid: valid[mid]["name"].split("(")[-1], default=None)
+    pairs = [(google, "global", 346), (215, "global", 346), (219, "global", 350),
+             (wayback, "global", 346), (958, "global", 346), (200, "china", 331), (203, "china", 344)]
+    count = 0
+    for mid, group, preferred in pairs:
+        base = valid.get(mid)
+        if mid == 958:
+            template = next((k for k in templates if k.get("map_id") == mid and k.get("provider") == "Mapbox"), None)
+            if not template or mid in valid or template.get("projection") != "WGS84 (WebMercator)":
+                continue
+            base = dict(name="[Mapbox 原生卫星](#mapbox)（自备 Token）", projection_code=0,
+                        region="global", min_zoom=template["min_zoom"], max_zoom=template["max_zoom"])
+        elif not base or not base.get("is_satellite") or base.get("is_overlay"):
+            continue
+        choices = order(valid, group, preferred, base)
+        if not choices:
+            continue
+        overlay = valid[choices[0]]
+        lo = max(base["min_zoom"], overlay["min_zoom"])
+        hi = min(base["max_zoom"], overlay["max_zoom"])
+        name = short.get(mid) or safe_name(base)
+        if mid == wayback:
+            name = name.replace("Esri Wayback 历史卫星影像", "Wayback")
+        lines.append(f"| {mid} · {name} | {label(choices[0])} | Z{lo}–{hi} |")
+        count += 1
+    if not count:
+        lines.append("| 暂无符合条件的组合 | — | — |")
+    return lines + ["", "历史影像与现行路网的年代可能不同。用于定位前，请在目标区域核对道路交叉口等固定地物。", ""]
+
+
+def picks(rows, quality, portal, templates=()):
     scores = {r["id"]: r for r in quality.get("rows", [])}
     valid = [r for r in rows if eligible(r) and not scores.get(r["map_id"], {}).get("issues")]
     valid.sort(key=lambda r: (-(scores.get(r["map_id"], {}).get("score") or 0),
@@ -35,7 +109,6 @@ def picks(rows, quality, portal):
         ("户外地形", lambda r: r["category"] == "outdoor-topo", "查看地形起伏"),
         ("历史对比", lambda r: r["category"] == "historical-imagery", "按影像日期选择"),
         ("夜间浏览", lambda r: not r["is_overlay"] and any(w in r["name"].lower() for w in ("dark", "暗黑", "夜间")), "暗色底图"),
-        ("透明路网", lambda r: r.get("is_road_overlay"), "叠加到同坐标系底图"),
     ]
     lines = [
         '<a id="picks"></a>', "", "## 🧭 按用途选图", "",
@@ -50,7 +123,7 @@ def picks(rows, quality, portal):
         else:
             lines.append(f"| {scene} | 暂无符合条件的记录 | — |")
     lines += ["", "已排除宽限期和异常图源。除快速预览外，同类优先推荐[评分](dist/quality.json)较高的图源。", ""]
-    return lines
+    return lines + network_guide(rows, quality, templates)
 
 
 def _chart(name, title):

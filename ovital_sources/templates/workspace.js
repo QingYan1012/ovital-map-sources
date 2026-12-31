@@ -346,7 +346,9 @@ window.atlas = (() => {
   function roadOptions(){
     syncExtras();
     const a=layer('baseA'),b=layer('baseB');
-    choose('road',SOURCES.filter(s=>(s.is_overlay||quality(s.map_id)?.heatmap)&&mappable(s)&&[a,b].filter(Boolean).every(x=>s!==x&&compatible(x,s)&&['global',x.region].includes(s.region))),'不叠加',layer('road')?.map_id);
+    const overlays=SOURCES.filter(s=>(s.is_overlay||quality(s.map_id)?.heatmap)&&mappable(s)&&[a,b].filter(Boolean).every(x=>s!==x&&compatible(x,s)&&['global',x.region].includes(s.region)));
+    orderRoads(overlays,a);
+    choose('road',overlays,'不叠加',layer('road')?.map_id);
   }
   function splitMap(){
     $('mapB').style.clipPath='none';
