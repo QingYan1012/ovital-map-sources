@@ -1298,11 +1298,21 @@ flowchart LR
 
 </details>
 
+<a id="mapbox"></a>
+
+### Mapbox · 自备 Token
+
+[打开 Mapbox 工具](https://qingyan1012.github.io/ovital-map-sources/#mapbox) · [申请公开令牌](https://account.mapbox.com/access-tokens/) · [计费](https://www.mapbox.com/pricing/) · [署名要求](https://docs.mapbox.com/help/dive-deeper/attribution/)
+
+8 款经典样式及原生卫星 1×、2× 单独提供，不计入主订阅。2× 输出 512 像素瓦片，仅提供文件导入，不代表拍摄分辨率提高。
+
+使用专用的 `pk.` 公开令牌。单点检测和多城抽测从当前设备发起，分屏浏览会继续请求瓦片，均可能计费。导出文件和二维码含令牌，请勿公开分享。
+
 <details><summary>🔑 需要个人 API Key 的图源与申请入口</summary>
 
-出于合规与稳定性考虑，以下需要个人免费申请 `tk` / `apikey` 的图源不硬编码失效公共 Key，请前往官方控制台申请后替换模板中的占位符：
+出于合规与稳定性考虑，以下需要个人申请 `tk` / `apikey` 的图源不硬编码失效公共 Key，请前往官方控制台申请后替换模板中的占位符：
 
-| 图源名称 | 官方免费申请入口 | 坐标系 | 奥维 URL 模板 | 主机编号 |
+| 图源名称 | 官方申请入口 | 坐标系 | 奥维 URL 模板 | 主机编号 |
 | :--- | :--- | :--- | :--- | :---: |
 | 天地图国家节点 - 卫星影像底图（球面墨卡托） | [国家地理信息公共服务平台（天地图）](https://console.tianditu.gov.cn/api/key) | WGS84 (WebMercator) | `https://t{$serverpart}.tianditu.gov.cn/DataServer?T=img_w&x={$x}&y={$y}&l={$z}&tk=YOUR_TIANDITU_TK` | `0-7` |
 | 天地图国家节点 - 影像中文注记（球面墨卡托，透明叠加） | [国家地理信息公共服务平台（天地图）](https://console.tianditu.gov.cn/api/key) | WGS84 (WebMercator) | `https://t{$serverpart}.tianditu.gov.cn/DataServer?T=cia_w&x={$x}&y={$y}&l={$z}&tk=YOUR_TIANDITU_TK` | `0-7` |
@@ -1312,6 +1322,15 @@ flowchart LR
 | 天地图国家节点 - 卫星影像底图（CGCS2000 经纬度） | [国家地理信息公共服务平台（天地图）](https://console.tianditu.gov.cn/api/key) | CGCS2000/WGS84 (经纬度) | `https://t{$serverpart}.tianditu.gov.cn/DataServer?T=img_c&x={$x}&y={$y}&l={$z}&tk=YOUR_TIANDITU_TK` | `0-7` |
 | Thunderforest Outdoors 户外专业地形图 | [Thunderforest](https://www.thunderforest.com/pricing/) | WGS84 (WebMercator) | `https://{$serverpart}.tile.thunderforest.com/outdoors/{$z}/{$x}/{$y}.png?apikey=YOUR_THUNDERFOREST_KEY` | `a-c` |
 | Mapbox Satellite Streets 高清卫星混合图 | [Mapbox](https://account.mapbox.com/access-tokens/) | WGS84 (WebMercator) | `https://api.mapbox.com/styles/v1/mapbox/satellite-streets-v12/tiles/256/{$z}/{$x}/{$y}?access_token=YOUR_MAPBOX_TOKEN` | `-` |
+| Mapbox Satellite 纯卫星影像 | [Mapbox](https://account.mapbox.com/access-tokens/) | WGS84 (WebMercator) | `https://api.mapbox.com/styles/v1/mapbox/satellite-v9/tiles/256/{$z}/{$x}/{$y}?access_token=YOUR_MAPBOX_TOKEN` | `-` |
+| Mapbox Outdoors 户外地形 | [Mapbox](https://account.mapbox.com/access-tokens/) | WGS84 (WebMercator) | `https://api.mapbox.com/styles/v1/mapbox/outdoors-v12/tiles/256/{$z}/{$x}/{$y}?access_token=YOUR_MAPBOX_TOKEN` | `-` |
+| Mapbox Streets 道路交通 | [Mapbox](https://account.mapbox.com/access-tokens/) | WGS84 (WebMercator) | `https://api.mapbox.com/styles/v1/mapbox/streets-v12/tiles/256/{$z}/{$x}/{$y}?access_token=YOUR_MAPBOX_TOKEN` | `-` |
+| Mapbox Light 浅色地图 | [Mapbox](https://account.mapbox.com/access-tokens/) | WGS84 (WebMercator) | `https://api.mapbox.com/styles/v1/mapbox/light-v11/tiles/256/{$z}/{$x}/{$y}?access_token=YOUR_MAPBOX_TOKEN` | `-` |
+| Mapbox Dark 深色地图 | [Mapbox](https://account.mapbox.com/access-tokens/) | WGS84 (WebMercator) | `https://api.mapbox.com/styles/v1/mapbox/dark-v11/tiles/256/{$z}/{$x}/{$y}?access_token=YOUR_MAPBOX_TOKEN` | `-` |
+| Mapbox Navigation Day 日间导航 | [Mapbox](https://account.mapbox.com/access-tokens/) | WGS84 (WebMercator) | `https://api.mapbox.com/styles/v1/mapbox/navigation-day-v1/tiles/256/{$z}/{$x}/{$y}?access_token=YOUR_MAPBOX_TOKEN` | `-` |
+| Mapbox Navigation Night 夜间导航 | [Mapbox](https://account.mapbox.com/access-tokens/) | WGS84 (WebMercator) | `https://api.mapbox.com/styles/v1/mapbox/navigation-night-v1/tiles/256/{$z}/{$x}/{$y}?access_token=YOUR_MAPBOX_TOKEN` | `-` |
+| Mapbox Satellite 原生卫星 | [Mapbox](https://account.mapbox.com/access-tokens/) | WGS84 (WebMercator) | `https://api.mapbox.com/v4/mapbox.satellite/{$z}/{$x}/{$y}.jpg90?access_token=YOUR_MAPBOX_TOKEN` | `-` |
+| Mapbox Satellite 原生卫星 2× | [Mapbox](https://account.mapbox.com/access-tokens/) | WGS84 (WebMercator) | `https://api.mapbox.com/v4/mapbox.satellite/{$z}/{$x}/{$y}@2x.jpg90?access_token=YOUR_MAPBOX_TOKEN` | `-` |
 | OpenAIP 全球航空空域与无人机禁飞/限飞区（含中国机场空域·透明叠加） | [OpenAIP](https://www.openaip.net/users/clients) | WGS84 (WebMercator) | `https://api.tiles.openaip.net/api/data/openaip/{$z}/{$x}/{$y}.png?apiKey=YOUR_OPENAIP_API_KEY` | `-` |
 
 </details>

@@ -281,7 +281,17 @@ window.atlas = (() => {
     const w=world();
     return [(lng+180)/360*w,(1-Math.asinh(Math.tan(lat*Math.PI/180))/Math.PI)*w/2];
   }
-  function layer(key){return source($(key).value);}
+  // Ephemeral comparison layer. Never add its URL to the library or recent items.
+  let privateBase=null;
+  function layer(key){
+    if(privateBase && Number($(key).value)===privateBase.map_id)return privateBase;
+    return source($(key).value);
+  }
+  function comparePrivate(base,xy){
+    privateBase=base;
+    [lng,lat]=xy;z=12;
+    openMap(base.map_id);
+  }
   function choose(key,rows,hint,preferred){
     const select=$(key);
     select.replaceChildren(...(hint?[new Option(hint,'')]:[]),...rows.map(s=>new Option(s.map_id+' · '+s.name,s.map_id)));
@@ -363,6 +373,8 @@ window.atlas = (() => {
       $('mapState').textContent='当前图层没有共同可预览层级，请切换图层。';return;
     }
     z=clamp(z,low,high);
+    $('mbCredit').hidden=!active.includes(privateBase);
+    $('mbFeedback').href='https://apps.mapbox.com/feedback/#/'+lng+'/'+lat+'/'+z;
     $('level').textContent='Z'+z;
     $('lon').value=lng.toFixed(5);$('lat').value=lat.toFixed(5);
     $('minus').disabled=z<=low;$('plus').disabled=z>=high;
@@ -380,7 +392,7 @@ window.atlas = (() => {
       if(!s)return;
       for(let x=Math.floor(left/256);x<Math.ceil((left+width)/256);x++){
         for(let y=Math.max(0,Math.floor(top/256));y<Math.min(n,Math.ceil((top+height)/256));y++){
-          const url=tileURL(s,((x%n)+n)%n,y,z);
+          const url=s===privateBase?s.tile(((x%n)+n)%n,y,z):tileURL(s,((x%n)+n)%n,y,z);
           total++;
           if(!url){failed++;continue;}
           const img=new Image(256,256);
@@ -389,7 +401,11 @@ window.atlas = (() => {
           img.onload=()=>{if(version===revision){ok++;status();}};
           img.onerror=()=>{if(version===revision){failed++;img.remove();status();}};
           if(quality(s.map_id)?.heatmap){img.style.width='256px';img.style.height='256px';}
-          box.append(img);loadPreview(img,url,s.map_id);
+          box.append(img);
+          if(s===privateBase){
+            img.style.width=img.style.height='256px';
+            img.referrerPolicy='strict-origin';img.src=url;
+          }else loadPreview(img,url,s.map_id);
         }
       }
     });
@@ -397,24 +413,26 @@ window.atlas = (() => {
   }
   function openMap(id){
     const all=SOURCES.filter(s=>mappable(s)&&!s.is_overlay);
+    if(privateBase)all.unshift(privateBase);
     if(!all.length)return showToast('暂无可预览的墨卡托底图');
     const s=all.find(s=>s.map_id===id)||all.find(s=>s.map_id===215)||all[0];
     const profile=quality(s.map_id);
     if(id && profile?.focus){[lat,lng]=profile.center;z=profile.zoom;}
     choose('baseA',all,'',s.map_id);
-    baseOptions();
+    baseOptions(privateBase?215:undefined);
     if(!id&&$('baseB').options.length>1){
       const pair=[...$('baseB').options].find(o=>o.value==='216')||$('baseB').options[1];
       $('baseB').value=pair.value;roadOptions();
     }
-    remember(s.map_id);
+    if(s!==privateBase)remember(s.map_id);
     $('mapBox').showModal();drawMap();
   }
   $('mapBox').onclose=()=>{
+    privateBase=null;$('mbCredit').hidden=true;
     revision++;drag=null;fingers.clear();setFour(false);picking('');
     for(const el of pane.querySelectorAll('div'))el.replaceChildren();
   };
-  $('baseA').onchange=()=>{remember(layer('baseA').map_id);baseOptions(layer('baseB')?.map_id);drawMap();};
+  $('baseA').onchange=()=>{if(layer('baseA')!==privateBase)remember(layer('baseA').map_id);baseOptions(layer('baseB')?.map_id);drawMap();};
   $('baseB').onchange=()=>{ $('dates').value=$('baseB').value; if(!$('dates').value)$('dates').value='';roadOptions();drawMap(); };
   $('dates').onchange=()=>{$('baseB').value=$('dates').value;roadOptions();drawMap();};
   $('road').onchange=drawMap;
@@ -558,6 +576,6 @@ window.atlas = (() => {
       baseOptions(b);$('split').value=50;drawMap();
     }
   });
-  return {draw,sort,accept,reset,remember,mappable,isStar:id=>stars.has(id)};
+  return {comparePrivate,draw,sort,accept,reset,remember,mappable,isStar:id=>stars.has(id)};
 })();
 render();

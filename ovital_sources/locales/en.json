@@ -1134,5 +1134,20 @@
   "默认地址有效区域": "Coverage of the default URL",
   "默认日期覆盖不足，最近有效对照": "default date coverage is not sufficient, recent effective control",
   "默认日期覆盖不足，近期影像有效": "default date coverage is not sufficient, recent images are effective",
-  "默认标准字号": "Default label size"
+  "默认标准字号": "Default label size",
+  "费用": "Pricing",
+  "单点检测": "Test tile",
+  "多城抽测": "Test cities",
+  "清除": "Clear",
+  "停止": "Stop",
+  "请填写公开令牌": "Enter a public pk. token",
+  "疑似空白": "Possibly blank",
+  "非图片": "Not an image",
+  "网络或解码异常": "Network or decoding error",
+  "令牌或权限受限": "Check token or permissions",
+  "请求受限": "Rate limited",
+  "从本机请求瓦片，可能计费。文件和二维码含令牌，勿分享。双倍尺寸仅支持文件导入": "Requests from this device may incur charges. Files and QR codes contain your token. Keep them private. 2× is file only.",
+  "生成失败": "Export failed",
+  "已停止": "Stopped",
+  "需自备": "Bring your own"
 }
