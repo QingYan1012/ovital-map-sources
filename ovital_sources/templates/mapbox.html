@@ -1,0 +1,19 @@
+<details id="mapbox" style="margin:12px 0">
+  <summary style="cursor:pointer"><strong>Mapbox · Satellite / Outdoors / Streets</strong></summary>
+  <p class="small" id="mbNotice"></p>
+  <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center">
+    <select id="mbStyle" aria-label="Mapbox" style="max-width:100%"></select>
+    <select id="mbCity" aria-label="City"></select>
+    <input type="password" autocomplete="off" spellcheck="false" id="mbToken" placeholder="pk.…" aria-label="Mapbox public token" style="max-width:100%">
+    <a href="https://account.mapbox.com/access-tokens/" target="_blank" rel="noopener noreferrer">Token ↗</a>
+    <a href="https://www.mapbox.com/pricing/" target="_blank" rel="noopener noreferrer" id="mbCost"></a>
+  </div>
+  <div style="display:flex;flex-wrap:wrap;gap:8px;margin:12px 0">
+    <button class="btn" id="mbTest"></button><button class="btn" id="mbBatch"></button>
+    <button class="btn" id="mbCompare"></button><button class="btn" id="mbFile">.ovmap ↓</button>
+    <button class="btn" id="mbQR">QR</button><button class="btn" id="mbClear"></button>
+  </div>
+  <div role="status" id="mbStatus"></div>
+  <img id="mbCode" hidden alt="Mapbox QR" style="max-width:100%;image-rendering:pixelated">
+  <pre id="mbLog" translate="no" style="max-height:220px;overflow:auto;white-space:pre-wrap"></pre>
+</details>

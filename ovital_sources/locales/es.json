@@ -1134,5 +1134,20 @@
   "默认地址有效区域": "Cubre la URL de carácter estándar",
   "默认日期覆盖不足，最近有效对照": "Fecha de cobertura está insuficiente, control efectivo reciente",
   "默认日期覆盖不足，近期影像有效": "La fecha de fecha está cubierta por defecto, las imágenes recientes son efectivas",
-  "默认标准字号": "tamaño de la etiqueta"
+  "默认标准字号": "tamaño de la etiqueta",
+  "费用": "Precios",
+  "单点检测": "Probar tesela",
+  "多城抽测": "Probar ciudades",
+  "清除": "Borrar",
+  "停止": "Parar",
+  "请填写公开令牌": "Introduce un token público pk.",
+  "疑似空白": "Posible vacío",
+  "非图片": "No es imagen",
+  "网络或解码异常": "Error de red o de imagen",
+  "令牌或权限受限": "Revisa el token y los permisos",
+  "请求受限": "Límite de solicitudes",
+  "从本机请求瓦片，可能计费。文件和二维码含令牌，勿分享。双倍尺寸仅支持文件导入": "Las consultas desde este equipo pueden generar cargos. No compartas archivos ni QR con el token. 2× solo en archivo.",
+  "生成失败": "Error de exportación",
+  "已停止": "Detenido",
+  "需自备": "Se requiere"
 }

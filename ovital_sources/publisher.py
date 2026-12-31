@@ -346,11 +346,21 @@ def build_readme(
         lines += ["[↑ 返回分类目录](#sources)", "", "</details>", ""]
 
     lines += [
+        '<a id="mapbox"></a>',
+        "",
+        "### Mapbox · 自备 Token",
+        "",
+        f"[打开 Mapbox 工具]({portal}#mapbox) · [申请公开令牌](https://account.mapbox.com/access-tokens/) · [计费](https://www.mapbox.com/pricing/) · [署名要求](https://docs.mapbox.com/help/dive-deeper/attribution/)",
+        "",
+        "8 款经典样式及原生卫星 1×、2× 单独提供，不计入主订阅。2× 输出 512 像素瓦片，仅提供文件导入，不代表拍摄分辨率提高。",
+        "",
+        "使用专用的 `pk.` 公开令牌。单点检测和多城抽测从当前设备发起，分屏浏览会继续请求瓦片，均可能计费。导出文件和二维码含令牌，请勿公开分享。",
+        "",
         "<details><summary>🔑 需要个人 API Key 的图源与申请入口</summary>",
         "",
-        "出于合规与稳定性考虑，以下需要个人免费申请 `tk` / `apikey` 的图源不硬编码失效公共 Key，请前往官方控制台申请后替换模板中的占位符：",
+        "出于合规与稳定性考虑，以下需要个人申请 `tk` / `apikey` 的图源不硬编码失效公共 Key，请前往官方控制台申请后替换模板中的占位符：",
         "",
-        "| 图源名称 | 官方免费申请入口 | 坐标系 | 奥维 URL 模板 | 主机编号 |",
+        "| 图源名称 | 官方申请入口 | 坐标系 | 奥维 URL 模板 | 主机编号 |",
         "| :--- | :--- | :--- | :--- | :---: |",
     ]
     for k in keyed_templates:

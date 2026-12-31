@@ -89,6 +89,8 @@ def build_portal_html(
     sources_json = json.dumps(compact_sources, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
     sources_json = sources_json.replace("<", "\\u003c")
     qr_js = _load_qr_js()
+    from .mapbox import mapbox_records
+    mb_records = json.dumps(mapbox_records(keyed_templates, subscription["sources"]))
     keyed_json = json.dumps(keyed_templates, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
     multi_groups_json = json.dumps(
         subscription.get("multi_imagery_groups", []), ensure_ascii=False, separators=(",", ":")
@@ -547,7 +549,8 @@ def build_portal_html(
   </section>
 
   <section class="panel">
-    <h2>🔑 需自备免费 API Key 的官方图源模板（天地图国家节点 / Mapbox / Thunderforest）</h2>
+    <h2>🔑 需自备 API Key 的官方图源模板（天地图国家节点 / Mapbox / Thunderforest）</h2>
+    {fragment("mapbox.html")}
     <div class="table-wrap">
       <table>
         <thead>
@@ -1282,7 +1285,9 @@ render();
 {tools}
 <script>const satelliteIndex={sat_json};
 {fragment("satellite.js")}
-{fragment("workspace.js")}</script>
+{fragment("workspace.js")}
+{fragment("mapbox.js")}
+mountMapbox({mb_records});</script>
 </body>
 </html>
 """

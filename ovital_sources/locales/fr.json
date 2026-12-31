@@ -1134,5 +1134,20 @@
   "默认地址有效区域": "La couverture de l’URL par défaut",
   "默认日期覆盖不足，最近有效对照": "La date de défaut est couverte de manière insuffisante, la dernière contrôle valide",
   "默认日期覆盖不足，近期影像有效": "La date de défaut est couverte de manière insuffisante, les images récentes sont valables",
-  "默认标准字号": "Taille de l'étiquette"
+  "默认标准字号": "Taille de l'étiquette",
+  "费用": "Tarifs",
+  "单点检测": "Tester une tuile",
+  "多城抽测": "Tester les villes",
+  "清除": "Effacer",
+  "停止": "Arrêter",
+  "请填写公开令牌": "Saisir un jeton public pk.",
+  "疑似空白": "Vide possible",
+  "非图片": "Pas une image",
+  "网络或解码异常": "Erreur réseau ou image",
+  "令牌或权限受限": "Vérifier le jeton et les droits",
+  "请求受限": "Limite atteinte",
+  "从本机请求瓦片，可能计费。文件和二维码含令牌，勿分享。双倍尺寸仅支持文件导入": "Les requêtes depuis cet appareil peuvent être facturées. Ne partagez pas les fichiers et QR contenant le jeton. 2× uniquement en fichier.",
+  "生成失败": "Échec de l’export",
+  "已停止": "Arrêté",
+  "需自备": "Clé personnelle"
 }
