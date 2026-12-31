@@ -4,6 +4,8 @@
 
 # 奥维互动地图图源订阅
 
+**简体中文** · [繁體中文](readme/README.zh-TW.md) · [English](readme/README.en.md) · [日本語](readme/README.ja.md) · [한국어](readme/README.ko.md) · [Русский](readme/README.ru.md) · [Español](readme/README.es.md) · [Français](readme/README.fr.md)
+
 ![收录图源](https://img.shields.io/badge/Sources-265-brightgreen?style=flat-square) ![Updated](https://img.shields.io/badge/Updated-2026-12-30-blue?style=flat-square) [![CI Tests](https://github.com/QingYan1012/ovital-map-sources/actions/workflows/ci.yml/badge.svg)](https://github.com/QingYan1012/ovital-map-sources/actions/workflows/ci.yml) [![MIT](https://img.shields.io/badge/License-MIT-52657f?style=flat-square)](LICENSE)
 
 扫码导入卫星影像、路网和地形图，或下载 JSON 订阅与 QGIS 配置。

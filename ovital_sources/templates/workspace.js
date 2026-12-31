@@ -251,7 +251,7 @@ window.atlas = (() => {
     for(const s of selectedSourceList()){
       for(const id of [s.overlay_id_1,s.overlay_id_2,s.map_id])if(source(id))items.add(source(id));
     }
-    const parts=['<!doctype html><meta charset="utf-8"><title>奥维二维码</title><p>按顺序先扫叠加层，再扫底图。</p>'];
+    const parts=['<!doctype html><meta charset="utf-8"><title>'+esc(ovitalText('奥维二维码'))+'</title><p>'+esc(ovitalText('按顺序先扫叠加层，再扫底图'))+'</p>'];
     for(const s of [...items].sort((a,b)=>Number(b.is_overlay)-Number(a.is_overlay))){
       parts.push('<figure style="display:inline-block;width:250px;vertical-align:top"><img width="224" src="'+qrApiUrl(s.ovobj_qr)+'"><figcaption>'+s.map_id+' · '+esc(s.name)+'</figcaption></figure>');
     }
@@ -518,7 +518,7 @@ window.atlas = (() => {
     resetFilters(true);$('speed').value='local';$('sortFilter').value='device';jumpToCatalog();
   };
   groups();
-  if(!location.search){
+  if(![...new URLSearchParams(location.search).keys()].some(key=>key!=='lang')){
     fields.forEach(key=>{if([...$(key).options].some(o=>o.value===state[key]))$(key).value=state[key];});
     if(typeof state.query==='string')syncQuery(state.query);
     if(!local.size && $('speed').value==='local')$('speed').value='';

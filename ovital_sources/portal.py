@@ -310,7 +310,7 @@ def build_portal_html(
     .mi-card .mt {{ font-size: 13.5px; font-weight: 700; }}
     .mi-card .md {{ font-size: 11.5px; color: var(--dim); }}
     .mi-tags {{ display: flex; flex-wrap: wrap; gap: 5px; }}
-    .mi-tag {{ font-size: 11px; padding: 1px 6px; border-radius: 6px; background: rgba(15,23,42,.7); color: #cbd5e1; }}
+    .mi-tag {{ max-width: min(100%, 18em); overflow:hidden; text-overflow:ellipsis; white-space:nowrap; font-size: 11px; padding: 1px 6px; border-radius: 6px; background: rgba(15,23,42,.7); color: #cbd5e1; }}
     .toast {{
       position: fixed; right: 20px; bottom: 128px; background: #0ea5e9; color: #fff;
       padding: 10px 16px; border-radius: 10px; font-size: 13px; font-weight: 600;
@@ -319,10 +319,12 @@ def build_portal_html(
     .toast.show {{ opacity: 1; }}
   {fragment("workspace.css")}
   {fragment("satellite.css")}
+  {fragment("language.css")}
   </style>
 </head>
 <body id="home">
 {fragment("workspace.html")}
+<script>{fragment("language.js")}</script>
 {fragment("satellite.html")}
 <dialog class="atlasDialog" id="perfDialog" aria-labelledby="perfHeading">
   <form method="dialog"><button class="btn">关闭</button></form>
@@ -896,7 +898,7 @@ document.getElementById('miGrid').innerHTML = MULTI_GROUPS.map(g => `<div class=
   <div>
     <div class="mt">${{esc(g.title)}}</div>
     <div class="md">${{esc(g.description)}}</div>
-    <div class="mi-tags" style="margin-top:6px;">${{g.members.slice(0, 5).map(m => `<span class="mi-tag">[${{m.map_id}}] ${{esc(m.name.slice(0, 14))}}</span>`).join('')}}</div>
+    <div class="mi-tags" style="margin-top:6px;">${{g.members.slice(0, 5).map(m => `<span class="mi-tag">[${{m.map_id}}] ${{esc(m.name)}}</span>`).join('')}}</div>
   </div>
   <div class="btn-row">
     <button type="button" class="btn primary copy-mini" onclick='openMultiImageryModal(${{JSON.stringify(g.imagery_ids)}}, ${{JSON.stringify(g.title)}})'>🛰️ 一键生成组合二维码 (${{g.count}})</button>
@@ -1144,7 +1146,7 @@ function render() {{
   const sortMode = document.getElementById('sortFilter').value;
   const rows = SOURCES.filter(s => {{
     if (window.atlas && !atlas.accept(s)) return false;
-    const hay = `${{s.map_id}} ${{s.pinyin}} ${{s.name}} ${{s.group}} ${{s.host}} ${{s.url_path}} ${{s.notes}} ${{s.projection}} ${{s.network_route}} ${{s.origin}}`.toLowerCase();
+    const hay = `${{s.map_id}} ${{s.pinyin}} ${{s.name}} ${{ovitalText(s.name)}} ${{ovitalText(s.group)}} ${{s.group}} ${{s.host}} ${{s.url_path}} ${{s.notes}} ${{s.projection}} ${{s.network_route}} ${{s.origin}}`.toLowerCase();
     if (activePreset === 'imagery') {{
       if (!s.is_satellite) return false;
     }} else if (activePreset === 'roads') {{
@@ -1174,6 +1176,8 @@ function render() {{
   }}
   try {{
     const sp = new URLSearchParams();
+    const locale = new URLSearchParams(location.search).get("lang");
+    if (locale) sp.set("lang",locale);
     if (q) sp.set('q', q);
     if (activePreset !== 'all') sp.set('preset', activePreset);
     if (originKey) sp.set('origin', originKey);
@@ -1197,7 +1201,7 @@ function render() {{
     return `<tr>
       <td style="text-align:center;">${{chkCell}}</td>
       <td><code>${{s.map_id}}</code></td>
-      <td><strong>${{highlightText(s.name, q)}}</strong>${{s.imagery?.release_date ? ' · 发布版' : s.imagery?.product_date ? ' · 产品日 '+esc(s.imagery.product_date)+(Date.now()-Date.parse(s.imagery.product_date)>=259200000?' ⚠ 滞后':'') : ''}}<div style="font-size:11.5px;color:#94a3b8">${{highlightText(s.group + (s.notes ? ' · ' + s.notes : ''), q)}}</div>${{ovPill}}</td>
+      <td><strong translate="no" title="${{esc(s.name)}}">${{highlightText(ovitalText(s.name), q)}}</strong>${{s.imagery?.release_date ? ' · 发布版' : s.imagery?.product_date ? ' · 产品日 '+esc(s.imagery.product_date)+(Date.now()-Date.parse(s.imagery.product_date)>=259200000?' ⚠ 滞后':'') : ''}}<div style="font-size:11.5px;color:#94a3b8">${{highlightText(s.group + (s.notes ? ' · ' + s.notes : ''), q)}}</div>${{ovPill}}</td>
       <td>${{routeBadge}}</td>
       <td><span class="badge b-cat">${{esc(CAT_LABELS[s.category] || s.category)}}</span></td>
       <td>${{esc(s.projection)}}</td>

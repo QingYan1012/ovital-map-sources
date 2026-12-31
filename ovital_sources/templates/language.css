@@ -1,0 +1,39 @@
+#dock .localePicker{display:inline-flex;align-items:center;position:relative;flex:none;gap:5px;min-height:36px;padding:0 9px;border:1px solid var(--border);border-radius:22px;color:var(--text);background:var(--surface);font-size:13px;white-space:nowrap}
+.localePicker select{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer}
+.localePicker:focus-within{outline:2px solid var(--accent);outline-offset:2px}
+#dock .localePicker svg{color:var(--accent)}
+#dock .localePicker:after{content:"▾";color:var(--dim)}
+#dock{column-gap:clamp(10px,1.45vw,22px)}
+html:not(:lang(zh)) #dock{flex-wrap:wrap;row-gap:6px}
+html:not(:lang(zh)) #dock .dock-search{min-width:125px}
+html:not(:lang(zh)) :is(.btn,.tab-btn,.chip,#mobileBar button,#mobileBar a){white-space:normal;line-height:1.3;text-align:center;overflow-wrap:anywhere}
+html:not(:lang(zh)) :is(.controls,.btn-row)>*{max-width:100%}
+@media(max-width:860px){
+ #dock{column-gap:8px}
+ #dock .localePicker{padding:0 7px;gap:3px}
+ #dock .deploy{font-size:12px}
+ #mobileBar>*{max-width:23%;font-size:clamp(10px,2.8vw,13px)}
+ html:not(:lang(zh)) #dock .dock-search{min-width:64px}
+}
+@media(max-width:480px){
+ #dock .localePicker svg{display:none}
+ #dock .deploy{max-width:92px;line-height:1.15;white-space:normal;text-align:center}
+ #dock{padding-inline:8px;column-gap:6px}
+ #dock .dock-search{flex-basis:0}
+ #dock #themeBtn{width:34px;height:34px}
+}
+
+@media(min-width:861px){
+ html:not(:lang(zh)) #dock .dock-search{flex-basis:128px}
+ html:not(:lang(zh)) #dock{gap:8px clamp(8px,1vw,16px)}
+}
+@media(min-width:861px) and (max-width:1120px){
+ html:not(:lang(zh)) #dock .brand{font-size:0;gap:0}
+ html:not(:lang(zh)) #dock .brand b{font-size:0}
+ html:not(:lang(zh)) #dock .brand svg{margin-right:0}
+}
+
+.mi-card,.mi-card>*,.mi-card .btn-row,.mi-tags{min-width:0;max-width:100%}
+.mi-card .btn-row button{white-space:normal;overflow-wrap:anywhere;max-width:100%}
+.mi-tag{min-width:0}
+@media(max-width:860px){#miGrid{grid-template-columns:minmax(0,1fr)}}
