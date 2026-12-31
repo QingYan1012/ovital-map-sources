@@ -1149,5 +1149,12 @@
   "从本机请求瓦片，可能计费。文件和二维码含令牌，勿分享。双倍尺寸仅支持文件导入": "Les requêtes depuis cet appareil peuvent être facturées. Ne partagez pas les fichiers et QR contenant le jeton. 2× uniquement en fichier.",
   "生成失败": "Échec de l’export",
   "已停止": "Arrêté",
-  "需自备": "Clé personnelle"
+  "需自备": "Clé personnelle",
+  "暂无可用路网": "Aucune couche routière disponible",
+  "手动选择图层": "Couche manuelle",
+  "推荐路网": "Routes suggérées",
+  "已自动替补": "Remplacement automatique",
+  "当前路网": "Routes actuelles",
+  "可用备用路网": "Autres couches routières",
+  "暂无备用路网": "Aucune autre couche routière"
 }

@@ -56,9 +56,9 @@ jobs:
         if: steps.check.outputs.duplicate != 'true'
         with:
           python-version: "3.12"
-      - name: Install image decoder for admission checks
+      - name: Install image and QR decoders
         if: steps.check.outputs.duplicate != 'true'
-        run: python -m pip install "Pillow>=11.3"
+        run: python -m pip install "Pillow>=11.3" "opencv-python-headless>=4.10"
       - name: Auto-discover, deduplicate, live-probe, and publish
         if: steps.check.outputs.duplicate != 'true'
         env:

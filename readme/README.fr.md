@@ -12,7 +12,7 @@ Ouvrez le catalogue sur un autre écran. Dans Ovital, scannez la couche routièr
 
 ## Couches routières selon le réseau
 
-**Hors de Chine continentale** · Pour les cartes mondiales WGS84, privilégiez Google 346 ou 361. À défaut, utilisez Esri 350 ou CARTO 348. Choisissez Esri 349 pour les noms et limites, ou CARTO 347 pour les cartes sombres.
+**Hors de Chine continentale** · Pour les cartes mondiales WGS84, privilégiez Google 346 ou 361. À défaut, utilisez Esri 350 ou CARTO 348. Choisissez Esri 349 pour les noms et limites, ou CARTO 347 pour les cartes sombres. Alternative de nuit · Esri Dark Gray Reference 480 (Z0–16).
 
 **En Chine continentale** · Pour les cartes de Chine GCJ-02, utilisez Amap 331 ou Tencent 344. Pour les routes sans libellés, choisissez 342 ou 343.
 

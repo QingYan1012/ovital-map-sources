@@ -570,7 +570,7 @@ def build_portal_html(
     <div class="modal-ov-row" id="qrOvBox">
       <label for="qrOverlaySelect">🛣️ 叠加路网层（所有影像图源均可自由选择 · 优先匹配相同坐标系）</label>
       <select id="qrOverlaySelect"></select>
-      <div class="modal-ov-warn" id="qrOvWarn"></div>
+      <div class="modal-ov-warn" id="qrOvWarn" role="status"></div>
     </div>
     <div class="modal-ov-row" id="qrFontBox">
       <label>🔤 路网字体大小调节（实时改写 Google scale=1/2/4 · 高德 scl=1/2 &amp; ltype · 腾讯 styleid）</label>
@@ -599,23 +599,7 @@ const CAT_LABELS = {json.dumps(CATEGORY_LABELS, ensure_ascii=False, separators=(
 const SOURCE_BY_ID = Object.fromEntries(SOURCES.map(s => [s.map_id, s]));
 const ROAD_OVERLAYS = SOURCES.filter(s => s.is_road_overlay);
 const ROAD_PLAN = {road_plan};
-// Keep manual choices available after the health-checked candidates.
-function orderRoads(rows, base) {{
-  const route = document.getElementById('routeFilter').value;
-  const p = ROAD_PLAN;
-  let ids = [];
-  if (base.projection_code === 0) {{
-    const roads = base.map_id === 219 ? p.bing : p.global;
-    ids = [...roads, ...p.labels, ...p.night];
-    if (route === 'china-direct') ids = ids.filter(id => SOURCE_BY_ID[id].network_route === route);
-  }} else if (base.projection_code === 1 && base.region === 'china') {{
-    const roads = base.map_id === 203 ? p.tencent : p.china;
-    ids = route === 'overseas' ? [...p.china_google, ...roads, ...p.plain] : [...roads, ...p.plain];
-  }}
-  const rank = row => ids.includes(row.map_id) ? ids.indexOf(row.map_id) : Infinity;
-  rows.sort((a,b) => rank(a) - rank(b));
-  return rows.find(row => ids.includes(row.map_id))?.map_id || 0;
-}}
+{fragment("road_plan.js")}
 const selectedSources = new Set();
 let currentModalSource = null;
 let currentModalMultiIds = null;
@@ -718,7 +702,8 @@ function renderModalQr() {{
   if (currentModalMultiIds && currentModalMultiIds.length) {{
     fontBox.style.display = 'flex';
     const items = currentModalMultiIds.map(id => SOURCE_BY_ID[id]).filter(Boolean);
-    const neededOvIds = [...new Set(items.map(s => s.overlay_id_2 || s.overlay_id_1).filter(id => id > 0 && SOURCE_BY_ID[id]))];
+    const plans = items.map(qrRoads);
+    const neededOvIds = [...new Set(plans.map(plan => plan.selected).filter(Boolean))];
     const cards = [];
     let lastHint = '所有共享路网已同步应用当前字号档位';
     neededOvIds.forEach(ovId => {{
@@ -728,11 +713,12 @@ function renderModalQr() {{
       cards.push(`<div class="modal-qr-box"><div class="step">① 先扫共享路网 [${{ov.map_id}}]</div><div class="qname">${{esc(tuned.name)}}</div><img src="${{qrApiUrl(tuned.payload)}}" alt="ov" /><button class="btn copy-mini" onclick='copyText(${{JSON.stringify(tuned.payload)}})'>复制路网协议串</button></div>`);
     }});
     items.forEach((s, idx) => {{
-      const ovId = s.overlay_id_2 || s.overlay_id_1 || 0;
+      const ovId = plans[idx].selected;
       const bp = withOverlayOnOvobj(s.ovobj_qr, ovId);
       cards.push(`<div class="modal-qr-box"><div class="step">② 影像 #${{idx + 1}} [${{s.map_id}}]${{ovId ? ' → 绑 ' + ovId : ''}}</div><div class="qname">${{esc(s.name)}}</div><img src="${{qrApiUrl(bp)}}" alt="sat" /><button class="btn primary copy-mini" onclick='copyText(${{JSON.stringify(bp)}})'>复制影像协议串</button></div>`);
     }});
-    hintEl.textContent = lastHint;
+    hintEl.textContent = [neededOvIds.length ? lastHint : '', ...new Set(plans.map(plan =>
+      roadStatus(plan, plan.selected, true)))].filter(Boolean).join(' · ');
     pair.innerHTML = cards.join('');
     return;
   }}
@@ -745,6 +731,9 @@ function renderModalQr() {{
   const warn = document.getElementById('qrOvWarn');
   if (ov && ov.projection_code !== src.projection_code) {{
     warn.textContent = `⚠️ 注意：当前底图为 ${{src.projection}}，所选路网为 ${{ov.projection}}，跨坐标系叠加可能产生 300～600 米偏移。`;
+    warn.style.display = 'block';
+  }} else if (!src.is_overlay) {{
+    warn.textContent = roadStatus(qrRoads(src), ovId, sel.dataset.auto === '1');
     warn.style.display = 'block';
   }} else {{
     warn.style.display = 'none';
@@ -803,14 +792,10 @@ function openSourceQr(mapId) {{
     ovBox.style.display = 'none';
   }} else {{
     ovBox.style.display = 'flex';
-    const sameProj = ROAD_OVERLAYS.filter(o => o.projection_code === src.projection_code &&
-      o.map_id !== src.map_id && ['global',src.region].includes(o.region) &&
-      Math.max(o.min_zoom,src.min_zoom)<=Math.min(o.max_zoom,src.max_zoom));
-
-    const first = orderRoads(sameProj, src);
-    const bound = src.overlay_id_2 || src.overlay_id_1 || 0;
-    const route = document.getElementById('routeFilter').value;
-    const defaultOv = route && src.is_satellite && bound && first ? first : bound;
+    const plan = qrRoads(src);
+    const sameProj = plan.rows;
+    const defaultOv = plan.selected;
+    sel.dataset.auto = '1';
     let htmlOpts = `<option value="0"${{defaultOv === 0 ? ' selected' : ''}}>🚫 不叠加路网（仅纯底图）</option>`;
     if (sameProj.length) {{
       htmlOpts += `<optgroup label="✅ 相同坐标系推荐（${{esc(src.projection)}}）">`;
@@ -833,7 +818,10 @@ function openMultiImageryModal(ids, title) {{
   document.getElementById('qrModal').classList.add('show');
 }}
 
-document.getElementById('qrOverlaySelect').addEventListener('change', renderModalQr);
+document.getElementById('qrOverlaySelect').addEventListener('change', event => {{
+  event.target.dataset.auto = '0';
+  renderModalQr();
+}});
 document.querySelectorAll('#qrFontBar .font-btn').forEach(btn => {{
   btn.addEventListener('click', () => {{
     currentFontSize = btn.dataset.fs || 'normal';

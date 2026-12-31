@@ -326,7 +326,7 @@ def _version_bits(ver: int) -> int:
     return (ver << 12) | rem
 
 
-def make_qr_matrix(text: str) -> list[list[bool]]:
+def make_qr_matrix(text: str, *, mask: int | None = None) -> list[list[bool]]:
     """Build a standard ISO/IEC 18004 QR code boolean matrix (True = dark module)."""
     payload = text.encode("utf-8")
     ver = _select_version(len(payload))
@@ -476,7 +476,11 @@ def make_qr_matrix(text: str) -> list[list[bool]]:
 
     best_mat: list[list[bool]] | None = None
     best_pen = 10**9
+    if mask is not None and mask not in range(8):
+        raise ValueError("QR mask must be between 0 and 7")
     for mid, fn in enumerate(mask_fns):
+        if mask is not None and mid != mask:
+            continue
         cand = [
             [grid[r][c] ^ (not is_func[r][c] and fn(r, c)) for c in range(size)]
             for r in range(size)
@@ -500,9 +504,9 @@ from functools import lru_cache
 
 
 @lru_cache(maxsize=256)
-def render_qr_png(text: str, scale: int = 8, border: int = 4) -> bytes:
+def render_qr_png(text: str, scale: int = 8, border: int = 4, *, mask: int | None = None) -> bytes:
     """Render an ISO/IEC 18004 QR code as a compact 1-bit monochrome PNG (~6x smaller than 8-bit)."""
-    mat = make_qr_matrix(text)
+    mat = make_qr_matrix(text, mask=mask)
     n = len(mat)
     dim = (n + border * 2) * scale
     row_bytes_len = (dim + 7) // 8
@@ -546,10 +550,10 @@ def render_qr_png(text: str, scale: int = 8, border: int = 4) -> bytes:
     )
 
 
-def write_ovobj_qr_png(path: Path, src: MapSource, scale: int = 8, border: int = 4) -> str:
+def write_ovobj_qr_png(path: Path, src: MapSource, scale: int = 8, border: int = 4, *, mask: int | None = None) -> str:
     """Write a scannable OvitalMap QR PNG for `src` and return the encoded `ovobj?t=37` payload."""
     payload = encode_ovobj_qr(src)
-    png_bytes = render_qr_png(payload, scale=scale, border=border)
+    png_bytes = render_qr_png(payload, scale=scale, border=border, mask=mask)
     path.parent.mkdir(parents=True, exist_ok=True)
     if not path.exists() or path.read_bytes() != png_bytes:
         path.write_bytes(png_bytes)

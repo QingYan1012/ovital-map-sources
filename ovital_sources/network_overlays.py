@@ -5,7 +5,7 @@ from .readme_atlas import eligible, hist
 GROUPS = {
     "global": (346, 361, 350, 348),
     "labels": (349, 348),
-    "night": (347,),
+    "night": (347, 480),
     "china": (331, 344),
     "plain": (342, 343),
     "china_google": (345,),
