@@ -4,7 +4,7 @@ import unittest
 import xml.etree.ElementTree as ET
 from pathlib import Path
 
-from ovital_sources.readme_atlas import ranking, write_charts
+from ovital_sources.readme_atlas import collection, panel, ranking, trend, write_charts
 from ovital_sources.readme_guide import diagnostics, picks
 
 
@@ -18,6 +18,29 @@ def source(mid, samples=8, **extra):
 
 
 class AtlasTests(unittest.TestCase):
+    def test_collection_common_scale(self):
+        for counts in [(1200, 599, 265), (0, 0, 0)]:
+            card = ET.fromstring(panel("筛选", collection(*counts)))
+            bars = card.findall(".//{*}rect[@class='bar']")
+            tracks = card.findall(".//{*}rect[@class='track']")
+            self.assertEqual((len(bars), len(tracks)), (3, 3))
+            self.assertEqual(len({r.get("x") for r in bars + tracks}), 1)
+            self.assertEqual(len({r.get("width") for r in tracks}), 1)
+            for bar, track, count in zip(bars, tracks, counts):
+                self.assertEqual(bar.get("y"), track.get("y"))
+                expected = float(track.get("width")) * count / max(1, counts[0])
+                self.assertAlmostEqual(float(bar.get("width")), expected, places=2)
+            labels = card.findall(".//{*}text[@text-anchor='end']")
+            self.assertEqual([t.text for t in labels], [f"{v:,}" for v in counts])
+            self.assertEqual(len({t.get("x") for t in labels}), 1)
+
+    def test_flat_trend(self):
+        card = ET.fromstring(panel("趋势", trend({"2026-01-02": 7, "2026-01-01": 7})))
+        dots = card.findall(".//{*}circle")
+        self.assertEqual(len(dots), 2)
+        self.assertEqual(dots[0].get("cy"), dots[1].get("cy"))
+        self.assertLess(float(dots[0].get("cx")), float(dots[1].get("cx")))
+
     def test_rankings(self):
         rows = [source(1, grace=True), source(2, alive=False), source(3, 4),
                 source(4), source(5, 10), source(6, latency_ms=None)]

@@ -4,15 +4,15 @@
 
 # 奥维互动地图图源订阅
 
-**简体中文** · [繁體中文](readme/README.zh-TW.md) · [English](readme/README.en.md) · [日本語](readme/README.ja.md) · [한국어](readme/README.ko.md) · [Русский](readme/README.ru.md) · [Español](readme/README.es.md) · [Français](readme/README.fr.md)
+<a href="#sources"><img alt="收录图源" src="https://img.shields.io/badge/Sources-265-16836c?style=flat-square"></a> <a href="#changes"><img alt="最后更新" src="https://img.shields.io/badge/Updated-2026-12-30-2869c4?style=flat-square"></a> <a href="https://github.com/QingYan1012/ovital-map-sources/actions/workflows/ci.yml"><img alt="CI Tests" src="https://github.com/QingYan1012/ovital-map-sources/actions/workflows/ci.yml/badge.svg"></a> <a href="LICENSE"><img alt="MIT" src="https://img.shields.io/badge/License-MIT-52657f?style=flat-square"></a>
 
-![收录图源](https://img.shields.io/badge/Sources-265-brightgreen?style=flat-square) ![Updated](https://img.shields.io/badge/Updated-2026-12-30-blue?style=flat-square) [![CI Tests](https://github.com/QingYan1012/ovital-map-sources/actions/workflows/ci.yml/badge.svg)](https://github.com/QingYan1012/ovital-map-sources/actions/workflows/ci.yml) [![MIT](https://img.shields.io/badge/License-MIT-52657f?style=flat-square)](LICENSE)
+🌐 **简体中文** · [繁體中文](readme/README.zh-TW.md) · [English](readme/README.en.md) · [日本語](readme/README.ja.md) · [한국어](readme/README.ko.md) · [Русский](readme/README.ru.md) · [Español](readme/README.es.md) · [Français](readme/README.fr.md)
 
 扫码导入卫星影像、路网和地形图，或下载 JSON 订阅与 QGIS 配置。
 
 **[常用二维码](#common-qr) · [⚡ 直连部署](#direct-deploy) · [下载二维码包](dist/recommended-qr.zip) · [下载与订阅](#download) · [在线选图](https://qingyan1012.github.io/ovital-map-sources/)**
 
-[导入教程](#import) · [测速报告](#quality) · [场景推荐](#picks) · [图源清单](#sources) · [常见问题](#faq)
+[导入教程](#import) · [质量记录](#quality) · [场景推荐](#picks) · [图源清单](#sources) · [常见问题](#faq)
 
 | 收录图源 | 国内候选 | 海外线路 | 图源分类 |
 | ---: | ---: | ---: | ---: |
@@ -30,7 +30,7 @@
 
 ## 📱 常用图源二维码
 
-**组合地图**按同一行的步骤导入。**单层地图**只扫一张。点击二维码可打开原图。
+**组合地图**先扫路网或注记，再扫同组底图。**单层地图**只扫一张。点击二维码可打开原图。
 
 每个编号只需导入一次。两组谷歌卫星使用不同坐标系，请选配同一行的路网。
 
@@ -110,7 +110,7 @@ flowchart LR
 
 <a id="picks"></a>
 
-## 按用途选图
+## 🧭 按用途选图
 
 在[在线管理页](https://qingyan1012.github.io/ovital-map-sources/)按名称选图。这里使用全量订阅编号。
 
@@ -223,7 +223,7 @@ flowchart LR
 
 <a id="import"></a>
 
-## 📱 扫码导入
+## 📲 扫码导入
 
 - **电脑**　打开「自定义地图 → 自定义地图管理 → 扫描二维码」，选择保存的二维码图片。
 - **Android / iOS**　用奥维扫描另一台设备上的二维码。若当前版本支持相册识别，也可选取已保存的原图。
@@ -322,11 +322,11 @@ Windows 奥维 10.7.7 实测拒绝了脚本生成的精品文件。下列文件�
 
 更新于 **2026-12-31 04:27 (北京时间)** · [测活报告](dist/report.json) · [测速与配准](docs/quality.html)
 
-| 采集 | 去重剔除 | 候选 | 收录 | 未收录 |
+| 原始采集 | 去重及排除 | 去重保留 | 最终收录 | 未收录 |
 | ---: | ---: | ---: | ---: | ---: |
-| 1200 | 601 | 599 | 265 | 334 |
+| 1,200 | 601 | 599 | 265 | 334 |
 
-本轮收录比例为 **44.2%**。部分图源可能因健康记录暂缓检测或在宽限期内保留。
+去重后保留 **599** 条候选，最终收录 **265** 条，收录率 **44.2%**。部分图源可能延期检测或处于宽限期。
 
 <details><summary>查看各来源采集数量</summary>
 
@@ -360,14 +360,28 @@ Windows 奥维 10.7.7 实测拒绝了脚本生成的精品文件。下列文件�
 
 <a id="quality"></a>
 
-## 质量记录
+## 📈 质量记录
 
-[<img src="docs/readme/categories.svg" width="416" alt="按类别分布">](docs/readme/categories.svg) | [<img src="docs/readme/routes.svg" width="416" alt="按线路分布">](docs/readme/routes.svg)
-:---: | :---:
-[<img src="docs/readme/collection.svg" width="416" alt="筛选数量">](docs/readme/collection.svg) | [<img src="docs/readme/trend.svg" width="416" alt="最近发布批次">](docs/readme/trend.svg)
-[<img src="docs/readme/history.svg" width="416" alt="历史可用率">](docs/readme/history.svg) | [<img src="docs/readme/latency.svg" width="416" alt="海外延迟">](docs/readme/latency.svg)
+点击图表可查看原图。筛选条以原始采集量为基准，趋势图按发布批次等距排列。
 
-趋势横轴按发布批次等距排列，最多保留 [30 份快照](docs/readme/history.json)。两张榜单只看仍收录且未处于宽限期的有效记录。历史可用率相同时优先展示样本较多的图源。
+<p align="center">
+  <a href="docs/readme/categories.svg"><img src="docs/readme/categories.svg" width="396" alt="图源分类"></a>
+  <a href="docs/readme/routes.svg"><img src="docs/readme/routes.svg" width="396" alt="订阅线路"></a>
+</p>
+
+<p align="center">
+  <a href="docs/readme/collection.svg"><img src="docs/readme/collection.svg" width="396" alt="原始采集、去重保留与最终收录"></a>
+  <a href="docs/readme/trend.svg"><img src="docs/readme/trend.svg" width="396" alt="最近 30 次发布的收录趋势"></a>
+</p>
+
+<p align="center">
+  <a href="docs/readme/history.svg"><img src="docs/readme/history.svg" width="396" alt="历史可用率与样本数"></a>
+  <a href="docs/readme/latency.svg"><img src="docs/readme/latency.svg" width="396" alt="海外节点单次延迟"></a>
+</p>
+
+两份榜单均排除宽限保留的图源。历史可用率相同时，样本较多的排在前面。
+
+[最近 30 份快照](docs/readme/history.json) · [检测报告](dist/report.json) · [返回统计](#status)
 
 <details><summary>查看排名明细与健康记录</summary>
 
@@ -458,23 +472,27 @@ flowchart LR
 
 ## 🗂️ 图源清单
 
-展开分类查看参数。需要复制瓦片路径时，再展开该分类的地址表。
+按分类展开查看参数和瓦片地址。每组最多显示 20 条，点击分类末尾的链接可返回目录。
 
 > 表中「延迟」为 GitHub 海外节点（`ubuntu-latest`）测活耗时，不代表中国大陆访问速度。
 
-<details><summary>国内主流（高德 / 腾讯 / 百度）（9）</summary>
+[国内主流](#maps-china-mainstream) · [高清卫星与遥感影像](#maps-satellite-imagery) · [户外地形](#maps-outdoor-topo) · [全球矢量底图](#maps-vector-street) · [透明叠加图层](#maps-overlays-thematic) · [港澳台与亚太](#maps-asia-pacific-official) · [历史影像图源](#maps-historical-imagery)
+
+<a id="maps-china-mainstream"></a>
+
+<details><summary><strong>国内主流（高德 / 腾讯 / 百度）</strong> · 9 条</summary>
 
 | 编号与名称 | 坐标系与层级 | 格式与延迟 |
-| --- | --- | --- |
-| `200`<br>高德卫星影像图 | GCJ-02 (火星墨卡托)<br>Z1-18 | JPG<br>0ms |
-| `201`<br>高德矢量电子地图 | GCJ-02 (火星墨卡托)<br>Z1-18 | PNG<br>1950ms |
-| `202`<br>高德标准电子地图（wprd） | GCJ-02 (火星墨卡托)<br>Z1-18 | PNG<br>1800ms |
-| `203`<br>腾讯卫星影像图 | GCJ-02 (火星墨卡托)<br>Z1-18 | JPG<br>2800ms |
-| `204`<br>腾讯标准电子地图 | GCJ-02 (火星墨卡托)<br>Z1-18 | PNG<br>2900ms |
-| `205`<br>腾讯暗黑电子地图 | GCJ-02 (火星墨卡托)<br>Z1-18 | PNG<br>1950ms |
-| `209`<br>腾讯地图 | GCJ-02 (火星墨卡托)<br>Z1-18 | JPG<br>3400ms |
-| `531`<br>高德地图大字体（老版） | GCJ-02 (火星墨卡托)<br>Z1-18 | PNG<br>2600ms |
-| `207`<br>高德标准地图（Normal） | GCJ-02 (火星墨卡托)<br>Z1-19 | PNG<br>1050ms |
+| --- | --- | ---: |
+| `200`<br>高德卫星影像图 | GCJ-02 (火星墨卡托)<br>Z1–18 | JPG<br>0 ms |
+| `201`<br>高德矢量电子地图 | GCJ-02 (火星墨卡托)<br>Z1–18 | PNG<br>1,950 ms |
+| `202`<br>高德标准电子地图（wprd） | GCJ-02 (火星墨卡托)<br>Z1–18 | PNG<br>1,800 ms |
+| `203`<br>腾讯卫星影像图 | GCJ-02 (火星墨卡托)<br>Z1–18 | JPG<br>2,800 ms |
+| `204`<br>腾讯标准电子地图 | GCJ-02 (火星墨卡托)<br>Z1–18 | PNG<br>2,900 ms |
+| `205`<br>腾讯暗黑电子地图 | GCJ-02 (火星墨卡托)<br>Z1–18 | PNG<br>1,950 ms |
+| `209`<br>腾讯地图 | GCJ-02 (火星墨卡托)<br>Z1–18 | JPG<br>3,400 ms |
+| `531`<br>高德地图大字体（老版） | GCJ-02 (火星墨卡托)<br>Z1–18 | PNG<br>2,600 ms |
+| `207`<br>高德标准地图（Normal） | GCJ-02 (火星墨卡托)<br>Z1–19 | PNG<br>1,050 ms |
 
 <details><summary>瓦片地址与主机编号</summary>
 
@@ -492,58 +510,38 @@ flowchart LR
 
 </details>
 
+[↑ 返回分类目录](#sources)
+
 </details>
 
-<details><summary>高清卫星与遥感影像（46）</summary>
+<a id="maps-satellite-imagery"></a>
+
+<details><summary><strong>高清卫星与遥感影像</strong> · 46 条</summary>
+
+<details><summary>第 1–20 条 · Google 卫星影像（无偏移 WGS84） 等</summary>
 
 | 编号与名称 | 坐标系与层级 | 格式与延迟 |
-| --- | --- | --- |
-| `210`<br>Google 卫星影像（无偏移 WGS84） | WGS84 (WebMercator)<br>Z1-21 | JPG<br>0ms |
-| `211`<br>Google 卫星混合图（中文标注） | WGS84 (WebMercator)<br>Z1-21 | JPG<br>0ms |
-| `212`<br>Google 卫星影像（火星坐标 GCJ-02） | GCJ-02 (火星墨卡托)<br>Z1-21 | JPG<br>0ms |
-| `213`<br>Google Earth 超清卫星（khms 自动追踪最新版） | WGS84 (WebMercator)<br>Z1-21 | JPG<br>3600ms |
-| `214`<br>Google 卫星混合图（火星坐标 GCJ-02） | GCJ-02 (火星墨卡托)<br>Z1-21 | JPG<br>5900ms |
-| `215`<br>Esri ArcGIS 全球高清卫星影像 | WGS84 (WebMercator)<br>Z1-19 | JPG<br>0ms |
-| `216`<br>Esri ArcGIS Clarity 超清卫星影像 | WGS84 (WebMercator)<br>Z1-19 | JPG<br>800ms |
-| `217`<br>Bing 必应高清卫星影像（自动追踪最新版） | WGS84 (WebMercator)<br>Z1-19 | JPG<br>1150ms |
-| `218`<br>Bing 必应卫星混合图（中文标注·自动追踪最新版） | WGS84 (WebMercator)<br>Z1-19 | JPG<br>3850ms |
-| `219`<br>Bing 必应最新动态卫星影像（免版本号永不过期） | WGS84 (WebMercator)<br>Z1-19 | JPG<br>350ms |
-| `220`<br>Bing 必应最新动态卫星混合路网（中文） | WGS84 (WebMercator)<br>Z1-19 | JPG<br>1700ms |
-| `221`<br>EOX Sentinel-2 无云卫星影像 (2025) | WGS84 (WebMercator)<br>Z1-15 | JPG<br>1100ms |
-| `222`<br>USGS 美国国家高清卫星影像 | WGS84 (WebMercator)<br>Z1-16 | JPG<br>850ms |
-| `532`<br>Esri Wayback 最新卫星影像 (2026-12-17) | WGS84 (WebMercator)<br>Z1-19 | PNG<br>1100ms |
-| `583`<br>NOAA21 VIIRS 真彩色 | WGS84 (WebMercator)<br>Z1-9 | JPG<br>2500ms |
-| `584`<br>NOAA21 VIIRS M11-I2-I1 | WGS84 (WebMercator)<br>Z1-9 | JPG<br>2250ms |
-| `585`<br>NOAA21 VIIRS M3-I3-M11 | WGS84 (WebMercator)<br>Z1-9 | JPG<br>2050ms |
-| `586`<br>NOAA20 VIIRS 真彩色 | WGS84 (WebMercator)<br>Z1-9 | JPG<br>1350ms |
-| `587`<br>NOAA20 VIIRS M11-I2-I1 | WGS84 (WebMercator)<br>Z1-9 | JPG<br>2050ms |
-| `588`<br>NOAA20 VIIRS M3-I3-M11 | WGS84 (WebMercator)<br>Z1-9 | JPG<br>1450ms |
-| `224`<br>[AT] Vienna: Orthofoto (aerial image) | WGS84 (WebMercator)<br>Z10-21 | JPG<br>950ms |
-| `235`<br>[CH] Kanton Aargau 20cm (AGIS 2025) | WGS84 (WebMercator)<br>Z4-20 | PNG<br>1050ms |
-| `253`<br>[DE] Berlin/Geoportal DOP20RGB (2025) | WGS84 (WebMercator)<br>Z1-20 | PNG<br>1450ms |
-| `254`<br>[DE] Berlin/Geoportal DOP20RGB (2025) Sommer | WGS84 (WebMercator)<br>Z1-20 | PNG<br>3950ms |
-| `255`<br>[DE] Berlin/Geoportal DOP20RGB (2026) | WGS84 (WebMercator)<br>Z1-20 | PNG<br>6700ms |
-| `467`<br>Arcgis_World_Imagery_Firefly | WGS84 (WebMercator)<br>Z1-12 | JPG<br>1950ms |
-| `257`<br>Bing Maps Satellite Imagery | WGS84 (WebMercator)<br>Z0-19 | JPG<br>2850ms |
-| `258`<br>Bing卫星中文地名混合图（路网偏） | WGS84 (WebMercator)<br>Z1-18 | JPG<br>650ms |
-| `259`<br>BING卫星图 | WGS84 (WebMercator)<br>Z1-18 | JPG<br>450ms |
-| `260`<br>Bing卫星英文地名混合图（地名偏） | WGS84 (WebMercator)<br>Z1-18 | JPG<br>2850ms |
-| `261`<br>BING卫星路网英文地名混合图（路网偏） | WGS84 (WebMercator)<br>Z1-18 | JPG<br>2100ms |
-| `546`<br>Blue Marble Shaded Relief (MODIS) | WGS84 (WebMercator)<br>Z0-8 | JPG<br>300ms |
-| `547`<br>Blue Marble Shaded Relief and Bathymetry (MODIS) | WGS84 (WebMercator)<br>Z0-8 | JPG<br>550ms |
-| `548`<br>Digital Elevation Model (Color Index, SRTM) | WGS84 (WebMercator)<br>Z0-12 | PNG<br>850ms |
-| `262`<br>Esri.AntarcticImagery | WGS84 (WebMercator)<br>Z1-24 | PNG<br>2250ms |
-| `274`<br>gibs.earthdata.nasa.gov / GoogleMapsCompatible_Level9 | WGS84 (WebMercator)<br>Z1-18 | JPG<br>650ms |
-| `264`<br>Google Satellite | WGS84 (WebMercator)<br>Z0-20 | JPG<br>500ms |
-| `265`<br>Google Satellite Hybrid | WGS84 (WebMercator)<br>Z0-19 | JPG<br>7300ms |
-| `266`<br>Google_TMS_11 | GCJ-02 (火星墨卡托)<br>Z1-18 | JPG<br>400ms |
-| `267`<br>Google_TMS_12 | GCJ-02 (火星墨卡托)<br>Z1-18 | PNG<br>3400ms |
-| `589`<br>NASA VIIRS Black Marble | WGS84 (WebMercator)<br>Z0-8 | PNG<br>800ms |
-| `533`<br>NIMBO – Free Satellite Basemap | WGS84 (WebMercator)<br>Z0-19 | PNG<br>3000ms |
-| `275`<br>service.pdok.nl / EPSG:3857 | WGS84 (WebMercator)<br>Z1-18 | JPG<br>700ms |
-| `590`<br>tiles.maps.eox.at / g | WGS84 (WebMercator)<br>Z1-18 | JPG<br>2050ms |
-| `591`<br>tiles.maps.eox.at / g | WGS84 (WebMercator)<br>Z1-18 | JPG<br>1850ms |
-| `276`<br>智图北京街区专题图 | GCJ-02 (火星墨卡托)<br>Z1-15 | PNG<br>1400ms |
+| --- | --- | ---: |
+| `210`<br>Google 卫星影像（无偏移 WGS84） | WGS84 (WebMercator)<br>Z1–21 | JPG<br>0 ms |
+| `211`<br>Google 卫星混合图（中文标注） | WGS84 (WebMercator)<br>Z1–21 | JPG<br>0 ms |
+| `212`<br>Google 卫星影像（火星坐标 GCJ-02） | GCJ-02 (火星墨卡托)<br>Z1–21 | JPG<br>0 ms |
+| `213`<br>Google Earth 超清卫星（khms 自动追踪最新版） | WGS84 (WebMercator)<br>Z1–21 | JPG<br>3,600 ms |
+| `214`<br>Google 卫星混合图（火星坐标 GCJ-02） | GCJ-02 (火星墨卡托)<br>Z1–21 | JPG<br>5,900 ms |
+| `215`<br>Esri ArcGIS 全球高清卫星影像 | WGS84 (WebMercator)<br>Z1–19 | JPG<br>0 ms |
+| `216`<br>Esri ArcGIS Clarity 超清卫星影像 | WGS84 (WebMercator)<br>Z1–19 | JPG<br>800 ms |
+| `217`<br>Bing 必应高清卫星影像（自动追踪最新版） | WGS84 (WebMercator)<br>Z1–19 | JPG<br>1,150 ms |
+| `218`<br>Bing 必应卫星混合图（中文标注·自动追踪最新版） | WGS84 (WebMercator)<br>Z1–19 | JPG<br>3,850 ms |
+| `219`<br>Bing 必应最新动态卫星影像（免版本号永不过期） | WGS84 (WebMercator)<br>Z1–19 | JPG<br>350 ms |
+| `220`<br>Bing 必应最新动态卫星混合路网（中文） | WGS84 (WebMercator)<br>Z1–19 | JPG<br>1,700 ms |
+| `221`<br>EOX Sentinel-2 无云卫星影像 (2025) | WGS84 (WebMercator)<br>Z1–15 | JPG<br>1,100 ms |
+| `222`<br>USGS 美国国家高清卫星影像 | WGS84 (WebMercator)<br>Z1–16 | JPG<br>850 ms |
+| `532`<br>Esri Wayback 最新卫星影像 (2026-12-17) | WGS84 (WebMercator)<br>Z1–19 | PNG<br>1,100 ms |
+| `583`<br>NOAA21 VIIRS 真彩色 | WGS84 (WebMercator)<br>Z1–9 | JPG<br>2,500 ms |
+| `584`<br>NOAA21 VIIRS M11-I2-I1 | WGS84 (WebMercator)<br>Z1–9 | JPG<br>2,250 ms |
+| `585`<br>NOAA21 VIIRS M3-I3-M11 | WGS84 (WebMercator)<br>Z1–9 | JPG<br>2,050 ms |
+| `586`<br>NOAA20 VIIRS 真彩色 | WGS84 (WebMercator)<br>Z1–9 | JPG<br>1,350 ms |
+| `587`<br>NOAA20 VIIRS M11-I2-I1 | WGS84 (WebMercator)<br>Z1–9 | JPG<br>2,050 ms |
+| `588`<br>NOAA20 VIIRS M3-I3-M11 | WGS84 (WebMercator)<br>Z1–9 | JPG<br>1,450 ms |
 
 <details><summary>瓦片地址与主机编号</summary>
 
@@ -569,6 +567,40 @@ flowchart LR
 | `586` | `https://gibs.earthdata.nasa.gov/wmts/epsg3857/best/VIIRS_NOAA20_CorrectedReflectance_TrueColor/default//GoogleMapsCompatible_Level9/{$z}/{$y}/{$x}.jpeg` | `-` |
 | `587` | `https://gibs.earthdata.nasa.gov/wmts/epsg3857/best/VIIRS_NOAA20_CorrectedReflectance_BandsM11-I2-I1/default//GoogleMapsCompatible_Level9/{$z}/{$y}/{$x}.jpeg` | `-` |
 | `588` | `https://gibs.earthdata.nasa.gov/wmts/epsg3857/best/VIIRS_NOAA20_CorrectedReflectance_BandsM3-I3-M11/default//GoogleMapsCompatible_Level9/{$z}/{$y}/{$x}.jpeg` | `-` |
+
+</details>
+
+</details>
+
+<details><summary>第 21–40 条 · [AT] Vienna: Orthofoto (aerial image) 等</summary>
+
+| 编号与名称 | 坐标系与层级 | 格式与延迟 |
+| --- | --- | ---: |
+| `224`<br>[AT] Vienna: Orthofoto (aerial image) | WGS84 (WebMercator)<br>Z10–21 | JPG<br>950 ms |
+| `235`<br>[CH] Kanton Aargau 20cm (AGIS 2025) | WGS84 (WebMercator)<br>Z4–20 | PNG<br>1,050 ms |
+| `253`<br>[DE] Berlin/Geoportal DOP20RGB (2025) | WGS84 (WebMercator)<br>Z1–20 | PNG<br>1,450 ms |
+| `254`<br>[DE] Berlin/Geoportal DOP20RGB (2025) Sommer | WGS84 (WebMercator)<br>Z1–20 | PNG<br>3,950 ms |
+| `255`<br>[DE] Berlin/Geoportal DOP20RGB (2026) | WGS84 (WebMercator)<br>Z1–20 | PNG<br>6,700 ms |
+| `467`<br>Arcgis_World_Imagery_Firefly | WGS84 (WebMercator)<br>Z1–12 | JPG<br>1,950 ms |
+| `257`<br>Bing Maps Satellite Imagery | WGS84 (WebMercator)<br>Z0–19 | JPG<br>2,850 ms |
+| `258`<br>Bing卫星中文地名混合图（路网偏） | WGS84 (WebMercator)<br>Z1–18 | JPG<br>650 ms |
+| `259`<br>BING卫星图 | WGS84 (WebMercator)<br>Z1–18 | JPG<br>450 ms |
+| `260`<br>Bing卫星英文地名混合图（地名偏） | WGS84 (WebMercator)<br>Z1–18 | JPG<br>2,850 ms |
+| `261`<br>BING卫星路网英文地名混合图（路网偏） | WGS84 (WebMercator)<br>Z1–18 | JPG<br>2,100 ms |
+| `546`<br>Blue Marble Shaded Relief (MODIS) | WGS84 (WebMercator)<br>Z0–8 | JPG<br>300 ms |
+| `547`<br>Blue Marble Shaded Relief and Bathymetry (MODIS) | WGS84 (WebMercator)<br>Z0–8 | JPG<br>550 ms |
+| `548`<br>Digital Elevation Model (Color Index, SRTM) | WGS84 (WebMercator)<br>Z0–12 | PNG<br>850 ms |
+| `262`<br>Esri.AntarcticImagery | WGS84 (WebMercator)<br>Z1–24 | PNG<br>2,250 ms |
+| `274`<br>gibs.earthdata.nasa.gov / GoogleMapsCompatible_Level9 | WGS84 (WebMercator)<br>Z1–18 | JPG<br>650 ms |
+| `264`<br>Google Satellite | WGS84 (WebMercator)<br>Z0–20 | JPG<br>500 ms |
+| `265`<br>Google Satellite Hybrid | WGS84 (WebMercator)<br>Z0–19 | JPG<br>7,300 ms |
+| `266`<br>Google_TMS_11 | GCJ-02 (火星墨卡托)<br>Z1–18 | JPG<br>400 ms |
+| `267`<br>Google_TMS_12 | GCJ-02 (火星墨卡托)<br>Z1–18 | PNG<br>3,400 ms |
+
+<details><summary>瓦片地址与主机编号</summary>
+
+| 编号 | 奥维 URL 模板 | 主机编号 |
+| --- | --- | --- |
 | `224` | `https://mapsneu.wien.gv.at/wmts/lb/farbe/google3857/{$z}/{$y}/{$x}.jpeg` | `-` |
 | `235` | `https://mapproxy.osm.ch/tiles/AGIS2025/EPSG900913/{$z}/{$x}/{$y}.png?origin=nw` | `-` |
 | `253` | `https://tiles.codefor.de/berlin/geoportal/luftbilder/2025-dop20rgb/{$z}/{$x}/{$y}.png` | `-` |
@@ -589,6 +621,26 @@ flowchart LR
 | `265` | `https://mt1.google.com/vt/lyrs=y&x={$x}&y={$y}&z={$z}` | `-` |
 | `266` | `https://www.google.cn/maps/vt?lyrs=s@189&gl=cn&x={$x}&y={$y}&z={$z}` | `0-3` |
 | `267` | `https://www.google.cn/maps/vt?lyrs=y@189&gl=cn&x={$x}&y={$y}&z={$z}` | `0-3` |
+
+</details>
+
+</details>
+
+<details><summary>第 41–46 条 · NASA VIIRS Black Marble 等</summary>
+
+| 编号与名称 | 坐标系与层级 | 格式与延迟 |
+| --- | --- | ---: |
+| `589`<br>NASA VIIRS Black Marble | WGS84 (WebMercator)<br>Z0–8 | PNG<br>800 ms |
+| `533`<br>NIMBO – Free Satellite Basemap | WGS84 (WebMercator)<br>Z0–19 | PNG<br>3,000 ms |
+| `275`<br>service.pdok.nl / EPSG:3857 | WGS84 (WebMercator)<br>Z1–18 | JPG<br>700 ms |
+| `590`<br>tiles.maps.eox.at / g | WGS84 (WebMercator)<br>Z1–18 | JPG<br>2,050 ms |
+| `591`<br>tiles.maps.eox.at / g | WGS84 (WebMercator)<br>Z1–18 | JPG<br>1,850 ms |
+| `276`<br>智图北京街区专题图 | GCJ-02 (火星墨卡托)<br>Z1–15 | PNG<br>1,400 ms |
+
+<details><summary>瓦片地址与主机编号</summary>
+
+| 编号 | 奥维 URL 模板 | 主机编号 |
+| --- | --- | --- |
 | `589` | `https://gibs.earthdata.nasa.gov/wmts/epsg3857/best/VIIRS_Black_Marble/default/2016-01-01/GoogleMapsCompatible_Level8/{$z}/{$y}/{$x}.png` | `-` |
 | `533` | `https://prod-data.nimbo.earth/mapcache-free/tms/1.0.0/latest@kermap/{$z}/{$x}/{$y!}.png` | `-` |
 | `275` | `https://service.pdok.nl/hwh/luchtfotorgb/wmts/v1_0/Actueel_ortho25/EPSG:3857/{$z}/{$x}/{$y}.jpeg` | `-` |
@@ -600,37 +652,38 @@ flowchart LR
 
 </details>
 
-<details><summary>户外地形 / 等高线 / 徒步骑行（27）</summary>
+[↑ 返回分类目录](#sources)
+
+</details>
+
+<a id="maps-outdoor-topo"></a>
+
+<details><summary><strong>户外地形 / 等高线 / 徒步骑行</strong> · 27 条</summary>
+
+<details><summary>第 1–20 条 · 腾讯地形晕渲地图 等</summary>
 
 | 编号与名称 | 坐标系与层级 | 格式与延迟 |
-| --- | --- | --- |
-| `277`<br>腾讯地形晕渲地图 | GCJ-02 (火星墨卡托)<br>Z1-14 | JPG<br>2950ms |
-| `278`<br>Google 地形等高线图（中文） | WGS84 (WebMercator)<br>Z1-16 | JPG<br>3250ms |
-| `279`<br>OpenTopoMap 户外等高线地形图 | WGS84 (WebMercator)<br>Z1-17 | PNG<br>2200ms |
-| `280`<br>CyclOSM 户外骑行与等高线图 | WGS84 (WebMercator)<br>Z1-20 | PNG<br>2300ms |
-| `281`<br>Esri World Topo 全球地形图 | WGS84 (WebMercator)<br>Z1-19 | JPG<br>2800ms |
-| `282`<br>Esri NatGeo 国家地理经典地图 | WGS84 (WebMercator)<br>Z1-16 | JPG<br>2700ms |
-| `283`<br>Esri 全球山体阴影（Hillshade） | WGS84 (WebMercator)<br>Z1-16 | JPG<br>1550ms |
-| `284`<br>USGS 美国国家地形等高线图 | WGS84 (WebMercator)<br>Z1-16 | JPG<br>1800ms |
-| `285`<br>[CH] Kanton Aargau 50cm DTM/Hillshade | WGS84 (WebMercator)<br>Z2-19 | PNG<br>2200ms |
-| `286`<br>api.thunderforest.com / cycle | WGS84 (WebMercator)<br>Z1-18 | PNG<br>1850ms |
-| `287`<br>api.thunderforest.com / outdoors | WGS84 (WebMercator)<br>Z1-18 | PNG<br>3800ms |
-| `288`<br>Argenmap (topográfico) | WGS84 (WebMercator)<br>Z0-19 | PNG<br>2850ms |
-| `289`<br>Australia - Tasmania LIST Topographic | WGS84 (WebMercator)<br>Z0-19 | PNG<br>2850ms |
-| `290`<br>Bing地形图 | GCJ-02 (火星墨卡托)<br>Z1-18 | JPG<br>1700ms |
-| `549`<br>Digital Elevation Model (Color Shaded Relief, ASTER, Terra) | WGS84 (WebMercator)<br>Z0-12 | JPG<br>900ms |
-| `291`<br>ESRI National Geographic USA Topo Maps | WGS84 (WebMercator)<br>Z0-19 | PNG<br>250ms |
-| `292`<br>FREEMAP SK | WGS84 (WebMercator)<br>Z0-19 | PNG<br>1500ms |
-| `293`<br>gibs.earthdata.nasa.gov / GoogleMapsCompatible_Level12 | WGS84 (WebMercator)<br>Z1-18 | JPG<br>1000ms |
-| `550`<br>Google Terrain | WGS84 (WebMercator)<br>Z0-19 | PNG<br>3900ms |
-| `551`<br>Google Terrain Hybrid | WGS84 (WebMercator)<br>Z0-19 | PNG<br>5250ms |
-| `552`<br>OpenTopoMap | WGS84 (WebMercator)<br>Z1-17 | PNG<br>2000ms |
-| `492`<br>server.arcgisonline.com / tile | WGS84 (WebMercator)<br>Z1-18 | PNG<br>2100ms |
-| `491`<br>Tiles (C) Esri -- Source: Esri | WGS84 (WebMercator)<br>Z1-18 | PNG<br>2050ms |
-| `592`<br>tiles.maps.eox.at / g | WGS84 (WebMercator)<br>Z1-18 | JPG<br>1300ms |
-| `294`<br>UN.ClearMap | WGS84 (WebMercator)<br>Z1-18 | PNG<br>2850ms |
-| `593`<br>World Hillshade Dark | WGS84 (WebMercator)<br>Z0-16 | PNG<br>1300ms |
-| `295`<br>智图山体阴影专题图 | WGS84 (WebMercator)<br>Z1-10 | PNG<br>3150ms |
+| --- | --- | ---: |
+| `277`<br>腾讯地形晕渲地图 | GCJ-02 (火星墨卡托)<br>Z1–14 | JPG<br>2,950 ms |
+| `278`<br>Google 地形等高线图（中文） | WGS84 (WebMercator)<br>Z1–16 | JPG<br>3,250 ms |
+| `279`<br>OpenTopoMap 户外等高线地形图 | WGS84 (WebMercator)<br>Z1–17 | PNG<br>2,200 ms |
+| `280`<br>CyclOSM 户外骑行与等高线图 | WGS84 (WebMercator)<br>Z1–20 | PNG<br>2,300 ms |
+| `281`<br>Esri World Topo 全球地形图 | WGS84 (WebMercator)<br>Z1–19 | JPG<br>2,800 ms |
+| `282`<br>Esri NatGeo 国家地理经典地图 | WGS84 (WebMercator)<br>Z1–16 | JPG<br>2,700 ms |
+| `283`<br>Esri 全球山体阴影（Hillshade） | WGS84 (WebMercator)<br>Z1–16 | JPG<br>1,550 ms |
+| `284`<br>USGS 美国国家地形等高线图 | WGS84 (WebMercator)<br>Z1–16 | JPG<br>1,800 ms |
+| `285`<br>[CH] Kanton Aargau 50cm DTM/Hillshade | WGS84 (WebMercator)<br>Z2–19 | PNG<br>2,200 ms |
+| `286`<br>api.thunderforest.com / cycle | WGS84 (WebMercator)<br>Z1–18 | PNG<br>1,850 ms |
+| `287`<br>api.thunderforest.com / outdoors | WGS84 (WebMercator)<br>Z1–18 | PNG<br>3,800 ms |
+| `288`<br>Argenmap (topográfico) | WGS84 (WebMercator)<br>Z0–19 | PNG<br>2,850 ms |
+| `289`<br>Australia - Tasmania LIST Topographic | WGS84 (WebMercator)<br>Z0–19 | PNG<br>2,850 ms |
+| `290`<br>Bing地形图 | GCJ-02 (火星墨卡托)<br>Z1–18 | JPG<br>1,700 ms |
+| `549`<br>Digital Elevation Model (Color Shaded Relief, ASTER, Terra) | WGS84 (WebMercator)<br>Z0–12 | JPG<br>900 ms |
+| `291`<br>ESRI National Geographic USA Topo Maps | WGS84 (WebMercator)<br>Z0–19 | PNG<br>250 ms |
+| `292`<br>FREEMAP SK | WGS84 (WebMercator)<br>Z0–19 | PNG<br>1,500 ms |
+| `293`<br>gibs.earthdata.nasa.gov / GoogleMapsCompatible_Level12 | WGS84 (WebMercator)<br>Z1–18 | JPG<br>1,000 ms |
+| `550`<br>Google Terrain | WGS84 (WebMercator)<br>Z0–19 | PNG<br>3,900 ms |
+| `551`<br>Google Terrain Hybrid | WGS84 (WebMercator)<br>Z0–19 | PNG<br>5,250 ms |
 
 <details><summary>瓦片地址与主机编号</summary>
 
@@ -656,6 +709,27 @@ flowchart LR
 | `293` | `https://gibs.earthdata.nasa.gov/wmts/epsg3857/best/ASTER_GDEM_Greyscale_Shaded_Relief/default/GoogleMapsCompatible_Level12/{$z}/{$y}/{$x}.jpg` | `-` |
 | `550` | `https://mt1.google.com/vt/lyrs=t&x={$x}&y={$y}&z={$z}` | `-` |
 | `551` | `https://mt1.google.com/vt/lyrs=p&x={$x}&y={$y}&z={$z}` | `-` |
+
+</details>
+
+</details>
+
+<details><summary>第 21–27 条 · OpenTopoMap 等</summary>
+
+| 编号与名称 | 坐标系与层级 | 格式与延迟 |
+| --- | --- | ---: |
+| `552`<br>OpenTopoMap | WGS84 (WebMercator)<br>Z1–17 | PNG<br>2,000 ms |
+| `492`<br>server.arcgisonline.com / tile | WGS84 (WebMercator)<br>Z1–18 | PNG<br>2,100 ms |
+| `491`<br>Tiles (C) Esri -- Source: Esri | WGS84 (WebMercator)<br>Z1–18 | PNG<br>2,050 ms |
+| `592`<br>tiles.maps.eox.at / g | WGS84 (WebMercator)<br>Z1–18 | JPG<br>1,300 ms |
+| `294`<br>UN.ClearMap | WGS84 (WebMercator)<br>Z1–18 | PNG<br>2,850 ms |
+| `593`<br>World Hillshade Dark | WGS84 (WebMercator)<br>Z0–16 | PNG<br>1,300 ms |
+| `295`<br>智图山体阴影专题图 | WGS84 (WebMercator)<br>Z1–10 | PNG<br>3,150 ms |
+
+<details><summary>瓦片地址与主机编号</summary>
+
+| 编号 | 奥维 URL 模板 | 主机编号 |
+| --- | --- | --- |
 | `552` | `https://tile.opentopomap.org/{$z}/{$x}/{$y}.png` | `-` |
 | `492` | `https://server.arcgisonline.com/ArcGIS/rest/services/World_Terrain_Base/MapServer/tile/{$z}/{$y}/{$x}` | `-` |
 | `491` | `https://server.arcgisonline.com/ArcGIS/rest/services/World_Shaded_Relief/MapServer/tile/{$z}/{$y}/{$x}` | `-` |
@@ -668,75 +742,38 @@ flowchart LR
 
 </details>
 
-<details><summary>全球矢量底图 / 暗黑极简（65）</summary>
+[↑ 返回分类目录](#sources)
+
+</details>
+
+<a id="maps-vector-street"></a>
+
+<details><summary><strong>全球矢量底图 / 暗黑极简</strong> · 65 条</summary>
+
+<details><summary>第 1–20 条 · Google 电子路网地图（中文） 等</summary>
 
 | 编号与名称 | 坐标系与层级 | 格式与延迟 |
-| --- | --- | --- |
-| `297`<br>Google 电子路网地图（中文） | GCJ-02 (火星墨卡托)<br>Z1-21 | PNG<br>2800ms |
-| `298`<br>Google 经典路网街道图（中文 lyrs=r） | WGS84 (WebMercator)<br>Z1-21 | PNG<br>2550ms |
-| `299`<br>Bing 必应最新动态中文路网地形（国内直连） | WGS84 (WebMercator)<br>Z1-19 | JPG<br>4450ms |
-| `300`<br>Bing 必应最新暗黑中文路网图（国内直连） | WGS84 (WebMercator)<br>Z1-19 | PNG<br>2500ms |
-| `301`<br>Bing 必应最新浅灰极简路网图 | WGS84 (WebMercator)<br>Z1-19 | PNG<br>2600ms |
-| `302`<br>Bing 必应矢量街道图（中文·自动追踪最新版） | WGS84 (WebMercator)<br>Z1-19 | PNG<br>2150ms |
-| `303`<br>OpenStreetMap 标准矢量图 | WGS84 (WebMercator)<br>Z1-19 | PNG<br>1850ms |
-| `304`<br>OSM Humanitarian 人道主义高清图 | WGS84 (WebMercator)<br>Z1-19 | PNG<br>1250ms |
-| `305`<br>CartoDB Voyager 现代彩色底图 | WGS84 (WebMercator)<br>Z1-20 | PNG<br>1350ms |
-| `306`<br>CartoDB Positron 极简浅灰底图 | WGS84 (WebMercator)<br>Z1-20 | PNG<br>2550ms |
-| `307`<br>CartoDB Dark Matter 极简暗黑底图 | WGS84 (WebMercator)<br>Z1-20 | PNG<br>3300ms |
-| `308`<br>[AT] Vienna: Mehrzweckkarte (general purpose) | WGS84 (WebMercator)<br>Z10-19 | JPG<br>2300ms |
-| `309`<br>[CH] Stadt Zürich Übersichtsplan | WGS84 (WebMercator)<br>Z3-21 | PNG<br>1400ms |
-| `310`<br>[DE] Berlin/Geoportal ALKIS | WGS84 (WebMercator)<br>Z1-21 | PNG<br>850ms |
-| `311`<br>[DE] Berlin/Geoportal Baumbestand, Alkis s/w | WGS84 (WebMercator)<br>Z1-21 | PNG<br>3300ms |
-| `312`<br>[DE] Berlin/Geoportal Straßenbefahrung 2014, Alkis | WGS84 (WebMercator)<br>Z1-21 | PNG<br>2700ms |
-| `313`<br>[DE] Offene Regionalkarte Mecklenburg-Vorpommern (ORKa.MV) | WGS84 (WebMercator)<br>Z12-19 | PNG<br>1700ms |
-| `314`<br>api.thunderforest.com / landscape | WGS84 (WebMercator)<br>Z1-18 | PNG<br>4750ms |
-| `315`<br>api.thunderforest.com / transport | WGS84 (WebMercator)<br>Z1-18 | PNG<br>2100ms |
-| `476`<br>Arcgis_World_Street_Map | WGS84 (WebMercator)<br>Z1-22 | JPG<br>1200ms |
-| `316`<br>Bing Maps | WGS84 (WebMercator)<br>Z0-19 | PNG<br>1150ms |
-| `317`<br>Bing夜景图 | GCJ-02 (火星墨卡托)<br>Z1-18 | JPG<br>2550ms |
-| `553`<br>CartoDb Dark Matter | WGS84 (WebMercator)<br>Z0-20 | PNG<br>1250ms |
-| `554`<br>CartoDb Positron | WGS84 (WebMercator)<br>Z0-20 | PNG<br>1350ms |
-| `318`<br>ESRI Gray (dark) | WGS84 (WebMercator)<br>Z0-16 | PNG<br>2950ms |
-| `319`<br>ESRI Gray (light) | WGS84 (WebMercator)<br>Z1-20 | PNG<br>2350ms |
-| `320`<br>Esri.ArcticOceanBase | WGS84 (WebMercator)<br>Z1-24 | PNG<br>900ms |
-| `321`<br>freemap.sk / T | WGS84 (WebMercator)<br>Z1-18 | JPG<br>1400ms |
-| `555`<br>Google Maps | GCJ-02 (火星墨卡托)<br>Z0-19 | PNG<br>3450ms |
-| `322`<br>Google_TMS_10 | GCJ-02 (火星墨卡托)<br>Z1-18 | PNG<br>1750ms |
-| `323`<br>GURS: Road lines | WGS84 (WebMercator)<br>Z8-19 | PNG<br>1900ms |
-| `594`<br>Kaartgegevens (C) Kadaster | WGS84 (WebMercator)<br>Z1-18 | PNG<br>3800ms |
-| `595`<br>Kaartgegevens (C) Kadaster | WGS84 (WebMercator)<br>Z1-18 | PNG<br>3650ms |
-| `596`<br>Kaartgegevens (C) Kadaster | WGS84 (WebMercator)<br>Z1-18 | PNG<br>3700ms |
-| `597`<br>Kaartgegevens (C) Kadaster | WGS84 (WebMercator)<br>Z1-18 | PNG<br>1700ms |
-| `324`<br>map.atownsend.org.uk / hot | WGS84 (WebMercator)<br>Z1-18 | PNG<br>3100ms |
-| `325`<br>OpenPlanetary Mars Basemap v0.2 | WGS84 (WebMercator)<br>Z0-19 | PNG<br>2250ms |
-| `326`<br>OSM Veloroad | WGS84 (WebMercator)<br>Z6-15 | PNG<br>2500ms |
-| `603`<br>s3.amazonaws.com / terrarium | WGS84 (WebMercator)<br>Z1-18 | PNG<br>4350ms |
-| `463`<br>server.arcgisonline.com / tile | WGS84 (WebMercator)<br>Z1-18 | PNG<br>600ms |
-| `598`<br>sgx.geodatenzentrum.de / WEBMERCATOR | WGS84 (WebMercator)<br>Z1-18 | PNG<br>4200ms |
-| `604`<br>storage.googleapis.com / occurrence | WGS84 (WebMercator)<br>Z1-18 | PNG<br>1450ms |
-| `328`<br>tile.memomaps.de / tilegen | WGS84 (WebMercator)<br>Z1-18 | PNG<br>2400ms |
-| `329`<br>tile.mtbmap.cz / mtbmap_tiles | WGS84 (WebMercator)<br>Z1-18 | PNG<br>1450ms |
-| `330`<br>tile.openstreetmap.be / osmbe | WGS84 (WebMercator)<br>Z1-18 | PNG<br>4500ms |
-| `332`<br>tile.openstreetmap.bzh / br | WGS84 (WebMercator)<br>Z1-18 | PNG<br>3200ms |
-| `333`<br>tile.openstreetmap.bzh / ca | WGS84 (WebMercator)<br>Z1-18 | PNG<br>7250ms |
-| `334`<br>tile.openstreetmap.de / tiles | WGS84 (WebMercator)<br>Z1-18 | PNG<br>3150ms |
-| `335`<br>tile.openstreetmap.fr / osmfr | WGS84 (WebMercator)<br>Z1-18 | PNG<br>2600ms |
-| `336`<br>tile.osm.ch / osm-swiss-style | WGS84 (WebMercator)<br>Z1-18 | PNG<br>2450ms |
-| `337`<br>tile.osm.ch / switzerland | WGS84 (WebMercator)<br>Z1-18 | PNG<br>2350ms |
-| `338`<br>tileserver.memomaps.de / tilegen | WGS84 (WebMercator)<br>Z1-18 | PNG<br>2750ms |
-| `599`<br>tms-pnoa-ma.idee.es / pnoa-ma | WGS84 (WebMercator)<br>Z1-18 | JPG<br>2500ms |
-| `564`<br>今昔マップ(首都圏・1896-1909年) | WGS84 (WebMercator)<br>Z8-16 | PNG<br>2100ms |
-| `565`<br>今昔マップ(首都圏・1917-1924年) | WGS84 (WebMercator)<br>Z8-16 | PNG<br>2400ms |
-| `566`<br>今昔マップ(首都圏・1927-1939年) | WGS84 (WebMercator)<br>Z8-16 | PNG<br>3500ms |
-| `567`<br>今昔マップ(首都圏・1944-1954年) | WGS84 (WebMercator)<br>Z8-16 | PNG<br>2450ms |
-| `568`<br>今昔マップ(首都圏・1965-1968年) | WGS84 (WebMercator)<br>Z8-16 | PNG<br>2850ms |
-| `569`<br>今昔マップ(首都圏・1975-1978年) | WGS84 (WebMercator)<br>Z8-16 | PNG<br>2900ms |
-| `570`<br>今昔マップ(首都圏・1983-1987年) | WGS84 (WebMercator)<br>Z8-16 | PNG<br>2000ms |
-| `571`<br>今昔マップ(首都圏・1992-1995年) | WGS84 (WebMercator)<br>Z8-16 | PNG<br>2450ms |
-| `572`<br>今昔マップ(首都圏・1998-2005年) | WGS84 (WebMercator)<br>Z8-16 | PNG<br>2250ms |
-| `339`<br>智图GeoQ_TMS_17 | GCJ-02 (火星墨卡托)<br>Z1-18 | PNG<br>5950ms |
-| `340`<br>東京図測量原図(農林機構) | WGS84 (WebMercator)<br>Z0-17 | JPG<br>2100ms |
-| `341`<br>迅速測図(農林機構) | WGS84 (WebMercator)<br>Z0-17 | JPG<br>3700ms |
+| --- | --- | ---: |
+| `297`<br>Google 电子路网地图（中文） | GCJ-02 (火星墨卡托)<br>Z1–21 | PNG<br>2,800 ms |
+| `298`<br>Google 经典路网街道图（中文 lyrs=r） | WGS84 (WebMercator)<br>Z1–21 | PNG<br>2,550 ms |
+| `299`<br>Bing 必应最新动态中文路网地形（国内直连） | WGS84 (WebMercator)<br>Z1–19 | JPG<br>4,450 ms |
+| `300`<br>Bing 必应最新暗黑中文路网图（国内直连） | WGS84 (WebMercator)<br>Z1–19 | PNG<br>2,500 ms |
+| `301`<br>Bing 必应最新浅灰极简路网图 | WGS84 (WebMercator)<br>Z1–19 | PNG<br>2,600 ms |
+| `302`<br>Bing 必应矢量街道图（中文·自动追踪最新版） | WGS84 (WebMercator)<br>Z1–19 | PNG<br>2,150 ms |
+| `303`<br>OpenStreetMap 标准矢量图 | WGS84 (WebMercator)<br>Z1–19 | PNG<br>1,850 ms |
+| `304`<br>OSM Humanitarian 人道主义高清图 | WGS84 (WebMercator)<br>Z1–19 | PNG<br>1,250 ms |
+| `305`<br>CartoDB Voyager 现代彩色底图 | WGS84 (WebMercator)<br>Z1–20 | PNG<br>1,350 ms |
+| `306`<br>CartoDB Positron 极简浅灰底图 | WGS84 (WebMercator)<br>Z1–20 | PNG<br>2,550 ms |
+| `307`<br>CartoDB Dark Matter 极简暗黑底图 | WGS84 (WebMercator)<br>Z1–20 | PNG<br>3,300 ms |
+| `308`<br>[AT] Vienna: Mehrzweckkarte (general purpose) | WGS84 (WebMercator)<br>Z10–19 | JPG<br>2,300 ms |
+| `309`<br>[CH] Stadt Zürich Übersichtsplan | WGS84 (WebMercator)<br>Z3–21 | PNG<br>1,400 ms |
+| `310`<br>[DE] Berlin/Geoportal ALKIS | WGS84 (WebMercator)<br>Z1–21 | PNG<br>850 ms |
+| `311`<br>[DE] Berlin/Geoportal Baumbestand, Alkis s/w | WGS84 (WebMercator)<br>Z1–21 | PNG<br>3,300 ms |
+| `312`<br>[DE] Berlin/Geoportal Straßenbefahrung 2014, Alkis | WGS84 (WebMercator)<br>Z1–21 | PNG<br>2,700 ms |
+| `313`<br>[DE] Offene Regionalkarte Mecklenburg-Vorpommern (ORKa.MV) | WGS84 (WebMercator)<br>Z12–19 | PNG<br>1,700 ms |
+| `314`<br>api.thunderforest.com / landscape | WGS84 (WebMercator)<br>Z1–18 | PNG<br>4,750 ms |
+| `315`<br>api.thunderforest.com / transport | WGS84 (WebMercator)<br>Z1–18 | PNG<br>2,100 ms |
+| `476`<br>Arcgis_World_Street_Map | WGS84 (WebMercator)<br>Z1–22 | JPG<br>1,200 ms |
 
 <details><summary>瓦片地址与主机编号</summary>
 
@@ -762,6 +799,40 @@ flowchart LR
 | `314` | `https://api.thunderforest.com/landscape/{$z}/{$x}/{$y}.png` | `-` |
 | `315` | `https://api.thunderforest.com/transport/{$z}/{$x}/{$y}.png` | `-` |
 | `476` | `https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{$z}/{$y}/{$x}` | `-` |
+
+</details>
+
+</details>
+
+<details><summary>第 21–40 条 · Bing Maps 等</summary>
+
+| 编号与名称 | 坐标系与层级 | 格式与延迟 |
+| --- | --- | ---: |
+| `316`<br>Bing Maps | WGS84 (WebMercator)<br>Z0–19 | PNG<br>1,150 ms |
+| `317`<br>Bing夜景图 | GCJ-02 (火星墨卡托)<br>Z1–18 | JPG<br>2,550 ms |
+| `553`<br>CartoDb Dark Matter | WGS84 (WebMercator)<br>Z0–20 | PNG<br>1,250 ms |
+| `554`<br>CartoDb Positron | WGS84 (WebMercator)<br>Z0–20 | PNG<br>1,350 ms |
+| `318`<br>ESRI Gray (dark) | WGS84 (WebMercator)<br>Z0–16 | PNG<br>2,950 ms |
+| `319`<br>ESRI Gray (light) | WGS84 (WebMercator)<br>Z1–20 | PNG<br>2,350 ms |
+| `320`<br>Esri.ArcticOceanBase | WGS84 (WebMercator)<br>Z1–24 | PNG<br>900 ms |
+| `321`<br>freemap.sk / T | WGS84 (WebMercator)<br>Z1–18 | JPG<br>1,400 ms |
+| `555`<br>Google Maps | GCJ-02 (火星墨卡托)<br>Z0–19 | PNG<br>3,450 ms |
+| `322`<br>Google_TMS_10 | GCJ-02 (火星墨卡托)<br>Z1–18 | PNG<br>1,750 ms |
+| `323`<br>GURS: Road lines | WGS84 (WebMercator)<br>Z8–19 | PNG<br>1,900 ms |
+| `594`<br>Kaartgegevens (C) Kadaster | WGS84 (WebMercator)<br>Z1–18 | PNG<br>3,800 ms |
+| `595`<br>Kaartgegevens (C) Kadaster | WGS84 (WebMercator)<br>Z1–18 | PNG<br>3,650 ms |
+| `596`<br>Kaartgegevens (C) Kadaster | WGS84 (WebMercator)<br>Z1–18 | PNG<br>3,700 ms |
+| `597`<br>Kaartgegevens (C) Kadaster | WGS84 (WebMercator)<br>Z1–18 | PNG<br>1,700 ms |
+| `324`<br>map.atownsend.org.uk / hot | WGS84 (WebMercator)<br>Z1–18 | PNG<br>3,100 ms |
+| `325`<br>OpenPlanetary Mars Basemap v0.2 | WGS84 (WebMercator)<br>Z0–19 | PNG<br>2,250 ms |
+| `326`<br>OSM Veloroad | WGS84 (WebMercator)<br>Z6–15 | PNG<br>2,500 ms |
+| `603`<br>s3.amazonaws.com / terrarium | WGS84 (WebMercator)<br>Z1–18 | PNG<br>4,350 ms |
+| `463`<br>server.arcgisonline.com / tile | WGS84 (WebMercator)<br>Z1–18 | PNG<br>600 ms |
+
+<details><summary>瓦片地址与主机编号</summary>
+
+| 编号 | 奥维 URL 模板 | 主机编号 |
+| --- | --- | --- |
 | `316` | `https://ecn.dynamic.t0.tiles.virtualearth.net/comp/CompositionHandler/{$x}{$y}{$z}{4}?mkt=en-us&it=G,VE,BX,L,LA&shading=hill` | `-` |
 | `317` | `http://t.ssl.ak.dynamic.tiles.virtualearth.net/comp/ch/{$x}{$y}{$z}{4}?mkt=zh-CN&it=G,LC,BX,RL&n=z&og=1526&cstl=vbd` | `-` |
 | `553` | `http://basemaps.cartocdn.com/dark_all/{$z}/{$x}/{$y}.png` | `-` |
@@ -782,6 +853,40 @@ flowchart LR
 | `326` | `https://tile.osmz.ru/veloroad/{$z}/{$x}/{$y}.png` | `-` |
 | `603` | `https://s3.amazonaws.com/elevation-tiles-prod/terrarium/{$z}/{$x}/{$y}.png` | `-` |
 | `463` | `https://server.arcgisonline.com/ArcGIS/rest/services/Ocean/World_Ocean_Base/MapServer/tile/{$z}/{$y}/{$x}` | `-` |
+
+</details>
+
+</details>
+
+<details><summary>第 41–60 条 · sgx.geodatenzentrum.de / WEBMERCATOR 等</summary>
+
+| 编号与名称 | 坐标系与层级 | 格式与延迟 |
+| --- | --- | ---: |
+| `598`<br>sgx.geodatenzentrum.de / WEBMERCATOR | WGS84 (WebMercator)<br>Z1–18 | PNG<br>4,200 ms |
+| `604`<br>storage.googleapis.com / occurrence | WGS84 (WebMercator)<br>Z1–18 | PNG<br>1,450 ms |
+| `328`<br>tile.memomaps.de / tilegen | WGS84 (WebMercator)<br>Z1–18 | PNG<br>2,400 ms |
+| `329`<br>tile.mtbmap.cz / mtbmap_tiles | WGS84 (WebMercator)<br>Z1–18 | PNG<br>1,450 ms |
+| `330`<br>tile.openstreetmap.be / osmbe | WGS84 (WebMercator)<br>Z1–18 | PNG<br>4,500 ms |
+| `332`<br>tile.openstreetmap.bzh / br | WGS84 (WebMercator)<br>Z1–18 | PNG<br>3,200 ms |
+| `333`<br>tile.openstreetmap.bzh / ca | WGS84 (WebMercator)<br>Z1–18 | PNG<br>7,250 ms |
+| `334`<br>tile.openstreetmap.de / tiles | WGS84 (WebMercator)<br>Z1–18 | PNG<br>3,150 ms |
+| `335`<br>tile.openstreetmap.fr / osmfr | WGS84 (WebMercator)<br>Z1–18 | PNG<br>2,600 ms |
+| `336`<br>tile.osm.ch / osm-swiss-style | WGS84 (WebMercator)<br>Z1–18 | PNG<br>2,450 ms |
+| `337`<br>tile.osm.ch / switzerland | WGS84 (WebMercator)<br>Z1–18 | PNG<br>2,350 ms |
+| `338`<br>tileserver.memomaps.de / tilegen | WGS84 (WebMercator)<br>Z1–18 | PNG<br>2,750 ms |
+| `599`<br>tms-pnoa-ma.idee.es / pnoa-ma | WGS84 (WebMercator)<br>Z1–18 | JPG<br>2,500 ms |
+| `564`<br>今昔マップ(首都圏・1896-1909年) | WGS84 (WebMercator)<br>Z8–16 | PNG<br>2,100 ms |
+| `565`<br>今昔マップ(首都圏・1917-1924年) | WGS84 (WebMercator)<br>Z8–16 | PNG<br>2,400 ms |
+| `566`<br>今昔マップ(首都圏・1927-1939年) | WGS84 (WebMercator)<br>Z8–16 | PNG<br>3,500 ms |
+| `567`<br>今昔マップ(首都圏・1944-1954年) | WGS84 (WebMercator)<br>Z8–16 | PNG<br>2,450 ms |
+| `568`<br>今昔マップ(首都圏・1965-1968年) | WGS84 (WebMercator)<br>Z8–16 | PNG<br>2,850 ms |
+| `569`<br>今昔マップ(首都圏・1975-1978年) | WGS84 (WebMercator)<br>Z8–16 | PNG<br>2,900 ms |
+| `570`<br>今昔マップ(首都圏・1983-1987年) | WGS84 (WebMercator)<br>Z8–16 | PNG<br>2,000 ms |
+
+<details><summary>瓦片地址与主机编号</summary>
+
+| 编号 | 奥维 URL 模板 | 主机编号 |
+| --- | --- | --- |
 | `598` | `https://sgx.geodatenzentrum.de/wmts_topplus_open/tile/1.0.0/web/default/WEBMERCATOR/{$z}/{$y}/{$x}.png` | `-` |
 | `604` | `https://storage.googleapis.com/global-surface-water/tiles2021/occurrence/{$z}/{$x}/{$y}.png` | `-` |
 | `328` | `https://tile.memomaps.de/tilegen/{$z}/{$x}/{$y}.png` | `-` |
@@ -802,6 +907,25 @@ flowchart LR
 | `568` | `https://ktgis.net/kjmapw/kjtilemap/tokyo50/03/{$z}/{$x}/{$y!}.png` | `-` |
 | `569` | `https://ktgis.net/kjmapw/kjtilemap/tokyo50/04/{$z}/{$x}/{$y!}.png` | `-` |
 | `570` | `https://ktgis.net/kjmapw/kjtilemap/tokyo50/05/{$z}/{$x}/{$y!}.png` | `-` |
+
+</details>
+
+</details>
+
+<details><summary>第 61–65 条 · 今昔マップ(首都圏・1992-1995年) 等</summary>
+
+| 编号与名称 | 坐标系与层级 | 格式与延迟 |
+| --- | --- | ---: |
+| `571`<br>今昔マップ(首都圏・1992-1995年) | WGS84 (WebMercator)<br>Z8–16 | PNG<br>2,450 ms |
+| `572`<br>今昔マップ(首都圏・1998-2005年) | WGS84 (WebMercator)<br>Z8–16 | PNG<br>2,250 ms |
+| `339`<br>智图GeoQ_TMS_17 | GCJ-02 (火星墨卡托)<br>Z1–18 | PNG<br>5,950 ms |
+| `340`<br>東京図測量原図(農林機構) | WGS84 (WebMercator)<br>Z0–17 | JPG<br>2,100 ms |
+| `341`<br>迅速測図(農林機構) | WGS84 (WebMercator)<br>Z0–17 | JPG<br>3,700 ms |
+
+<details><summary>瓦片地址与主机编号</summary>
+
+| 编号 | 奥维 URL 模板 | 主机编号 |
+| --- | --- | --- |
 | `571` | `https://ktgis.net/kjmapw/kjtilemap/tokyo50/06/{$z}/{$x}/{$y!}.png` | `-` |
 | `572` | `https://ktgis.net/kjmapw/kjtilemap/tokyo50/07/{$z}/{$x}/{$y!}.png` | `-` |
 | `339` | `https://thematic.geoq.cn/arcgis/rest/services/ThematicMaps/WorldHydroMap/MapServer/tile/{$z}/{$y}/{$x}` | `0-7` |
@@ -812,48 +936,38 @@ flowchart LR
 
 </details>
 
-<details><summary>透明叠加图层（路网 / 铁路 / 海图 / 境界）（38）</summary>
+[↑ 返回分类目录](#sources)
+
+</details>
+
+<a id="maps-overlays-thematic"></a>
+
+<details><summary><strong>透明叠加图层（路网 / 铁路 / 海图 / 境界）</strong> · 38 条</summary>
+
+<details><summary>第 1–20 条 · 高德路网标注（透明叠加） 等</summary>
 
 | 编号与名称 | 坐标系与层级 | 格式与延迟 |
-| --- | --- | --- |
-| `331`<br>高德路网标注（透明叠加） | GCJ-02 (火星墨卡托)<br>Z1-18 | PNG<br>4000ms |
-| `342`<br>高德纯路网无文字（透明叠加） | GCJ-02 (火星墨卡托)<br>Z1-18 | PNG<br>3550ms |
-| `343`<br>腾讯纯道路骨架（透明叠加） | GCJ-02 (火星墨卡托)<br>Z1-18 | PNG<br>1600ms |
-| `344`<br>腾讯路网地名标注（透明叠加） | GCJ-02 (火星墨卡托)<br>Z1-18 | PNG<br>2450ms |
-| `345`<br>Google 纯路网地名注记（透明叠加·GCJ-02） | GCJ-02 (火星墨卡托)<br>Z1-20 | PNG<br>2100ms |
-| `346`<br>Google 纯路网地名注记（透明叠加·WGS84） | WGS84 (WebMercator)<br>Z1-20 | PNG<br>1550ms |
-| `347`<br>CartoDB Dark 暗黑透明地名注记（叠加层） | WGS84 (WebMercator)<br>Z1-20 | PNG<br>2400ms |
-| `348`<br>CartoDB Voyager 透明地名路网注记（叠加层） | WGS84 (WebMercator)<br>Z1-20 | PNG<br>2450ms |
-| `349`<br>Esri 全球地名与境界标注（透明叠加） | WGS84 (WebMercator)<br>Z1-19 | PNG<br>950ms |
-| `350`<br>Esri 全球透明交通路网（透明叠加） | WGS84 (WebMercator)<br>Z1-19 | PNG<br>950ms |
-| `351`<br>OpenSeaMap 全球航海海图（透明叠加） | WGS84 (WebMercator)<br>Z1-18 | PNG<br>3950ms |
-| `352`<br>Waymarked Trails 徒步路线（透明叠加） | WGS84 (WebMercator)<br>Z1-18 | PNG<br>1750ms |
-| `353`<br>Global Forest Watch 森林生态变化监测（透明叠加） | WGS84 (WebMercator)<br>Z1-12 | PNG<br>5000ms |
-| `354`<br>OpenFlightMaps 航空空域与禁飞/管制区（透明叠加） | WGS84 (WebMercator)<br>Z4-14 | PNG<br>5000ms |
-| `355`<br>Waymarked Trails 骑行路线（透明叠加） | WGS84 (WebMercator)<br>Z1-18 | PNG<br>3500ms |
-| `356`<br>WDPA 全球自然保护区与国家公园红线（透明叠加） | WGS84 (WebMercator)<br>Z1-14 | PNG<br>900ms |
-| `358`<br>[AT] Vienna: Beschriftungen (annotations) | WGS84 (WebMercator)<br>Z12-19 | PNG<br>2300ms |
-| `359`<br>[CH] Kanton Bern: Gebäudegrundrisse | WGS84 (WebMercator)<br>Z1-18 | PNG<br>4900ms |
-| `462`<br>Arcgis World_Navigation_Charts | WGS84 (WebMercator)<br>Z1-12 | PNG<br>1150ms |
-| `485`<br>Arcgis_World_Boundaries_and_Places_Alternate备用 | WGS84 (WebMercator)<br>Z1-12 | PNG<br>2300ms |
-| `487`<br>Arcgis_World_Reference_Overlay | WGS84 (WebMercator)<br>Z1-13 | PNG<br>1750ms |
-| `556`<br>CartoDb Dark Matter (No Labels) | WGS84 (WebMercator)<br>Z0-20 | PNG<br>2050ms |
-| `557`<br>CartoDb Positron (No Labels) | WGS84 (WebMercator)<br>Z0-20 | PNG<br>2300ms |
-| `480`<br>Dark Gray Reference | WGS84 (WebMercator)<br>Z0-16 | PNG<br>600ms |
-| `600`<br>EOX Overlay | WGS84 (WebMercator)<br>Z0-14 | PNG<br>1700ms |
-| `360`<br>Esri.ArcticOceanReference | WGS84 (WebMercator)<br>Z1-24 | PNG<br>1000ms |
-| `361`<br>Google Roads | WGS84 (WebMercator)<br>Z0-19 | PNG<br>3050ms |
-| `478`<br>Light Gray Reference | WGS84 (WebMercator)<br>Z0-16 | PNG<br>1250ms |
-| `464`<br>Ocean Reference | WGS84 (WebMercator)<br>Z0-13 | PNG<br>800ms |
-| `558`<br>Strava All | WGS84 (WebMercator)<br>Z0-15 | PNG<br>1900ms |
-| `559`<br>Strava Run | WGS84 (WebMercator)<br>Z0-15 | PNG<br>1900ms |
-| `367`<br>tile.waymarkedtrails.org / riding | WGS84 (WebMercator)<br>Z1-18 | PNG<br>6500ms |
-| `368`<br>智图世界水系无注记专题图 | GCJ-02 (火星墨卡托)<br>Z1-10 | PNG<br>1500ms |
-| `369`<br>智图世界水系标注专题图 | GCJ-02 (火星墨卡托)<br>Z1-10 | PNG<br>1700ms |
-| `370`<br>智图植被专题图 | GCJ-02 (火星墨卡托)<br>Z1-10 | PNG<br>2100ms |
-| `371`<br>智图海洋专题图 | GCJ-02 (火星墨卡托)<br>Z1-10 | PNG<br>2050ms |
-| `372`<br>智图行政区域 | GCJ-02 (火星墨卡托)<br>Z1-10 | PNG<br>1900ms |
-| `373`<br>腾讯路网小字体 | GCJ-02 (火星墨卡托)<br>Z1-18 | PNG<br>3700ms |
+| --- | --- | ---: |
+| `331`<br>高德路网标注（透明叠加） | GCJ-02 (火星墨卡托)<br>Z1–18 | PNG<br>4,000 ms |
+| `342`<br>高德纯路网无文字（透明叠加） | GCJ-02 (火星墨卡托)<br>Z1–18 | PNG<br>3,550 ms |
+| `343`<br>腾讯纯道路骨架（透明叠加） | GCJ-02 (火星墨卡托)<br>Z1–18 | PNG<br>1,600 ms |
+| `344`<br>腾讯路网地名标注（透明叠加） | GCJ-02 (火星墨卡托)<br>Z1–18 | PNG<br>2,450 ms |
+| `345`<br>Google 纯路网地名注记（透明叠加·GCJ-02） | GCJ-02 (火星墨卡托)<br>Z1–20 | PNG<br>2,100 ms |
+| `346`<br>Google 纯路网地名注记（透明叠加·WGS84） | WGS84 (WebMercator)<br>Z1–20 | PNG<br>1,550 ms |
+| `347`<br>CartoDB Dark 暗黑透明地名注记（叠加层） | WGS84 (WebMercator)<br>Z1–20 | PNG<br>2,400 ms |
+| `348`<br>CartoDB Voyager 透明地名路网注记（叠加层） | WGS84 (WebMercator)<br>Z1–20 | PNG<br>2,450 ms |
+| `349`<br>Esri 全球地名与境界标注（透明叠加） | WGS84 (WebMercator)<br>Z1–19 | PNG<br>950 ms |
+| `350`<br>Esri 全球透明交通路网（透明叠加） | WGS84 (WebMercator)<br>Z1–19 | PNG<br>950 ms |
+| `351`<br>OpenSeaMap 全球航海海图（透明叠加） | WGS84 (WebMercator)<br>Z1–18 | PNG<br>3,950 ms |
+| `352`<br>Waymarked Trails 徒步路线（透明叠加） | WGS84 (WebMercator)<br>Z1–18 | PNG<br>1,750 ms |
+| `353`<br>Global Forest Watch 森林生态变化监测（透明叠加） | WGS84 (WebMercator)<br>Z1–12 | PNG<br>5,000 ms |
+| `354`<br>OpenFlightMaps 航空空域与禁飞/管制区（透明叠加） | WGS84 (WebMercator)<br>Z4–14 | PNG<br>5,000 ms |
+| `355`<br>Waymarked Trails 骑行路线（透明叠加） | WGS84 (WebMercator)<br>Z1–18 | PNG<br>3,500 ms |
+| `356`<br>WDPA 全球自然保护区与国家公园红线（透明叠加） | WGS84 (WebMercator)<br>Z1–14 | PNG<br>900 ms |
+| `358`<br>[AT] Vienna: Beschriftungen (annotations) | WGS84 (WebMercator)<br>Z12–19 | PNG<br>2,300 ms |
+| `359`<br>[CH] Kanton Bern: Gebäudegrundrisse | WGS84 (WebMercator)<br>Z1–18 | PNG<br>4,900 ms |
+| `462`<br>Arcgis World_Navigation_Charts | WGS84 (WebMercator)<br>Z1–12 | PNG<br>1,150 ms |
+| `485`<br>Arcgis_World_Boundaries_and_Places_Alternate备用 | WGS84 (WebMercator)<br>Z1–12 | PNG<br>2,300 ms |
 
 <details><summary>瓦片地址与主机编号</summary>
 
@@ -879,6 +993,38 @@ flowchart LR
 | `359` | `https://tile.osm.ch/bbe/{$z}/{$x}/{$y}.png` | `-` |
 | `462` | `http://services.arcgisonline.com/arcgis/rest/services/Specialty/World_Navigation_Charts/MapServer/tile/{$z}/{$y}/{$x}` | `-` |
 | `485` | `http://services.arcgisonline.com/arcgis/rest/services/Reference/World_Boundaries_and_Places_Alternate/MapServer/tile/{$z}/{$y}/{$x}` | `-` |
+
+</details>
+
+</details>
+
+<details><summary>第 21–38 条 · Arcgis_World_Reference_Overlay 等</summary>
+
+| 编号与名称 | 坐标系与层级 | 格式与延迟 |
+| --- | --- | ---: |
+| `487`<br>Arcgis_World_Reference_Overlay | WGS84 (WebMercator)<br>Z1–13 | PNG<br>1,750 ms |
+| `556`<br>CartoDb Dark Matter (No Labels) | WGS84 (WebMercator)<br>Z0–20 | PNG<br>2,050 ms |
+| `557`<br>CartoDb Positron (No Labels) | WGS84 (WebMercator)<br>Z0–20 | PNG<br>2,300 ms |
+| `480`<br>Dark Gray Reference | WGS84 (WebMercator)<br>Z0–16 | PNG<br>600 ms |
+| `600`<br>EOX Overlay | WGS84 (WebMercator)<br>Z0–14 | PNG<br>1,700 ms |
+| `360`<br>Esri.ArcticOceanReference | WGS84 (WebMercator)<br>Z1–24 | PNG<br>1,000 ms |
+| `361`<br>Google Roads | WGS84 (WebMercator)<br>Z0–19 | PNG<br>3,050 ms |
+| `478`<br>Light Gray Reference | WGS84 (WebMercator)<br>Z0–16 | PNG<br>1,250 ms |
+| `464`<br>Ocean Reference | WGS84 (WebMercator)<br>Z0–13 | PNG<br>800 ms |
+| `558`<br>Strava All | WGS84 (WebMercator)<br>Z0–15 | PNG<br>1,900 ms |
+| `559`<br>Strava Run | WGS84 (WebMercator)<br>Z0–15 | PNG<br>1,900 ms |
+| `367`<br>tile.waymarkedtrails.org / riding | WGS84 (WebMercator)<br>Z1–18 | PNG<br>6,500 ms |
+| `368`<br>智图世界水系无注记专题图 | GCJ-02 (火星墨卡托)<br>Z1–10 | PNG<br>1,500 ms |
+| `369`<br>智图世界水系标注专题图 | GCJ-02 (火星墨卡托)<br>Z1–10 | PNG<br>1,700 ms |
+| `370`<br>智图植被专题图 | GCJ-02 (火星墨卡托)<br>Z1–10 | PNG<br>2,100 ms |
+| `371`<br>智图海洋专题图 | GCJ-02 (火星墨卡托)<br>Z1–10 | PNG<br>2,050 ms |
+| `372`<br>智图行政区域 | GCJ-02 (火星墨卡托)<br>Z1–10 | PNG<br>1,900 ms |
+| `373`<br>腾讯路网小字体 | GCJ-02 (火星墨卡托)<br>Z1–18 | PNG<br>3,700 ms |
+
+<details><summary>瓦片地址与主机编号</summary>
+
+| 编号 | 奥维 URL 模板 | 主机编号 |
+| --- | --- | --- |
 | `487` | `http://services.arcgisonline.com/arcgis/rest/services/Reference/World_Reference_Overlay/MapServer/tile/{$z}/{$y}/{$x}` | `-` |
 | `556` | `http://basemaps.cartocdn.com/dark_nolabels/{$z}/{$x}/{$y}.png` | `-` |
 | `557` | `http://basemaps.cartocdn.com/light_nolabels/{$z}/{$x}/{$y}.png` | `-` |
@@ -902,38 +1048,38 @@ flowchart LR
 
 </details>
 
-<details><summary>港澳台与亚太 / 欧美官方测绘（28）</summary>
+[↑ 返回分类目录](#sources)
+
+</details>
+
+<a id="maps-asia-pacific-official"></a>
+
+<details><summary><strong>港澳台与亚太 / 欧美官方测绘</strong> · 28 条</summary>
+
+<details><summary>第 1–20 条 · 台湾通用电子地图（NLSC 官方） 等</summary>
 
 | 编号与名称 | 坐标系与层级 | 格式与延迟 |
-| --- | --- | --- |
-| `357`<br>台湾通用电子地图（NLSC 官方） | WGS84 (WebMercator)<br>Z1-20 | PNG<br>2950ms |
-| `374`<br>台湾正射影像卫星图（NLSC 官方） | WGS84 (WebMercator)<br>Z1-20 | JPG<br>2500ms |
-| `378`<br>日本国土地理院标准地图（GSI） | WGS84 (WebMercator)<br>Z2-18 | PNG<br>400ms |
-| `379`<br>日本国土地理院航拍影像（GSI SeamlessPhoto） | WGS84 (WebMercator)<br>Z2-18 | JPG<br>1850ms |
-| `380`<br>日本国土地理院阴影起伏图（GSI Hillshade） | WGS84 (WebMercator)<br>Z2-16 | PNG<br>3700ms |
-| `381`<br>新加坡 OneMap 官方标准地图 | WGS84 (WebMercator)<br>Z11-19 | PNG<br>1900ms |
-| `382`<br>瑞士 SwissTopo 官方地形图 | WGS84 (WebMercator)<br>Z2-18 | JPG<br>1250ms |
-| `383`<br>瑞士 SwissTopo 官方航拍影像 | WGS84 (WebMercator)<br>Z2-19 | JPG<br>2100ms |
-| `385`<br>[AT] basemap.at | WGS84 (WebMercator)<br>Z1-20 | PNG<br>5400ms |
-| `386`<br>[AT] basemap.at Orthofoto | WGS84 (WebMercator)<br>Z1-20 | JPG<br>3050ms |
-| `387`<br>[AT] basemap.at Overlay | WGS84 (WebMercator)<br>Z1-20 | PNG<br>2400ms |
-| `388`<br>[AT] basemap.at Surface | WGS84 (WebMercator)<br>Z1-19 | JPG<br>2100ms |
-| `389`<br>[AT] basemap.at Terrain | WGS84 (WebMercator)<br>Z1-19 | JPG<br>1250ms |
-| `390`<br>[CH] swisstopo SWISSALTI3D | WGS84 (WebMercator)<br>Z1-18 | PNG<br>1550ms |
-| `391`<br>[CH] swisstopo swissSURFACE3D | WGS84 (WebMercator)<br>Z1-18 | PNG<br>3850ms |
-| `392`<br>[JP] Japan GSI airphoto Imagery | WGS84 (WebMercator)<br>Z14-18 | PNG<br>6100ms |
-| `394`<br>[SG] Singapore OneMap Orthophoto | WGS84 (WebMercator)<br>Z10-18 | PNG<br>4100ms |
-| `395`<br>[TW] NLSC General Map with Contour line | WGS84 (WebMercator)<br>Z1-15 | PNG<br>1950ms |
-| `601`<br>cache.kartverket.no / webmercator | WGS84 (WebMercator)<br>Z1-18 | PNG<br>1200ms |
-| `602`<br>cache.kartverket.no / webmercator | WGS84 (WebMercator)<br>Z1-18 | PNG<br>4550ms |
-| `398`<br>SwissFederalGeoportal.NationalMapGrey | WGS84 (WebMercator)<br>Z2-18 | JPG<br>800ms |
-| `399`<br>地理院タイル(English) | WGS84 (WebMercator)<br>Z5-11 | PNG<br>4350ms |
-| `400`<br>地理院タイル(土地利用図) | WGS84 (WebMercator)<br>Z11-14 | PNG<br>5050ms |
-| `401`<br>地理院タイル(淡色地図) | WGS84 (WebMercator)<br>Z2-18 | PNG<br>2100ms |
-| `402`<br>地理院タイル(白地図) | WGS84 (WebMercator)<br>Z5-14 | PNG<br>2150ms |
-| `410`<br>地理院タイル(空中写真:電子国土基本図) | WGS84 (WebMercator)<br>Z2-18 | JPG<br>1400ms |
-| `411`<br>地理院タイル(色別標高図) | WGS84 (WebMercator)<br>Z5-15 | PNG<br>1500ms |
-| `412`<br>地理院タイル(都市圏活断層図) | WGS84 (WebMercator)<br>Z11-16 | PNG<br>2250ms |
+| --- | --- | ---: |
+| `357`<br>台湾通用电子地图（NLSC 官方） | WGS84 (WebMercator)<br>Z1–20 | PNG<br>2,950 ms |
+| `374`<br>台湾正射影像卫星图（NLSC 官方） | WGS84 (WebMercator)<br>Z1–20 | JPG<br>2,500 ms |
+| `378`<br>日本国土地理院标准地图（GSI） | WGS84 (WebMercator)<br>Z2–18 | PNG<br>400 ms |
+| `379`<br>日本国土地理院航拍影像（GSI SeamlessPhoto） | WGS84 (WebMercator)<br>Z2–18 | JPG<br>1,850 ms |
+| `380`<br>日本国土地理院阴影起伏图（GSI Hillshade） | WGS84 (WebMercator)<br>Z2–16 | PNG<br>3,700 ms |
+| `381`<br>新加坡 OneMap 官方标准地图 | WGS84 (WebMercator)<br>Z11–19 | PNG<br>1,900 ms |
+| `382`<br>瑞士 SwissTopo 官方地形图 | WGS84 (WebMercator)<br>Z2–18 | JPG<br>1,250 ms |
+| `383`<br>瑞士 SwissTopo 官方航拍影像 | WGS84 (WebMercator)<br>Z2–19 | JPG<br>2,100 ms |
+| `385`<br>[AT] basemap.at | WGS84 (WebMercator)<br>Z1–20 | PNG<br>5,400 ms |
+| `386`<br>[AT] basemap.at Orthofoto | WGS84 (WebMercator)<br>Z1–20 | JPG<br>3,050 ms |
+| `387`<br>[AT] basemap.at Overlay | WGS84 (WebMercator)<br>Z1–20 | PNG<br>2,400 ms |
+| `388`<br>[AT] basemap.at Surface | WGS84 (WebMercator)<br>Z1–19 | JPG<br>2,100 ms |
+| `389`<br>[AT] basemap.at Terrain | WGS84 (WebMercator)<br>Z1–19 | JPG<br>1,250 ms |
+| `390`<br>[CH] swisstopo SWISSALTI3D | WGS84 (WebMercator)<br>Z1–18 | PNG<br>1,550 ms |
+| `391`<br>[CH] swisstopo swissSURFACE3D | WGS84 (WebMercator)<br>Z1–18 | PNG<br>3,850 ms |
+| `392`<br>[JP] Japan GSI airphoto Imagery | WGS84 (WebMercator)<br>Z14–18 | PNG<br>6,100 ms |
+| `394`<br>[SG] Singapore OneMap Orthophoto | WGS84 (WebMercator)<br>Z10–18 | PNG<br>4,100 ms |
+| `395`<br>[TW] NLSC General Map with Contour line | WGS84 (WebMercator)<br>Z1–15 | PNG<br>1,950 ms |
+| `601`<br>cache.kartverket.no / webmercator | WGS84 (WebMercator)<br>Z1–18 | PNG<br>1,200 ms |
+| `602`<br>cache.kartverket.no / webmercator | WGS84 (WebMercator)<br>Z1–18 | PNG<br>4,550 ms |
 
 <details><summary>瓦片地址与主机编号</summary>
 
@@ -959,6 +1105,28 @@ flowchart LR
 | `395` | `https://wmts.nlsc.gov.tw/wmts/EMAP5_OPENDATA/default/EPSG:3857/{$z}/{$y}/{$x}` | `-` |
 | `601` | `https://cache.kartverket.no/v1/wmts/1.0.0/topo/default/webmercator/{$z}/{$y}/{$x}.png` | `-` |
 | `602` | `https://cache.kartverket.no/v1/wmts/1.0.0/topograatone/default/webmercator/{$z}/{$y}/{$x}.png` | `-` |
+
+</details>
+
+</details>
+
+<details><summary>第 21–28 条 · SwissFederalGeoportal.NationalMapGrey 等</summary>
+
+| 编号与名称 | 坐标系与层级 | 格式与延迟 |
+| --- | --- | ---: |
+| `398`<br>SwissFederalGeoportal.NationalMapGrey | WGS84 (WebMercator)<br>Z2–18 | JPG<br>800 ms |
+| `399`<br>地理院タイル(English) | WGS84 (WebMercator)<br>Z5–11 | PNG<br>4,350 ms |
+| `400`<br>地理院タイル(土地利用図) | WGS84 (WebMercator)<br>Z11–14 | PNG<br>5,050 ms |
+| `401`<br>地理院タイル(淡色地図) | WGS84 (WebMercator)<br>Z2–18 | PNG<br>2,100 ms |
+| `402`<br>地理院タイル(白地図) | WGS84 (WebMercator)<br>Z5–14 | PNG<br>2,150 ms |
+| `410`<br>地理院タイル(空中写真:電子国土基本図) | WGS84 (WebMercator)<br>Z2–18 | JPG<br>1,400 ms |
+| `411`<br>地理院タイル(色別標高図) | WGS84 (WebMercator)<br>Z5–15 | PNG<br>1,500 ms |
+| `412`<br>地理院タイル(都市圏活断層図) | WGS84 (WebMercator)<br>Z11–16 | PNG<br>2,250 ms |
+
+<details><summary>瓦片地址与主机编号</summary>
+
+| 编号 | 奥维 URL 模板 | 主机编号 |
+| --- | --- | --- |
 | `398` | `https://wmts.geo.admin.ch/1.0.0/ch.swisstopo.pixelkarte-grau/default/current/3857/{$z}/{$x}/{$y}.jpeg` | `-` |
 | `399` | `https://cyberjapandata.gsi.go.jp/xyz/english/{$z}/{$x}/{$y}.png` | `-` |
 | `400` | `https://cyberjapandata.gsi.go.jp/xyz/lum200k/{$z}/{$x}/{$y}.png` | `-` |
@@ -972,62 +1140,38 @@ flowchart LR
 
 </details>
 
-<details><summary>历史影像图源（52）</summary>
+[↑ 返回分类目录](#sources)
+
+</details>
+
+<a id="maps-historical-imagery"></a>
+
+<details><summary><strong>历史影像图源</strong> · 52 条</summary>
+
+<details><summary>第 1–20 条 · Esri Wayback 历史卫星影像 (2026-11-18) 等</summary>
 
 | 编号与名称 | 坐标系与层级 | 格式与延迟 |
-| --- | --- | --- |
-| `227`<br>Esri Wayback 历史卫星影像 (2026-11-18) | WGS84 (WebMercator)<br>Z1-19 | PNG<br>4400ms |
-| `226`<br>Esri Wayback 历史卫星影像 (2026-10-29) | WGS84 (WebMercator)<br>Z1-19 | PNG<br>6550ms |
-| `534`<br>Esri Wayback 历史卫星影像 (2014-12-30) | WGS84 (WebMercator)<br>Z1-19 | PNG<br>4150ms |
-| `535`<br>Esri Wayback 历史卫星影像 (2015-12-16) | WGS84 (WebMercator)<br>Z1-19 | PNG<br>1050ms |
-| `536`<br>Esri Wayback 历史卫星影像 (2016-12-20) | WGS84 (WebMercator)<br>Z1-19 | PNG<br>1900ms |
-| `537`<br>Esri Wayback 历史卫星影像 (2017-11-16) | WGS84 (WebMercator)<br>Z1-19 | PNG<br>2450ms |
-| `538`<br>Esri Wayback 历史卫星影像 (2018-12-14) | WGS84 (WebMercator)<br>Z1-19 | PNG<br>1800ms |
-| `539`<br>Esri Wayback 历史卫星影像 (2019-12-12) | WGS84 (WebMercator)<br>Z1-19 | PNG<br>1550ms |
-| `540`<br>Esri Wayback 历史卫星影像 (2020-12-16) | WGS84 (WebMercator)<br>Z1-19 | PNG<br>1500ms |
-| `541`<br>Esri Wayback 历史卫星影像 (2021-12-21) | WGS84 (WebMercator)<br>Z1-19 | PNG<br>1200ms |
-| `542`<br>Esri Wayback 历史卫星影像 (2022-12-14) | WGS84 (WebMercator)<br>Z1-19 | PNG<br>1200ms |
-| `543`<br>Esri Wayback 历史卫星影像 (2023-12-07) | WGS84 (WebMercator)<br>Z1-19 | PNG<br>1050ms |
-| `544`<br>Esri Wayback 历史卫星影像 (2024-12-12) | WGS84 (WebMercator)<br>Z1-19 | PNG<br>950ms |
-| `545`<br>Esri Wayback 历史卫星影像 (2025-12-18) | WGS84 (WebMercator)<br>Z1-19 | PNG<br>950ms |
-| `223`<br>[AT] imagico.de: Eastern Alps autumn colors 2019 | WGS84 (WebMercator)<br>Z1-13 | PNG<br>7300ms |
-| `228`<br>[CH] Canton Fribourg 2016 | WGS84 (WebMercator)<br>Z3-21 | PNG<br>5500ms |
-| `229`<br>[CH] imagico.de: Central Alps in late September 2016 | WGS84 (WebMercator)<br>Z1-13 | PNG<br>3100ms |
-| `230`<br>[CH] imagico.de: Western Alps autumn colors 2017 | WGS84 (WebMercator)<br>Z1-13 | PNG<br>2100ms |
-| `231`<br>[CH] Kanton Aargau 20cm (AGIS 2020) | WGS84 (WebMercator)<br>Z4-20 | PNG<br>3000ms |
-| `232`<br>[CH] Kanton Aargau 20cm (AGIS 2021) | WGS84 (WebMercator)<br>Z4-20 | PNG<br>2800ms |
-| `233`<br>[CH] Kanton Aargau 20cm (AGIS 2022) | WGS84 (WebMercator)<br>Z4-20 | PNG<br>3000ms |
-| `234`<br>[CH] Kanton Aargau 20cm (AGIS 2023) | WGS84 (WebMercator)<br>Z4-20 | PNG<br>3450ms |
-| `236`<br>[CH] Kanton Aargau 25cm (AGIS 2014) | WGS84 (WebMercator)<br>Z8-19 | PNG<br>3500ms |
-| `237`<br>[CH] Kanton Aargau 25cm (AGIS 2016) | WGS84 (WebMercator)<br>Z8-19 | PNG<br>5100ms |
-| `238`<br>[CH] Kanton Aargau 25cm (AGIS 2017) | WGS84 (WebMercator)<br>Z2-19 | PNG<br>2050ms |
-| `239`<br>[CH] Kanton Aargau 25cm (AGIS 2019) | WGS84 (WebMercator)<br>Z4-19 | PNG<br>1800ms |
-| `240`<br>[CH] Kanton Basel-Landschaft 10cm (2015) | WGS84 (WebMercator)<br>Z17-21 | PNG<br>2050ms |
-| `241`<br>[CH] Kanton Basel-Stadt 2015 | WGS84 (WebMercator)<br>Z8-21 | PNG<br>1900ms |
-| `242`<br>[CH] Kanton Basel-Stadt 2017 | WGS84 (WebMercator)<br>Z7-21 | PNG<br>1950ms |
-| `243`<br>[CH] Stadt Uster Orthophoto 2008 10cm | WGS84 (WebMercator)<br>Z6-21 | PNG<br>900ms |
-| `244`<br>[CH] Stadt Zürich Luftbild 2011 | WGS84 (WebMercator)<br>Z4-21 | PNG<br>1350ms |
-| `245`<br>[DE] Berlin/Geoportal DOP20RGB (2017) | WGS84 (WebMercator)<br>Z1-20 | PNG<br>3900ms |
-| `246`<br>[DE] Berlin/Geoportal DOP20RGB (2018) | WGS84 (WebMercator)<br>Z1-20 | PNG<br>3950ms |
-| `247`<br>[DE] Berlin/Geoportal DOP20RGB (2019) | WGS84 (WebMercator)<br>Z1-20 | PNG<br>3900ms |
-| `248`<br>[DE] Berlin/Geoportal DOP20RGB (2020) | WGS84 (WebMercator)<br>Z1-20 | PNG<br>5250ms |
-| `249`<br>[DE] Berlin/Geoportal DOP20RGB (2021) | WGS84 (WebMercator)<br>Z1-20 | PNG<br>2550ms |
-| `250`<br>[DE] Berlin/Geoportal DOP20RGB (2022) | WGS84 (WebMercator)<br>Z1-20 | PNG<br>1850ms |
-| `251`<br>[DE] Berlin/Geoportal DOP20RGB (2023) | WGS84 (WebMercator)<br>Z1-20 | PNG<br>2500ms |
-| `252`<br>[DE] Berlin/Geoportal DOP20RGB (2024) | WGS84 (WebMercator)<br>Z1-20 | PNG<br>1700ms |
-| `256`<br>[DE] Berlin/Geoportal TrueDOP20RGB (2020) | WGS84 (WebMercator)<br>Z1-20 | PNG<br>2050ms |
-| `393`<br>[JP] Japan GSI airphoto Imagery/update 2019 | WGS84 (WebMercator)<br>Z14-18 | PNG<br>2350ms |
-| `580`<br>[JP] Tokyo Nerima-ku Imagery 2016 | WGS84 (WebMercator)<br>Z10-19 | PNG<br>2900ms |
-| `468`<br>Esri Wayback 历史卫星影像 (2019-05-15) | WGS84 (WebMercator)<br>Z1-20 | JPG<br>900ms |
-| `225`<br>Esri Wayback 历史卫星影像 (2026-09-24) | WGS84 (WebMercator)<br>Z1-19 | PNG<br>800ms |
-| `397`<br>SwissFederalGeoportal.JourneyThroughTime | WGS84 (WebMercator)<br>Z2-18 | PNG<br>2050ms |
-| `403`<br>地理院タイル(空中写真:1936年～1942年\|東京23区) | WGS84 (WebMercator)<br>Z13-18 | PNG<br>1650ms |
-| `404`<br>地理院タイル(空中写真:1945～1950年) | WGS84 (WebMercator)<br>Z15-17 | PNG<br>1100ms |
-| `405`<br>地理院タイル(空中写真:1961～1964年) | WGS84 (WebMercator)<br>Z15-17 | PNG<br>950ms |
-| `406`<br>地理院タイル(空中写真:1974～1978年) | WGS84 (WebMercator)<br>Z10-17 | JPG<br>800ms |
-| `407`<br>地理院タイル(空中写真:1979～1983年) | WGS84 (WebMercator)<br>Z15-17 | JPG<br>800ms |
-| `408`<br>地理院タイル(空中写真:1984～1986年) | WGS84 (WebMercator)<br>Z15-17 | JPG<br>600ms |
-| `409`<br>地理院タイル(空中写真:1988～1990年) | WGS84 (WebMercator)<br>Z15-17 | JPG<br>250ms |
+| --- | --- | ---: |
+| `227`<br>Esri Wayback 历史卫星影像 (2026-11-18) | WGS84 (WebMercator)<br>Z1–19 | PNG<br>4,400 ms |
+| `226`<br>Esri Wayback 历史卫星影像 (2026-10-29) | WGS84 (WebMercator)<br>Z1–19 | PNG<br>6,550 ms |
+| `534`<br>Esri Wayback 历史卫星影像 (2014-12-30) | WGS84 (WebMercator)<br>Z1–19 | PNG<br>4,150 ms |
+| `535`<br>Esri Wayback 历史卫星影像 (2015-12-16) | WGS84 (WebMercator)<br>Z1–19 | PNG<br>1,050 ms |
+| `536`<br>Esri Wayback 历史卫星影像 (2016-12-20) | WGS84 (WebMercator)<br>Z1–19 | PNG<br>1,900 ms |
+| `537`<br>Esri Wayback 历史卫星影像 (2017-11-16) | WGS84 (WebMercator)<br>Z1–19 | PNG<br>2,450 ms |
+| `538`<br>Esri Wayback 历史卫星影像 (2018-12-14) | WGS84 (WebMercator)<br>Z1–19 | PNG<br>1,800 ms |
+| `539`<br>Esri Wayback 历史卫星影像 (2019-12-12) | WGS84 (WebMercator)<br>Z1–19 | PNG<br>1,550 ms |
+| `540`<br>Esri Wayback 历史卫星影像 (2020-12-16) | WGS84 (WebMercator)<br>Z1–19 | PNG<br>1,500 ms |
+| `541`<br>Esri Wayback 历史卫星影像 (2021-12-21) | WGS84 (WebMercator)<br>Z1–19 | PNG<br>1,200 ms |
+| `542`<br>Esri Wayback 历史卫星影像 (2022-12-14) | WGS84 (WebMercator)<br>Z1–19 | PNG<br>1,200 ms |
+| `543`<br>Esri Wayback 历史卫星影像 (2023-12-07) | WGS84 (WebMercator)<br>Z1–19 | PNG<br>1,050 ms |
+| `544`<br>Esri Wayback 历史卫星影像 (2024-12-12) | WGS84 (WebMercator)<br>Z1–19 | PNG<br>950 ms |
+| `545`<br>Esri Wayback 历史卫星影像 (2025-12-18) | WGS84 (WebMercator)<br>Z1–19 | PNG<br>950 ms |
+| `223`<br>[AT] imagico.de: Eastern Alps autumn colors 2019 | WGS84 (WebMercator)<br>Z1–13 | PNG<br>7,300 ms |
+| `228`<br>[CH] Canton Fribourg 2016 | WGS84 (WebMercator)<br>Z3–21 | PNG<br>5,500 ms |
+| `229`<br>[CH] imagico.de: Central Alps in late September 2016 | WGS84 (WebMercator)<br>Z1–13 | PNG<br>3,100 ms |
+| `230`<br>[CH] imagico.de: Western Alps autumn colors 2017 | WGS84 (WebMercator)<br>Z1–13 | PNG<br>2,100 ms |
+| `231`<br>[CH] Kanton Aargau 20cm (AGIS 2020) | WGS84 (WebMercator)<br>Z4–20 | PNG<br>3,000 ms |
+| `232`<br>[CH] Kanton Aargau 20cm (AGIS 2021) | WGS84 (WebMercator)<br>Z4–20 | PNG<br>2,800 ms |
 
 <details><summary>瓦片地址与主机编号</summary>
 
@@ -1053,6 +1197,40 @@ flowchart LR
 | `230` | `https://imagico.de/map/osmim_tiles.php?layer=walps_autumn_2017&z={$z}&x={$x}&y={$y!}` | `-` |
 | `231` | `https://mapproxy.osm.ch/tiles/AGIS2020/EPSG900913/{$z}/{$x}/{$y}.png?origin=nw` | `-` |
 | `232` | `https://mapproxy.osm.ch/tiles/AGIS2021/EPSG900913/{$z}/{$x}/{$y}.png?origin=nw` | `-` |
+
+</details>
+
+</details>
+
+<details><summary>第 21–40 条 · [CH] Kanton Aargau 20cm (AGIS 2022) 等</summary>
+
+| 编号与名称 | 坐标系与层级 | 格式与延迟 |
+| --- | --- | ---: |
+| `233`<br>[CH] Kanton Aargau 20cm (AGIS 2022) | WGS84 (WebMercator)<br>Z4–20 | PNG<br>3,000 ms |
+| `234`<br>[CH] Kanton Aargau 20cm (AGIS 2023) | WGS84 (WebMercator)<br>Z4–20 | PNG<br>3,450 ms |
+| `236`<br>[CH] Kanton Aargau 25cm (AGIS 2014) | WGS84 (WebMercator)<br>Z8–19 | PNG<br>3,500 ms |
+| `237`<br>[CH] Kanton Aargau 25cm (AGIS 2016) | WGS84 (WebMercator)<br>Z8–19 | PNG<br>5,100 ms |
+| `238`<br>[CH] Kanton Aargau 25cm (AGIS 2017) | WGS84 (WebMercator)<br>Z2–19 | PNG<br>2,050 ms |
+| `239`<br>[CH] Kanton Aargau 25cm (AGIS 2019) | WGS84 (WebMercator)<br>Z4–19 | PNG<br>1,800 ms |
+| `240`<br>[CH] Kanton Basel-Landschaft 10cm (2015) | WGS84 (WebMercator)<br>Z17–21 | PNG<br>2,050 ms |
+| `241`<br>[CH] Kanton Basel-Stadt 2015 | WGS84 (WebMercator)<br>Z8–21 | PNG<br>1,900 ms |
+| `242`<br>[CH] Kanton Basel-Stadt 2017 | WGS84 (WebMercator)<br>Z7–21 | PNG<br>1,950 ms |
+| `243`<br>[CH] Stadt Uster Orthophoto 2008 10cm | WGS84 (WebMercator)<br>Z6–21 | PNG<br>900 ms |
+| `244`<br>[CH] Stadt Zürich Luftbild 2011 | WGS84 (WebMercator)<br>Z4–21 | PNG<br>1,350 ms |
+| `245`<br>[DE] Berlin/Geoportal DOP20RGB (2017) | WGS84 (WebMercator)<br>Z1–20 | PNG<br>3,900 ms |
+| `246`<br>[DE] Berlin/Geoportal DOP20RGB (2018) | WGS84 (WebMercator)<br>Z1–20 | PNG<br>3,950 ms |
+| `247`<br>[DE] Berlin/Geoportal DOP20RGB (2019) | WGS84 (WebMercator)<br>Z1–20 | PNG<br>3,900 ms |
+| `248`<br>[DE] Berlin/Geoportal DOP20RGB (2020) | WGS84 (WebMercator)<br>Z1–20 | PNG<br>5,250 ms |
+| `249`<br>[DE] Berlin/Geoportal DOP20RGB (2021) | WGS84 (WebMercator)<br>Z1–20 | PNG<br>2,550 ms |
+| `250`<br>[DE] Berlin/Geoportal DOP20RGB (2022) | WGS84 (WebMercator)<br>Z1–20 | PNG<br>1,850 ms |
+| `251`<br>[DE] Berlin/Geoportal DOP20RGB (2023) | WGS84 (WebMercator)<br>Z1–20 | PNG<br>2,500 ms |
+| `252`<br>[DE] Berlin/Geoportal DOP20RGB (2024) | WGS84 (WebMercator)<br>Z1–20 | PNG<br>1,700 ms |
+| `256`<br>[DE] Berlin/Geoportal TrueDOP20RGB (2020) | WGS84 (WebMercator)<br>Z1–20 | PNG<br>2,050 ms |
+
+<details><summary>瓦片地址与主机编号</summary>
+
+| 编号 | 奥维 URL 模板 | 主机编号 |
+| --- | --- | --- |
 | `233` | `https://mapproxy.osm.ch/tiles/AGIS2022/EPSG900913/{$z}/{$x}/{$y}.png?origin=nw` | `-` |
 | `234` | `https://mapproxy.osm.ch/tiles/AGIS2023/EPSG900913/{$z}/{$x}/{$y}.png?origin=nw` | `-` |
 | `236` | `https://mapproxy.osm.ch/tiles/AGIS2014/EPSG900913/{$z}/{$x}/{$y}.png?origin=nw` | `-` |
@@ -1073,6 +1251,32 @@ flowchart LR
 | `251` | `https://tiles.codefor.de/berlin/geoportal/luftbilder/2023-dop20rgbi/{$z}/{$x}/{$y}.png` | `-` |
 | `252` | `https://tiles.codefor.de/berlin/geoportal/luftbilder/2024-dop20rgbi/{$z}/{$x}/{$y}.png` | `-` |
 | `256` | `https://tiles.codefor.de/berlin-2020-truedop20rgb/{$z}/{$x}/{$y}.png` | `-` |
+
+</details>
+
+</details>
+
+<details><summary>第 41–52 条 · [JP] Japan GSI airphoto Imagery/update 2019 等</summary>
+
+| 编号与名称 | 坐标系与层级 | 格式与延迟 |
+| --- | --- | ---: |
+| `393`<br>[JP] Japan GSI airphoto Imagery/update 2019 | WGS84 (WebMercator)<br>Z14–18 | PNG<br>2,350 ms |
+| `580`<br>[JP] Tokyo Nerima-ku Imagery 2016 | WGS84 (WebMercator)<br>Z10–19 | PNG<br>2,900 ms |
+| `468`<br>Esri Wayback 历史卫星影像 (2019-05-15) | WGS84 (WebMercator)<br>Z1–20 | JPG<br>900 ms |
+| `225`<br>Esri Wayback 历史卫星影像 (2026-09-24) | WGS84 (WebMercator)<br>Z1–19 | PNG<br>800 ms |
+| `397`<br>SwissFederalGeoportal.JourneyThroughTime | WGS84 (WebMercator)<br>Z2–18 | PNG<br>2,050 ms |
+| `403`<br>地理院タイル(空中写真:1936年～1942年&#124;東京23区) | WGS84 (WebMercator)<br>Z13–18 | PNG<br>1,650 ms |
+| `404`<br>地理院タイル(空中写真:1945～1950年) | WGS84 (WebMercator)<br>Z15–17 | PNG<br>1,100 ms |
+| `405`<br>地理院タイル(空中写真:1961～1964年) | WGS84 (WebMercator)<br>Z15–17 | PNG<br>950 ms |
+| `406`<br>地理院タイル(空中写真:1974～1978年) | WGS84 (WebMercator)<br>Z10–17 | JPG<br>800 ms |
+| `407`<br>地理院タイル(空中写真:1979～1983年) | WGS84 (WebMercator)<br>Z15–17 | JPG<br>800 ms |
+| `408`<br>地理院タイル(空中写真:1984～1986年) | WGS84 (WebMercator)<br>Z15–17 | JPG<br>600 ms |
+| `409`<br>地理院タイル(空中写真:1988～1990年) | WGS84 (WebMercator)<br>Z15–17 | JPG<br>250 ms |
+
+<details><summary>瓦片地址与主机编号</summary>
+
+| 编号 | 奥维 URL 模板 | 主机编号 |
+| --- | --- | --- |
 | `393` | `https://cyberjapandata.gsi.go.jp/xyz/nendophoto2019/{$z}/{$x}/{$y}.png` | `-` |
 | `580` | `http://nyampire.conohawing.com/ortho-nerima-ku/{$z}/{$x}/{$y}.png` | `-` |
 | `468` | `https://wayback.maptiles.arcgis.com/arcgis/rest/services/World_Imagery/MapServer/tile/9598/{$z}/{$y}/{$x}` | `-` |
@@ -1087,6 +1291,10 @@ flowchart LR
 | `409` | `https://cyberjapandata.gsi.go.jp/xyz/gazo4/{$z}/{$x}/{$y}.jpg` | `-` |
 
 </details>
+
+</details>
+
+[↑ 返回分类目录](#sources)
 
 </details>
 

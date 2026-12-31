@@ -38,7 +38,7 @@ def picks(rows, quality, portal):
         ("透明路网", lambda r: r.get("is_road_overlay"), "叠加到同坐标系底图"),
     ]
     lines = [
-        '<a id="picks"></a>', "", "## 按用途选图", "",
+        '<a id="picks"></a>', "", "## 🧭 按用途选图", "",
         f"在[在线管理页]({portal})按名称选图。这里使用全量订阅编号。",
         "",
         "| 场景 | 编号与图源 | 选择依据 |", "| --- | --- | --- |",
@@ -55,20 +55,23 @@ def picks(rows, quality, portal):
 
 def _chart(name, title):
     path = f"docs/readme/{name}.svg"
-    return f'[<img src="{path}" width="416" alt="{title}">]({path})'
+    return f'<a href="{path}"><img src="{path}" width="396" alt="{title}"></a>'
+
+
+def _pair(left, right):
+    # Inline images wrap as a pair on desktop or individually on narrow screens.
+    return f'<p align="center">\n  {_chart(*left)}\n  {_chart(*right)}\n</p>'
 
 
 def diagnostics(rows, quality, subscription):
     lines = [
-        '<a id="quality"></a>', "", "## 质量记录", "",
-        _chart("categories", "按类别分布") + " | " + _chart("routes", "按线路分布"),
-        ":---: | :---:",
-        _chart("collection", "筛选数量") + " | " + _chart("trend", "最近发布批次"),
-        _chart("history", "历史可用率") + " | " + _chart("latency", "海外延迟"),
-        "",
-        "趋势横轴按发布批次等距排列，最多保留 [30 份快照](docs/readme/history.json)。"
-        "两张榜单只看仍收录且未处于宽限期的有效记录。历史可用率相同时优先展示样本较多的图源。",
-        "",
+        '<a id="quality"></a>', "", "## 📈 质量记录", "",
+        "点击图表可查看原图。筛选条以原始采集量为基准，趋势图按发布批次等距排列。", "",
+        _pair(("categories", "图源分类"), ("routes", "订阅线路")), "",
+        _pair(("collection", "原始采集、去重保留与最终收录"), ("trend", "最近 30 次发布的收录趋势")), "",
+        _pair(("history", "历史可用率与样本数"), ("latency", "海外节点单次延迟")), "",
+        "两份榜单均排除宽限保留的图源。历史可用率相同时，样本较多的排在前面。", "",
+        "[最近 30 份快照](docs/readme/history.json) · [检测报告](dist/report.json) · [返回统计](#status)", "",
         "<details><summary>查看排名明细与健康记录</summary>", "",
     ]
     for historical in (True, False):
