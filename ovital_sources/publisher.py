@@ -126,11 +126,13 @@ def build_readme(
     portal = f"https://{owner.lower()}.github.io/{project}/"
     qr_link = "[下载二维码包](dist/recommended-qr.zip) · " if subscription.get("recommended_qr") else ""
     common_link = "[常用二维码](#common-qr) · " if qr_images else ""
+    from .i18n import navigation
     lines = [
         '<a id="top"></a>', "",
         "![Ovital Map Sources · 奥维互动地图图源订阅](docs/readme/cover.svg)",
         "",
         "# 奥维互动地图图源订阅",
+        "", navigation(),
         "",
         f"![收录图源](https://img.shields.io/badge/Sources-{meta['live_count']}-brightgreen?style=flat-square) "
         f"![Updated](https://img.shields.io/badge/Updated-{meta['generated_date']}-blue?style=flat-square) "
@@ -550,6 +552,8 @@ def publish_all(
     docs_dir = root_dir / "docs"
     by_cat_dir.mkdir(parents=True, exist_ok=True)
     docs_dir.mkdir(parents=True, exist_ok=True)
+    from .i18n import write_packs
+    write_packs(docs_dir)
 
     now = datetime.now(timezone.utc)
     generated_at = now.strftime("%Y-%m-%dT%H:%M:%SZ")
