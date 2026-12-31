@@ -55,7 +55,7 @@ def gallery_files(root: Path, subscription: dict) -> dict:
 
 def gallery(images):
     lines = ['<a id="common-qr"></a>', "", "## 📱 常用图源二维码", "",
-             "**组合地图**按同一行的步骤导入。**单层地图**只扫一张。点击二维码可打开原图。",
+             "**组合地图**先扫路网或注记，再扫同组底图。**单层地图**只扫一张。点击二维码可打开原图。",
              "", "每个编号只需导入一次。两组谷歌卫星使用不同坐标系，请选配同一行的路网。", ""]
     combinations = []
     for title, grid, entries in ROWS:

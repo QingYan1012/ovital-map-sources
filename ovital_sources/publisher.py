@@ -19,7 +19,7 @@ from .readme_atlas import write_charts
 from .nasa_latest import guide as nasa_guide
 from .reliability import windows, overview as quality_overview
 from .readme_qr import gallery, gallery_files
-from .readme_guide import diagnostics, overview, picks
+from .readme_guide import diagnostics, overview, picks, safe_name
 from .secrets import contains_private_secret, redact_url_secrets
 
 DEFAULT_REPO_SLUG = "QingYan1012/ovital-map-sources"
@@ -132,18 +132,19 @@ def build_readme(
         "![Ovital Map Sources · 奥维互动地图图源订阅](docs/readme/cover.svg)",
         "",
         "# 奥维互动地图图源订阅",
-        "", navigation(),
         "",
-        f"![收录图源](https://img.shields.io/badge/Sources-{meta['live_count']}-brightgreen?style=flat-square) "
-        f"![Updated](https://img.shields.io/badge/Updated-{meta['generated_date']}-blue?style=flat-square) "
-        f"[![CI Tests]({ci_badge})](https://github.com/{repo_slug}/actions/workflows/ci.yml) "
-        "[![MIT](https://img.shields.io/badge/License-MIT-52657f?style=flat-square)](LICENSE)",
+        f'<a href="#sources"><img alt="收录图源" src="https://img.shields.io/badge/Sources-{live_count}-16836c?style=flat-square"></a> '
+        f'<a href="#changes"><img alt="最后更新" src="https://img.shields.io/badge/Updated-{meta["generated_date"]}-2869c4?style=flat-square"></a> '
+        f'<a href="https://github.com/{repo_slug}/actions/workflows/ci.yml"><img alt="CI Tests" src="{ci_badge}"></a> '
+        '<a href="LICENSE"><img alt="MIT" src="https://img.shields.io/badge/License-MIT-52657f?style=flat-square"></a>',
+        "",
+        "🌐 " + navigation(),
         "",
         "扫码导入卫星影像、路网和地形图，或下载 JSON 订阅与 QGIS 配置。",
         "",
         f"**{common_link}[⚡ 直连部署](#direct-deploy) · {qr_link}[下载与订阅](#download) · [在线选图]({portal})**",
         "",
-        "[导入教程](#import) · [测速报告](#quality) · [场景推荐](#picks) · [图源清单](#sources) · [常见问题](#faq)",
+        "[导入教程](#import) · [质量记录](#quality) · [场景推荐](#picks) · [图源清单](#sources) · [常见问题](#faq)",
         "",
         *overview(live_sources),
         '<a id="quick-start"></a>',
@@ -199,7 +200,7 @@ def build_readme(
         *quality_overview(quality or {}),
         '<a id="import"></a>',
         "",
-        "## 📱 扫码导入",
+        "## 📲 扫码导入",
         "",
         "- **电脑**　打开「自定义地图 → 自定义地图管理 → 扫描二维码」，选择保存的二维码图片。",
         "- **Android / iOS**　用奥维扫描另一台设备上的二维码。若当前版本支持相册识别，也可选取已保存的原图。",
@@ -272,11 +273,11 @@ def build_readme(
         "",
         f"更新于 **{format_beijing_time(meta['generated_at'])}** · [测活报告](dist/report.json) · [测速与配准](docs/quality.html)",
         "",
-        "| 采集 | 去重剔除 | 候选 | 收录 | 未收录 |",
+        "| 原始采集 | 去重及排除 | 去重保留 | 最终收录 | 未收录 |",
         "| ---: | ---: | ---: | ---: | ---: |",
-        f"| {meta['collected_count']} | {meta['dedup_removed_count']} | {unique_count} | {live_count} | {meta['dead_count']} |",
+        f"| {meta['collected_count']:,} | {meta['dedup_removed_count']:,} | {unique_count:,} | {live_count:,} | {meta['dead_count']:,} |",
         "",
-        f"本轮收录比例为 **{availability}**。部分图源可能因健康记录暂缓检测或在宽限期内保留。",
+        f"去重后保留 **{unique_count:,}** 条候选，最终收录 **{live_count:,}** 条，收录率 **{availability}**。部分图源可能延期检测或处于宽限期。",
         "",
         "<details><summary>查看各来源采集数量</summary>",
         "",
@@ -305,7 +306,7 @@ def build_readme(
         "",
         "## 🗂️ 图源清单",
         "",
-        "展开分类查看参数。需要复制瓦片路径时，再展开该分类的地址表。",
+        "按分类展开查看参数和瓦片地址。每组最多显示 20 条，点击分类末尾的链接可返回目录。",
         "",
         "> 表中「延迟」为 GitHub 海外节点（`ubuntu-latest`）测活耗时，不代表中国大陆访问速度。",
         "",
@@ -316,30 +317,33 @@ def build_readme(
     for s in live_sources:
         by_cat.setdefault(s["category"], []).append(s)
 
-    for cat_id, cat_label, _fname in CATEGORIES:
-        items = by_cat.get(cat_id, [])
-        if not items:
-            continue
-        lines += [
-            f"<details><summary>{cat_label}（{len(items)}）</summary>",
-            "",
-            "| 编号与名称 | 坐标系与层级 | 格式与延迟 |",
-            "| --- | --- | --- |",
-        ]
-        paths = []
-        for s in items:
-            lat = f"{s['health']['latency_ms']}ms" if s["health"]["latency_ms"] is not None else "-"
-            sp = s["serverpart"] or "-"
-            url_escaped = s["ovital_url"].replace("|", "\\|")
-            name_escaped = s["name"].replace("|", "\\|")
-            lines.append(
-                f"| `{s['map_id']}`<br>{name_escaped} | {s['projection']}<br>Z{s['min_zoom']}-{s['max_zoom']} "
-                f"| {s['format'].upper()}<br>{lat} |"
-            )
-            paths.append(f"| `{s['map_id']}` | `{url_escaped}` | `{sp}` |")
-        lines.extend(["", "<details><summary>瓦片地址与主机编号</summary>", "",
-                      "| 编号 | 奥维 URL 模板 | 主机编号 |", "| --- | --- | --- |",
-                      *paths, "", "</details>", "", "</details>", ""])
+    sections = [(key, label, by_cat[key]) for key, label, _ in CATEGORIES if by_cat.get(key)]
+    lines += [" · ".join(f"[{label.split('（')[0].split(' / ')[0]}](#maps-{key})"
+                       for key, label, _ in sections), ""]
+    for key, label, items in sections:
+        lines += [f'<a id="maps-{key}"></a>', "",
+                  f"<details><summary><strong>{label}</strong> · {len(items)} 条</summary>", ""]
+        for offset in range(0, len(items), 20):
+            group = items[offset:offset+20]
+            if len(items) > 20:
+                lines += [f"<details><summary>第 {offset+1}–{offset+len(group)} 条 · "
+                          f"{safe_name(group[0])} 等</summary>", ""]
+            lines += ["| 编号与名称 | 坐标系与层级 | 格式与延迟 |", "| --- | --- | ---: |"]
+            paths = []
+            for item in group:
+                mid = item["map_id"]
+                latency = item["health"]["latency_ms"]
+                lat = f"{latency:,} ms" if latency is not None else "—"
+                url = item["ovital_url"].replace("|", "\\|")
+                lines.append(f"| `{mid}`<br>{safe_name(item)} | {item['projection']}<br>"
+                             f"Z{item['min_zoom']}–{item['max_zoom']} | {item['format'].upper()}<br>{lat} |")
+                paths.append(f"| `{mid}` | `{url}` | `{item['serverpart'] or '-'}` |")
+            lines.extend(["", "<details><summary>瓦片地址与主机编号</summary>", "",
+                          "| 编号 | 奥维 URL 模板 | 主机编号 |", "| --- | --- | --- |",
+                          *paths, "", "</details>", ""])
+            if len(items) > 20:
+                lines += ["</details>", ""]
+        lines += ["[↑ 返回分类目录](#sources)", "", "</details>", ""]
 
     lines += [
         "<details><summary>🔑 需要个人 API Key 的图源与申请入口</summary>",
