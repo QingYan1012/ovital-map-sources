@@ -343,11 +343,12 @@ window.atlas = (() => {
     choose('dates',times,'按日期选图',otherId);
     roadOptions();
   }
+  let currentRoadPlan;
   function roadOptions(){
     syncExtras();
     const a=layer('baseA'),b=layer('baseB');
     const overlays=SOURCES.filter(s=>(s.is_overlay||quality(s.map_id)?.heatmap)&&mappable(s)&&[a,b].filter(Boolean).every(x=>s!==x&&compatible(x,s)&&['global',x.region].includes(s.region)));
-    orderRoads(overlays,a);
+    currentRoadPlan=orderRoads(overlays,a);
     choose('road',overlays,'不叠加',layer('road')?.map_id);
   }
   function splitMap(){
@@ -384,8 +385,9 @@ window.atlas = (() => {
     const [cx,cy]=center(),left=cx-width/2,top=cy-height/2,n=2**z;
     const version=++revision;
     let total=0,ok=0,failed=0;
+    const roadNote = !four && currentRoadPlan ? roadStatus(currentRoadPlan,items[4]?.map_id,false) : '';
     const status=()=> {
-      $('mapState').textContent=(active.some(s=>quality(s.map_id)?.archive_warning)?'仅显示直接返回的历史瓦片 · ':'')+(active.some(s=>quality(s.map_id)?.heatmap)?'热力图上限 Z'+high+' · ':'')+items[0].projection+' · 已载入 '+ok+'/'+total+(failed?' · 未载入 '+failed+' 块，请检查图源覆盖或网络':'');
+      $('mapState').textContent=(active.some(s=>quality(s.map_id)?.archive_warning)?'仅显示直接返回的历史瓦片 · ':'')+(active.some(s=>quality(s.map_id)?.heatmap)?'热力图上限 Z'+high+' · ':'')+items[0].projection+' · 已载入 '+ok+'/'+total+(failed?' · 未载入 '+failed+' 块，请检查图源覆盖或网络':'')+(roadNote?' · '+roadNote:'');
     };
     ['mapA','mapB','mapC','mapD','mapRoad'].forEach((key,i)=>{
       const box=$(key),s=items[i];

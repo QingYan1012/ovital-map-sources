@@ -58,3 +58,15 @@ class NetworkOverlayTests(unittest.TestCase):
         self.assertIn("346 ·", text)
         self.assertNotIn("811 ·", text)
         self.assertNotIn("958 ·", text)
+
+    def test_night_and_labels_only_never_supply_roads(self):
+        rows = [layer(347), layer(480, max_zoom=16), layer(349)]
+        plan = overlay_plan(rows, {})
+        self.assertEqual(plan["night"], [347, 480])
+        self.assertEqual(plan["global"], [])
+        self.assertEqual(plan["bing"], [])
+        rows[0]["health"]["grace"] = True
+        self.assertEqual(overlay_plan(rows, {})["night"], [480])
+        self.assertEqual(order(available(rows, {}), "night", base=layer(215, min_zoom=17)), [])
+        rows[1]["health"]["alive"] = False
+        self.assertEqual(overlay_plan(rows, {})["night"], [])

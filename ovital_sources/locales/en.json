@@ -1149,5 +1149,12 @@
   "从本机请求瓦片，可能计费。文件和二维码含令牌，勿分享。双倍尺寸仅支持文件导入": "Requests from this device may incur charges. Files and QR codes contain your token. Keep them private. 2× is file only.",
   "生成失败": "Export failed",
   "已停止": "Stopped",
-  "需自备": "Bring your own"
+  "需自备": "Bring your own",
+  "暂无可用路网": "No road layer available",
+  "手动选择图层": "Manual layer",
+  "推荐路网": "Suggested roads",
+  "已自动替补": "Fallback selected",
+  "当前路网": "Current roads",
+  "可用备用路网": "Other available roads",
+  "暂无备用路网": "No backup road layer"
 }

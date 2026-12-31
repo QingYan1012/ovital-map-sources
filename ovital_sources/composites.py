@@ -44,6 +44,11 @@ from .prober import probe_source
 from .qr_codec import encode_ovobj_qr, write_ovobj_qr_png
 
 
+def gallery_encoding(map_id: int) -> tuple[int | None, int]:
+    """Mask and quiet zone tested at native, 224 and 448 px. Keep QR data unchanged."""
+    return {800: (4, 4), 804: (4, 4), 821: (2, 5)}.get(map_id, (None, 4))
+
+
 def _build_candidate_source(
     slot: dict[str, Any],
     mirror: dict[str, Any],
@@ -238,7 +243,8 @@ def build_and_write_composite_pack(
     for s in resolved:
         qr_fname = f"{s.map_id}.png"
         qr_rel = f"dist/qr/{pack_id}/{qr_fname}"
-        payload = write_ovobj_qr_png(root_dir / qr_rel, s, scale=8, border=4)
+        mask, border = gallery_encoding(s.map_id) if pack_id == "google-road-overlay" else (None, 4)
+        payload = write_ovobj_qr_png(root_dir / qr_rel, s, scale=8, border=border, mask=mask)
         qr_entries.append(
             {
                 "map_id": s.map_id,

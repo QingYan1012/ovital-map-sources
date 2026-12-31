@@ -12,7 +12,7 @@ Abre el catálogo en otra pantalla. En Ovital, escanea primero la capa de carret
 
 ## Capas de carreteras según la red
 
-**Fuera de China continental** · Para mapas mundiales WGS84, prueba Google 346 o 361. Si no están disponibles, usa Esri 350 o CARTO 348. Elige Esri 349 para topónimos y límites, o CARTO 347 para mapas oscuros.
+**Fuera de China continental** · Para mapas mundiales WGS84, prueba Google 346 o 361. Si no están disponibles, usa Esri 350 o CARTO 348. Elige Esri 349 para topónimos y límites, o CARTO 347 para mapas oscuros. Alternativa nocturna · Esri Dark Gray Reference 480 (Z0–16).
 
 **En China continental** · Para mapas de China GCJ-02, usa Amap 331 o Tencent 344. Para carreteras sin etiquetas, elige 342 o 343.
 

@@ -1149,5 +1149,12 @@
   "从本机请求瓦片，可能计费。文件和二维码含令牌，勿分享。双倍尺寸仅支持文件导入": "Las consultas desde este equipo pueden generar cargos. No compartas archivos ni QR con el token. 2× solo en archivo.",
   "生成失败": "Error de exportación",
   "已停止": "Detenido",
-  "需自备": "Se requiere"
+  "需自备": "Se requiere",
+  "暂无可用路网": "Sin capa vial disponible",
+  "手动选择图层": "Capa manual",
+  "推荐路网": "Vías sugeridas",
+  "已自动替补": "Sustitución automática",
+  "当前路网": "Vías actuales",
+  "可用备用路网": "Otras capas viales",
+  "暂无备用路网": "Sin alternativa vial"
 }

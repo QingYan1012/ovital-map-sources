@@ -49,7 +49,7 @@ html[data-tone="light"] #dock .deploy{color:#974400}
 .steps b{color:var(--text)}
 .qr-grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,248px),1fr))}
 .qr-card{min-width:0;padding:12px 8px;display:flex;flex-direction:column;align-items:center;justify-content:space-between}
-.qr-card img,.modal-qr-box img{width:224px;height:auto;aspect-ratio:1;object-fit:contain;max-width:100%;padding:0;border-radius:4px;cursor:zoom-in;image-rendering:pixelated}
+.qr-card img,.modal-qr-box img{width:224px;height:auto;aspect-ratio:1;object-fit:contain;max-width:100%;padding:0;border-radius:4px;cursor:zoom-in;image-rendering:auto}
 .qr-card .qt{font-size:14px}
 .qr-card .qs{font-size:12px;color:var(--dim)}
 #qr-china .qr-grid,#qr-overseas .qr-grid{grid-template-columns:repeat(3,1fr)}
