@@ -144,7 +144,7 @@ def build_readme(
         "",
         f"**{common_link}[⚡ 直连部署](#direct-deploy) · {qr_link}[下载与订阅](#download) · [在线选图]({portal})**",
         "",
-        "[导入教程](#import) · [质量记录](#quality) · [场景推荐](#picks) · [图源清单](#sources) · [常见问题](#faq)",
+        "[导入教程](#import) · [质量记录](#quality) · [网络与叠加层](#network-overlays) · [场景推荐](#picks) · [图源清单](#sources) · [常见问题](#faq)",
         "",
         *overview(live_sources),
         '<a id="quick-start"></a>',
@@ -192,7 +192,7 @@ def build_readme(
         "",
         "命令行用户可在仓库根目录运行 `python -m ovital_sources build-proxy-qr --help`，查看本地生成与验证选项。",
         "",
-        *picks(live_sources, quality or {}, portal),
+        *picks(live_sources, quality or {}, portal, keyed_templates),
         *nasa_guide((quality or {}).get("nasa_latest")),
         "### 最新卫星影像", "",
         "管理页支持每日产品日、Esri 点位拍摄日期、历史分屏及 Sentinel-2 低云检索。"

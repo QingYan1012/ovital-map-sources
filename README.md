@@ -12,7 +12,7 @@
 
 **[常用二维码](#common-qr) · [⚡ 直连部署](#direct-deploy) · [下载二维码包](dist/recommended-qr.zip) · [下载与订阅](#download) · [在线选图](https://qingyan1012.github.io/ovital-map-sources/)**
 
-[导入教程](#import) · [质量记录](#quality) · [场景推荐](#picks) · [图源清单](#sources) · [常见问题](#faq)
+[导入教程](#import) · [质量记录](#quality) · [网络与叠加层](#network-overlays) · [场景推荐](#picks) · [图源清单](#sources) · [常见问题](#faq)
 
 | 收录图源 | 国内候选 | 海外线路 | 图源分类 |
 | ---: | ---: | ---: | ---: |
@@ -32,27 +32,27 @@
 
 **组合地图**先扫路网或注记，再扫同组底图。**单层地图**只扫一张。点击二维码可打开原图。
 
-每个编号只需导入一次。两组谷歌卫星使用不同坐标系，请选配同一行的路网。
+海外网络优先选 Google，国内网络优先选高德。每个编号只需导入一次，路网和底图请按同一行配对。详见[分网络推荐](#network-overlays)。
 
-### 高德 · GCJ-02
-
-| 高德路网 | 高德卫星 | 高德电子地图 |
-| :---: | :---: | :---: |
-| [<img src="dist/qr/google-road-overlay/801.png" width="224" alt="801 高德路网 GCJ-02">](dist/qr/google-road-overlay/801.png)<br>`801` · GCJ-02<br>**🟢 第一步** | [<img src="dist/qr/google-road-overlay/800.png" width="224" alt="800 高德卫星 GCJ-02">](dist/qr/google-road-overlay/800.png)<br>`800` · GCJ-02<br>**🔵 第二步** | [<img src="dist/qr/common/201.png" width="224" alt="201 高德电子地图 GCJ-02">](dist/qr/common/201.png)<br>`201` · GCJ-02<br>**🟣 单层导入** |
-
-### 全球影像 · WGS84
-
-| Esri 地名注记 | Esri 卫星 | Bing 卫星 |
-| :---: | :---: | :---: |
-| [<img src="dist/qr/google-road-overlay/803.png" width="224" alt="803 Esri 地名注记 WGS84">](dist/qr/google-road-overlay/803.png)<br>`803` · WGS84<br>**🟢 第一步** | [<img src="dist/qr/google-road-overlay/802.png" width="224" alt="802 Esri 卫星 WGS84">](dist/qr/google-road-overlay/802.png)<br>`802` · WGS84<br>**🔵 第二步** | [<img src="dist/qr/google-road-overlay/804.png" width="224" alt="804 Bing 卫星 WGS84">](dist/qr/google-road-overlay/804.png)<br>`804` · WGS84<br>**🔵 第二步** |
-
-### 谷歌 · WGS84
+### 海外网络 · Google · WGS84
 
 | 谷歌路网 | 谷歌卫星 | 谷歌混合 |
 | :---: | :---: | :---: |
 | [<img src="dist/qr/google-road-overlay/811.png" width="224" alt="811 谷歌路网 WGS84">](dist/qr/google-road-overlay/811.png)<br>`811` · WGS84<br>**🟢 第一步** | [<img src="dist/qr/google-road-overlay/810.png" width="224" alt="810 谷歌卫星 WGS84">](dist/qr/google-road-overlay/810.png)<br>`810` · WGS84<br>**🔵 第二步** | [<img src="dist/qr/google-road-overlay/812.png" width="224" alt="812 谷歌混合 WGS84">](dist/qr/google-road-overlay/812.png)<br>`812` · WGS84<br>**🟣 单层导入** |
 
-### 谷歌与高德 · GCJ-02
+### 国内网络 · 高德 · GCJ-02
+
+| 高德路网 | 高德卫星 | 高德电子地图 |
+| :---: | :---: | :---: |
+| [<img src="dist/qr/google-road-overlay/801.png" width="224" alt="801 高德路网 GCJ-02">](dist/qr/google-road-overlay/801.png)<br>`801` · GCJ-02<br>**🟢 第一步** | [<img src="dist/qr/google-road-overlay/800.png" width="224" alt="800 高德卫星 GCJ-02">](dist/qr/google-road-overlay/800.png)<br>`800` · GCJ-02<br>**🔵 第二步** | [<img src="dist/qr/common/201.png" width="224" alt="201 高德电子地图 GCJ-02">](dist/qr/common/201.png)<br>`201` · GCJ-02<br>**🟣 单层导入** |
+
+### 全球影像 · Esri 与 Bing · WGS84
+
+| Esri 地名注记 | Esri 卫星 | Bing 卫星 |
+| :---: | :---: | :---: |
+| [<img src="dist/qr/google-road-overlay/803.png" width="224" alt="803 Esri 地名注记 WGS84">](dist/qr/google-road-overlay/803.png)<br>`803` · WGS84<br>**🟢 第一步** | [<img src="dist/qr/google-road-overlay/802.png" width="224" alt="802 Esri 卫星 WGS84">](dist/qr/google-road-overlay/802.png)<br>`802` · WGS84<br>**🔵 第二步** | [<img src="dist/qr/google-road-overlay/804.png" width="224" alt="804 Bing 卫星 WGS84">](dist/qr/google-road-overlay/804.png)<br>`804` · WGS84<br>**🔵 第二步** |
+
+### 中国区域 · Google 与高德 · GCJ-02
 
 | 高德路网 | 谷歌卫星 | 谷歌混合 |
 | :---: | :---: | :---: |
@@ -62,10 +62,10 @@
 
 | 底图 | 先扫 | 再扫 |
 | --- | :---: | :---: |
+| 谷歌卫星 · WGS84 | 811 | 810 |
 | 高德卫星 · GCJ-02 | 801 | 800 |
 | Esri 卫星 · WGS84 | 803 | 802 |
 | Bing 卫星 · WGS84 | 803 | 804 |
-| 谷歌卫星 · WGS84 | 811 | 810 |
 | 谷歌卫星 · GCJ-02 | 821 | 820 |
 
 </details>
@@ -123,9 +123,55 @@ flowchart LR
 | 户外地形 | 277 · 腾讯地形晕渲地图<br>GCJ-02 (火星墨卡托) | 查看地形起伏 |
 | 历史对比 | 228 · [CH] Canton Fribourg 2016<br>WGS84 (WebMercator) | 按影像日期选择 |
 | 夜间浏览 | 205 · 腾讯暗黑电子地图<br>GCJ-02 (火星墨卡托) | 暗色底图 |
-| 透明路网 | 343 · 腾讯纯道路骨架（透明叠加）<br>GCJ-02 (火星墨卡托) | 叠加到同坐标系底图 |
 
 已排除宽限期和异常图源。除快速预览外，同类优先推荐[评分](dist/quality.json)较高的图源。
+
+<a id="network-overlays"></a>
+
+## 🛣️ 按网络选择叠加层
+
+先核对底图坐标系、覆盖范围和缩放层级，再按当前网络选择服务。海外访问中国区域的 GCJ-02 底图时，仍须配 GCJ-02 路网。
+
+以下使用**全量订阅编号**。扫码导入请看[常用二维码](#common-qr)，组合包有独立编号。
+
+### 海外网络 · 全球 WGS84 底图
+
+| 用途 | 首选 | 备用（按顺序） |
+| --- | --- | --- |
+| 路网 | 346 · Google 路网 | 361 · Google Roads<br>350 · Esri 交通<br>348 · CARTO Voyager |
+| 地名与境界 | 349 · Esri 地名境界 | 348 · CARTO Voyager |
+| 夜间注记 | 347 · CARTO Dark | — |
+
+### 国内网络 · 中国区域 GCJ-02 底图
+
+| 用途 | 首选 | 备用（按顺序） |
+| --- | --- | --- |
+| 道路与地名 | 331 · 高德路网 | 344 · 腾讯路网 |
+| 无文字路网 | 342 · 高德道路 | 343 · 腾讯道路 |
+
+海外网络访问中国区域 GCJ-02 底图可选 345 · Google 路网。
+
+<details><summary>推荐依据与自动替补规则</summary>
+
+每次发布排除失效、宽限期和质量异常的图源。海外参考历史检测，国内参考有效城市抽测，缺少国内样本时按服务商顺序选择。至少 5 个样本且成功率达到 95% 的图层优先。同档全球路网优先 Google，缺失时改用 Esri 或 CARTO。同优先级比较成功率和延迟。
+
+</details>
+
+### 卫星底图搭配
+
+在管理页选择同坐标系的叠加层。以下是手动搭配建议，导入包的原有绑定保持不变。
+
+| 底图 | 叠加层 | 层级 |
+| --- | --- | --- |
+| 213 · Google Earth | 346 · Google 路网 | Z1–20 |
+| 215 · Esri 全球影像 | 346 · Google 路网 | Z1–19 |
+| 219 · Bing 卫星 | 350 · Esri 交通 | Z1–19 |
+| 539 · Wayback (2019-12-12) | 346 · Google 路网 | Z1–19 |
+| 958 · [Mapbox 原生卫星](#mapbox)（自备 Token） | 346 · Google 路网 | Z1–20 |
+| 200 · 高德卫星 | 331 · 高德路网 | Z1–18 |
+| 203 · 腾讯卫星 | 344 · 腾讯路网 | Z1–18 |
+
+历史影像与现行路网的年代可能不同。用于定位前，请在目标区域核对道路交叉口等固定地物。
 
 
 ### NASA Aqua 最近有效日期备用图源

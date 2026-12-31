@@ -89,6 +89,8 @@ def build_portal_html(
     sources_json = json.dumps(compact_sources, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
     sources_json = sources_json.replace("<", "\\u003c")
     qr_js = _load_qr_js()
+    from .network_overlays import overlay_plan
+    road_plan = json.dumps(overlay_plan(subscription["sources"], report))
     from .mapbox import mapbox_records
     mb_records = json.dumps(mapbox_records(keyed_templates, subscription["sources"]))
     keyed_json = json.dumps(keyed_templates, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
@@ -596,6 +598,24 @@ const MULTI_GROUPS = {multi_groups_json};
 const CAT_LABELS = {json.dumps(CATEGORY_LABELS, ensure_ascii=False, separators=(",", ":"))};
 const SOURCE_BY_ID = Object.fromEntries(SOURCES.map(s => [s.map_id, s]));
 const ROAD_OVERLAYS = SOURCES.filter(s => s.is_road_overlay);
+const ROAD_PLAN = {road_plan};
+// Keep manual choices available after the health-checked candidates.
+function orderRoads(rows, base) {{
+  const route = document.getElementById('routeFilter').value;
+  const p = ROAD_PLAN;
+  let ids = [];
+  if (base.projection_code === 0) {{
+    const roads = base.map_id === 219 ? p.bing : p.global;
+    ids = [...roads, ...p.labels, ...p.night];
+    if (route === 'china-direct') ids = ids.filter(id => SOURCE_BY_ID[id].network_route === route);
+  }} else if (base.projection_code === 1 && base.region === 'china') {{
+    const roads = base.map_id === 203 ? p.tencent : p.china;
+    ids = route === 'overseas' ? [...p.china_google, ...roads, ...p.plain] : [...roads, ...p.plain];
+  }}
+  const rank = row => ids.includes(row.map_id) ? ids.indexOf(row.map_id) : Infinity;
+  rows.sort((a,b) => rank(a) - rank(b));
+  return rows.find(row => ids.includes(row.map_id))?.map_id || 0;
+}}
 const selectedSources = new Set();
 let currentModalSource = null;
 let currentModalMultiIds = null;
@@ -787,7 +807,10 @@ function openSourceQr(mapId) {{
       o.map_id !== src.map_id && ['global',src.region].includes(o.region) &&
       Math.max(o.min_zoom,src.min_zoom)<=Math.min(o.max_zoom,src.max_zoom));
 
-    const defaultOv = src.overlay_id_2 || src.overlay_id_1 || 0;
+    const first = orderRoads(sameProj, src);
+    const bound = src.overlay_id_2 || src.overlay_id_1 || 0;
+    const route = document.getElementById('routeFilter').value;
+    const defaultOv = route && src.is_satellite && bound && first ? first : bound;
     let htmlOpts = `<option value="0"${{defaultOv === 0 ? ' selected' : ''}}>🚫 不叠加路网（仅纯底图）</option>`;
     if (sameProj.length) {{
       htmlOpts += `<optgroup label="✅ 相同坐标系推荐（${{esc(src.projection)}}）">`;
