@@ -1,12 +1,12 @@
 {
   "mode": "live",
   "counts": {
-    "常规测活": 190,
-    "通过": 28,
-    "初检失败": 10,
-    "存量待复核": 39,
-    "宽限保留": 8,
-    "待验证": 5
+    "通过": 35,
+    "常规测活": 175,
+    "初检失败": 21,
+    "存量待复核": 52,
+    "宽限保留": 3,
+    "待验证": 2
   },
   "rows": [
     {
@@ -14,9 +14,51 @@
       "name": "高德卫星影像图",
       "projection": 1,
       "kind": "持续在线",
-      "status": "常规测活",
+      "status": "通过",
       "reasons": [],
       "date_check": "未声明",
+      "samples": [
+        {
+          "x": 26979,
+          "y": 12416,
+          "z": 15,
+          "size": 256,
+          "pixels": "847f2196fe3e9baf562862830fc3733bb2513fbed41f9f6be0f5b23a79e54047"
+        },
+        {
+          "x": 27440,
+          "y": 13389,
+          "z": 15,
+          "size": 256,
+          "pixels": "0ed60ed0cf82e32c630c8978f24b5ef5ca8cf6c0bc6ef6c8ca0c970b41229286"
+        },
+        {
+          "x": 106774,
+          "y": 56876,
+          "z": 17,
+          "size": 256,
+          "pixels": "d47501d67cbb1973a0ca5401778db425d006fdb799cd9b1e636e3b238f991d01"
+        },
+        {
+          "x": 107918,
+          "y": 49666,
+          "z": 17,
+          "size": 256,
+          "pixels": "2dec3d2f84c4cc236efc636ac6052663562389aff607f25fd82544825b83b3c9"
+        },
+        {
+          "x": 215837,
+          "y": 99333,
+          "z": 18,
+          "size": 256,
+          "pixels": "18aa743335fc097d9836c548df3147d07754c9384141e4e422e947384cf03057"
+        }
+      ],
+      "accepted": true,
+      "highest": 18,
+      "detail": "细节候选",
+      "checked": "2026-12-31",
+      "change": "无可比样本",
       "duplicates": [],
       "id": 200
     },
@@ -127,7 +169,7 @@
       "name": "腾讯卫星影像图",
       "projection": 1,
       "kind": "持续在线",
-      "status": "通过",
+      "status": "常规测活",
       "reasons": [],
       "date_check": "未声明",
       "samples": [
@@ -167,11 +209,9 @@
           "pixels": "dd7ec82d5460d792611467c44b702aefb683d40b8b6450db5e71a104565be8bb"
         }
       ],
-      "accepted": true,
       "highest": 18,
       "detail": "细节候选",
       "checked": "2026-12-30",
-      "change": "样本未变",
       "duplicates": [],
       "id": 203
     },
@@ -292,11 +332,9 @@
           "error": "重定向"
         }
       ],
-      "accepted": false,
       "highest": null,
       "detail": "未验证",
       "checked": "2026-12-30",
-      "change": "无可比样本",
       "duplicates": [],
       "id": 209
     },
@@ -316,10 +354,8 @@
       "name": "高德标准地图（Normal）",
       "projection": 1,
       "kind": "持续在线",
-      "status": "通过",
-      "reasons": [
-        "纯色或低纹理"
-      ],
+      "status": "常规测活",
+      "reasons": [],
       "date_check": "未声明",
       "samples": [
         {
@@ -357,11 +393,9 @@
           "error": "纯色或低纹理"
         }
       ],
-      "accepted": true,
       "highest": 18,
       "detail": "未验证",
       "checked": "2026-12-30",
-      "change": "样本未变",
       "duplicates": [],
       "id": 207
     },
@@ -370,10 +404,57 @@
       "name": "Google 卫星影像（无偏移 WGS84）",
       "projection": 0,
       "kind": "持续在线",
-      "status": "常规测活",
-      "reasons": [],
+      "status": "存量待复核",
+      "reasons": [
+        "同网格至少两块与其他路径完全相同"
+      ],
       "date_check": "未声明",
-      "duplicates": [],
+      "samples": [
+        {
+          "x": 843,
+          "y": 388,
+          "z": 10,
+          "size": 256,
+          "pixels": "f884fe9ae24022681aacd24760827ea1b3cfc917b38362a40d673184079ffbd0"
+        },
+        {
+          "x": 511,
+          "y": 340,
+          "z": 10,
+          "size": 256,
+          "pixels": "bb046bb53f2d7e9630b0c37fc8be30c536bb7d7b443aae7b5b78c4b34e0793ac"
+        },
+        {
+          "x": 52,
+          "y": 24,
+          "z": 6,
+          "size": 256,
+          "pixels": "0d46be29ef42bbb8cbca7d7d3526cf63039c7bd1d0496d38b1c5db37b1a79cb7"
+        },
+        {
+          "x": 863349,
+          "y": 397333,
+          "z": 20,
+          "size": 256,
+          "pixels": "d0914519c4dc965f60f95eb9d2859c5cf8df468fc8762d9d16b88b4e4db44fc6"
+        },
+        {
+          "x": 1726698,
+          "y": 794666,
+          "z": 21,
+          "size": 256,
+          "pixels": "077efd231c6c33fb7ff0642a3273bb12d64b402bda706e789f8b6c010128821f"
+        }
+      ],
+      "accepted": true,
+      "highest": 21,
+      "detail": "细节候选",
+      "checked": "2026-12-31",
+      "change": "无可比样本",
+      "duplicates": [
+        "185cba3b3c39b67909b8e6cee01edc79c3e65154e125bc2f73e17f6f3f7bf912",
+        "e6378064c9611681232851cfb804378a73e6dbbdca4ff1dec351a8413f79166b"
+      ],
       "id": 210
     },
     {
@@ -474,11 +555,9 @@
           "pixels": "f9399e7eed13209f440683a0eff0c0737207d134bdb0027521ecfdc29790c188"
         }
       ],
-      "accepted": true,
       "highest": 21,
       "detail": "细节候选",
       "checked": "2026-12-30",
-      "change": "样本未变",
       "duplicates": [
         "8a747646250eb52ac22b606bdf8d3f736795c6c707d4adfe3109eb7937351fbe"
       ],
@@ -533,7 +612,8 @@
       "detail": "细节候选",
       "checked": "2026-12-27",
       "duplicates": [
-        "185cba3b3c39b67909b8e6cee01edc79c3e65154e125bc2f73e17f6f3f7bf912"
+        "185cba3b3c39b67909b8e6cee01edc79c3e65154e125bc2f73e17f6f3f7bf912",
+        "7931e06bd364c87c7646b4b174720adeaf3521ee9ad9ecd0df05a256b7ad697a"
       ],
       "id": 213
     },
@@ -595,7 +675,7 @@
       "name": "Esri ArcGIS 全球高清卫星影像",
       "projection": 0,
       "kind": "持续在线",
-      "status": "通过",
+      "status": "常规测活",
       "reasons": [],
       "date_check": "未声明",
       "samples": [
@@ -635,11 +715,9 @@
           "pixels": "0537da37d57326e2728df48764da5c8aa5b7a050fe82c0a779b7f5cb87788bae"
         }
       ],
-      "accepted": true,
       "highest": 19,
       "detail": "细节候选",
       "checked": "2026-12-30",
-      "change": "样本未变",
       "duplicates": [],
       "id": 215
     },
@@ -697,10 +775,56 @@
       "name": "Bing 必应高清卫星影像（自动追踪最新版）",
       "projection": 0,
       "kind": "持续在线",
-      "status": "常规测活",
-      "reasons": [],
+      "status": "存量待复核",
+      "reasons": [
+        "同网格至少两块与其他路径完全相同"
+      ],
       "date_check": "未声明",
-      "duplicates": [],
+      "samples": [
+        {
+          "x": 843,
+          "y": 388,
+          "z": 10,
+          "size": 256,
+          "pixels": "b5be201168e84083242d3c4cb3d3f22612ffaae777289215398df615fff45b7d"
+        },
+        {
+          "x": 511,
+          "y": 340,
+          "z": 10,
+          "size": 256,
+          "pixels": "b9a08f6512346e52e050289556487cd45648e74e6f0f4aa52761a91d8aa632f4"
+        },
+        {
+          "x": 52,
+          "y": 24,
+          "z": 6,
+          "size": 256,
+          "pixels": "a7d8b8ee061d442d3d6ef5b61d404b50fa8f6d226012bd07b5742cdddd8843d3"
+        },
+        {
+          "x": 215837,
+          "y": 99333,
+          "z": 18,
+          "size": 256,
+          "pixels": "f9c2128ec3933175155913ce6affb3c1023e7b9c826d6716b6fdcd78fa2cc777"
+        },
+        {
+          "x": 431674,
+          "y": 198666,
+          "z": 19,
+          "size": 256,
+          "pixels": "4dd82197fad5f9bfccd593ccde6d60dc4cfce8f1771970a93d9e91c0460c169d"
+        }
+      ],
+      "accepted": true,
+      "highest": 19,
+      "detail": "细节候选",
+      "checked": "2026-12-31",
+      "change": "无可比样本",
+      "duplicates": [
+        "9d94ab1f77244ca2842c202a728a9949e864aa4109b5a0393146f381608a4058"
+      ],
       "id": 217
     },
     {
@@ -770,9 +894,51 @@
       "name": "Bing 必应最新动态卫星混合路网（中文）",
       "projection": 0,
       "kind": "持续在线",
-      "status": "常规测活",
+      "status": "通过",
       "reasons": [],
       "date_check": "未声明",
+      "samples": [
+        {
+          "x": 843,
+          "y": 388,
+          "z": 10,
+          "size": 256,
+          "pixels": "7b405d4f08fcc4c9728687f8d0d18503ef780b5df9048d6daf9335d0caf39fdd"
+        },
+        {
+          "x": 511,
+          "y": 340,
+          "z": 10,
+          "size": 256,
+          "pixels": "de7843bdc3d32cfa97a264ecf99ad5fe1a1c5d94ebb40eacf3195084c7b8e154"
+        },
+        {
+          "x": 52,
+          "y": 24,
+          "z": 6,
+          "size": 256,
+          "pixels": "8123bf1ae1eeca9d418d1fd4eb126ab3e57aa842d19a3139fb44c08681b6e38e"
+        },
+        {
+          "x": 215837,
+          "y": 99333,
+          "z": 18,
+          "size": 256,
+          "pixels": "7f526f0ad24b572c82c797b3ade179e863499d457d8c283f8c44498de8f0e783"
+        },
+        {
+          "x": 431674,
+          "y": 198666,
+          "z": 19,
+          "size": 256,
+          "pixels": "d52216f6c2d107a7614dbc49f6cdb70a1c62c6fa7da57c4a15b465117c9e1b87"
+        }
+      ],
+      "accepted": true,
+      "highest": 19,
+      "detail": "细节候选",
+      "checked": "2026-12-31",
+      "change": "无可比样本",
       "duplicates": [],
       "id": 220
     },
@@ -803,9 +969,51 @@
       "name": "Esri Wayback 最新卫星影像 (2026-12-17)",
       "projection": 0,
       "kind": "持续在线",
-      "status": "常规测活",
-      "reasons": [],
+      "status": "存量待复核",
+      "reasons": [
+        "历史版本回退 12718 → 7110",
+        "历史版本回退 12718 → 3692",
+        "历史版本回退 12718 → 49059",
+        "历史版本回退 12718 → 32246"
+      ],
       "date_check": "日期可识别",
+      "samples": [
+        {
+          "x": 843,
+          "y": 388,
+          "z": 10,
+          "error": "历史版本回退 12718 → 7110"
+        },
+        {
+          "x": 4093,
+          "y": 2724,
+          "z": 13,
+          "error": "历史版本回退 12718 → 3692"
+        },
+        {
+          "x": 9647,
+          "y": 12320,
+          "z": 15,
+          "error": "历史版本回退 12718 → 49059"
+        },
+        {
+          "x": 215837,
+          "y": 99333,
+          "z": 18,
+          "error": "历史版本回退 12718 → 32246"
+        },
+        {
+          "x": 431674,
+          "y": 198666,
+          "z": 19,
+          "error": "历史版本回退 12718 → 32246"
+        }
+      ],
+      "accepted": false,
+      "highest": null,
+      "detail": "未验证",
+      "checked": "2026-12-31",
+      "change": "无可比样本",
       "duplicates": [],
       "id": 532
     },
@@ -814,41 +1022,12 @@
       "name": "NOAA21 VIIRS 真彩色",
       "projection": 0,
       "kind": "持续在线",
-      "status": "宽限保留",
-      "reasons": [
-        "默认日期覆盖不足，近期影像有效"
-      ],
-      "date_check": "默认日期覆盖不足，最近有效对照 · UTC 2026-12-29",
+      "status": "通过",
+      "reasons": [],
+      "date_check": "产品日 · UTC 2026-12-31",
       "daily": {
-        "utc": "2026-12-30",
+        "utc": "2026-12-31",
         "samples": [
-          {
-            "region": "洛杉矶",
-            "x": 43,
-            "y": 102,
-            "z": 8,
-            "requested": "default",
-            "http": 200,
-            "result": "black"
-          },
-          {
-            "region": "布宜诺斯艾利斯",
-            "x": 86,
-            "y": 154,
-            "z": 8,
-            "requested": "default",
-            "http": 200,
-            "result": "black"
-          },
-          {
-            "region": "伦敦",
-            "x": 127,
-            "y": 85,
-            "z": 8,
-            "requested": "default",
-            "http": 200,
-            "result": "black"
-          },
           {
             "region": "广州",
             "x": 417,
@@ -865,7 +1044,9 @@
             "z": 8,
             "requested": "default",
             "http": 200,
-            "result": "black"
+            "result": "image",
+            "actual": "2026-12-31",
+            "pixels": "596dd0b639b16f8b235da5c0d849c3a718b424a1f734c13d812180752bd4617a"
           },
           {
             "region": "上海",
@@ -874,43 +1055,51 @@
             "z": 9,
             "requested": "default",
             "http": 200,
-            "result": "black"
-          },
-          {
-            "region": "悉尼",
-            "x": 235,
-            "y": 153,
-            "z": 8,
-            "requested": "default",
-            "http": 200,
-            "result": "black"
-          },
-          {
-            "region": "北京",
-            "x": 210,
-            "y": 97,
-            "z": 8,
-            "requested": "2026-12-29",
-            "http": 200,
             "result": "image",
-            "actual": "2026-12-29",
-            "pixels": "103628f0b46d1d570323148fc28145df1a1440d646396da1b864f0fb9ea6c283"
-          },
-          {
-            "region": "上海",
-            "x": 428,
-            "y": 209,
-            "z": 9,
-            "requested": "2026-12-29",
-            "http": 200,
-            "result": "image",
-            "actual": "2026-12-29",
-            "pixels": "25997424cb794bd23064a176a0228f58a712107317c17467745e8f45278c030c"
+            "actual": "2026-12-31",
+            "pixels": "264ab6de4029070bf4b1e7ad45d5021a8514fed1a5b1f0ca18618781ea14a810"
           }
         ],
-        "recent_date": "2026-12-29",
+        "recent_date": null,
+        "product_date": "2026-12-31",
         "previous_live": true
       },
+      "samples": [
+        {
+          "region": "广州",
+          "x": 417,
+          "y": 222,
+          "z": 9,
+          "requested": "default",
+          "http": 200,
+          "result": "black"
+        },
+        {
+          "region": "北京",
+          "x": 210,
+          "y": 97,
+          "z": 8,
+          "requested": "default",
+          "http": 200,
+          "result": "image",
+          "actual": "2026-12-31",
+          "pixels": "596dd0b639b16f8b235da5c0d849c3a718b424a1f734c13d812180752bd4617a"
+        },
+        {
+          "region": "上海",
+          "x": 428,
+          "y": 209,
+          "z": 9,
+          "requested": "default",
+          "http": 200,
+          "result": "image",
+          "actual": "2026-12-31",
+          "pixels": "264ab6de4029070bf4b1e7ad45d5021a8514fed1a5b1f0ca18618781ea14a810"
+        }
+      ],
+      "accepted": true,
+      "checked": "2026-12-31",
+      "highest": 9,
       "duplicates": [],
       "id": 583
     },
@@ -919,41 +1108,12 @@
       "name": "NOAA21 VIIRS M11-I2-I1",
       "projection": 0,
       "kind": "持续在线",
-      "status": "宽限保留",
-      "reasons": [
-        "默认日期覆盖不足，近期影像有效"
-      ],
-      "date_check": "默认日期覆盖不足，最近有效对照 · UTC 2026-12-29",
+      "status": "通过",
+      "reasons": [],
+      "date_check": "产品日 · UTC 2026-12-31",
       "daily": {
-        "utc": "2026-12-30",
+        "utc": "2026-12-31",
         "samples": [
-          {
-            "region": "洛杉矶",
-            "x": 43,
-            "y": 102,
-            "z": 8,
-            "requested": "default",
-            "http": 200,
-            "result": "black"
-          },
-          {
-            "region": "布宜诺斯艾利斯",
-            "x": 86,
-            "y": 154,
-            "z": 8,
-            "requested": "default",
-            "http": 200,
-            "result": "black"
-          },
-          {
-            "region": "伦敦",
-            "x": 127,
-            "y": 85,
-            "z": 8,
-            "requested": "default",
-            "http": 200,
-            "result": "black"
-          },
           {
             "region": "广州",
             "x": 417,
@@ -970,7 +1130,9 @@
             "z": 8,
             "requested": "default",
             "http": 200,
-            "result": "black"
+            "result": "image",
+            "actual": "2026-12-31",
+            "pixels": "c600d3c318d3271f4e4f6af5e0d6834f30c0f6ca5cbe552f34fbd60f7300ddab"
           },
           {
             "region": "上海",
@@ -979,43 +1141,51 @@
             "z": 9,
             "requested": "default",
             "http": 200,
-            "result": "black"
-          },
-          {
-            "region": "悉尼",
-            "x": 235,
-            "y": 153,
-            "z": 8,
-            "requested": "default",
-            "http": 200,
-            "result": "black"
-          },
-          {
-            "region": "北京",
-            "x": 210,
-            "y": 97,
-            "z": 8,
-            "requested": "2026-12-29",
-            "http": 200,
             "result": "image",
-            "actual": "2026-12-29",
-            "pixels": "2c57aac7e82241245c447bee63b4289f51902c3b321114e20bd0cb91d750da5d"
-          },
-          {
-            "region": "上海",
-            "x": 428,
-            "y": 209,
-            "z": 9,
-            "requested": "2026-12-29",
-            "http": 200,
-            "result": "image",
-            "actual": "2026-12-29",
-            "pixels": "83de0aeb5b18100ce1d01e7022e60188bf0f8814203375e94ea3b3d87345d1d1"
+            "actual": "2026-12-31",
+            "pixels": "f1b3f5fc9e004ae86d20fb0fb7b331070b0ea5b1d918419122e79af29c5c1f3e"
           }
         ],
-        "recent_date": "2026-12-29",
+        "recent_date": null,
+        "product_date": "2026-12-31",
         "previous_live": true
       },
+      "samples": [
+        {
+          "region": "广州",
+          "x": 417,
+          "y": 222,
+          "z": 9,
+          "requested": "default",
+          "http": 200,
+          "result": "black"
+        },
+        {
+          "region": "北京",
+          "x": 210,
+          "y": 97,
+          "z": 8,
+          "requested": "default",
+          "http": 200,
+          "result": "image",
+          "actual": "2026-12-31",
+          "pixels": "c600d3c318d3271f4e4f6af5e0d6834f30c0f6ca5cbe552f34fbd60f7300ddab"
+        },
+        {
+          "region": "上海",
+          "x": 428,
+          "y": 209,
+          "z": 9,
+          "requested": "default",
+          "http": 200,
+          "result": "image",
+          "actual": "2026-12-31",
+          "pixels": "f1b3f5fc9e004ae86d20fb0fb7b331070b0ea5b1d918419122e79af29c5c1f3e"
+        }
+      ],
+      "accepted": true,
+      "checked": "2026-12-31",
+      "highest": 9,
       "duplicates": [],
       "id": 584
     },
@@ -1024,41 +1194,12 @@
       "name": "NOAA21 VIIRS M3-I3-M11",
       "projection": 0,
       "kind": "持续在线",
-      "status": "宽限保留",
-      "reasons": [
-        "默认日期覆盖不足，近期影像有效"
-      ],
-      "date_check": "默认日期覆盖不足，最近有效对照 · UTC 2026-12-29",
+      "status": "通过",
+      "reasons": [],
+      "date_check": "产品日 · UTC 2026-12-31",
       "daily": {
-        "utc": "2026-12-30",
+        "utc": "2026-12-31",
         "samples": [
-          {
-            "region": "洛杉矶",
-            "x": 43,
-            "y": 102,
-            "z": 8,
-            "requested": "default",
-            "http": 200,
-            "result": "black"
-          },
-          {
-            "region": "布宜诺斯艾利斯",
-            "x": 86,
-            "y": 154,
-            "z": 8,
-            "requested": "default",
-            "http": 200,
-            "result": "black"
-          },
-          {
-            "region": "伦敦",
-            "x": 127,
-            "y": 85,
-            "z": 8,
-            "requested": "default",
-            "http": 200,
-            "result": "black"
-          },
           {
             "region": "广州",
             "x": 417,
@@ -1075,7 +1216,9 @@
             "z": 8,
             "requested": "default",
             "http": 200,
-            "result": "black"
+            "result": "image",
+            "actual": "2026-12-31",
+            "pixels": "098e1e094946151fc183398acc21d4c01a107dbeecc34a95b157215146e36b86"
           },
           {
             "region": "上海",
@@ -1084,43 +1227,51 @@
             "z": 9,
             "requested": "default",
             "http": 200,
-            "result": "black"
-          },
-          {
-            "region": "悉尼",
-            "x": 235,
-            "y": 153,
-            "z": 8,
-            "requested": "default",
-            "http": 200,
-            "result": "black"
-          },
-          {
-            "region": "北京",
-            "x": 210,
-            "y": 97,
-            "z": 8,
-            "requested": "2026-12-29",
-            "http": 200,
             "result": "image",
-            "actual": "2026-12-29",
-            "pixels": "3e5478fd6846296faa03009cc5045997f9d9032b0ea157b102a134740a73d0e5"
-          },
-          {
-            "region": "上海",
-            "x": 428,
-            "y": 209,
-            "z": 9,
-            "requested": "2026-12-29",
-            "http": 200,
-            "result": "image",
-            "actual": "2026-12-29",
-            "pixels": "82a6cd33bc5edd24745e25297d6011b24c7bcc2322db3b55862ec88fc45b844d"
+            "actual": "2026-12-31",
+            "pixels": "da13f70b2044b2364c77263dfa0b7c903b3faa8372c6bd321b5d678394617431"
           }
         ],
-        "recent_date": "2026-12-29",
+        "recent_date": null,
+        "product_date": "2026-12-31",
         "previous_live": true
       },
+      "samples": [
+        {
+          "region": "广州",
+          "x": 417,
+          "y": 222,
+          "z": 9,
+          "requested": "default",
+          "http": 200,
+          "result": "black"
+        },
+        {
+          "region": "北京",
+          "x": 210,
+          "y": 97,
+          "z": 8,
+          "requested": "default",
+          "http": 200,
+          "result": "image",
+          "actual": "2026-12-31",
+          "pixels": "098e1e094946151fc183398acc21d4c01a107dbeecc34a95b157215146e36b86"
+        },
+        {
+          "region": "上海",
+          "x": 428,
+          "y": 209,
+          "z": 9,
+          "requested": "default",
+          "http": 200,
+          "result": "image",
+          "actual": "2026-12-31",
+          "pixels": "da13f70b2044b2364c77263dfa0b7c903b3faa8372c6bd321b5d678394617431"
+        }
+      ],
+      "accepted": true,
+      "checked": "2026-12-31",
+      "highest": 9,
       "duplicates": [],
       "id": 585
     },
@@ -1133,37 +1284,10 @@
       "reasons": [
         "默认日期覆盖不足，近期影像有效"
       ],
-      "date_check": "默认日期覆盖不足，最近有效对照 · UTC 2026-12-29",
+      "date_check": "默认日期覆盖不足，最近有效对照 · UTC 2026-12-30",
       "daily": {
-        "utc": "2026-12-30",
+        "utc": "2026-12-31",
         "samples": [
-          {
-            "region": "洛杉矶",
-            "x": 43,
-            "y": 102,
-            "z": 8,
-            "requested": "default",
-            "http": 200,
-            "result": "black"
-          },
-          {
-            "region": "布宜诺斯艾利斯",
-            "x": 86,
-            "y": 154,
-            "z": 8,
-            "requested": "default",
-            "http": 200,
-            "result": "black"
-          },
-          {
-            "region": "伦敦",
-            "x": 127,
-            "y": 85,
-            "z": 8,
-            "requested": "default",
-            "http": 200,
-            "result": "black"
-          },
           {
             "region": "广州",
             "x": 417,
@@ -1198,6 +1322,35 @@
             "z": 8,
             "requested": "default",
             "http": 200,
+            "result": "image",
+            "actual": "2026-12-31",
+            "pixels": "7ffca01a83f84cffcbd021c10995664f347d67fe3a15c51a50315cc49bc1b03c"
+          },
+          {
+            "region": "伦敦",
+            "x": 127,
+            "y": 85,
+            "z": 8,
+            "requested": "default",
+            "http": 200,
+            "result": "black"
+          },
+          {
+            "region": "布宜诺斯艾利斯",
+            "x": 86,
+            "y": 154,
+            "z": 8,
+            "requested": "default",
+            "http": 200,
+            "result": "black"
+          },
+          {
+            "region": "洛杉矶",
+            "x": 43,
+            "y": 102,
+            "z": 8,
+            "requested": "default",
+            "http": 200,
             "result": "black"
           },
           {
@@ -1205,25 +1358,25 @@
             "x": 210,
             "y": 97,
             "z": 8,
-            "requested": "2026-12-29",
+            "requested": "2026-12-30",
             "http": 200,
             "result": "image",
-            "actual": "2026-12-29",
-            "pixels": "97bb698d5fb7b9e0d948c4421e953c695b8838ae587b5fffdb0e55442939c8bf"
+            "actual": "2026-12-30",
+            "pixels": "937a2f36718b2523598aaf2f9501ae6c953183373b88c0ea2b3b487f8ed4e3cc"
           },
           {
             "region": "上海",
             "x": 428,
             "y": 209,
             "z": 9,
-            "requested": "2026-12-29",
+            "requested": "2026-12-30",
             "http": 200,
             "result": "image",
-            "actual": "2026-12-29",
-            "pixels": "e9b15038ea59cc1d9fa5f56a9a59a5f196cf75e5d7f4d801b61412907c537333"
+            "actual": "2026-12-30",
+            "pixels": "a7855f13f8e5b9c6e293a71e8c58f7bc0c3890ae166cdf82bf2b1883dafd3d0a"
           }
         ],
-        "recent_date": "2026-12-29",
+        "recent_date": "2026-12-30",
         "previous_live": true
       },
       "duplicates": [],
@@ -1238,37 +1391,10 @@
       "reasons": [
         "默认日期覆盖不足，近期影像有效"
       ],
-      "date_check": "默认日期覆盖不足，最近有效对照 · UTC 2026-12-29",
+      "date_check": "默认日期覆盖不足，最近有效对照 · UTC 2026-12-30",
       "daily": {
-        "utc": "2026-12-30",
+        "utc": "2026-12-31",
         "samples": [
-          {
-            "region": "洛杉矶",
-            "x": 43,
-            "y": 102,
-            "z": 8,
-            "requested": "default",
-            "http": 200,
-            "result": "black"
-          },
-          {
-            "region": "布宜诺斯艾利斯",
-            "x": 86,
-            "y": 154,
-            "z": 8,
-            "requested": "default",
-            "http": 200,
-            "result": "black"
-          },
-          {
-            "region": "伦敦",
-            "x": 127,
-            "y": 85,
-            "z": 8,
-            "requested": "default",
-            "http": 200,
-            "result": "black"
-          },
           {
             "region": "广州",
             "x": 417,
@@ -1303,6 +1429,35 @@
             "z": 8,
             "requested": "default",
             "http": 200,
+            "result": "image",
+            "actual": "2026-12-31",
+            "pixels": "420d109c521a8158da8e7e19bbbe140371fa3a0f513b897c9e5a180bfb39b24c"
+          },
+          {
+            "region": "伦敦",
+            "x": 127,
+            "y": 85,
+            "z": 8,
+            "requested": "default",
+            "http": 200,
+            "result": "black"
+          },
+          {
+            "region": "布宜诺斯艾利斯",
+            "x": 86,
+            "y": 154,
+            "z": 8,
+            "requested": "default",
+            "http": 200,
+            "result": "black"
+          },
+          {
+            "region": "洛杉矶",
+            "x": 43,
+            "y": 102,
+            "z": 8,
+            "requested": "default",
+            "http": 200,
             "result": "black"
           },
           {
@@ -1310,25 +1465,25 @@
             "x": 210,
             "y": 97,
             "z": 8,
-            "requested": "2026-12-29",
+            "requested": "2026-12-30",
             "http": 200,
             "result": "image",
-            "actual": "2026-12-29",
-            "pixels": "de1023e9766e0a9f99906c01ccda15581f093707fed50598890a9b3ffbac95a2"
+            "actual": "2026-12-30",
+            "pixels": "065f839ddd4ebed4fd72885338a573f89f103deea40f5e977680f19dfbe83551"
           },
           {
             "region": "上海",
             "x": 428,
             "y": 209,
             "z": 9,
-            "requested": "2026-12-29",
+            "requested": "2026-12-30",
             "http": 200,
             "result": "image",
-            "actual": "2026-12-29",
-            "pixels": "40c05c2cb0aa20ce8d656749edd4e6083fbfd12ea2d39bcd332e2a946a2d4cf0"
+            "actual": "2026-12-30",
+            "pixels": "8dcbb070b386a882615eac4ee67af650fb6293975115e803690316068531a4f2"
           }
         ],
-        "recent_date": "2026-12-29",
+        "recent_date": "2026-12-30",
         "previous_live": true
       },
       "duplicates": [],
@@ -1343,37 +1498,10 @@
       "reasons": [
         "默认日期覆盖不足，近期影像有效"
       ],
-      "date_check": "默认日期覆盖不足，最近有效对照 · UTC 2026-12-29",
+      "date_check": "默认日期覆盖不足，最近有效对照 · UTC 2026-12-30",
       "daily": {
-        "utc": "2026-12-30",
+        "utc": "2026-12-31",
         "samples": [
-          {
-            "region": "洛杉矶",
-            "x": 43,
-            "y": 102,
-            "z": 8,
-            "requested": "default",
-            "http": 200,
-            "result": "black"
-          },
-          {
-            "region": "布宜诺斯艾利斯",
-            "x": 86,
-            "y": 154,
-            "z": 8,
-            "requested": "default",
-            "http": 200,
-            "result": "black"
-          },
-          {
-            "region": "伦敦",
-            "x": 127,
-            "y": 85,
-            "z": 8,
-            "requested": "default",
-            "http": 200,
-            "result": "black"
-          },
           {
             "region": "广州",
             "x": 417,
@@ -1408,6 +1536,35 @@
             "z": 8,
             "requested": "default",
             "http": 200,
+            "result": "image",
+            "actual": "2026-12-31",
+            "pixels": "fc72e8ee30907b2376fe83820e70efe387419d9f52ceee4e78aba9f951e179b4"
+          },
+          {
+            "region": "伦敦",
+            "x": 127,
+            "y": 85,
+            "z": 8,
+            "requested": "default",
+            "http": 200,
+            "result": "black"
+          },
+          {
+            "region": "布宜诺斯艾利斯",
+            "x": 86,
+            "y": 154,
+            "z": 8,
+            "requested": "default",
+            "http": 200,
+            "result": "black"
+          },
+          {
+            "region": "洛杉矶",
+            "x": 43,
+            "y": 102,
+            "z": 8,
+            "requested": "default",
+            "http": 200,
             "result": "black"
           },
           {
@@ -1415,326 +1572,73 @@
             "x": 210,
             "y": 97,
             "z": 8,
-            "requested": "2026-12-29",
+            "requested": "2026-12-30",
             "http": 200,
             "result": "image",
-            "actual": "2026-12-29",
-            "pixels": "30ae99a1e84e055e54a3595e618eadb79ffbbe3ad35e05169fd91c70879aceb3"
+            "actual": "2026-12-30",
+            "pixels": "8dcc518e66ca5be6dc6ace19aa0a50ed7560a42987478c9daf9ce95f7deea0d8"
           },
           {
             "region": "上海",
             "x": 428,
             "y": 209,
             "z": 9,
-            "requested": "2026-12-29",
+            "requested": "2026-12-30",
             "http": 200,
             "result": "image",
-            "actual": "2026-12-29",
-            "pixels": "5125b79b774acf51cdb2e2aa44141b584c42347f0d4507e058f73b5173d46486"
+            "actual": "2026-12-30",
+            "pixels": "d2d9c0c0d937c9301f79bf74f479f743e534478b1a63cdcdf8f9fae327da7f2b"
           }
         ],
-        "recent_date": "2026-12-29",
+        "recent_date": "2026-12-30",
         "previous_live": true
       },
       "duplicates": [],
       "id": 588
     },
     {
-      "key": "09a747eba66a39a4f2f3eaba7513deefc618d8d195bc8f3ee32de887ce63f0b6",
-      "name": "NASA Aqua 假彩色 721",
-      "projection": 0,
-      "kind": "恢复候选",
-      "status": "待验证",
-      "reasons": [
-        "有效区域不足，等待下一轮"
-      ],
-      "date_check": "产品日 · UTC 2026-12-30",
-      "daily": {
-        "utc": "2026-12-30",
-        "samples": [
-          {
-            "region": "洛杉矶",
-            "x": 43,
-            "y": 102,
-            "z": 8,
-            "requested": "default",
-            "http": 200,
-            "result": "black"
-          },
-          {
-            "region": "布宜诺斯艾利斯",
-            "x": 86,
-            "y": 154,
-            "z": 8,
-            "requested": "default",
-            "http": 200,
-            "result": "black"
-          },
-          {
-            "region": "伦敦",
-            "x": 127,
-            "y": 85,
-            "z": 8,
-            "requested": "default",
-            "http": 200,
-            "result": "black"
-          },
-          {
-            "region": "广州",
-            "x": 417,
-            "y": 222,
-            "z": 9,
-            "requested": "default",
-            "http": 200,
-            "result": "black",
-            "actual": "2026-12-30"
-          },
-          {
-            "region": "北京",
-            "x": 210,
-            "y": 97,
-            "z": 8,
-            "requested": "default",
-            "http": 200,
-            "result": "image",
-            "actual": "2026-12-30",
-            "pixels": "11de7c1861d3e1843551a493561524dd19898db006ddde5430a5ba8ae3b54ccd"
-          },
-          {
-            "region": "上海",
-            "x": 428,
-            "y": 209,
-            "z": 9,
-            "requested": "default",
-            "http": 200,
-            "result": "image",
-            "actual": "2026-12-30",
-            "pixels": "2a80cd2b8250536e0049307d91ff9c9810ae2d50aac450e1b69135c219e7ce74"
-          }
-        ],
-        "recent_date": null,
-        "product_date": "2026-12-30",
-        "previous_live": false
-      },
-      "samples": [
-        {
-          "region": "洛杉矶",
-          "x": 43,
-          "y": 102,
-          "z": 8,
-          "requested": "default",
-          "http": 200,
-          "result": "black"
-        },
-        {
-          "region": "布宜诺斯艾利斯",
-          "x": 86,
-          "y": 154,
-          "z": 8,
-          "requested": "default",
-          "http": 200,
-          "result": "black"
-        },
-        {
-          "region": "伦敦",
-          "x": 127,
-          "y": 85,
-          "z": 8,
-          "requested": "default",
-          "http": 200,
-          "result": "black"
-        },
-        {
-          "region": "广州",
-          "x": 417,
-          "y": 222,
-          "z": 9,
-          "requested": "default",
-          "http": 200,
-          "result": "black",
-          "actual": "2026-12-30"
-        },
-        {
-          "region": "北京",
-          "x": 210,
-          "y": 97,
-          "z": 8,
-          "requested": "default",
-          "http": 200,
-          "result": "image",
-          "actual": "2026-12-30",
-          "pixels": "11de7c1861d3e1843551a493561524dd19898db006ddde5430a5ba8ae3b54ccd"
-        },
-        {
-          "region": "上海",
-          "x": 428,
-          "y": 209,
-          "z": 9,
-          "requested": "default",
-          "http": 200,
-          "result": "image",
-          "actual": "2026-12-30",
-          "pixels": "2a80cd2b8250536e0049307d91ff9c9810ae2d50aac450e1b69135c219e7ce74"
-        }
-      ],
-      "accepted": false,
-      "checked": "2026-12-30",
-      "highest": 9,
-      "duplicates": [],
-      "id": null
-    },
-    {
-      "key": "e5cff0d4e42ea95dfbf154d9ce50a98b8f733f9b896adb0cf567291fe02f1772",
-      "name": "NASA Aqua 真彩色",
-      "projection": 0,
-      "kind": "恢复候选",
-      "status": "待验证",
-      "reasons": [
-        "有效区域不足，等待下一轮"
-      ],
-      "date_check": "产品日 · UTC 2026-12-30",
-      "daily": {
-        "utc": "2026-12-30",
-        "samples": [
-          {
-            "region": "洛杉矶",
-            "x": 43,
-            "y": 102,
-            "z": 8,
-            "requested": "default",
-            "http": 200,
-            "result": "black"
-          },
-          {
-            "region": "布宜诺斯艾利斯",
-            "x": 86,
-            "y": 154,
-            "z": 8,
-            "requested": "default",
-            "http": 200,
-            "result": "black"
-          },
-          {
-            "region": "伦敦",
-            "x": 127,
-            "y": 85,
-            "z": 8,
-            "requested": "default",
-            "http": 200,
-            "result": "black"
-          },
-          {
-            "region": "广州",
-            "x": 417,
-            "y": 222,
-            "z": 9,
-            "requested": "default",
-            "http": 200,
-            "result": "black",
-            "actual": "2026-12-30"
-          },
-          {
-            "region": "北京",
-            "x": 210,
-            "y": 97,
-            "z": 8,
-            "requested": "default",
-            "http": 200,
-            "result": "image",
-            "actual": "2026-12-30",
-            "pixels": "ba9b5b28d3e748a131c75e19a81ba712418f17eae24b795246179229e35e66d1"
-          },
-          {
-            "region": "上海",
-            "x": 428,
-            "y": 209,
-            "z": 9,
-            "requested": "default",
-            "http": 200,
-            "result": "image",
-            "actual": "2026-12-30",
-            "pixels": "b81cde6a720a0766e8ed5be56c773a98147dfaa9de256efbaf0d13b71ff174e1"
-          }
-        ],
-        "recent_date": null,
-        "product_date": "2026-12-30",
-        "previous_live": false
-      },
-      "samples": [
-        {
-          "region": "洛杉矶",
-          "x": 43,
-          "y": 102,
-          "z": 8,
-          "requested": "default",
-          "http": 200,
-          "result": "black"
-        },
-        {
-          "region": "布宜诺斯艾利斯",
-          "x": 86,
-          "y": 154,
-          "z": 8,
-          "requested": "default",
-          "http": 200,
-          "result": "black"
-        },
-        {
-          "region": "伦敦",
-          "x": 127,
-          "y": 85,
-          "z": 8,
-          "requested": "default",
-          "http": 200,
-          "result": "black"
-        },
-        {
-          "region": "广州",
-          "x": 417,
-          "y": 222,
-          "z": 9,
-          "requested": "default",
-          "http": 200,
-          "result": "black",
-          "actual": "2026-12-30"
-        },
-        {
-          "region": "北京",
-          "x": 210,
-          "y": 97,
-          "z": 8,
-          "requested": "default",
-          "http": 200,
-          "result": "image",
-          "actual": "2026-12-30",
-          "pixels": "ba9b5b28d3e748a131c75e19a81ba712418f17eae24b795246179229e35e66d1"
-        },
-        {
-          "region": "上海",
-          "x": 428,
-          "y": 209,
-          "z": 9,
-          "requested": "default",
-          "http": 200,
-          "result": "image",
-          "actual": "2026-12-30",
-          "pixels": "b81cde6a720a0766e8ed5be56c773a98147dfaa9de256efbaf0d13b71ff174e1"
-        }
-      ],
-      "accepted": false,
-      "checked": "2026-12-30",
-      "highest": 9,
-      "duplicates": [],
-      "id": null
-    },
-    {
       "key": "660189dc02404eb13323124023daa83fc556b29de4a1ef33d8bf556247ee0a26",
       "name": "[AT] Vienna: Orthofoto (aerial image)",
       "projection": 0,
       "kind": "持续在线",
-      "status": "常规测活",
+      "status": "通过",
       "reasons": [],
       "date_check": "未声明",
+      "samples": [
+        {
+          "x": 558,
+          "y": 355,
+          "z": 10,
+          "size": 256,
+          "pixels": "0966b39f3413024ef6f872e2ffe82d5a939171c012bbab23a9bc6d1eebed8b4d"
+        },
+        {
+          "x": 2234,
+          "y": 1420,
+          "z": 12,
+          "size": 256,
+          "pixels": "920f32ecfa4c5749f407c0e5ec50d9e91675b44a2ffb90180da12e8f902aae63"
+        },
+        {
+          "x": 571980,
+          "y": 363592,
+          "z": 20,
+          "size": 256,
+          "pixels": "195bcf75bf48256c442e71bd4ea6521ec57c62c9e80c0467e6f4e29f231db4ec"
+        },
+        {
+          "x": 1143960,
+          "y": 727184,
+          "z": 21,
+          "size": 256,
+          "pixels": "02db152a5f331e280ecda0fa72b3260e86439edb4dc7352e0aa19419c68bfd9b"
+        }
+      ],
+      "accepted": true,
+      "highest": 21,
+      "detail": "细节候选",
+      "checked": "2026-12-31",
+      "change": "无可比样本",
       "duplicates": [],
       "id": 224
     },
@@ -1743,9 +1647,51 @@
       "name": "[CH] Kanton Aargau 20cm (AGIS 2025)",
       "projection": 0,
       "kind": "持续在线",
-      "status": "常规测活",
+      "status": "通过",
       "reasons": [],
       "date_check": "未声明",
+      "samples": [
+        {
+          "x": 2139,
+          "y": 1434,
+          "z": 12,
+          "size": 256,
+          "pixels": "59c71defd2f3690ea3a8efd4ca062ab54954e3ed97c8f3ecf80bc306e998c1b3"
+        },
+        {
+          "x": 8558,
+          "y": 5736,
+          "z": 14,
+          "size": 256,
+          "pixels": "190cb0aa7e3adb7d82ce7cc0ea12b1aa5401547507905186dc065c8da2bfd9a9"
+        },
+        {
+          "x": 534,
+          "y": 358,
+          "z": 10,
+          "size": 256,
+          "pixels": "fde8514f86ca42ad54c5f923a2460ddde79f8d57711d9698e6dca6d15d2d4f7e"
+        },
+        {
+          "x": 273859,
+          "y": 183564,
+          "z": 19,
+          "size": 256,
+          "pixels": "49705dcde80e9454988d4c312c61cbb96984b91104090bbdbd11724ce1dc0fc5"
+        },
+        {
+          "x": 547718,
+          "y": 367129,
+          "z": 20,
+          "size": 256,
+          "pixels": "536570d6b3cb3f63a6911265fc9f79a5c24bc458355b0b3e2aba3735028b84ed"
+        }
+      ],
+      "accepted": true,
+      "highest": 20,
+      "detail": "细节候选",
+      "checked": "2026-12-31",
+      "change": "无可比样本",
       "duplicates": [],
       "id": 235
     },
@@ -1754,7 +1700,7 @@
       "name": "[DE] Berlin/Geoportal DOP20RGB (2025)",
       "projection": 0,
       "kind": "持续在线",
-      "status": "通过",
+      "status": "常规测活",
       "reasons": [],
       "date_check": "未声明",
       "samples": [
@@ -1794,11 +1740,9 @@
           "pixels": "8b7a0719899568a87e6696b640ff3219b379f4f3f3d697ea0c680675bda0b0dc"
         }
       ],
-      "accepted": true,
       "highest": 20,
       "detail": "疑似放大",
       "checked": "2026-12-30",
-      "change": "无可比样本",
       "duplicates": [],
       "id": 253
     },
@@ -2003,7 +1947,9 @@
       "highest": 19,
       "detail": "细节候选",
       "checked": "2026-12-26",
-      "duplicates": [],
+      "duplicates": [
+        "55a8680722487f4c0a8eda092acd7a9759627892b5de84262af55a7379a1114c"
+      ],
       "id": 257
     },
     {
@@ -2011,9 +1957,51 @@
       "name": "Bing卫星中文地名混合图（路网偏）",
       "projection": 0,
       "kind": "持续在线",
-      "status": "常规测活",
+      "status": "通过",
       "reasons": [],
       "date_check": "未声明",
+      "samples": [
+        {
+          "x": 843,
+          "y": 388,
+          "z": 10,
+          "size": 256,
+          "pixels": "98dcf877e22041a06ab693056be773176ee73a05de397df71b4a58ecea70187c"
+        },
+        {
+          "x": 511,
+          "y": 340,
+          "z": 10,
+          "size": 256,
+          "pixels": "72591e8185cb36096ce939c81c8613a8de8ceea225394c5441ca3851747d7cf2"
+        },
+        {
+          "x": 52,
+          "y": 24,
+          "z": 6,
+          "size": 256,
+          "pixels": "ef12cf5d270ccabb4894159140439c111939874021bc9f19f28a1f10801d40bf"
+        },
+        {
+          "x": 107918,
+          "y": 49666,
+          "z": 17,
+          "size": 256,
+          "pixels": "33588697f0f7839d669e65534e26f5432f37f9cf22f48731c441a5c606b7b6b7"
+        },
+        {
+          "x": 215837,
+          "y": 99333,
+          "z": 18,
+          "size": 256,
+          "pixels": "b4be41cb3c1ace5e4ac253bff0b7286d75cd53beb8cc2f385c4c67e8d5f0b1bc"
+        }
+      ],
+      "accepted": true,
+      "highest": 18,
+      "detail": "细节候选",
+      "checked": "2026-12-31",
+      "change": "无可比样本",
       "duplicates": [],
       "id": 258
     },
@@ -2183,9 +2171,51 @@
       "name": "Digital Elevation Model (Color Index, SRTM)",
       "projection": 0,
       "kind": "持续在线",
-      "status": "常规测活",
+      "status": "通过",
       "reasons": [],
       "date_check": "未声明",
+      "samples": [
+        {
+          "x": 210,
+          "y": 97,
+          "z": 8,
+          "size": 256,
+          "pixels": "06b9985b6a7865cb8c02405f867d18fa6fa829f139bc7959e5f79c1913463784"
+        },
+        {
+          "x": 428,
+          "y": 209,
+          "z": 9,
+          "size": 256,
+          "pixels": "58183a807e8b96b3912538c731954fa526a278ae26c84e47d94799944469d38a"
+        },
+        {
+          "x": 417,
+          "y": 222,
+          "z": 9,
+          "size": 256,
+          "pixels": "d27ac34caec7245d38b44234127fcb4457830357af74171792eae614d28a1c4e"
+        },
+        {
+          "x": 1686,
+          "y": 776,
+          "z": 11,
+          "size": 256,
+          "pixels": "16608b95d2e62f2e62f9cad73a1711b745196180f4928ce169b90729ca269ae6"
+        },
+        {
+          "x": 3372,
+          "y": 1552,
+          "z": 12,
+          "size": 256,
+          "pixels": "f478b135989e2e674709c3d6783a1302e73b2e3ccf332adff3a271d217c86d14"
+        }
+      ],
+      "accepted": true,
+      "highest": 12,
+      "detail": "疑似放大",
+      "checked": "2026-12-31",
+      "change": "无可比样本",
       "duplicates": [],
       "id": 548
     },
@@ -2207,8 +2237,10 @@
       "name": "gibs.earthdata.nasa.gov / GoogleMapsCompatible_Level9",
       "projection": 0,
       "kind": "持续在线",
-      "status": "常规测活",
-      "reasons": [],
+      "status": "通过",
+      "reasons": [
+        "HTTP 400"
+      ],
       "date_check": "未声明",
       "samples": [
         {
@@ -2245,9 +2277,11 @@
           "error": "HTTP 400"
         }
       ],
+      "accepted": true,
       "highest": 9,
       "detail": "未验证",
-      "checked": "2026-12-28",
+      "checked": "2026-12-31",
+      "change": "样本未变",
       "duplicates": [],
       "id": 274
     },
@@ -2298,12 +2332,11 @@
           "pixels": "d0914519c4dc965f60f95eb9d2859c5cf8df468fc8762d9d16b88b4e4db44fc6"
         }
       ],
-      "accepted": true,
       "highest": 20,
       "detail": "细节候选",
       "checked": "2026-12-30",
-      "change": "样本未变",
       "duplicates": [
+        "7931e06bd364c87c7646b4b174720adeaf3521ee9ad9ecd0df05a256b7ad697a",
         "e6378064c9611681232851cfb804378a73e6dbbdca4ff1dec351a8413f79166b"
       ],
       "id": 264
@@ -2313,7 +2346,7 @@
       "name": "Google Satellite Hybrid",
       "projection": 0,
       "kind": "持续在线",
-      "status": "通过",
+      "status": "常规测活",
       "reasons": [],
       "date_check": "未声明",
       "samples": [
@@ -2353,11 +2386,9 @@
           "pixels": "c334d073ff67088ba63b81d57fb395acb0eb1d22d47d5cc489ed68d693f1d9d4"
         }
       ],
-      "accepted": true,
       "highest": 19,
       "detail": "细节候选",
       "checked": "2026-12-30",
-      "change": "像素已变化",
       "duplicates": [],
       "id": 265
     },
@@ -2419,56 +2450,6 @@
       "checked": "2026-12-29",
       "duplicates": [],
       "id": 267
-    },
-    {
-      "key": "80182137611a9d9412e5611232f00a6c8b454c13f9db6f3f4c58686c95a0df98",
-      "name": "map1.vis.earthdata.nasa.gov / GoogleMapsCompatible_Level8",
-      "projection": 0,
-      "kind": "首次发现",
-      "status": "待验证",
-      "reasons": [
-        "重定向"
-      ],
-      "date_check": "未声明",
-      "samples": [
-        {
-          "x": 843,
-          "y": 388,
-          "z": 10,
-          "error": "重定向"
-        },
-        {
-          "x": 511,
-          "y": 340,
-          "z": 10,
-          "error": "重定向"
-        },
-        {
-          "x": 52,
-          "y": 24,
-          "z": 6,
-          "error": "重定向"
-        },
-        {
-          "x": 107918,
-          "y": 49666,
-          "z": 17,
-          "error": "重定向"
-        },
-        {
-          "x": 215837,
-          "y": 99333,
-          "z": 18,
-          "error": "重定向"
-        }
-      ],
-      "accepted": false,
-      "highest": null,
-      "detail": "未验证",
-      "checked": "2026-12-30",
-      "change": "无可比样本",
-      "duplicates": [],
-      "id": null
     },
     {
       "key": "f1aa7f1197d3e073bc309beb533207b65c7cae7d9a8c6fbbabd7404217a8f388",
@@ -2777,9 +2758,51 @@
       "name": "Google 地形等高线图（中文）",
       "projection": 0,
       "kind": "持续在线",
-      "status": "常规测活",
+      "status": "通过",
       "reasons": [],
       "date_check": "未声明",
+      "samples": [
+        {
+          "x": 843,
+          "y": 388,
+          "z": 10,
+          "size": 256,
+          "pixels": "7fbeddb7af821aedaea1fdaa3a047b3859bdf0194caed051078862cb5cea309a"
+        },
+        {
+          "x": 511,
+          "y": 340,
+          "z": 10,
+          "size": 256,
+          "pixels": "cf4146933262c846386823930e2c66a8c34c0586c20c1a7bd8caf596d5bebb30"
+        },
+        {
+          "x": 52,
+          "y": 24,
+          "z": 6,
+          "size": 256,
+          "pixels": "785ebc97cb1ac89fa30a9353f6a31787857bfdbb3f8031ede8b5b6039aeb0df3"
+        },
+        {
+          "x": 26979,
+          "y": 12416,
+          "z": 15,
+          "size": 256,
+          "pixels": "3f0814e6f5f35ec5321a19468a1b7d19b8502f6009eec9a007027cf99710fbca"
+        },
+        {
+          "x": 53959,
+          "y": 24833,
+          "z": 16,
+          "size": 256,
+          "pixels": "a5c34ceadb544ac0f4b5779d5a3a6a2795e0d3da44cf2baa63c4ad2856bf2c13"
+        }
+      ],
+      "accepted": true,
+      "highest": 16,
+      "detail": "细节候选",
+      "checked": "2026-12-31",
+      "change": "无可比样本",
       "duplicates": [],
       "id": 278
     },
@@ -2890,10 +2913,8 @@
       "name": "Esri World Topo 全球地形图",
       "projection": 0,
       "kind": "持续在线",
-      "status": "通过",
-      "reasons": [
-        "跨瓦片内容重复"
-      ],
+      "status": "常规测活",
+      "reasons": [],
       "date_check": "未声明",
       "samples": [
         {
@@ -2933,11 +2954,9 @@
           "error": "跨瓦片内容重复"
         }
       ],
-      "accepted": true,
       "highest": 18,
       "detail": "未验证",
       "checked": "2026-12-30",
-      "change": "样本未变",
       "duplicates": [],
       "id": 281
     },
@@ -2998,7 +3017,7 @@
       "name": "Esri 全球山体阴影（Hillshade）",
       "projection": 0,
       "kind": "持续在线",
-      "status": "通过",
+      "status": "常规测活",
       "reasons": [],
       "date_check": "未声明",
       "samples": [
@@ -3038,11 +3057,9 @@
           "pixels": "90c165e4cffd9c16b276846beb0a52769a3050863b3b7b8469be63143ea1644a"
         }
       ],
-      "accepted": true,
       "highest": 16,
       "detail": "疑似放大",
       "checked": "2026-12-30",
-      "change": "样本未变",
       "duplicates": [],
       "id": 283
     },
@@ -3152,9 +3169,51 @@
       "name": "api.thunderforest.com / cycle",
       "projection": 0,
       "kind": "持续在线",
-      "status": "常规测活",
+      "status": "通过",
       "reasons": [],
       "date_check": "未声明",
+      "samples": [
+        {
+          "x": 843,
+          "y": 388,
+          "z": 10,
+          "size": 256,
+          "pixels": "a98f7a080899ef1ad8437e963e8c3b3743621a0a0690000dde86f2da36fcd03e"
+        },
+        {
+          "x": 511,
+          "y": 340,
+          "z": 10,
+          "size": 256,
+          "pixels": "d868a530454c43f2338161add82604948cb331d4a905e51b58a431562101cf84"
+        },
+        {
+          "x": 52,
+          "y": 24,
+          "z": 6,
+          "size": 256,
+          "pixels": "948fbedf1e82f237705dd115099e4279a4514530dcddd241dd1eaf965d93f1a1"
+        },
+        {
+          "x": 107918,
+          "y": 49666,
+          "z": 17,
+          "size": 256,
+          "pixels": "ec20001576b5da894456ae222aca3aa6fbf2b71c22002ee1ae83570349d9bc89"
+        },
+        {
+          "x": 215837,
+          "y": 99333,
+          "z": 18,
+          "size": 256,
+          "pixels": "85eca99b435d97ea8648ec9794e5ab87f1624a12142217aad0aa836e782eeff8"
+        }
+      ],
+      "accepted": true,
+      "highest": 18,
+      "detail": "细节候选",
+      "checked": "2026-12-31",
+      "change": "无可比样本",
       "duplicates": [],
       "id": 286
     },
@@ -3588,6 +3647,19 @@
       "id": 551
     },
     {
+      "key": "b365a5981aaf0928d9659ff39288275540b5092950967225998fd20283fd7eb2",
+      "name": "IGN cartas topográficas 100k",
+      "projection": 0,
+      "kind": "首次发现",
+      "status": "初检失败",
+      "reasons": [
+        "http_404"
+      ],
+      "date_check": "未声明",
+      "duplicates": [],
+      "id": null
+    },
+    {
       "key": "f94375d375a5c68a48e392c20fcce638748218290d4da304489cd7f4647e7b16",
       "name": "OpenTopoMap",
       "projection": 0,
@@ -3651,12 +3723,27 @@
       "id": 492
     },
     {
+      "key": "22dbef8b7d6fc4a8170f9b9bb58af668f3f9e8d29797e99244beedcc918e089d",
+      "name": "stamen-tiles.a.ssl.fastly.net / terrain",
+      "projection": 0,
+      "kind": "首次发现",
+      "status": "初检失败",
+      "reasons": [
+        "http_503"
+      ],
+      "date_check": "未声明",
+      "duplicates": [],
+      "id": null
+    },
+    {
       "key": "9a826640dad479b8be0703b1aa5f844248c6e1b70bc73bfca6fee621d5bfcf1d",
       "name": "Tiles (C) Esri -- Source: Esri",
       "projection": 0,
       "kind": "持续在线",
-      "status": "常规测活",
-      "reasons": [],
+      "status": "通过",
+      "reasons": [
+        "跨瓦片内容重复"
+      ],
       "date_check": "未声明",
       "samples": [
         {
@@ -3696,9 +3783,11 @@
           "error": "跨瓦片内容重复"
         }
       ],
+      "accepted": true,
       "highest": 17,
       "detail": "未验证",
-      "checked": "2026-12-28",
+      "checked": "2026-12-31",
+      "change": "样本未变",
       "duplicates": [],
       "id": 491
     },
@@ -3802,7 +3891,7 @@
       "accepted": true,
       "highest": 18,
       "detail": "细节候选",
-      "checked": "2026-12-30",
+      "checked": "2026-12-31",
       "duplicates": [],
       "id": 294
     },
@@ -3935,9 +4024,51 @@
       "name": "Bing 必应最新动态中文路网地形（国内直连）",
       "projection": 0,
       "kind": "持续在线",
-      "status": "常规测活",
+      "status": "通过",
       "reasons": [],
       "date_check": "未声明",
+      "samples": [
+        {
+          "x": 843,
+          "y": 388,
+          "z": 10,
+          "size": 256,
+          "pixels": "b3f0aa4505039776718feeade3eec56320f488c369789b4dd42794ea0f00193e"
+        },
+        {
+          "x": 511,
+          "y": 340,
+          "z": 10,
+          "size": 256,
+          "pixels": "8e57a8e5cf927ac2e23db14bf8f3eb040453fcfb20b2b1f7cd15187d9bd7a41a"
+        },
+        {
+          "x": 52,
+          "y": 24,
+          "z": 6,
+          "size": 256,
+          "pixels": "90dc5a9bedcbae0eb4b39515fb98f20a7ae5c27551989d48565482317e6e99ac"
+        },
+        {
+          "x": 215837,
+          "y": 99333,
+          "z": 18,
+          "size": 256,
+          "pixels": "4dce00131c16add70b4e86f8252083c9a2117513c8d4bc4b167acfc0dd120f79"
+        },
+        {
+          "x": 431674,
+          "y": 198666,
+          "z": 19,
+          "size": 256,
+          "pixels": "8a41504d67ab5388df6e76ea976fba785f8762b3730ba621fe961a2f34335767"
+        }
+      ],
+      "accepted": true,
+      "highest": 19,
+      "detail": "细节候选",
+      "checked": "2026-12-31",
+      "change": "无可比样本",
       "duplicates": [],
       "id": 299
     },
@@ -4059,9 +4190,57 @@
       "name": "OpenStreetMap 标准矢量图",
       "projection": 0,
       "kind": "持续在线",
-      "status": "常规测活",
-      "reasons": [],
+      "status": "存量待复核",
+      "reasons": [
+        "跨瓦片内容重复"
+      ],
       "date_check": "未声明",
+      "samples": [
+        {
+          "x": 843,
+          "y": 388,
+          "z": 10,
+          "size": 256,
+          "pixels": "18e1ee9216970096d94fbed12863c2c1a802d241f8239acbb70c4647e04845f0"
+        },
+        {
+          "x": 511,
+          "y": 340,
+          "z": 10,
+          "size": 256,
+          "pixels": "18e1ee9216970096d94fbed12863c2c1a802d241f8239acbb70c4647e04845f0",
+          "error": "跨瓦片内容重复"
+        },
+        {
+          "x": 52,
+          "y": 24,
+          "z": 6,
+          "size": 256,
+          "pixels": "18e1ee9216970096d94fbed12863c2c1a802d241f8239acbb70c4647e04845f0",
+          "error": "跨瓦片内容重复"
+        },
+        {
+          "x": 215837,
+          "y": 99333,
+          "z": 18,
+          "size": 256,
+          "pixels": "18e1ee9216970096d94fbed12863c2c1a802d241f8239acbb70c4647e04845f0",
+          "error": "跨瓦片内容重复"
+        },
+        {
+          "x": 431674,
+          "y": 198666,
+          "z": 19,
+          "size": 256,
+          "pixels": "18e1ee9216970096d94fbed12863c2c1a802d241f8239acbb70c4647e04845f0",
+          "error": "跨瓦片内容重复"
+        }
+      ],
+      "accepted": false,
+      "highest": 10,
+      "detail": "未验证",
+      "checked": "2026-12-31",
+      "change": "无可比样本",
       "duplicates": [],
       "id": 303
     },
@@ -4292,9 +4471,45 @@
       "name": "[AT] Vienna: Mehrzweckkarte (general purpose)",
       "projection": 0,
       "kind": "持续在线",
-      "status": "常规测活",
-      "reasons": [],
+      "status": "通过",
+      "reasons": [
+        "纯色或低纹理"
+      ],
       "date_check": "未声明",
+      "samples": [
+        {
+          "x": 558,
+          "y": 355,
+          "z": 10,
+          "error": "纯色或低纹理"
+        },
+        {
+          "x": 2234,
+          "y": 1420,
+          "z": 12,
+          "size": 256,
+          "pixels": "211febd21e70fe2f8bb2863059842244aab7db473e5a672be3784336da187384"
+        },
+        {
+          "x": 142995,
+          "y": 90898,
+          "z": 18,
+          "size": 256,
+          "pixels": "b1a011a5a4d8082fc24778d1c7ac9393151bb6220559f4e68ee89276fa9443df"
+        },
+        {
+          "x": 285990,
+          "y": 181796,
+          "z": 19,
+          "size": 256,
+          "pixels": "ed2a7c0dac760dcca77e0ee5f44afe34c738032110fb5eb8219852a122a5b9ce"
+        }
+      ],
+      "accepted": true,
+      "highest": 19,
+      "detail": "细节候选",
+      "checked": "2026-12-31",
+      "change": "无可比样本",
       "duplicates": [],
       "id": 308
     },
@@ -4303,9 +4518,51 @@
       "name": "[CH] Stadt Zürich Übersichtsplan",
       "projection": 0,
       "kind": "持续在线",
-      "status": "常规测活",
+      "status": "通过",
       "reasons": [],
       "date_check": "未声明",
+      "samples": [
+        {
+          "x": 2145,
+          "y": 1434,
+          "z": 12,
+          "size": 256,
+          "pixels": "ed9d55eca2bc1898dc42602ac74bb13a1d9c0661223defc5cd9d36639baf0de2"
+        },
+        {
+          "x": 536,
+          "y": 358,
+          "z": 10,
+          "size": 256,
+          "pixels": "4edd74e633f2322d4e2e35d2ac5010c22befbe00bd20f8db826a407e5030c6f7"
+        },
+        {
+          "x": 8580,
+          "y": 5737,
+          "z": 14,
+          "size": 256,
+          "pixels": "21c1ad2bca25749ec19e2028d0d0fc8bd51698b230e922641f7ad7fc60ef14b8"
+        },
+        {
+          "x": 549167,
+          "y": 367196,
+          "z": 20,
+          "size": 256,
+          "pixels": "638a9d4102e0eaa481bb20ddaf719ef5ebe3916f3a6b5e98ffc8e30b14552ff8"
+        },
+        {
+          "x": 1098335,
+          "y": 734392,
+          "z": 21,
+          "size": 256,
+          "pixels": "ad9428683db62a4ce15c8b95c3154d9eee9cd85162b99eee64a46d99f56f6c22"
+        }
+      ],
+      "accepted": true,
+      "highest": 21,
+      "detail": "细节候选",
+      "checked": "2026-12-31",
+      "change": "无可比样本",
       "duplicates": [],
       "id": 309
     },
@@ -4568,7 +4825,7 @@
       "name": "api.thunderforest.com / transport",
       "projection": 0,
       "kind": "持续在线",
-      "status": "通过",
+      "status": "常规测活",
       "reasons": [],
       "date_check": "未声明",
       "samples": [
@@ -4608,11 +4865,9 @@
           "pixels": "4885ec9151678a05737131a59e6040753b53aa1b3ac6f56747e9c3a19cc2e599"
         }
       ],
-      "accepted": true,
       "highest": 18,
       "detail": "细节候选",
       "checked": "2026-12-30",
-      "change": "样本未变",
       "duplicates": [],
       "id": 315
     },
@@ -4761,11 +5016,9 @@
           "error": "叠加层不透明"
         }
       ],
-      "accepted": false,
       "highest": null,
       "detail": "未验证",
       "checked": "2026-12-30",
-      "change": "无可比样本",
       "duplicates": [],
       "id": 317
     },
@@ -4820,11 +5073,9 @@
           "error": "跨瓦片内容重复"
         }
       ],
-      "accepted": false,
       "highest": 10,
       "detail": "未验证",
       "checked": "2026-12-30",
-      "change": "样本未变",
       "duplicates": [],
       "id": 553
     },
@@ -4879,11 +5130,9 @@
           "error": "跨瓦片内容重复"
         }
       ],
-      "accepted": false,
       "highest": 10,
       "detail": "未验证",
       "checked": "2026-12-30",
-      "change": "样本未变",
       "duplicates": [],
       "id": 554
     },
@@ -4943,9 +5192,54 @@
       "name": "ESRI Gray (light)",
       "projection": 0,
       "kind": "持续在线",
-      "status": "常规测活",
-      "reasons": [],
+      "status": "通过",
+      "reasons": [
+        "跨瓦片内容重复"
+      ],
       "date_check": "未声明",
+      "samples": [
+        {
+          "x": 843,
+          "y": 388,
+          "z": 10,
+          "size": 256,
+          "pixels": "34412116e02052809e48c929847769c7e6331037f1352f61a39aa32e8121989a"
+        },
+        {
+          "x": 511,
+          "y": 340,
+          "z": 10,
+          "size": 256,
+          "pixels": "e0a6bbcd2d886502e30c8ce508219482ba8782b4b0a5502c2f4f51396ac00b25"
+        },
+        {
+          "x": 52,
+          "y": 24,
+          "z": 6,
+          "size": 256,
+          "pixels": "938d43f3747fbd14cbd3224b2389d57aa206d3e90ac6e5a2323d43d86921d38f"
+        },
+        {
+          "x": 431674,
+          "y": 198666,
+          "z": 19,
+          "size": 256,
+          "pixels": "6e94184b80ab4b8bcb7e6f42657f980f961a3ca366f18b6a10bfd703f209df15"
+        },
+        {
+          "x": 863349,
+          "y": 397333,
+          "z": 20,
+          "size": 256,
+          "pixels": "6e94184b80ab4b8bcb7e6f42657f980f961a3ca366f18b6a10bfd703f209df15",
+          "error": "跨瓦片内容重复"
+        }
+      ],
+      "accepted": true,
+      "highest": 19,
+      "detail": "未验证",
+      "checked": "2026-12-31",
+      "change": "无可比样本",
       "duplicates": [],
       "id": 319
     },
@@ -5164,9 +5458,48 @@
       "name": "Google_TMS_10",
       "projection": 1,
       "kind": "持续在线",
-      "status": "常规测活",
-      "reasons": [],
+      "status": "存量待复核",
+      "reasons": [
+        "重定向"
+      ],
       "date_check": "未声明",
+      "samples": [
+        {
+          "x": 843,
+          "y": 388,
+          "z": 10,
+          "error": "重定向"
+        },
+        {
+          "x": 511,
+          "y": 340,
+          "z": 10,
+          "error": "重定向"
+        },
+        {
+          "x": 52,
+          "y": 24,
+          "z": 6,
+          "error": "重定向"
+        },
+        {
+          "x": 107918,
+          "y": 49666,
+          "z": 17,
+          "error": "重定向"
+        },
+        {
+          "x": 215837,
+          "y": 99333,
+          "z": 18,
+          "error": "重定向"
+        }
+      ],
+      "accepted": false,
+      "highest": null,
+      "detail": "未验证",
+      "checked": "2026-12-31",
+      "change": "无可比样本",
       "duplicates": [],
       "id": 322
     },
@@ -5232,7 +5565,7 @@
       "name": "Kaartgegevens (C) Kadaster",
       "projection": 0,
       "kind": "持续在线",
-      "status": "常规测活",
+      "status": "通过",
       "reasons": [],
       "date_check": "未声明",
       "samples": [
@@ -5272,9 +5605,11 @@
           "pixels": "647510c10d3842f92b94295125d7b612f94325fb6e0d8f689677365aaf4b37fc"
         }
       ],
+      "accepted": true,
       "highest": 18,
       "detail": "疑似放大",
-      "checked": "2026-12-28",
+      "checked": "2026-12-31",
+      "change": "样本未变",
       "duplicates": [],
       "id": 594
     },
@@ -5334,7 +5669,7 @@
       "name": "Kaartgegevens (C) Kadaster",
       "projection": 0,
       "kind": "持续在线",
-      "status": "通过",
+      "status": "常规测活",
       "reasons": [],
       "date_check": "未声明",
       "samples": [
@@ -5374,11 +5709,9 @@
           "pixels": "1ee97d342c73cb4b8e6facacf207dd03953dd2dfd0ad2033ebd0d5a430d5cd60"
         }
       ],
-      "accepted": true,
       "highest": 18,
       "detail": "细节候选",
       "checked": "2026-12-30",
-      "change": "样本未变",
       "duplicates": [],
       "id": 596
     },
@@ -5490,11 +5823,9 @@
           "error": "纯色或低纹理"
         }
       ],
-      "accepted": false,
       "highest": 10,
       "detail": "未验证",
       "checked": "2026-12-30",
-      "change": "样本未变",
       "duplicates": [],
       "id": 324
     },
@@ -5564,11 +5895,9 @@
       "key": "16175d1b1e9c2018c761715a3e9456f760d83d606fcb77be8beb435372739209",
       "name": "s3.amazonaws.com / terrarium",
       "projection": 0,
-      "kind": "首次发现",
-      "status": "通过",
-      "reasons": [
-        "HTTP 404"
-      ],
+      "kind": "持续在线",
+      "status": "常规测活",
+      "reasons": [],
       "date_check": "未声明",
       "samples": [
         {
@@ -5605,11 +5934,9 @@
           "error": "HTTP 404"
         }
       ],
-      "accepted": true,
       "highest": 10,
       "detail": "未验证",
       "checked": "2026-12-30",
-      "change": "无可比样本",
       "duplicates": [],
       "id": 603
     },
@@ -5670,10 +5997,8 @@
       "name": "sgx.geodatenzentrum.de / WEBMERCATOR",
       "projection": 0,
       "kind": "持续在线",
-      "status": "通过",
-      "reasons": [
-        "全透明"
-      ],
+      "status": "常规测活",
+      "reasons": [],
       "date_check": "未声明",
       "samples": [
         {
@@ -5710,23 +6035,45 @@
           "error": "全透明"
         }
       ],
-      "accepted": true,
       "highest": 10,
       "detail": "未验证",
       "checked": "2026-12-30",
-      "change": "样本未变",
       "duplicates": [],
       "id": 598
+    },
+    {
+      "key": "940860597891b3e7c73669aff9fc66e0206035c5746332b67c30699412d33d94",
+      "name": "stamen-tiles.a.ssl.fastly.net / toner",
+      "projection": 0,
+      "kind": "首次发现",
+      "status": "初检失败",
+      "reasons": [
+        "http_503"
+      ],
+      "date_check": "未声明",
+      "duplicates": [],
+      "id": null
+    },
+    {
+      "key": "9cc61b4a2b4cae0f6b33e6055e9132093e7051a583062472a3ef19b7ce05acb1",
+      "name": "stamen-tiles.a.ssl.fastly.net / watercolor",
+      "projection": 0,
+      "kind": "首次发现",
+      "status": "初检失败",
+      "reasons": [
+        "http_503"
+      ],
+      "date_check": "未声明",
+      "duplicates": [],
+      "id": null
     },
     {
       "key": "f8aa54d7b595fd553363b964250a315e7cfafa389c273578236695de44ff63e8",
       "name": "storage.googleapis.com / occurrence",
       "projection": 0,
-      "kind": "首次发现",
-      "status": "通过",
-      "reasons": [
-        "HTTP 404"
-      ],
+      "kind": "持续在线",
+      "status": "常规测活",
+      "reasons": [],
       "date_check": "未声明",
       "samples": [
         {
@@ -5763,11 +6110,9 @@
           "error": "HTTP 404"
         }
       ],
-      "accepted": true,
       "highest": 10,
       "detail": "未验证",
       "checked": "2026-12-30",
-      "change": "无可比样本",
       "duplicates": [],
       "id": 604
     },
@@ -6198,7 +6543,7 @@
       "accepted": false,
       "highest": null,
       "detail": "未验证",
-      "checked": "2026-12-30",
+      "checked": "2026-12-31",
       "change": "无可比样本",
       "duplicates": [],
       "id": null
@@ -6248,7 +6593,7 @@
       "accepted": false,
       "highest": null,
       "detail": "未验证",
-      "checked": "2026-12-30",
+      "checked": "2026-12-31",
       "change": "无可比样本",
       "duplicates": [],
       "id": null
@@ -6688,9 +7033,51 @@
       "name": "今昔マップ(首都圏・1992-1995年)",
       "projection": 0,
       "kind": "持续在线",
-      "status": "常规测活",
+      "status": "通过",
       "reasons": [],
       "date_check": "未声明",
+      "samples": [
+        {
+          "x": 3636,
+          "y": 1612,
+          "z": 12,
+          "size": 256,
+          "pixels": "2c4b0b5874284ca94cde52c3ca69c622fcb4dfa5eaf7859c1a42cce8351591ef"
+        },
+        {
+          "x": 909,
+          "y": 403,
+          "z": 10,
+          "size": 256,
+          "pixels": "8fde1333144fde58279e35d9c3c9a0bcf87e608745ad2a525927b7c4da613f3b"
+        },
+        {
+          "x": 14547,
+          "y": 6451,
+          "z": 14,
+          "size": 256,
+          "pixels": "c0f75774b4ff8585409972cb8c18d9c6db47c8942b6322f1261d1f01de1db9dd"
+        },
+        {
+          "x": 29095,
+          "y": 12903,
+          "z": 15,
+          "size": 256,
+          "pixels": "f7b3cee8666e25ffebfe81d83f47a5eb1570cf618a23e8e113010d4cd35563c7"
+        },
+        {
+          "x": 58190,
+          "y": 25807,
+          "z": 16,
+          "size": 256,
+          "pixels": "f5e8e7c3cd590e91702a4e4e5cca981d53e84dc8dcbc5d65516b05836a40056d"
+        }
+      ],
+      "accepted": true,
+      "highest": 16,
+      "detail": "细节候选",
+      "checked": "2026-12-31",
+      "change": "无可比样本",
       "duplicates": [],
       "id": 571
     },
@@ -6761,10 +7148,8 @@
       "name": "東京図測量原図(農林機構)",
       "projection": 0,
       "kind": "持续在线",
-      "status": "宽限保留",
-      "reasons": [
-        "timeout"
-      ],
+      "status": "常规测活",
+      "reasons": [],
       "date_check": "未声明",
       "duplicates": [],
       "id": 340
@@ -6774,10 +7159,8 @@
       "name": "迅速測図(農林機構)",
       "projection": 0,
       "kind": "持续在线",
-      "status": "宽限保留",
-      "reasons": [
-        "timeout"
-      ],
+      "status": "常规测活",
+      "reasons": [],
       "date_check": "未声明",
       "duplicates": [],
       "id": 341
@@ -6809,9 +7192,51 @@
       "name": "腾讯纯道路骨架（透明叠加）",
       "projection": 1,
       "kind": "持续在线",
-      "status": "常规测活",
+      "status": "通过",
       "reasons": [],
       "date_check": "未声明",
+      "samples": [
+        {
+          "x": 26979,
+          "y": 12416,
+          "z": 15,
+          "size": 256,
+          "pixels": "ff7edd49ebb3a493a31c7933d14ce5d85ec5d1531c507fa4489e5176ff78d920"
+        },
+        {
+          "x": 27440,
+          "y": 13389,
+          "z": 15,
+          "size": 256,
+          "pixels": "17cc2f49a63e211d40051234b16d7d8be9afaeefe948474502d06fefae493309"
+        },
+        {
+          "x": 106774,
+          "y": 56876,
+          "z": 17,
+          "size": 256,
+          "pixels": "d5d66509690cb5001b05750ec3c63ef7db7458bf9626ad8fd52b8ad51ffc68ce"
+        },
+        {
+          "x": 107918,
+          "y": 49666,
+          "z": 17,
+          "size": 256,
+          "pixels": "6023c731f0b4eddf27c93ce6358614bf855a63479cf2a338b17b0341b6e9316b"
+        },
+        {
+          "x": 215837,
+          "y": 99333,
+          "z": 18,
+          "size": 256,
+          "pixels": "9e3ec31a53619de98cf720747d0a841deb6fb89bd46a6ffa37bf80cb85d58b71"
+        }
+      ],
+      "accepted": true,
+      "highest": 18,
+      "detail": "未验证",
+      "checked": "2026-12-31",
+      "change": "无可比样本",
       "duplicates": [],
       "id": 343
     },
@@ -7051,11 +7476,9 @@
           "error": "全透明"
         }
       ],
-      "accepted": false,
       "highest": null,
       "detail": "未验证",
       "checked": "2026-12-30",
-      "change": "无可比样本",
       "duplicates": [],
       "id": 351
     },
@@ -7209,9 +7632,49 @@
       "name": "Waymarked Trails 骑行路线（透明叠加）",
       "projection": 0,
       "kind": "持续在线",
-      "status": "常规测活",
-      "reasons": [],
+      "status": "存量待复核",
+      "reasons": [
+        "全透明"
+      ],
       "date_check": "未声明",
+      "samples": [
+        {
+          "x": 843,
+          "y": 388,
+          "z": 10,
+          "error": "全透明"
+        },
+        {
+          "x": 511,
+          "y": 340,
+          "z": 10,
+          "size": 256,
+          "pixels": "b11aeb14cd238754b7f5bf0ea807a816df8bd54b71be14292fc2da9424fb7069"
+        },
+        {
+          "x": 52,
+          "y": 24,
+          "z": 6,
+          "error": "全透明"
+        },
+        {
+          "x": 107918,
+          "y": 49666,
+          "z": 17,
+          "error": "全透明"
+        },
+        {
+          "x": 215837,
+          "y": 99333,
+          "z": 18,
+          "error": "全透明"
+        }
+      ],
+      "accepted": false,
+      "highest": 10,
+      "detail": "未验证",
+      "checked": "2026-12-31",
+      "change": "无可比样本",
       "duplicates": [],
       "id": 355
     },
@@ -7306,7 +7769,7 @@
       "name": "[CH] Kanton Bern: Gebäudegrundrisse",
       "projection": 0,
       "kind": "持续在线",
-      "status": "通过",
+      "status": "常规测活",
       "reasons": [],
       "date_check": "未声明",
       "samples": [
@@ -7346,11 +7809,9 @@
           "pixels": "ae3f0fd972f57f22f4119572b0a5ebe9e223ba8a85326ba2109de1026769acf4"
         }
       ],
-      "accepted": true,
       "highest": 18,
       "detail": "未验证",
       "checked": "2026-12-30",
-      "change": "样本未变",
       "duplicates": [],
       "id": 359
     },
@@ -7506,11 +7967,9 @@
           "error": "叠加层不透明"
         }
       ],
-      "accepted": false,
       "highest": null,
       "detail": "未验证",
       "checked": "2026-12-30",
-      "change": "无可比样本",
       "duplicates": [],
       "id": 556
     },
@@ -7519,9 +7978,48 @@
       "name": "CartoDb Positron (No Labels)",
       "projection": 0,
       "kind": "持续在线",
-      "status": "常规测活",
-      "reasons": [],
+      "status": "存量待复核",
+      "reasons": [
+        "叠加层不透明"
+      ],
       "date_check": "未声明",
+      "samples": [
+        {
+          "x": 843,
+          "y": 388,
+          "z": 10,
+          "error": "叠加层不透明"
+        },
+        {
+          "x": 511,
+          "y": 340,
+          "z": 10,
+          "error": "叠加层不透明"
+        },
+        {
+          "x": 52,
+          "y": 24,
+          "z": 6,
+          "error": "叠加层不透明"
+        },
+        {
+          "x": 431674,
+          "y": 198666,
+          "z": 19,
+          "error": "叠加层不透明"
+        },
+        {
+          "x": 863349,
+          "y": 397333,
+          "z": 20,
+          "error": "叠加层不透明"
+        }
+      ],
+      "accepted": false,
+      "highest": null,
+      "detail": "未验证",
+      "checked": "2026-12-31",
+      "change": "无可比样本",
       "duplicates": [],
       "id": 557
     },
@@ -7728,8 +8226,10 @@
       "name": "Light Gray Reference",
       "projection": 0,
       "kind": "持续在线",
-      "status": "常规测活",
-      "reasons": [],
+      "status": "通过",
+      "reasons": [
+        "全透明"
+      ],
       "date_check": "未声明",
       "samples": [
         {
@@ -7766,9 +8266,11 @@
           "error": "全透明"
         }
       ],
+      "accepted": true,
       "highest": 13,
       "detail": "未验证",
-      "checked": "2026-12-28",
+      "checked": "2026-12-31",
+      "change": "样本未变",
       "duplicates": [],
       "id": 478
     },
@@ -8288,9 +8790,51 @@
       "name": "日本国土地理院阴影起伏图（GSI Hillshade）",
       "projection": 0,
       "kind": "持续在线",
-      "status": "常规测活",
+      "status": "通过",
       "reasons": [],
       "date_check": "未声明",
+      "samples": [
+        {
+          "x": 909,
+          "y": 403,
+          "z": 10,
+          "size": 256,
+          "pixels": "8961abdfbbf237baafd79021ea4d38b96a269303a7024564edca98dc625acdf3"
+        },
+        {
+          "x": 227,
+          "y": 100,
+          "z": 8,
+          "size": 256,
+          "pixels": "8fca7a2a51eea99c18c0836d3f081a257a08b1c9d2cdb0763501336d0e7901ca"
+        },
+        {
+          "x": 3636,
+          "y": 1612,
+          "z": 12,
+          "size": 256,
+          "pixels": "2a6b6f0ffab48549221c543aacdd2f5ba381615987a1e184442488e1c0b9b692"
+        },
+        {
+          "x": 29095,
+          "y": 12903,
+          "z": 15,
+          "size": 256,
+          "pixels": "2f7675f2d43ac6d1e350070387ed44146a820b393fc464ca707627ce40951c45"
+        },
+        {
+          "x": 58190,
+          "y": 25807,
+          "z": 16,
+          "size": 256,
+          "pixels": "82b3c062373631cc04d0bee11fe41988bdd9e423af50387775c6bb570f2695f4"
+        }
+      ],
+      "accepted": true,
+      "highest": 16,
+      "detail": "疑似放大",
+      "checked": "2026-12-31",
+      "change": "无可比样本",
       "duplicates": [],
       "id": 380
     },
@@ -8299,7 +8843,7 @@
       "name": "新加坡 OneMap 官方标准地图",
       "projection": 0,
       "kind": "持续在线",
-      "status": "通过",
+      "status": "常规测活",
       "reasons": [],
       "date_check": "未声明",
       "samples": [
@@ -8339,11 +8883,9 @@
           "pixels": "3c25829fb1096b46f663328e61f72d773fde4a458e6213e7502cb4dcdc996808"
         }
       ],
-      "accepted": true,
       "highest": 19,
       "detail": "细节候选",
       "checked": "2026-12-30",
-      "change": "样本未变",
       "duplicates": [],
       "id": 381
     },
@@ -8352,7 +8894,7 @@
       "name": "瑞士 SwissTopo 官方地形图",
       "projection": 0,
       "kind": "持续在线",
-      "status": "通过",
+      "status": "常规测活",
       "reasons": [],
       "date_check": "未声明",
       "samples": [
@@ -8392,11 +8934,9 @@
           "pixels": "7c200b66b0074dfbb2b407eaaae0f015f2c4baa6b35df2fdc7d954b4f18d2a5e"
         }
       ],
-      "accepted": true,
       "highest": 18,
       "detail": "细节候选",
       "checked": "2026-12-30",
-      "change": "样本未变",
       "duplicates": [],
       "id": 382
     },
@@ -8416,9 +8956,51 @@
       "name": "[AT] basemap.at",
       "projection": 0,
       "kind": "持续在线",
-      "status": "常规测活",
+      "status": "通过",
       "reasons": [],
       "date_check": "未声明",
+      "samples": [
+        {
+          "x": 558,
+          "y": 355,
+          "z": 10,
+          "size": 256,
+          "pixels": "755de7db96f150883433a43f9d82028b11a5f51e9a4cbc88c86dacc477cd59c6"
+        },
+        {
+          "x": 139,
+          "y": 88,
+          "z": 8,
+          "size": 256,
+          "pixels": "1c8c590273f59a2caf3a2a0024517c1c4e73840cf5f7350b7f1ccac3f8bf41d9"
+        },
+        {
+          "x": 2234,
+          "y": 1420,
+          "z": 12,
+          "size": 256,
+          "pixels": "aa6fed6b4cd92e7ace08593def349e483315b372e1c51c591b56243a9d8cf710"
+        },
+        {
+          "x": 285990,
+          "y": 181796,
+          "z": 19,
+          "size": 256,
+          "pixels": "a48091e70831b1867b950ec674545662d2c1950ec9a817c7004206d6b9b00e01"
+        },
+        {
+          "x": 571980,
+          "y": 363592,
+          "z": 20,
+          "size": 256,
+          "pixels": "61493c8eab32e6357c6cc026afb5e03641e4c39de4484c249204ddd60c7e04db"
+        }
+      ],
+      "accepted": true,
+      "highest": 20,
+      "detail": "疑似放大",
+      "checked": "2026-12-31",
+      "change": "无可比样本",
       "duplicates": [],
       "id": 385
     },
@@ -8651,7 +9233,7 @@
       "name": "[JP] Japan GSI airphoto Imagery",
       "projection": 0,
       "kind": "持续在线",
-      "status": "通过",
+      "status": "常规测活",
       "reasons": [],
       "date_check": "未声明",
       "samples": [
@@ -8677,11 +9259,9 @@
           "pixels": "569eb758e175c42fcda1955b7bfbb02f8e7dd5589ad51b7a3623e06f16764616"
         }
       ],
-      "accepted": true,
       "highest": 18,
       "detail": "细节候选",
       "checked": "2026-12-30",
-      "change": "样本未变",
       "duplicates": [],
       "id": 392
     },
@@ -8741,7 +9321,7 @@
       "name": "[TW] NLSC General Map with Contour line",
       "projection": 0,
       "kind": "持续在线",
-      "status": "通过",
+      "status": "常规测活",
       "reasons": [],
       "date_check": "未声明",
       "samples": [
@@ -8781,11 +9361,9 @@
           "pixels": "65da86f614157caee884553fea12d8dbb2036933c28912eb2d6ba2799f0dfd93"
         }
       ],
-      "accepted": true,
       "highest": 15,
       "detail": "细节候选",
       "checked": "2026-12-30",
-      "change": "样本未变",
       "duplicates": [],
       "id": 395
     },
@@ -8895,7 +9473,7 @@
       "name": "SwissFederalGeoportal.NationalMapGrey",
       "projection": 0,
       "kind": "持续在线",
-      "status": "通过",
+      "status": "常规测活",
       "reasons": [],
       "date_check": "未声明",
       "samples": [
@@ -8935,11 +9513,9 @@
           "pixels": "14ddb6541a2071da8c8fa8799d08ae32abcedd185eb69be38ca8c5e2ce9c28db"
         }
       ],
-      "accepted": true,
       "highest": 18,
       "detail": "细节候选",
       "checked": "2026-12-30",
-      "change": "样本未变",
       "duplicates": [],
       "id": 398
     },
@@ -9029,7 +9605,7 @@
       "name": "地理院タイル(淡色地図)",
       "projection": 0,
       "kind": "持续在线",
-      "status": "通过",
+      "status": "常规测活",
       "reasons": [],
       "date_check": "未声明",
       "samples": [
@@ -9069,11 +9645,9 @@
           "pixels": "447b6f36dca91f87224145876af54099c76bfda8629a6e95b75a81360d991a4d"
         }
       ],
-      "accepted": true,
       "highest": 18,
       "detail": "细节候选",
       "checked": "2026-12-30",
-      "change": "样本未变",
       "duplicates": [],
       "id": 401
     },
@@ -9093,9 +9667,51 @@
       "name": "地理院タイル(空中写真:電子国土基本図)",
       "projection": 0,
       "kind": "持续在线",
-      "status": "常规测活",
+      "status": "通过",
       "reasons": [],
       "date_check": "未声明",
+      "samples": [
+        {
+          "x": 909,
+          "y": 403,
+          "z": 10,
+          "size": 256,
+          "pixels": "cbbe0b41007ee4a16c299d9b2469960c6d1059517fc881ae8da762b6477fe14e"
+        },
+        {
+          "x": 227,
+          "y": 100,
+          "z": 8,
+          "size": 256,
+          "pixels": "ef159e8167da958ef654392f7d78bcb2ddd89bc00fb1209ce830a0ef7c641c76"
+        },
+        {
+          "x": 3636,
+          "y": 1612,
+          "z": 12,
+          "size": 256,
+          "pixels": "a479d7416477714c393473e88869ddd27ea8e3999fd020edb126eaa315a29c6f"
+        },
+        {
+          "x": 116381,
+          "y": 51615,
+          "z": 17,
+          "size": 256,
+          "pixels": "73677eca81e70bdc93d208bb887394aff7936ef44d381afb11d9fc14cd0722e4"
+        },
+        {
+          "x": 232762,
+          "y": 103231,
+          "z": 18,
+          "size": 256,
+          "pixels": "7105f37540dc9975da8f746abeb3c15d5934d8970cf65bbbad60a9cbbf318917"
+        }
+      ],
+      "accepted": true,
+      "highest": 18,
+      "detail": "细节候选",
+      "checked": "2026-12-31",
+      "change": "无可比样本",
       "duplicates": [],
       "id": 410
     },
@@ -9166,9 +9782,51 @@
       "name": "Esri Wayback 历史卫星影像 (2026-11-18)",
       "projection": 0,
       "kind": "持续在线",
-      "status": "常规测活",
-      "reasons": [],
+      "status": "存量待复核",
+      "reasons": [
+        "历史版本回退 3692 → 7110",
+        "历史版本回退 3692 → 49059",
+        "历史版本回退 3692 → 32246"
+      ],
       "date_check": "历史日期可识别",
+      "samples": [
+        {
+          "x": 843,
+          "y": 388,
+          "z": 10,
+          "error": "历史版本回退 3692 → 7110"
+        },
+        {
+          "x": 4093,
+          "y": 2724,
+          "z": 13,
+          "size": 256,
+          "pixels": "a8101b903a7ac271684bb290588787e7eaf3e7c1fa371f0f44e60ccb1f4d871e"
+        },
+        {
+          "x": 9647,
+          "y": 12320,
+          "z": 15,
+          "error": "历史版本回退 3692 → 49059"
+        },
+        {
+          "x": 215837,
+          "y": 99333,
+          "z": 18,
+          "error": "历史版本回退 3692 → 32246"
+        },
+        {
+          "x": 431674,
+          "y": 198666,
+          "z": 19,
+          "error": "历史版本回退 3692 → 32246"
+        }
+      ],
+      "accepted": false,
+      "highest": 13,
+      "detail": "未验证",
+      "checked": "2026-12-31",
+      "change": "无可比样本",
       "duplicates": [],
       "id": 227
     },
@@ -9430,9 +10088,51 @@
       "name": "Esri Wayback 历史卫星影像 (2018-12-14)",
       "projection": 0,
       "kind": "持续在线",
-      "status": "常规测活",
-      "reasons": [],
+      "status": "存量待复核",
+      "reasons": [
+        "历史版本回退 23448 → 28163",
+        "历史版本回退 23448 → 7072",
+        "历史版本回退 23448 → 8249",
+        "历史版本回退 23448 → 13161"
+      ],
       "date_check": "历史日期可识别",
+      "samples": [
+        {
+          "x": 843,
+          "y": 388,
+          "z": 10,
+          "error": "历史版本回退 23448 → 28163"
+        },
+        {
+          "x": 4093,
+          "y": 2724,
+          "z": 13,
+          "error": "历史版本回退 23448 → 7072"
+        },
+        {
+          "x": 9647,
+          "y": 12320,
+          "z": 15,
+          "error": "历史版本回退 23448 → 8249"
+        },
+        {
+          "x": 215837,
+          "y": 99333,
+          "z": 18,
+          "error": "历史版本回退 23448 → 13161"
+        },
+        {
+          "x": 431674,
+          "y": 198666,
+          "z": 19,
+          "error": "历史版本回退 23448 → 13161"
+        }
+      ],
+      "accepted": false,
+      "highest": null,
+      "detail": "未验证",
+      "checked": "2026-12-31",
+      "change": "无可比样本",
       "duplicates": [],
       "id": 538
     },
@@ -9553,9 +10253,51 @@
       "name": "Esri Wayback 历史卫星影像 (2022-12-14)",
       "projection": 0,
       "kind": "持续在线",
-      "status": "常规测活",
-      "reasons": [],
+      "status": "存量待复核",
+      "reasons": [
+        "历史版本回退 45134 → 7110",
+        "历史版本回退 45134 → 16245",
+        "历史版本回退 45134 → 48232",
+        "历史版本回退 45134 → 44710"
+      ],
       "date_check": "历史日期可识别",
+      "samples": [
+        {
+          "x": 843,
+          "y": 388,
+          "z": 10,
+          "error": "历史版本回退 45134 → 7110"
+        },
+        {
+          "x": 4093,
+          "y": 2724,
+          "z": 13,
+          "error": "历史版本回退 45134 → 16245"
+        },
+        {
+          "x": 9647,
+          "y": 12320,
+          "z": 15,
+          "error": "历史版本回退 45134 → 48232"
+        },
+        {
+          "x": 215837,
+          "y": 99333,
+          "z": 18,
+          "error": "历史版本回退 45134 → 44710"
+        },
+        {
+          "x": 431674,
+          "y": 198666,
+          "z": 19,
+          "error": "历史版本回退 45134 → 44710"
+        }
+      ],
+      "accepted": false,
+      "highest": null,
+      "detail": "未验证",
+      "checked": "2026-12-31",
+      "change": "无可比样本",
       "duplicates": [],
       "id": 542
     },
@@ -9614,9 +10356,51 @@
       "name": "Esri Wayback 历史卫星影像 (2024-12-12)",
       "projection": 0,
       "kind": "持续在线",
-      "status": "常规测活",
-      "reasons": [],
+      "status": "存量待复核",
+      "reasons": [
+        "历史版本回退 16453 → 7110",
+        "历史版本回退 16453 → 13968",
+        "历史版本回退 16453 → 60013",
+        "历史版本回退 16453 → 41468"
+      ],
       "date_check": "历史日期可识别",
+      "samples": [
+        {
+          "x": 843,
+          "y": 388,
+          "z": 10,
+          "error": "历史版本回退 16453 → 7110"
+        },
+        {
+          "x": 4093,
+          "y": 2724,
+          "z": 13,
+          "error": "历史版本回退 16453 → 13968"
+        },
+        {
+          "x": 9647,
+          "y": 12320,
+          "z": 15,
+          "error": "历史版本回退 16453 → 60013"
+        },
+        {
+          "x": 215837,
+          "y": 99333,
+          "z": 18,
+          "error": "历史版本回退 16453 → 41468"
+        },
+        {
+          "x": 431674,
+          "y": 198666,
+          "z": 19,
+          "error": "历史版本回退 16453 → 41468"
+        }
+      ],
+      "accepted": false,
+      "highest": null,
+      "detail": "未验证",
+      "checked": "2026-12-31",
+      "change": "无可比样本",
       "duplicates": [],
       "id": 544
     },
@@ -9625,9 +10409,50 @@
       "name": "Esri Wayback 历史卫星影像 (2025-12-18)",
       "projection": 0,
       "kind": "持续在线",
-      "status": "常规测活",
-      "reasons": [],
+      "status": "存量待复核",
+      "reasons": [
+        "历史版本回退 13192 → 7110",
+        "历史版本回退 13192 → 49999",
+        "历史版本回退 13192 → 58924"
+      ],
       "date_check": "历史日期可识别",
+      "samples": [
+        {
+          "x": 843,
+          "y": 388,
+          "z": 10,
+          "error": "历史版本回退 13192 → 7110"
+        },
+        {
+          "x": 4093,
+          "y": 2724,
+          "z": 13,
+          "error": "历史版本回退 13192 → 49999"
+        },
+        {
+          "x": 9647,
+          "y": 12320,
+          "z": 15,
+          "error": "历史版本回退 13192 → 58924"
+        },
+        {
+          "x": 215837,
+          "y": 99333,
+          "z": 18,
+          "error": "历史版本回退 13192 → 49999"
+        },
+        {
+          "x": 431674,
+          "y": 198666,
+          "z": 19,
+          "error": "历史版本回退 13192 → 49999"
+        }
+      ],
+      "accepted": false,
+      "highest": null,
+      "detail": "未验证",
+      "checked": "2026-12-31",
+      "change": "无可比样本",
       "duplicates": [],
       "id": 545
     },
@@ -9679,16 +10504,107 @@
       "accepted": true,
       "highest": 13,
       "detail": "细节候选",
-      "checked": "2026-12-30",
+      "checked": "2026-12-31",
       "duplicates": [],
       "id": 223
+    },
+    {
+      "key": "3eaaf5f716c0a6212454d45559ea321860771a5539e7b63e79178a63f0b996ad",
+      "name": "[CH] Canton de Genève, Orthophoto 2016 (5cm) (SITG)",
+      "projection": 0,
+      "kind": "恢复候选",
+      "status": "初检失败",
+      "reasons": [
+        "timeout"
+      ],
+      "date_check": "历史日期可识别",
+      "duplicates": [],
+      "id": null
+    },
+    {
+      "key": "99c4fc5c51a6c4735f8f0a17c9a8f30cb0cfe3bb400195f64898f4cbc083ead5",
+      "name": "[CH] Canton de Genève, Orthophoto 2018 (20cm) (SITG)",
+      "projection": 0,
+      "kind": "恢复候选",
+      "status": "初检失败",
+      "reasons": [
+        "timeout"
+      ],
+      "date_check": "历史日期可识别",
+      "duplicates": [],
+      "id": null
+    },
+    {
+      "key": "5b40f91ace6e5b31dd7809608806b004e62e7e7b759d8f084d6abdfa799eeda7",
+      "name": "[CH] Canton de Genève, Orthophoto 2019 (5cm) (SITG)",
+      "projection": 0,
+      "kind": "恢复候选",
+      "status": "初检失败",
+      "reasons": [
+        "host_unreachable:timeout"
+      ],
+      "date_check": "历史日期可识别",
+      "duplicates": [],
+      "id": null
+    },
+    {
+      "key": "4d3ae22c0b4fcfa0db7f1098aebbb6b0d7261c288cfba32b6364cbd9e8065faf",
+      "name": "[CH] Canton de Genève, Orthophoto 2020 (10cm) (SITG)",
+      "projection": 0,
+      "kind": "恢复候选",
+      "status": "初检失败",
+      "reasons": [
+        "host_unreachable:timeout"
+      ],
+      "date_check": "历史日期可识别",
+      "duplicates": [],
+      "id": null
+    },
+    {
+      "key": "cadceaad87f4404919ed55f5467fd7faccdeefbe33e218dc1d5364a2b75ca108",
+      "name": "[CH] Canton de Genève, Orthophoto 2021 (20cm) (SITG)",
+      "projection": 0,
+      "kind": "恢复候选",
+      "status": "初检失败",
+      "reasons": [
+        "host_unreachable:timeout"
+      ],
+      "date_check": "历史日期可识别",
+      "duplicates": [],
+      "id": null
+    },
+    {
+      "key": "973b7d34dbbb6798c7e45c0e2e889a21b27b2bee3eab6fbb938fed130ce8211f",
+      "name": "[CH] Canton de Genève, Orthophoto 2023 (10cm) (SITG)",
+      "projection": 0,
+      "kind": "恢复候选",
+      "status": "初检失败",
+      "reasons": [
+        "host_unreachable:timeout"
+      ],
+      "date_check": "历史日期可识别",
+      "duplicates": [],
+      "id": null
+    },
+    {
+      "key": "78b470417e7f4997343d16f22687f5304227c3b653fe8613ebff0101d411750a",
+      "name": "[CH] Canton de Genève, Orthophoto 2024 (4cm) (SITG)",
+      "projection": 0,
+      "kind": "恢复候选",
+      "status": "初检失败",
+      "reasons": [
+        "host_unreachable:timeout"
+      ],
+      "date_check": "历史日期可识别",
+      "duplicates": [],
+      "id": null
     },
     {
       "key": "7f76005f71b1670abb1e9f48ea3e922c6214d2b6c847ad662a217da793eabfc4",
       "name": "[CH] Canton Fribourg 2016",
       "projection": 0,
       "kind": "持续在线",
-      "status": "通过",
+      "status": "常规测活",
       "reasons": [],
       "date_check": "历史日期可识别",
       "samples": [
@@ -9728,11 +10644,9 @@
           "pixels": "081c44f07bbf4700d519f36dfb55d81f4cf14bac5873f03f3172fceab3d87f2e"
         }
       ],
-      "accepted": true,
       "highest": 21,
       "detail": "疑似放大",
       "checked": "2026-12-30",
-      "change": "样本未变",
       "duplicates": [],
       "id": 228
     },
@@ -9784,7 +10698,7 @@
       "accepted": true,
       "highest": 13,
       "detail": "细节候选",
-      "checked": "2026-12-30",
+      "checked": "2026-12-31",
       "duplicates": [],
       "id": 229
     },
@@ -9836,7 +10750,7 @@
       "accepted": true,
       "highest": 13,
       "detail": "细节候选",
-      "checked": "2026-12-30",
+      "checked": "2026-12-31",
       "duplicates": [],
       "id": 230
     },
@@ -10009,9 +10923,51 @@
       "name": "[CH] Kanton Aargau 25cm (AGIS 2014)",
       "projection": 0,
       "kind": "持续在线",
-      "status": "常规测活",
+      "status": "通过",
       "reasons": [],
       "date_check": "历史日期可识别",
+      "samples": [
+        {
+          "x": 2139,
+          "y": 1434,
+          "z": 12,
+          "size": 256,
+          "pixels": "703f1a286aaa499dabf125e42799ebc6e4969da4f0cd01ffe51f3346a34d2499"
+        },
+        {
+          "x": 8558,
+          "y": 5736,
+          "z": 14,
+          "size": 256,
+          "pixels": "3e636848846ac9dcaac0b21c065b407f76fa80906778c7f9bdba1b4ad95d2952"
+        },
+        {
+          "x": 534,
+          "y": 358,
+          "z": 10,
+          "size": 256,
+          "pixels": "e8f574d84f88f97d77ef29d6301d844a8ca4f0cbb7afe3bdc9427262440b9330"
+        },
+        {
+          "x": 136929,
+          "y": 91782,
+          "z": 18,
+          "size": 256,
+          "pixels": "6dc278b2717d96a5223c31dcd8155ae9fdf836d092649442092e762283fb4ce1"
+        },
+        {
+          "x": 273859,
+          "y": 183564,
+          "z": 19,
+          "size": 256,
+          "pixels": "e4c455847b48a2052b57a850074fe28b92d6eeb20e8225aa81b9294a9b586aec"
+        }
+      ],
+      "accepted": true,
+      "highest": 19,
+      "detail": "疑似放大",
+      "checked": "2026-12-31",
+      "change": "无可比样本",
       "duplicates": [],
       "id": 236
     },
@@ -10473,9 +11429,51 @@
       "name": "[DE] Berlin/Geoportal DOP20RGB (2019)",
       "projection": 0,
       "kind": "持续在线",
-      "status": "常规测活",
+      "status": "通过",
       "reasons": [],
       "date_check": "历史日期可识别",
+      "samples": [
+        {
+          "x": 2200,
+          "y": 1343,
+          "z": 12,
+          "size": 256,
+          "pixels": "1d5ff1f85c1f6789ac30689608f80e7c4f9ac32f8e34f505acb81e3199d86205"
+        },
+        {
+          "x": 550,
+          "y": 335,
+          "z": 10,
+          "size": 256,
+          "pixels": "9ae116982691389ddc0ca7af4f5c0979922a298f3abbf3009906353277691d91"
+        },
+        {
+          "x": 8802,
+          "y": 5373,
+          "z": 14,
+          "size": 256,
+          "pixels": "11d867c2ad7a5ddc8ce7e55e985cfc620304757bc0c6badbd5edf8df1b125203"
+        },
+        {
+          "x": 281666,
+          "y": 171942,
+          "z": 19,
+          "size": 256,
+          "pixels": "dca6c33143be2b7ade0c9780924af18e02c5c78490cab61b12bae7c5230e3203"
+        },
+        {
+          "x": 563332,
+          "y": 343885,
+          "z": 20,
+          "size": 256,
+          "pixels": "4823aa401b8cdbc039209bb3424aca19d2bcba8a6c99d3acea9fd787b4e773a2"
+        }
+      ],
+      "accepted": true,
+      "highest": 20,
+      "detail": "疑似放大",
+      "checked": "2026-12-31",
+      "change": "无可比样本",
       "duplicates": [],
       "id": 247
     },
@@ -10484,7 +11482,7 @@
       "name": "[DE] Berlin/Geoportal DOP20RGB (2020)",
       "projection": 0,
       "kind": "持续在线",
-      "status": "通过",
+      "status": "常规测活",
       "reasons": [],
       "date_check": "历史日期可识别",
       "samples": [
@@ -10524,11 +11522,9 @@
           "pixels": "c81a3e3513d586647e13c38706efd8ff9e7ad3cde78f3d5b029311b9f83d2cc3"
         }
       ],
-      "accepted": true,
       "highest": 20,
       "detail": "疑似放大",
       "checked": "2026-12-30",
-      "change": "样本未变",
       "duplicates": [],
       "id": 248
     },
@@ -10537,9 +11533,53 @@
       "name": "[DE] Berlin/Geoportal DOP20RGB (2021)",
       "projection": 0,
       "kind": "持续在线",
-      "status": "常规测活",
-      "reasons": [],
+      "status": "通过",
+      "reasons": [
+        "超时"
+      ],
       "date_check": "历史日期可识别",
+      "samples": [
+        {
+          "x": 2200,
+          "y": 1343,
+          "z": 12,
+          "size": 256,
+          "pixels": "0d46e58ca396996291014dd1611ec861698a82c941fd3cec4cce15853940b8b1"
+        },
+        {
+          "x": 550,
+          "y": 335,
+          "z": 10,
+          "retry": "超时",
+          "error": "超时"
+        },
+        {
+          "x": 8802,
+          "y": 5373,
+          "z": 14,
+          "size": 256,
+          "pixels": "6946fd8760f156dd140e647d1e61a9642fb99ced975359fa01ce13252180e19b"
+        },
+        {
+          "x": 281666,
+          "y": 171942,
+          "z": 19,
+          "size": 256,
+          "pixels": "dfc104c900dadba0af529a3cb79caf20723bc040dfef71749d16fae5115eab86"
+        },
+        {
+          "x": 563332,
+          "y": 343885,
+          "z": 20,
+          "size": 256,
+          "pixels": "69c1145a0568c29c9cba3055309b74f1db51883d62dfea4356431dcae7bdcb48"
+        }
+      ],
+      "accepted": true,
+      "highest": 20,
+      "detail": "疑似放大",
+      "checked": "2026-12-31",
+      "change": "无可比样本",
       "duplicates": [],
       "id": 249
     },
@@ -10548,9 +11588,51 @@
       "name": "[DE] Berlin/Geoportal DOP20RGB (2022)",
       "projection": 0,
       "kind": "持续在线",
-      "status": "常规测活",
+      "status": "通过",
       "reasons": [],
       "date_check": "历史日期可识别",
+      "samples": [
+        {
+          "x": 2200,
+          "y": 1343,
+          "z": 12,
+          "size": 256,
+          "pixels": "10622b87010daac1c7e468570f7f7caa1376fe196782dcea4cdce55678f87e56"
+        },
+        {
+          "x": 550,
+          "y": 335,
+          "z": 10,
+          "size": 256,
+          "pixels": "cbcf015a2ab91fd365c5c9835a83f1bdc156b62652651586f5c0f45d4f26b290"
+        },
+        {
+          "x": 8802,
+          "y": 5373,
+          "z": 14,
+          "size": 256,
+          "pixels": "685f7cc922699669c683efb8d28d1645d2b956fb065df374a5440213ed70d3a9"
+        },
+        {
+          "x": 281666,
+          "y": 171942,
+          "z": 19,
+          "size": 256,
+          "pixels": "bc16a9d1a3d7cb9f204145adbe301191eae2d836e167b74bd81f2559856c3f52"
+        },
+        {
+          "x": 563332,
+          "y": 343885,
+          "z": 20,
+          "size": 256,
+          "pixels": "6bacbdd7e9c6350888d72d24e0408c4eab396fc0feeb9fc09488f2a703580980"
+        }
+      ],
+      "accepted": true,
+      "highest": 20,
+      "detail": "疑似放大",
+      "checked": "2026-12-31",
+      "change": "无可比样本",
       "duplicates": [],
       "id": 250
     },
@@ -10559,7 +11641,7 @@
       "name": "[DE] Berlin/Geoportal DOP20RGB (2023)",
       "projection": 0,
       "kind": "持续在线",
-      "status": "通过",
+      "status": "常规测活",
       "reasons": [],
       "date_check": "历史日期可识别",
       "samples": [
@@ -10599,11 +11681,9 @@
           "pixels": "d95936fee6c7ab1d23b4596a50c8ad3b8234fab23be8986485b4eb984255043f"
         }
       ],
-      "accepted": true,
       "highest": 20,
       "detail": "疑似放大",
       "checked": "2026-12-30",
-      "change": "样本未变",
       "duplicates": [],
       "id": 251
     },
@@ -10612,7 +11692,7 @@
       "name": "[DE] Berlin/Geoportal DOP20RGB (2024)",
       "projection": 0,
       "kind": "持续在线",
-      "status": "通过",
+      "status": "常规测活",
       "reasons": [],
       "date_check": "历史日期可识别",
       "samples": [
@@ -10652,11 +11732,9 @@
           "pixels": "ef3f3c3584e9f7c5167cf349a1e9187b19bf1f349ce4d6cf7cf2c70a2b950065"
         }
       ],
-      "accepted": true,
       "highest": 20,
       "detail": "疑似放大",
       "checked": "2026-12-30",
-      "change": "样本未变",
       "duplicates": [],
       "id": 252
     },
@@ -10752,11 +11830,9 @@
           "error": "HTTP 404"
         }
       ],
-      "accepted": false,
       "highest": 12,
       "detail": "未验证",
       "checked": "2026-12-30",
-      "change": "样本未变",
       "duplicates": [],
       "id": 580
     },
@@ -10776,9 +11852,50 @@
       "name": "Esri Wayback 历史卫星影像 (2026-09-24)",
       "projection": 0,
       "kind": "持续在线",
-      "status": "常规测活",
-      "reasons": [],
+      "status": "存量待复核",
+      "reasons": [
+        "历史版本回退 63116 → 7110",
+        "历史版本回退 63116 → 32246",
+        "历史版本回退 63116 → 49059"
+      ],
       "date_check": "历史日期可识别",
+      "samples": [
+        {
+          "x": 843,
+          "y": 388,
+          "z": 10,
+          "error": "历史版本回退 63116 → 7110"
+        },
+        {
+          "x": 4093,
+          "y": 2724,
+          "z": 13,
+          "error": "历史版本回退 63116 → 32246"
+        },
+        {
+          "x": 9647,
+          "y": 12320,
+          "z": 15,
+          "error": "历史版本回退 63116 → 49059"
+        },
+        {
+          "x": 215837,
+          "y": 99333,
+          "z": 18,
+          "error": "历史版本回退 63116 → 32246"
+        },
+        {
+          "x": 431674,
+          "y": 198666,
+          "z": 19,
+          "error": "历史版本回退 63116 → 32246"
+        }
+      ],
+      "accepted": false,
+      "highest": null,
+      "detail": "未验证",
+      "checked": "2026-12-31",
+      "change": "无可比样本",
       "duplicates": [],
       "id": 225
     },
@@ -10838,9 +11955,44 @@
       "name": "地理院タイル(空中写真:1936年～1942年|東京23区)",
       "projection": 0,
       "kind": "持续在线",
-      "status": "常规测活",
+      "status": "通过",
       "reasons": [],
       "date_check": "历史日期可识别",
+      "samples": [
+        {
+          "x": 7273,
+          "y": 3225,
+          "z": 13,
+          "size": 256,
+          "pixels": "eddea30bfad89ae144a2e3010a0042777d0224c015fde3328c4ab972d6e4ac51"
+        },
+        {
+          "x": 14547,
+          "y": 6451,
+          "z": 14,
+          "size": 256,
+          "pixels": "9b0fa70d49acd19b03818cc96939d89b9fffe7a11ba4b9fb232aa380727ea490"
+        },
+        {
+          "x": 116381,
+          "y": 51615,
+          "z": 17,
+          "size": 256,
+          "pixels": "299f8096626a134da973054b33a81296901b0cfa0d39a6caae5b00e4669979fd"
+        },
+        {
+          "x": 232762,
+          "y": 103231,
+          "z": 18,
+          "size": 256,
+          "pixels": "898077841ffc320919496c01bb8aecdb6a1f9fcafb126d981a3b95de5052a069"
+        }
+      ],
+      "accepted": true,
+      "highest": 18,
+      "detail": "细节候选",
+      "checked": "2026-12-31",
+      "change": "无可比样本",
       "duplicates": [],
       "id": 403
     },
@@ -10849,9 +12001,37 @@
       "name": "地理院タイル(空中写真:1945～1950年)",
       "projection": 0,
       "kind": "持续在线",
-      "status": "常规测活",
+      "status": "通过",
       "reasons": [],
       "date_check": "历史日期可识别",
+      "samples": [
+        {
+          "x": 29095,
+          "y": 12903,
+          "z": 15,
+          "size": 256,
+          "pixels": "515ed20be21ead7d448af20edacee12290b9b8b6ac4233d988165f89e7c7d786"
+        },
+        {
+          "x": 58190,
+          "y": 25807,
+          "z": 16,
+          "size": 256,
+          "pixels": "1f938001e2b22858911f84a31f72b008bc90d0247ada6cc9506d9b8976cdc9a5"
+        },
+        {
+          "x": 116381,
+          "y": 51615,
+          "z": 17,
+          "size": 256,
+          "pixels": "55d340961b8183e2b14db2a862c0c31bc17faf2fbf9a858779fc828d9bae2260"
+        }
+      ],
+      "accepted": true,
+      "highest": 17,
+      "detail": "细节候选",
+      "checked": "2026-12-31",
+      "change": "无可比样本",
       "duplicates": [],
       "id": 404
     },
@@ -10860,9 +12040,37 @@
       "name": "地理院タイル(空中写真:1961～1964年)",
       "projection": 0,
       "kind": "持续在线",
-      "status": "常规测活",
+      "status": "通过",
       "reasons": [],
       "date_check": "历史日期可识别",
+      "samples": [
+        {
+          "x": 29095,
+          "y": 12903,
+          "z": 15,
+          "size": 256,
+          "pixels": "c5d9d7c47e4b5d29c4db4c0321ceee85bf7f9ce41fa78b158d73d236c21bd2e7"
+        },
+        {
+          "x": 58190,
+          "y": 25807,
+          "z": 16,
+          "size": 256,
+          "pixels": "c0812903b2a7839da250d6a87d879805d2b8c6fd7234c78afb41c380ac29abbb"
+        },
+        {
+          "x": 116381,
+          "y": 51615,
+          "z": 17,
+          "size": 256,
+          "pixels": "c02d9d7bdee1a0cde1e8d63ee4b4ccc1741f2b41eae06dfb43733b5d4844e41b"
+        }
+      ],
+      "accepted": true,
+      "highest": 17,
+      "detail": "细节候选",
+      "checked": "2026-12-31",
+      "change": "无可比样本",
       "duplicates": [],
       "id": 405
     },
@@ -10871,7 +12079,7 @@
       "name": "地理院タイル(空中写真:1974～1978年)",
       "projection": 0,
       "kind": "持续在线",
-      "status": "通过",
+      "status": "常规测活",
       "reasons": [],
       "date_check": "历史日期可识别",
       "samples": [
@@ -10904,11 +12112,9 @@
           "pixels": "fa41d36e13515cee878d545896f11cf99695a2c2c8be5e289046942dcefdf592"
         }
       ],
-      "accepted": true,
       "highest": 17,
       "detail": "细节候选",
       "checked": "2026-12-30",
-      "change": "样本未变",
       "duplicates": [],
       "id": 406
     },
@@ -11138,7 +12344,14 @@
       "passed": 28,
       "pending": 5,
       "isolated": 0
+    },
+    {
+      "time": "2026-12-31T07:58:46+00:00",
+      "tested": 50,
+      "passed": 35,
+      "pending": 2,
+      "isolated": 0
     }
   ],
-  "deferred": 319
+  "deferred": 311
 }
