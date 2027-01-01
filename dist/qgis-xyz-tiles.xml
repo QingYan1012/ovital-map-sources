@@ -41,7 +41,6 @@
   <xyztiles name="[Google] Google_TMS_12" url="https://www.google.cn/maps/vt?lyrs=y@189&amp;gl=cn&amp;x={x}&amp;y={y}&amp;z={z}" zmin="1" zmax="18" tilePixelRatio="1" authcfg="" password="" referer="" username="" />
   <xyztiles name="[自动发现·GIBS] NASA VIIRS Black Marble" url="https://gibs.earthdata.nasa.gov/wmts/epsg3857/best/VIIRS_Black_Marble/default/2016-01-01/GoogleMapsCompatible_Level8/{z}/{y}/{x}.png" zmin="0" zmax="8" tilePixelRatio="1" authcfg="" password="" referer="" username="" />
   <xyztiles name="[NextGIS-QMS] NIMBO – Free Satellite Basemap" url="https://prod-data.nimbo.earth/mapcache-free/tms/1.0.0/latest@kermap/{z}/{x}/{-y}.png" zmin="0" zmax="19" tilePixelRatio="1" authcfg="" password="" referer="" username="" />
-  <xyztiles name="[自动发现·SERVICE] service.pdok.nl / EPSG:3857" url="https://service.pdok.nl/hwh/luchtfotorgb/wmts/v1_0/Actueel_ortho25/EPSG:3857/{z}/{x}/{y}.jpeg" zmin="1" zmax="18" tilePixelRatio="1" authcfg="" password="" referer="" username="" />
   <xyztiles name="[自动发现·TILES] tiles.maps.eox.at / g" url="https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless_3857/default/g/{z}/{y}/{x}.jpg" zmin="1" zmax="18" tilePixelRatio="1" authcfg="" password="" referer="" username="" />
   <xyztiles name="[自动发现·TILES] tiles.maps.eox.at / g" url="https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless-2025_3857/default/g/{z}/{y}/{x}.jpg" zmin="1" zmax="18" tilePixelRatio="1" authcfg="" password="" referer="" username="" />
   <xyztiles name="[智图系列] 智图北京街区专题图" url="http://thematic.geoq.cn/arcgis/rest/services/ThematicMaps/Beijing_Block/MapServer/tile/{z}/{y}/{x}" zmin="1" zmax="15" tilePixelRatio="1" authcfg="" password="" referer="" username="" />
@@ -109,10 +108,7 @@
   <xyztiles name="[自动发现·TILE] tile.memomaps.de / tilegen" url="https://tile.memomaps.de/tilegen/{z}/{x}/{y}.png" zmin="1" zmax="18" tilePixelRatio="1" authcfg="" password="" referer="" username="" />
   <xyztiles name="[自动发现·TILE] tile.mtbmap.cz / mtbmap_tiles" url="http://tile.mtbmap.cz/mtbmap_tiles/{z}/{x}/{y}.png" zmin="1" zmax="18" tilePixelRatio="1" authcfg="" password="" referer="" username="" />
   <xyztiles name="[自动发现·TILE] tile.openstreetmap.be / osmbe" url="https://tile.openstreetmap.be/osmbe/{z}/{x}/{y}.png" zmin="1" zmax="18" tilePixelRatio="1" authcfg="" password="" referer="" username="" />
-  <xyztiles name="[自动发现·TILE] tile.openstreetmap.bzh / br" url="https://tile.openstreetmap.bzh/br/{z}/{x}/{y}.png" zmin="1" zmax="18" tilePixelRatio="1" authcfg="" password="" referer="" username="" />
-  <xyztiles name="[自动发现·TILE] tile.openstreetmap.bzh / ca" url="https://tile.openstreetmap.bzh/ca/{z}/{x}/{y}.png" zmin="1" zmax="18" tilePixelRatio="1" authcfg="" password="" referer="" username="" />
   <xyztiles name="[自动发现·TILE] tile.openstreetmap.de / tiles" url="https://tile.openstreetmap.de/{z}/{x}/{y}.png" zmin="1" zmax="18" tilePixelRatio="1" authcfg="" password="" referer="" username="" />
-  <xyztiles name="[自动发现·TILE] tile.openstreetmap.fr / osmfr" url="https://a.tile.openstreetmap.fr/osmfr/{z}/{x}/{y}.png" zmin="1" zmax="18" tilePixelRatio="1" authcfg="" password="" referer="" username="" />
   <xyztiles name="[自动发现·TILE] tile.osm.ch / osm-swiss-style" url="https://tile.osm.ch/osm-swiss-style/{z}/{x}/{y}.png" zmin="1" zmax="18" tilePixelRatio="1" authcfg="" password="" referer="" username="" />
   <xyztiles name="[自动发现·TILE] tile.osm.ch / switzerland" url="https://tile.osm.ch/switzerland/{z}/{x}/{y}.png" zmin="1" zmax="18" tilePixelRatio="1" authcfg="" password="" referer="" username="" />
   <xyztiles name="[自动发现·TILESERVER] tileserver.memomaps.de / tilegen" url="https://tileserver.memomaps.de/tilegen/{z}/{x}/{y}.png" zmin="1" zmax="18" tilePixelRatio="1" authcfg="" password="" referer="" username="" />
