@@ -14,8 +14,8 @@
       "new": 0,
       "historical": 8,
       "passed": 65,
-      "failed": 3,
-      "deferred": 8,
+      "failed": 4,
+      "deferred": 7,
       "reused": 0,
       "not_tested": 0
     },
@@ -85,8 +85,8 @@
       "new": 0,
       "historical": 12,
       "passed": 0,
-      "failed": 0,
-      "deferred": 12,
+      "failed": 3,
+      "deferred": 9,
       "reused": 0,
       "not_tested": 0
     },
@@ -157,8 +157,8 @@
       "new": 0,
       "historical": 2,
       "passed": 0,
-      "failed": 0,
-      "deferred": 2,
+      "failed": 1,
+      "deferred": 1,
       "reused": 0,
       "not_tested": 0
     },
@@ -228,8 +228,8 @@
       "new": 0,
       "historical": 2,
       "passed": 0,
-      "failed": 2,
-      "deferred": 0,
+      "failed": 0,
+      "deferred": 2,
       "reused": 0,
       "not_tested": 0
     },
@@ -265,8 +265,8 @@
       "new": 0,
       "historical": 31,
       "passed": 0,
-      "failed": 0,
-      "deferred": 31,
+      "failed": 31,
+      "deferred": 0,
       "reused": 0,
       "not_tested": 0
     },
@@ -299,8 +299,8 @@
       "new": 0,
       "historical": 32,
       "passed": 0,
-      "failed": 0,
-      "deferred": 32,
+      "failed": 32,
+      "deferred": 0,
       "reused": 0,
       "not_tested": 0
     },
@@ -372,8 +372,8 @@
       "retained": 1,
       "duplicates": 1,
       "excluded": 0,
-      "new": 1,
-      "historical": 0,
+      "new": 0,
+      "historical": 1,
       "passed": 0,
       "failed": 1,
       "deferred": 0,
@@ -392,8 +392,8 @@
       "new": 0,
       "historical": 53,
       "passed": 0,
-      "failed": 0,
-      "deferred": 53,
+      "failed": 11,
+      "deferred": 42,
       "reused": 0,
       "not_tested": 0
     },
@@ -445,8 +445,8 @@
       "new": 0,
       "historical": 5,
       "passed": 0,
-      "failed": 0,
-      "deferred": 5,
+      "failed": 3,
+      "deferred": 2,
       "reused": 0,
       "not_tested": 0
     },
@@ -479,8 +479,8 @@
       "new": 0,
       "historical": 8,
       "passed": 0,
-      "failed": 0,
-      "deferred": 8,
+      "failed": 3,
+      "deferred": 5,
       "reused": 0,
       "not_tested": 0
     },
@@ -499,8 +499,8 @@
       "new": 0,
       "historical": 1,
       "passed": 0,
-      "failed": 0,
-      "deferred": 1,
+      "failed": 1,
+      "deferred": 0,
       "reused": 0,
       "not_tested": 0
     },
@@ -535,8 +535,8 @@
       "new": 0,
       "historical": 10,
       "passed": 0,
-      "failed": 0,
-      "deferred": 10,
+      "failed": 2,
+      "deferred": 8,
       "reused": 0,
       "not_tested": 0
     },
@@ -572,8 +572,8 @@
       "new": 0,
       "historical": 33,
       "passed": 0,
-      "failed": 0,
-      "deferred": 33,
+      "failed": 15,
+      "deferred": 18,
       "reused": 0,
       "not_tested": 0
     },
@@ -589,8 +589,8 @@
       "new": 0,
       "historical": 25,
       "passed": 0,
-      "failed": 0,
-      "deferred": 25,
+      "failed": 18,
+      "deferred": 7,
       "reused": 0,
       "not_tested": 0
     },
@@ -608,8 +608,8 @@
       "new": 0,
       "historical": 1,
       "passed": 0,
-      "failed": 1,
-      "deferred": 0,
+      "failed": 0,
+      "deferred": 1,
       "reused": 0,
       "not_tested": 0
     },
@@ -664,8 +664,8 @@
       "new": 0,
       "historical": 104,
       "passed": 0,
-      "failed": 0,
-      "deferred": 104,
+      "failed": 12,
+      "deferred": 92,
       "reused": 0,
       "not_tested": 0
     },
@@ -680,8 +680,8 @@
       "excluded": 0,
       "new": 0,
       "historical": 0,
-      "passed": 195,
-      "failed": 0,
+      "passed": 188,
+      "failed": 7,
       "deferred": 0,
       "reused": 0,
       "not_tested": 0
@@ -864,14 +864,21 @@
         "passed": 27,
         "pending": 2,
         "isolated": 0
+      },
+      {
+        "time": "2027-01-02T19:08:41+00:00",
+        "tested": 36,
+        "passed": 27,
+        "pending": 2,
+        "isolated": 0
       }
     ],
     "counts": {
-      "常规测活": 160,
+      "常规测活": 154,
       "通过": 27,
-      "存量待复核": 73,
-      "宽限保留": 3,
-      "初检失败": 2,
+      "初检失败": 132,
+      "存量待复核": 72,
+      "宽限保留": 10,
       "待验证": 2
     },
     "rows": [
@@ -884,8 +891,18 @@
         "detail": "细节候选",
         "date_check": "未声明",
         "checked": "2027-01-02",
-        "change": "像素已变化",
+        "change": "样本未变",
         "reasons": []
+      },
+      {
+        "id": null,
+        "name": "openinframap.org / power",
+        "kind": "首次发现",
+        "status": "初检失败",
+        "date_check": "未声明",
+        "reasons": [
+          "non_image_payload"
+        ]
       },
       {
         "id": 209,
@@ -909,7 +926,7 @@
         "detail": "细节候选",
         "date_check": "未声明",
         "checked": "2027-01-02",
-        "change": "无可比样本",
+        "change": "样本未变",
         "reasons": []
       },
       {
@@ -1018,6 +1035,33 @@
           "utc": "2027-01-02",
           "samples": [
             {
+              "region": "布宜诺斯艾利斯",
+              "x": 86,
+              "y": 154,
+              "z": 8,
+              "requested": "default",
+              "http": 200,
+              "result": "black"
+            },
+            {
+              "region": "洛杉矶",
+              "x": 43,
+              "y": 102,
+              "z": 8,
+              "requested": "default",
+              "http": 200,
+              "result": "black"
+            },
+            {
+              "region": "伦敦",
+              "x": 127,
+              "y": 85,
+              "z": 8,
+              "requested": "default",
+              "http": 200,
+              "result": "black"
+            },
+            {
               "region": "广州",
               "x": 417,
               "y": 222,
@@ -1033,8 +1077,7 @@
               "z": 8,
               "requested": "default",
               "http": 200,
-              "result": "black",
-              "actual": "2027-01-02"
+              "result": "black"
             },
             {
               "region": "上海",
@@ -1043,42 +1086,12 @@
               "z": 9,
               "requested": "default",
               "http": 200,
-              "result": "black",
-              "actual": "2027-01-02"
+              "result": "black"
             },
             {
               "region": "悉尼",
               "x": 235,
               "y": 153,
-              "z": 8,
-              "requested": "default",
-              "http": 200,
-              "result": "image",
-              "actual": "2027-01-02",
-              "pixels": "1fe5dce93f0347005d904052aeed2c02009501be52d42e287d68ef4ed57bb9d5"
-            },
-            {
-              "region": "伦敦",
-              "x": 127,
-              "y": 85,
-              "z": 8,
-              "requested": "default",
-              "http": 200,
-              "result": "black"
-            },
-            {
-              "region": "布宜诺斯艾利斯",
-              "x": 86,
-              "y": 154,
-              "z": 8,
-              "requested": "default",
-              "http": 200,
-              "result": "black"
-            },
-            {
-              "region": "洛杉矶",
-              "x": 43,
-              "y": 102,
               "z": 8,
               "requested": "default",
               "http": 200,
@@ -1124,6 +1137,33 @@
           "utc": "2027-01-02",
           "samples": [
             {
+              "region": "布宜诺斯艾利斯",
+              "x": 86,
+              "y": 154,
+              "z": 8,
+              "requested": "default",
+              "http": 200,
+              "result": "black"
+            },
+            {
+              "region": "洛杉矶",
+              "x": 43,
+              "y": 102,
+              "z": 8,
+              "requested": "default",
+              "http": 200,
+              "result": "black"
+            },
+            {
+              "region": "伦敦",
+              "x": 127,
+              "y": 85,
+              "z": 8,
+              "requested": "default",
+              "http": 200,
+              "result": "black"
+            },
+            {
               "region": "广州",
               "x": 417,
               "y": 222,
@@ -1139,8 +1179,7 @@
               "z": 8,
               "requested": "default",
               "http": 200,
-              "result": "black",
-              "actual": "2027-01-02"
+              "result": "black"
             },
             {
               "region": "上海",
@@ -1149,42 +1188,12 @@
               "z": 9,
               "requested": "default",
               "http": 200,
-              "result": "black",
-              "actual": "2027-01-02"
+              "result": "black"
             },
             {
               "region": "悉尼",
               "x": 235,
               "y": 153,
-              "z": 8,
-              "requested": "default",
-              "http": 200,
-              "result": "image",
-              "actual": "2027-01-02",
-              "pixels": "8d3832bc9d01badc767f1f34a1949836b6bd51358921a47ee6b808f3de0afb78"
-            },
-            {
-              "region": "伦敦",
-              "x": 127,
-              "y": 85,
-              "z": 8,
-              "requested": "default",
-              "http": 200,
-              "result": "black"
-            },
-            {
-              "region": "布宜诺斯艾利斯",
-              "x": 86,
-              "y": 154,
-              "z": 8,
-              "requested": "default",
-              "http": 200,
-              "result": "black"
-            },
-            {
-              "region": "洛杉矶",
-              "x": 43,
-              "y": 102,
               "z": 8,
               "requested": "default",
               "http": 200,
@@ -1230,6 +1239,33 @@
           "utc": "2027-01-02",
           "samples": [
             {
+              "region": "布宜诺斯艾利斯",
+              "x": 86,
+              "y": 154,
+              "z": 8,
+              "requested": "default",
+              "http": 200,
+              "result": "black"
+            },
+            {
+              "region": "洛杉矶",
+              "x": 43,
+              "y": 102,
+              "z": 8,
+              "requested": "default",
+              "http": 200,
+              "result": "black"
+            },
+            {
+              "region": "伦敦",
+              "x": 127,
+              "y": 85,
+              "z": 8,
+              "requested": "default",
+              "http": 200,
+              "result": "black"
+            },
+            {
               "region": "广州",
               "x": 417,
               "y": 222,
@@ -1245,8 +1281,7 @@
               "z": 8,
               "requested": "default",
               "http": 200,
-              "result": "black",
-              "actual": "2027-01-02"
+              "result": "black"
             },
             {
               "region": "上海",
@@ -1255,42 +1290,12 @@
               "z": 9,
               "requested": "default",
               "http": 200,
-              "result": "black",
-              "actual": "2027-01-02"
+              "result": "black"
             },
             {
               "region": "悉尼",
               "x": 235,
               "y": 153,
-              "z": 8,
-              "requested": "default",
-              "http": 200,
-              "result": "image",
-              "actual": "2027-01-02",
-              "pixels": "fa033603368bf2cac0068c2fae461044c0abed75a412a80e45403ad7261f25e6"
-            },
-            {
-              "region": "伦敦",
-              "x": 127,
-              "y": 85,
-              "z": 8,
-              "requested": "default",
-              "http": 200,
-              "result": "black"
-            },
-            {
-              "region": "布宜诺斯艾利斯",
-              "x": 86,
-              "y": 154,
-              "z": 8,
-              "requested": "default",
-              "http": 200,
-              "result": "black"
-            },
-            {
-              "region": "洛杉矶",
-              "x": 43,
-              "y": 102,
               "z": 8,
               "requested": "default",
               "http": 200,
@@ -1336,6 +1341,35 @@
           "utc": "2027-01-02",
           "samples": [
             {
+              "region": "布宜诺斯艾利斯",
+              "x": 86,
+              "y": 154,
+              "z": 8,
+              "requested": "default",
+              "http": 200,
+              "result": "black"
+            },
+            {
+              "region": "洛杉矶",
+              "x": 43,
+              "y": 102,
+              "z": 8,
+              "requested": "default",
+              "http": 200,
+              "result": "black"
+            },
+            {
+              "region": "伦敦",
+              "x": 127,
+              "y": 85,
+              "z": 8,
+              "requested": "default",
+              "http": 200,
+              "result": "image",
+              "actual": "2027-01-02",
+              "pixels": "4fac811557552780120197321940e3592d694e22fa3fa6411d1b1a7b40facd35"
+            },
+            {
               "region": "广州",
               "x": 417,
               "y": 222,
@@ -1344,18 +1378,7 @@
               "http": 200,
               "result": "image",
               "actual": "2027-01-02",
-              "pixels": "08062384084d070369fb52d2ae74b12766cbe2b1652fd448664420d69b70a8bb"
-            },
-            {
-              "region": "北京",
-              "x": 210,
-              "y": 97,
-              "z": 8,
-              "requested": "default",
-              "http": 200,
-              "result": "image",
-              "actual": "2027-01-02",
-              "pixels": "ef47030d90de1dea9e627bfc502ae08c095a9016f451990b7a75eb5c9d1752f2"
+              "pixels": "66e326a721a7fb0265fc410cc18e7b34c3fb171f46447c06df1a167fca88a75d"
             }
           ],
           "recent_date": null,
@@ -1376,6 +1399,35 @@
           "utc": "2027-01-02",
           "samples": [
             {
+              "region": "布宜诺斯艾利斯",
+              "x": 86,
+              "y": 154,
+              "z": 8,
+              "requested": "default",
+              "http": 200,
+              "result": "black"
+            },
+            {
+              "region": "洛杉矶",
+              "x": 43,
+              "y": 102,
+              "z": 8,
+              "requested": "default",
+              "http": 200,
+              "result": "black"
+            },
+            {
+              "region": "伦敦",
+              "x": 127,
+              "y": 85,
+              "z": 8,
+              "requested": "default",
+              "http": 200,
+              "result": "image",
+              "actual": "2027-01-02",
+              "pixels": "b3a3ee93f3d9d4190c0e6539eea460ad6a99052c9f3af49a82893fee47c51271"
+            },
+            {
               "region": "广州",
               "x": 417,
               "y": 222,
@@ -1384,18 +1436,7 @@
               "http": 200,
               "result": "image",
               "actual": "2027-01-02",
-              "pixels": "f545fd4a64d91ac2919366a7e25730b233b6b32e84a3aa847d73302ecbae59a1"
-            },
-            {
-              "region": "北京",
-              "x": 210,
-              "y": 97,
-              "z": 8,
-              "requested": "default",
-              "http": 200,
-              "result": "image",
-              "actual": "2027-01-02",
-              "pixels": "aa00f551435fe1adbc7bfa6ff727c84813f2ae5c83498201fb2eaff3767f63e0"
+              "pixels": "0ac7515ceede5243fc5b7dcb70f4268a1a28d01189e570efe655a5e879c75af3"
             }
           ],
           "recent_date": null,
@@ -1416,6 +1457,35 @@
           "utc": "2027-01-02",
           "samples": [
             {
+              "region": "布宜诺斯艾利斯",
+              "x": 86,
+              "y": 154,
+              "z": 8,
+              "requested": "default",
+              "http": 200,
+              "result": "black"
+            },
+            {
+              "region": "洛杉矶",
+              "x": 43,
+              "y": 102,
+              "z": 8,
+              "requested": "default",
+              "http": 200,
+              "result": "black"
+            },
+            {
+              "region": "伦敦",
+              "x": 127,
+              "y": 85,
+              "z": 8,
+              "requested": "default",
+              "http": 200,
+              "result": "image",
+              "actual": "2027-01-02",
+              "pixels": "e3dead206689745f9b7fc55ee5aaa9e71f6ac4364ad06aeaaa400c26ec2d0d9f"
+            },
+            {
               "region": "广州",
               "x": 417,
               "y": 222,
@@ -1424,24 +1494,33 @@
               "http": 200,
               "result": "image",
               "actual": "2027-01-02",
-              "pixels": "30f70a0e6db2d172cff2f7ecc50667355d4097f6dd77f19cf17c3d03e5a33cad"
-            },
-            {
-              "region": "北京",
-              "x": 210,
-              "y": 97,
-              "z": 8,
-              "requested": "default",
-              "http": 200,
-              "result": "image",
-              "actual": "2027-01-02",
-              "pixels": "3781d0286db08ef2fa62ed868b5cf87d439a54e3c798ce1ca933abaeea9d69a8"
+              "pixels": "0ceadbd4a2633a1cf14552f7907e51f9ec555135a3f6da9d1f3edbca31856452"
             }
           ],
           "recent_date": null,
           "product_date": "2027-01-02",
           "previous_live": true
         }
+      },
+      {
+        "id": null,
+        "name": "[JP] MLIT Plateau Official",
+        "kind": "首次发现",
+        "status": "初检失败",
+        "date_check": "未声明",
+        "reasons": [
+          "http_403"
+        ]
+      },
+      {
+        "id": null,
+        "name": "[JP] Susono city orthophoto",
+        "kind": "首次发现",
+        "status": "初检失败",
+        "date_check": "未声明",
+        "reasons": [
+          "http_404"
+        ]
       },
       {
         "id": 257,
@@ -1520,6 +1599,16 @@
         ]
       },
       {
+        "id": null,
+        "name": "portal.spatial.nsw.gov.au / tile",
+        "kind": "首次发现",
+        "status": "初检失败",
+        "date_check": "未声明",
+        "reasons": [
+          "http_404"
+        ]
+      },
+      {
         "id": 591,
         "name": "tiles.maps.eox.at / g",
         "kind": "持续在线",
@@ -1531,6 +1620,26 @@
         "change": "样本未变",
         "reasons": [
           "同网格至少两块与其他路径完全相同"
+        ]
+      },
+      {
+        "id": null,
+        "name": "智图广州房价专题图",
+        "kind": "首次发现",
+        "status": "初检失败",
+        "date_check": "未声明",
+        "reasons": [
+          "http_404"
+        ]
+      },
+      {
+        "id": null,
+        "name": "智图广州街区专题图",
+        "kind": "首次发现",
+        "status": "初检失败",
+        "date_check": "未声明",
+        "reasons": [
+          "http_404"
         ]
       },
       {
@@ -1548,6 +1657,16 @@
         ]
       },
       {
+        "id": null,
+        "name": "api.maptiler.com / outdoor",
+        "kind": "首次发现",
+        "status": "初检失败",
+        "date_check": "未声明",
+        "reasons": [
+          "http_403"
+        ]
+      },
+      {
         "id": 288,
         "name": "Argenmap (topográfico)",
         "kind": "持续在线",
@@ -1562,6 +1681,16 @@
         ]
       },
       {
+        "id": null,
+        "name": "Australia - New South Wales - Topographic",
+        "kind": "首次发现",
+        "status": "初检失败",
+        "date_check": "未声明",
+        "reasons": [
+          "http_404"
+        ]
+      },
+      {
         "id": 290,
         "name": "Bing地形图",
         "kind": "持续在线",
@@ -1572,6 +1701,16 @@
         "checked": "2027-01-01",
         "reasons": [
           "叠加层不透明"
+        ]
+      },
+      {
+        "id": null,
+        "name": "DCS NSW Topographic Map",
+        "kind": "首次发现",
+        "status": "初检失败",
+        "date_check": "未声明",
+        "reasons": [
+          "http_404"
         ]
       },
       {
@@ -1621,7 +1760,7 @@
         "detail": "细节候选",
         "date_check": "未声明",
         "checked": "2027-01-02",
-        "change": "像素已变化",
+        "change": "样本未变",
         "reasons": []
       },
       {
@@ -1649,6 +1788,46 @@
         "change": "样本未变",
         "reasons": [
           "跨瓦片内容重复"
+        ]
+      },
+      {
+        "id": null,
+        "name": "services.ga.gov.au / tile",
+        "kind": "首次发现",
+        "status": "初检失败",
+        "date_check": "未声明",
+        "reasons": [
+          "http_404"
+        ]
+      },
+      {
+        "id": null,
+        "name": "stamen-tiles.a.ssl.fastly.net / terrain",
+        "kind": "首次发现",
+        "status": "初检失败",
+        "date_check": "未声明",
+        "reasons": [
+          "http_503"
+        ]
+      },
+      {
+        "id": null,
+        "name": "tile.openstreetmap.fr / cyclosm",
+        "kind": "首次发现",
+        "status": "初检失败",
+        "date_check": "未声明",
+        "reasons": [
+          "http_404"
+        ]
+      },
+      {
+        "id": null,
+        "name": "tile.tracestrack.com / bicycle-route",
+        "kind": "首次发现",
+        "status": "初检失败",
+        "date_check": "未声明",
+        "reasons": [
+          "http_403"
         ]
       },
       {
@@ -1732,6 +1911,46 @@
         ]
       },
       {
+        "id": null,
+        "name": "ags.cuzk.gov.cz / tile",
+        "kind": "首次发现",
+        "status": "初检失败",
+        "date_check": "未声明",
+        "reasons": [
+          "http_404"
+        ]
+      },
+      {
+        "id": null,
+        "name": "api.maptiler.com / basic",
+        "kind": "首次发现",
+        "status": "初检失败",
+        "date_check": "未声明",
+        "reasons": [
+          "http_403"
+        ]
+      },
+      {
+        "id": null,
+        "name": "api.maptiler.com / pastel",
+        "kind": "首次发现",
+        "status": "初检失败",
+        "date_check": "未声明",
+        "reasons": [
+          "http_403"
+        ]
+      },
+      {
+        "id": null,
+        "name": "api.maptiler.com / streets",
+        "kind": "首次发现",
+        "status": "初检失败",
+        "date_check": "未声明",
+        "reasons": [
+          "http_403"
+        ]
+      },
+      {
         "id": 317,
         "name": "Bing夜景图",
         "kind": "持续在线",
@@ -1768,6 +1987,26 @@
         "checked": "2026-12-30",
         "reasons": [
           "跨瓦片内容重复"
+        ]
+      },
+      {
+        "id": null,
+        "name": "de",
+        "kind": "首次发现",
+        "status": "初检失败",
+        "date_check": "未声明",
+        "reasons": [
+          "http_403"
+        ]
+      },
+      {
+        "id": null,
+        "name": "de",
+        "kind": "首次发现",
+        "status": "初检失败",
+        "date_check": "未声明",
+        "reasons": [
+          "http_403"
         ]
       },
       {
@@ -1824,6 +2063,96 @@
         ]
       },
       {
+        "id": null,
+        "name": "Justice Map",
+        "kind": "首次发现",
+        "status": "初检失败",
+        "date_check": "未声明",
+        "reasons": [
+          "http_404"
+        ]
+      },
+      {
+        "id": null,
+        "name": "Justice Map",
+        "kind": "首次发现",
+        "status": "初检失败",
+        "date_check": "未声明",
+        "reasons": [
+          "http_404"
+        ]
+      },
+      {
+        "id": null,
+        "name": "Justice Map",
+        "kind": "首次发现",
+        "status": "初检失败",
+        "date_check": "未声明",
+        "reasons": [
+          "http_404"
+        ]
+      },
+      {
+        "id": null,
+        "name": "Justice Map",
+        "kind": "首次发现",
+        "status": "初检失败",
+        "date_check": "未声明",
+        "reasons": [
+          "http_404"
+        ]
+      },
+      {
+        "id": null,
+        "name": "Justice Map",
+        "kind": "首次发现",
+        "status": "初检失败",
+        "date_check": "未声明",
+        "reasons": [
+          "http_404"
+        ]
+      },
+      {
+        "id": null,
+        "name": "Justice Map",
+        "kind": "首次发现",
+        "status": "初检失败",
+        "date_check": "未声明",
+        "reasons": [
+          "http_404"
+        ]
+      },
+      {
+        "id": null,
+        "name": "Justice Map",
+        "kind": "首次发现",
+        "status": "初检失败",
+        "date_check": "未声明",
+        "reasons": [
+          "http_404"
+        ]
+      },
+      {
+        "id": null,
+        "name": "Justice Map",
+        "kind": "首次发现",
+        "status": "初检失败",
+        "date_check": "未声明",
+        "reasons": [
+          "http_404"
+        ]
+      },
+      {
+        "id": null,
+        "name": "Justice Map",
+        "kind": "首次发现",
+        "status": "初检失败",
+        "date_check": "未声明",
+        "reasons": [
+          "http_404"
+        ]
+      },
+      {
         "id": 324,
         "name": "map.atownsend.org.uk / hot",
         "kind": "持续在线",
@@ -1838,40 +2167,12 @@
       },
       {
         "id": null,
-        "name": "OpenStreetMap H.O.T.",
+        "name": "openfiremap.org / hytiles",
         "kind": "首次发现",
         "status": "初检失败",
         "date_check": "未声明",
         "reasons": [
           "http_404"
-        ]
-      },
-      {
-        "id": null,
-        "name": "OpenStreetMap.BZH",
-        "kind": "恢复候选",
-        "status": "待验证",
-        "highest": 19,
-        "detail": "细节候选",
-        "date_check": "未声明",
-        "checked": "2027-01-02",
-        "change": "样本未变",
-        "reasons": [
-          "同网格至少两块与其他路径完全相同"
-        ]
-      },
-      {
-        "id": null,
-        "name": "OpenStreetMap.CAT",
-        "kind": "恢复候选",
-        "status": "待验证",
-        "highest": 19,
-        "detail": "细节候选",
-        "date_check": "未声明",
-        "checked": "2027-01-02",
-        "change": "样本未变",
-        "reasons": [
-          "同网格至少两块与其他路径完全相同"
         ]
       },
       {
@@ -1885,6 +2186,36 @@
         "checked": "2027-01-01",
         "reasons": [
           "HTTP 404"
+        ]
+      },
+      {
+        "id": null,
+        "name": "s3.amazonaws.com / te512.safecast.org",
+        "kind": "首次发现",
+        "status": "初检失败",
+        "date_check": "未声明",
+        "reasons": [
+          "http_403"
+        ]
+      },
+      {
+        "id": null,
+        "name": "stamen-tiles.a.ssl.fastly.net / toner",
+        "kind": "首次发现",
+        "status": "初检失败",
+        "date_check": "未声明",
+        "reasons": [
+          "http_503"
+        ]
+      },
+      {
+        "id": null,
+        "name": "stamen-tiles.a.ssl.fastly.net / watercolor",
+        "kind": "首次发现",
+        "status": "初检失败",
+        "date_check": "未声明",
+        "reasons": [
+          "http_503"
         ]
       },
       {
@@ -1935,8 +2266,76 @@
         "detail": "细节候选",
         "date_check": "未声明",
         "checked": "2027-01-02",
-        "change": "像素已变化",
+        "change": "样本未变",
         "reasons": []
+      },
+      {
+        "id": null,
+        "name": "tile.tracestrack.com / bus-route",
+        "kind": "首次发现",
+        "status": "初检失败",
+        "date_check": "未声明",
+        "reasons": [
+          "http_403"
+        ]
+      },
+      {
+        "id": null,
+        "name": "tile.tracestrack.com / subway-route",
+        "kind": "首次发现",
+        "status": "初检失败",
+        "date_check": "未声明",
+        "reasons": [
+          "http_403"
+        ]
+      },
+      {
+        "id": null,
+        "name": "tile.tracestrack.com / train-route",
+        "kind": "首次发现",
+        "status": "初检失败",
+        "date_check": "未声明",
+        "reasons": [
+          "http_403"
+        ]
+      },
+      {
+        "id": null,
+        "name": "tiles.arcgis.com / tile",
+        "kind": "首次发现",
+        "status": "初检失败",
+        "date_check": "未声明",
+        "reasons": [
+          "http_404"
+        ]
+      },
+      {
+        "id": null,
+        "name": "tiles.globalforestwatch.org / default",
+        "kind": "首次发现",
+        "status": "待验证",
+        "highest": null,
+        "detail": "未验证",
+        "date_check": "未声明",
+        "checked": "2027-01-02",
+        "change": "无可比样本",
+        "reasons": [
+          "重定向"
+        ]
+      },
+      {
+        "id": null,
+        "name": "tiles.globalforestwatch.org / default",
+        "kind": "首次发现",
+        "status": "待验证",
+        "highest": null,
+        "detail": "未验证",
+        "date_check": "未声明",
+        "checked": "2027-01-02",
+        "change": "无可比样本",
+        "reasons": [
+          "重定向"
+        ]
       },
       {
         "id": 599,
@@ -1953,6 +2352,316 @@
         ]
       },
       {
+        "id": null,
+        "name": "今昔マップ(中京・1888-1898年)",
+        "kind": "首次发现",
+        "status": "初检失败",
+        "date_check": "未声明",
+        "reasons": [
+          "http_404"
+        ]
+      },
+      {
+        "id": null,
+        "name": "今昔マップ(中京・1920年)",
+        "kind": "首次发现",
+        "status": "初检失败",
+        "date_check": "未声明",
+        "reasons": [
+          "http_404"
+        ]
+      },
+      {
+        "id": null,
+        "name": "今昔マップ(中京・1932年)",
+        "kind": "首次发现",
+        "status": "初检失败",
+        "date_check": "未声明",
+        "reasons": [
+          "http_404"
+        ]
+      },
+      {
+        "id": null,
+        "name": "今昔マップ(中京・1937-1938年)",
+        "kind": "首次发现",
+        "status": "初检失败",
+        "date_check": "未声明",
+        "reasons": [
+          "http_404"
+        ]
+      },
+      {
+        "id": null,
+        "name": "今昔マップ(中京・1947年)",
+        "kind": "首次发现",
+        "status": "初检失败",
+        "date_check": "未声明",
+        "reasons": [
+          "http_404"
+        ]
+      },
+      {
+        "id": null,
+        "name": "今昔マップ(中京・1959-1960年)",
+        "kind": "首次发现",
+        "status": "初检失败",
+        "date_check": "未声明",
+        "reasons": [
+          "http_404"
+        ]
+      },
+      {
+        "id": null,
+        "name": "今昔マップ(中京・1968-1973年)",
+        "kind": "首次发现",
+        "status": "初检失败",
+        "date_check": "未声明",
+        "reasons": [
+          "http_404"
+        ]
+      },
+      {
+        "id": null,
+        "name": "今昔マップ(中京・1976-1980年)",
+        "kind": "首次发现",
+        "status": "初检失败",
+        "date_check": "未声明",
+        "reasons": [
+          "http_404"
+        ]
+      },
+      {
+        "id": null,
+        "name": "今昔マップ(中京・1984-1989年)",
+        "kind": "首次发现",
+        "status": "初检失败",
+        "date_check": "未声明",
+        "reasons": [
+          "http_404"
+        ]
+      },
+      {
+        "id": null,
+        "name": "今昔マップ(中京・1992-1996年)",
+        "kind": "首次发现",
+        "status": "初检失败",
+        "date_check": "未声明",
+        "reasons": [
+          "http_404"
+        ]
+      },
+      {
+        "id": null,
+        "name": "今昔マップ(京阪神・1892-1910年)",
+        "kind": "首次发现",
+        "status": "初检失败",
+        "date_check": "未声明",
+        "reasons": [
+          "http_404"
+        ]
+      },
+      {
+        "id": null,
+        "name": "今昔マップ(京阪神・1922-1923年)",
+        "kind": "首次发现",
+        "status": "初检失败",
+        "date_check": "未声明",
+        "reasons": [
+          "http_404"
+        ]
+      },
+      {
+        "id": null,
+        "name": "今昔マップ(京阪神・1927-1935年)",
+        "kind": "首次发现",
+        "status": "初检失败",
+        "date_check": "未声明",
+        "reasons": [
+          "http_404"
+        ]
+      },
+      {
+        "id": null,
+        "name": "今昔マップ(京阪神・1947-1950年)",
+        "kind": "首次发现",
+        "status": "初检失败",
+        "date_check": "未声明",
+        "reasons": [
+          "http_404"
+        ]
+      },
+      {
+        "id": null,
+        "name": "今昔マップ(京阪神・1954-1956年)",
+        "kind": "首次发现",
+        "status": "初检失败",
+        "date_check": "未声明",
+        "reasons": [
+          "http_404"
+        ]
+      },
+      {
+        "id": null,
+        "name": "今昔マップ(京阪神・1961-1964年)",
+        "kind": "首次发现",
+        "status": "初检失败",
+        "date_check": "未声明",
+        "reasons": [
+          "http_404"
+        ]
+      },
+      {
+        "id": null,
+        "name": "今昔マップ(京阪神・1967-1970年)",
+        "kind": "首次发现",
+        "status": "初检失败",
+        "date_check": "未声明",
+        "reasons": [
+          "http_404"
+        ]
+      },
+      {
+        "id": null,
+        "name": "今昔マップ(京阪神・1975-1979年)",
+        "kind": "首次发现",
+        "status": "初检失败",
+        "date_check": "未声明",
+        "reasons": [
+          "http_404"
+        ]
+      },
+      {
+        "id": null,
+        "name": "今昔マップ(京阪神・1983-1988年)",
+        "kind": "首次发现",
+        "status": "初检失败",
+        "date_check": "未声明",
+        "reasons": [
+          "http_404"
+        ]
+      },
+      {
+        "id": null,
+        "name": "今昔マップ(京阪神・1993-1997年)",
+        "kind": "首次发现",
+        "status": "初检失败",
+        "date_check": "未声明",
+        "reasons": [
+          "http_404"
+        ]
+      },
+      {
+        "id": null,
+        "name": "今昔マップ(浜松-豊橋・1889-1890年)",
+        "kind": "首次发现",
+        "status": "初检失败",
+        "date_check": "未声明",
+        "reasons": [
+          "http_404"
+        ]
+      },
+      {
+        "id": null,
+        "name": "今昔マップ(浜松-豊橋・1916-1918年)",
+        "kind": "首次发现",
+        "status": "初检失败",
+        "date_check": "未声明",
+        "reasons": [
+          "http_404"
+        ]
+      },
+      {
+        "id": null,
+        "name": "今昔マップ(浜松-豊橋・1938-1950年)",
+        "kind": "首次发现",
+        "status": "初检失败",
+        "date_check": "未声明",
+        "reasons": [
+          "http_404"
+        ]
+      },
+      {
+        "id": null,
+        "name": "今昔マップ(浜松-豊橋・1956-1959年)",
+        "kind": "首次发现",
+        "status": "初检失败",
+        "date_check": "未声明",
+        "reasons": [
+          "http_404"
+        ]
+      },
+      {
+        "id": null,
+        "name": "今昔マップ(浜松-豊橋・1975-1988年)",
+        "kind": "首次发现",
+        "status": "初检失败",
+        "date_check": "未声明",
+        "reasons": [
+          "http_404"
+        ]
+      },
+      {
+        "id": null,
+        "name": "今昔マップ(浜松-豊橋・1988-1995年)",
+        "kind": "首次发现",
+        "status": "初检失败",
+        "date_check": "未声明",
+        "reasons": [
+          "http_404"
+        ]
+      },
+      {
+        "id": null,
+        "name": "今昔マップ(浜松-豊橋・1996-2010年)",
+        "kind": "首次发现",
+        "status": "初检失败",
+        "date_check": "未声明",
+        "reasons": [
+          "http_404"
+        ]
+      },
+      {
+        "id": null,
+        "name": "今昔マップ(関東広域・1894-1915年)",
+        "kind": "首次发现",
+        "status": "初检失败",
+        "date_check": "未声明",
+        "reasons": [
+          "http_404"
+        ]
+      },
+      {
+        "id": null,
+        "name": "今昔マップ(関東広域・1928-1945年)",
+        "kind": "首次发现",
+        "status": "初检失败",
+        "date_check": "未声明",
+        "reasons": [
+          "http_404"
+        ]
+      },
+      {
+        "id": null,
+        "name": "今昔マップ(関東広域・1972-1982年)",
+        "kind": "首次发现",
+        "status": "初检失败",
+        "date_check": "未声明",
+        "reasons": [
+          "http_404"
+        ]
+      },
+      {
+        "id": null,
+        "name": "今昔マップ(関東広域・1988-2008年)",
+        "kind": "首次发现",
+        "status": "初检失败",
+        "date_check": "未声明",
+        "reasons": [
+          "http_404"
+        ]
+      },
+      {
         "id": 572,
         "name": "今昔マップ(首都圏・1998-2005年)",
         "kind": "持续在线",
@@ -1963,6 +2672,316 @@
         "checked": "2027-01-02",
         "change": "样本未变",
         "reasons": []
+      },
+      {
+        "id": null,
+        "name": "今昔マップ_仙台_1928-1933",
+        "kind": "首次发现",
+        "status": "初检失败",
+        "date_check": "未声明",
+        "reasons": [
+          "http_404"
+        ]
+      },
+      {
+        "id": null,
+        "name": "今昔マップ_仙台_1946",
+        "kind": "首次发现",
+        "status": "初检失败",
+        "date_check": "未声明",
+        "reasons": [
+          "http_404"
+        ]
+      },
+      {
+        "id": null,
+        "name": "今昔マップ_仙台_1963-1967",
+        "kind": "首次发现",
+        "status": "初检失败",
+        "date_check": "未声明",
+        "reasons": [
+          "http_404"
+        ]
+      },
+      {
+        "id": null,
+        "name": "今昔マップ_仙台_1977-1978",
+        "kind": "首次发现",
+        "status": "初检失败",
+        "date_check": "未声明",
+        "reasons": [
+          "http_404"
+        ]
+      },
+      {
+        "id": null,
+        "name": "今昔マップ_仙台_1995-2000",
+        "kind": "首次发现",
+        "status": "初检失败",
+        "date_check": "未声明",
+        "reasons": [
+          "http_404"
+        ]
+      },
+      {
+        "id": null,
+        "name": "今昔マップ_伊賀_1892",
+        "kind": "首次发现",
+        "status": "初检失败",
+        "date_check": "未声明",
+        "reasons": [
+          "http_404"
+        ]
+      },
+      {
+        "id": null,
+        "name": "今昔マップ_伊賀_1937",
+        "kind": "首次发现",
+        "status": "初检失败",
+        "date_check": "未声明",
+        "reasons": [
+          "http_404"
+        ]
+      },
+      {
+        "id": null,
+        "name": "今昔マップ_伊賀_1968",
+        "kind": "首次发现",
+        "status": "初检失败",
+        "date_check": "未声明",
+        "reasons": [
+          "http_404"
+        ]
+      },
+      {
+        "id": null,
+        "name": "今昔マップ_伊賀_1980-1986",
+        "kind": "首次发现",
+        "status": "初检失败",
+        "date_check": "未声明",
+        "reasons": [
+          "http_404"
+        ]
+      },
+      {
+        "id": null,
+        "name": "今昔マップ_伊賀_1996-2001",
+        "kind": "首次发现",
+        "status": "初检失败",
+        "date_check": "未声明",
+        "reasons": [
+          "http_404"
+        ]
+      },
+      {
+        "id": null,
+        "name": "今昔マップ_伊那_1911",
+        "kind": "首次发现",
+        "status": "初检失败",
+        "date_check": "未声明",
+        "reasons": [
+          "http_404"
+        ]
+      },
+      {
+        "id": null,
+        "name": "今昔マップ_伊那_1951-1952",
+        "kind": "首次发现",
+        "status": "初检失败",
+        "date_check": "未声明",
+        "reasons": [
+          "http_404"
+        ]
+      },
+      {
+        "id": null,
+        "name": "今昔マップ_伊那_1976",
+        "kind": "首次发现",
+        "status": "初检失败",
+        "date_check": "未声明",
+        "reasons": [
+          "http_404"
+        ]
+      },
+      {
+        "id": null,
+        "name": "今昔マップ_伊那_1987-1990",
+        "kind": "首次发现",
+        "status": "初检失败",
+        "date_check": "未声明",
+        "reasons": [
+          "http_404"
+        ]
+      },
+      {
+        "id": null,
+        "name": "今昔マップ_伊那_1998-2001",
+        "kind": "首次发现",
+        "status": "初检失败",
+        "date_check": "未声明",
+        "reasons": [
+          "http_404"
+        ]
+      },
+      {
+        "id": null,
+        "name": "今昔マップ_会津_1908-1910",
+        "kind": "首次发现",
+        "status": "初检失败",
+        "date_check": "未声明",
+        "reasons": [
+          "http_404"
+        ]
+      },
+      {
+        "id": null,
+        "name": "今昔マップ_会津_1931",
+        "kind": "首次发现",
+        "status": "初检失败",
+        "date_check": "未声明",
+        "reasons": [
+          "http_404"
+        ]
+      },
+      {
+        "id": null,
+        "name": "今昔マップ_会津_1972-1975",
+        "kind": "首次发现",
+        "status": "初检失败",
+        "date_check": "未声明",
+        "reasons": [
+          "http_404"
+        ]
+      },
+      {
+        "id": null,
+        "name": "今昔マップ_会津_1988-1991",
+        "kind": "首次发现",
+        "status": "初检失败",
+        "date_check": "未声明",
+        "reasons": [
+          "http_404"
+        ]
+      },
+      {
+        "id": null,
+        "name": "今昔マップ_会津_1997-2000",
+        "kind": "首次发现",
+        "status": "初检失败",
+        "date_check": "未声明",
+        "reasons": [
+          "http_404"
+        ]
+      },
+      {
+        "id": null,
+        "name": "今昔マップ_佐世保_1900-1901",
+        "kind": "首次发现",
+        "status": "初检失败",
+        "date_check": "未声明",
+        "reasons": [
+          "http_404"
+        ]
+      },
+      {
+        "id": null,
+        "name": "今昔マップ_佐世保_1924",
+        "kind": "首次发现",
+        "status": "初检失败",
+        "date_check": "未声明",
+        "reasons": [
+          "http_404"
+        ]
+      },
+      {
+        "id": null,
+        "name": "今昔マップ_佐世保_1971",
+        "kind": "首次发现",
+        "status": "初检失败",
+        "date_check": "未声明",
+        "reasons": [
+          "http_404"
+        ]
+      },
+      {
+        "id": null,
+        "name": "今昔マップ_佐世保_1985-1987",
+        "kind": "首次发现",
+        "status": "初检失败",
+        "date_check": "未声明",
+        "reasons": [
+          "http_404"
+        ]
+      },
+      {
+        "id": null,
+        "name": "今昔マップ_佐世保_1997-1998",
+        "kind": "首次发现",
+        "status": "初检失败",
+        "date_check": "未声明",
+        "reasons": [
+          "http_404"
+        ]
+      },
+      {
+        "id": null,
+        "name": "今昔マップ_佐賀・久留米_1900-1911",
+        "kind": "首次发现",
+        "status": "初检失败",
+        "date_check": "未声明",
+        "reasons": [
+          "http_404"
+        ]
+      },
+      {
+        "id": null,
+        "name": "今昔マップ_佐賀・久留米_1914-1926",
+        "kind": "首次发现",
+        "status": "初检失败",
+        "date_check": "未声明",
+        "reasons": [
+          "http_404"
+        ]
+      },
+      {
+        "id": null,
+        "name": "今昔マップ_佐賀・久留米_1931-1940",
+        "kind": "首次发现",
+        "status": "初检失败",
+        "date_check": "未声明",
+        "reasons": [
+          "http_404"
+        ]
+      },
+      {
+        "id": null,
+        "name": "今昔マップ_佐賀・久留米_1958-1964",
+        "kind": "首次发现",
+        "status": "初检失败",
+        "date_check": "未声明",
+        "reasons": [
+          "http_404"
+        ]
+      },
+      {
+        "id": null,
+        "name": "今昔マップ_佐賀・久留米_1977-1982",
+        "kind": "首次发现",
+        "status": "初检失败",
+        "date_check": "未声明",
+        "reasons": [
+          "http_404"
+        ]
+      },
+      {
+        "id": null,
+        "name": "今昔マップ_佐賀・久留米_1998-2001",
+        "kind": "首次发现",
+        "status": "初检失败",
+        "date_check": "未声明",
+        "reasons": [
+          "http_404"
+        ]
       },
       {
         "id": 339,
@@ -1987,7 +3006,7 @@
         "detail": "细节候选",
         "date_check": "未声明",
         "checked": "2027-01-02",
-        "change": "无可比样本",
+        "change": "样本未变",
         "reasons": []
       },
       {
@@ -1999,7 +3018,7 @@
         "detail": "未验证",
         "date_check": "未声明",
         "checked": "2027-01-02",
-        "change": "无可比样本",
+        "change": "样本未变",
         "reasons": []
       },
       {
@@ -2026,6 +3045,16 @@
         "checked": "2027-01-01",
         "reasons": [
           "跨瓦片内容重复"
+        ]
+      },
+      {
+        "id": null,
+        "name": "OpenRailwayMap 全球铁路网（透明叠加）",
+        "kind": "首次发现",
+        "status": "初检失败",
+        "date_check": "未声明",
+        "reasons": [
+          "http_403"
         ]
       },
       {
@@ -2107,6 +3136,16 @@
         ]
       },
       {
+        "id": null,
+        "name": "Arcgis_Garmin_World_Base_Map",
+        "kind": "首次发现",
+        "status": "初检失败",
+        "date_check": "未声明",
+        "reasons": [
+          "http_404"
+        ]
+      },
+      {
         "id": 487,
         "name": "Arcgis_World_Reference_Overlay",
         "kind": "持续在线",
@@ -2161,6 +3200,36 @@
       },
       {
         "id": null,
+        "name": "OpenRailwayMap Infrastructure",
+        "kind": "首次发现",
+        "status": "初检失败",
+        "date_check": "未声明",
+        "reasons": [
+          "http_403"
+        ]
+      },
+      {
+        "id": null,
+        "name": "OpenRailwayMap最高限速",
+        "kind": "首次发现",
+        "status": "初检失败",
+        "date_check": "未声明",
+        "reasons": [
+          "http_403"
+        ]
+      },
+      {
+        "id": null,
+        "name": "OpenRailwayMap标准",
+        "kind": "首次发现",
+        "status": "初检失败",
+        "date_check": "未声明",
+        "reasons": [
+          "http_403"
+        ]
+      },
+      {
+        "id": null,
         "name": "overlay.example.com / tiles",
         "kind": "首次发现",
         "status": "初检失败",
@@ -2211,6 +3280,46 @@
         ]
       },
       {
+        "id": null,
+        "name": "tiles.openrailwaymap.org / electrified",
+        "kind": "首次发现",
+        "status": "初检失败",
+        "date_check": "未声明",
+        "reasons": [
+          "http_403"
+        ]
+      },
+      {
+        "id": null,
+        "name": "tiles.openrailwaymap.org / gauge",
+        "kind": "首次发现",
+        "status": "初检失败",
+        "date_check": "未声明",
+        "reasons": [
+          "http_403"
+        ]
+      },
+      {
+        "id": null,
+        "name": "tiles.openrailwaymap.org / maxspeed",
+        "kind": "首次发现",
+        "status": "初检失败",
+        "date_check": "未声明",
+        "reasons": [
+          "http_403"
+        ]
+      },
+      {
+        "id": null,
+        "name": "tiles.openrailwaymap.org / signals",
+        "kind": "首次发现",
+        "status": "初检失败",
+        "date_check": "未声明",
+        "reasons": [
+          "http_403"
+        ]
+      },
+      {
         "id": 368,
         "name": "智图世界水系无注记专题图",
         "kind": "持续在线",
@@ -2222,6 +3331,16 @@
         "change": "样本未变",
         "reasons": [
           "同网格至少两块与其他路径完全相同"
+        ]
+      },
+      {
+        "id": null,
+        "name": "智图地铁专题图",
+        "kind": "首次发现",
+        "status": "初检失败",
+        "date_check": "未声明",
+        "reasons": [
+          "http_404"
         ]
       },
       {
@@ -2296,8 +3415,38 @@
         "detail": "细节候选",
         "date_check": "未声明",
         "checked": "2027-01-02",
-        "change": "像素已变化",
+        "change": "样本未变",
         "reasons": []
+      },
+      {
+        "id": null,
+        "name": "山东天地图注记",
+        "kind": "首次发现",
+        "status": "初检失败",
+        "date_check": "未声明",
+        "reasons": [
+          "http_404"
+        ]
+      },
+      {
+        "id": null,
+        "name": "山东天地图矢量地图",
+        "kind": "首次发现",
+        "status": "初检失败",
+        "date_check": "未声明",
+        "reasons": [
+          "http_404"
+        ]
+      },
+      {
+        "id": null,
+        "name": "新疆天地图影像注记",
+        "kind": "首次发现",
+        "status": "初检失败",
+        "date_check": "未声明",
+        "reasons": [
+          "http_404"
+        ]
       },
       {
         "id": 227,
@@ -2589,16 +3738,233 @@
         "reasons": []
       },
       {
+        "id": 247,
+        "name": "[DE] Berlin/Geoportal DOP20RGB (2019)",
+        "kind": "持续在线",
+        "status": "宽限保留",
+        "date_check": "历史日期可识别",
+        "reasons": [
+          "timeout"
+        ]
+      },
+      {
+        "id": 248,
+        "name": "[DE] Berlin/Geoportal DOP20RGB (2020)",
+        "kind": "持续在线",
+        "status": "宽限保留",
+        "date_check": "历史日期可识别",
+        "reasons": [
+          "timeout"
+        ]
+      },
+      {
+        "id": 249,
+        "name": "[DE] Berlin/Geoportal DOP20RGB (2021)",
+        "kind": "持续在线",
+        "status": "宽限保留",
+        "date_check": "历史日期可识别",
+        "reasons": [
+          "host_unreachable:timeout"
+        ]
+      },
+      {
+        "id": 250,
+        "name": "[DE] Berlin/Geoportal DOP20RGB (2022)",
+        "kind": "持续在线",
+        "status": "宽限保留",
+        "date_check": "历史日期可识别",
+        "reasons": [
+          "host_unreachable:timeout"
+        ]
+      },
+      {
+        "id": 251,
+        "name": "[DE] Berlin/Geoportal DOP20RGB (2023)",
+        "kind": "持续在线",
+        "status": "宽限保留",
+        "date_check": "历史日期可识别",
+        "reasons": [
+          "host_unreachable:timeout"
+        ]
+      },
+      {
+        "id": 252,
+        "name": "[DE] Berlin/Geoportal DOP20RGB (2024)",
+        "kind": "持续在线",
+        "status": "宽限保留",
+        "date_check": "历史日期可识别",
+        "reasons": [
+          "host_unreachable:timeout"
+        ]
+      },
+      {
         "id": 256,
         "name": "[DE] Berlin/Geoportal TrueDOP20RGB (2020)",
         "kind": "持续在线",
-        "status": "存量待复核",
-        "highest": 20,
-        "detail": "疑似放大",
+        "status": "宽限保留",
         "date_check": "历史日期可识别",
-        "checked": "2027-01-01",
         "reasons": [
-          "同网格至少两块与其他路径完全相同"
+          "host_unreachable:timeout"
+        ]
+      },
+      {
+        "id": null,
+        "name": "[DE] Erlangen Luftbild (2016 5,0 cm)",
+        "kind": "首次发现",
+        "status": "初检失败",
+        "date_check": "历史日期可识别",
+        "reasons": [
+          "http_404"
+        ]
+      },
+      {
+        "id": null,
+        "name": "[DE] Erlangen Luftbild (2018 5,0 cm)",
+        "kind": "首次发现",
+        "status": "初检失败",
+        "date_check": "历史日期可识别",
+        "reasons": [
+          "http_404"
+        ]
+      },
+      {
+        "id": null,
+        "name": "[DE] Erlangen TrueDOP (2020 20cm)",
+        "kind": "首次发现",
+        "status": "初检失败",
+        "date_check": "历史日期可识别",
+        "reasons": [
+          "http_404"
+        ]
+      },
+      {
+        "id": null,
+        "name": "[DE] Erlangen TrueDOP (2022 20 cm)",
+        "kind": "首次发现",
+        "status": "初检失败",
+        "date_check": "历史日期可识别",
+        "reasons": [
+          "http_404"
+        ]
+      },
+      {
+        "id": null,
+        "name": "[JP] Aich Handa Imagery 2020",
+        "kind": "首次发现",
+        "status": "初检失败",
+        "date_check": "历史日期可识别",
+        "reasons": [
+          "http_404"
+        ]
+      },
+      {
+        "id": null,
+        "name": "[JP] Inuyama city and around Imagery 2023",
+        "kind": "首次发现",
+        "status": "初检失败",
+        "date_check": "历史日期可识别",
+        "reasons": [
+          "http_404"
+        ]
+      },
+      {
+        "id": null,
+        "name": "[JP] Japan GSI airphoto Imagery/update 2020",
+        "kind": "首次发现",
+        "status": "初检失败",
+        "date_check": "历史日期可识别",
+        "reasons": [
+          "http_404"
+        ]
+      },
+      {
+        "id": null,
+        "name": "[JP] Japan GSI airphoto Imagery/update 2021",
+        "kind": "首次发现",
+        "status": "初检失败",
+        "date_check": "历史日期可识别",
+        "reasons": [
+          "http_404"
+        ]
+      },
+      {
+        "id": null,
+        "name": "[JP] Kagoshima city Imagery 2021",
+        "kind": "首次发现",
+        "status": "初检失败",
+        "date_check": "历史日期可识别",
+        "reasons": [
+          "http_404"
+        ]
+      },
+      {
+        "id": null,
+        "name": "[JP] Kouchi city Imagery 2020",
+        "kind": "首次发现",
+        "status": "初检失败",
+        "date_check": "历史日期可识别",
+        "reasons": [
+          "http_404"
+        ]
+      },
+      {
+        "id": null,
+        "name": "[JP] Kyoto prefecture Imagery 2020-2021",
+        "kind": "首次发现",
+        "status": "初检失败",
+        "date_check": "历史日期可识别",
+        "reasons": [
+          "http_404"
+        ]
+      },
+      {
+        "id": null,
+        "name": "[JP] Muroran city Imagery 2021",
+        "kind": "首次发现",
+        "status": "初检失败",
+        "date_check": "历史日期可识别",
+        "reasons": [
+          "http_404"
+        ]
+      },
+      {
+        "id": null,
+        "name": "[JP] Nagahama city Imagery 2021",
+        "kind": "首次发现",
+        "status": "初检失败",
+        "date_check": "历史日期可识别",
+        "reasons": [
+          "http_404"
+        ]
+      },
+      {
+        "id": null,
+        "name": "[JP] Niigata Nagaoka city Imagery 2019",
+        "kind": "首次发现",
+        "status": "初检失败",
+        "date_check": "历史日期可识别",
+        "reasons": [
+          "http_404"
+        ]
+      },
+      {
+        "id": null,
+        "name": "[JP] Osaka city Imagery 2022",
+        "kind": "首次发现",
+        "status": "初检失败",
+        "date_check": "历史日期可识别",
+        "reasons": [
+          "http_404"
+        ]
+      },
+      {
+        "id": null,
+        "name": "[JP] Saitama Fukaya-shi Imagery 2017",
+        "kind": "首次发现",
+        "status": "初检失败",
+        "date_check": "历史日期可识别",
+        "reasons": [
+          "http_404"
         ]
       },
       {
@@ -2656,9 +4022,49 @@
         "checked": "2027-01-02",
         "change": "样本未变",
         "reasons": []
+      },
+      {
+        "id": null,
+        "name": "地理院タイル(空中写真:1928年|大阪市)",
+        "kind": "首次发现",
+        "status": "初检失败",
+        "date_check": "历史日期可识别",
+        "reasons": [
+          "http_404"
+        ]
+      },
+      {
+        "id": null,
+        "name": "山东天地图卫星图2017",
+        "kind": "首次发现",
+        "status": "初检失败",
+        "date_check": "历史日期可识别",
+        "reasons": [
+          "http_404"
+        ]
+      },
+      {
+        "id": null,
+        "name": "新疆天地图卫星图2020",
+        "kind": "首次发现",
+        "status": "初检失败",
+        "date_check": "历史日期可识别",
+        "reasons": [
+          "http_403"
+        ]
+      },
+      {
+        "id": null,
+        "name": "新疆天地图影像2019",
+        "kind": "首次发现",
+        "status": "初检失败",
+        "date_check": "历史日期可识别",
+        "reasons": [
+          "http_404"
+        ]
       }
     ]
   },
   "mode": "live",
-  "generated_at": "2027-01-02T07:45:35Z"
+  "generated_at": "2027-01-02T19:08:42Z"
 }
