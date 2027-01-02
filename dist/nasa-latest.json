@@ -1,6 +1,6 @@
 {
   "meta": {
-    "checked": "2027-01-01T21:00:58+00:00",
+    "checked": "2027-01-02T07:45:32+00:00",
     "days": 7,
     "timezone": "UTC"
   },
@@ -36,11 +36,11 @@
       "notes": "对应动态源 271，影像日期 2027-01-01 UTC，固定日期",
       "health": {
         "alive": true,
-        "latency_ms": 300,
+        "latency_ms": 250,
         "http_status": 200,
         "mime": "image/jpeg",
         "tile_bytes": 6967,
-        "verified_at": "2027-01-01T21:00:58+00:00"
+        "verified_at": "2027-01-02T07:45:32+00:00"
       },
       "imagery_date": "2027-01-01",
       "dynamic_id": 271,
@@ -81,11 +81,11 @@
       "notes": "对应动态源 272，影像日期 2027-01-01 UTC，固定日期",
       "health": {
         "alive": true,
-        "latency_ms": 200,
+        "latency_ms": 150,
         "http_status": 200,
         "mime": "image/jpeg",
         "tile_bytes": 5491,
-        "verified_at": "2027-01-01T21:00:58+00:00"
+        "verified_at": "2027-01-02T07:45:32+00:00"
       },
       "imagery_date": "2027-01-01",
       "dynamic_id": 272,
@@ -98,6 +98,69 @@
   ],
   "checks": {
     "581": [
+      {
+        "date": "2027-01-02",
+        "checks": [
+          {
+            "region": "北京",
+            "z": 8,
+            "x": 210,
+            "y": 97,
+            "http": 200,
+            "result": "black"
+          },
+          {
+            "region": "上海",
+            "z": 9,
+            "x": 428,
+            "y": 209,
+            "http": 200,
+            "result": "black"
+          },
+          {
+            "region": "广州",
+            "z": 9,
+            "x": 417,
+            "y": 222,
+            "http": 200,
+            "result": "black"
+          },
+          {
+            "region": "悉尼",
+            "z": 8,
+            "x": 235,
+            "y": 153,
+            "http": 200,
+            "result": "image",
+            "actual": "2027-01-02",
+            "pixels": "8de0f01c5b360ae24a7144218929835fd7da9043466c2d7eb05195b3d9a27704"
+          },
+          {
+            "region": "伦敦",
+            "z": 8,
+            "x": 127,
+            "y": 85,
+            "http": 200,
+            "result": "black"
+          },
+          {
+            "region": "洛杉矶",
+            "z": 8,
+            "x": 43,
+            "y": 102,
+            "http": 200,
+            "result": "black"
+          },
+          {
+            "region": "布宜诺斯艾利斯",
+            "z": 8,
+            "x": 86,
+            "y": 154,
+            "http": 200,
+            "result": "black"
+          }
+        ]
+      },
       {
         "date": "2027-01-01",
         "checks": [
@@ -125,6 +188,69 @@
       }
     ],
     "582": [
+      {
+        "date": "2027-01-02",
+        "checks": [
+          {
+            "region": "北京",
+            "z": 8,
+            "x": 210,
+            "y": 97,
+            "http": 200,
+            "result": "black"
+          },
+          {
+            "region": "上海",
+            "z": 9,
+            "x": 428,
+            "y": 209,
+            "http": 200,
+            "result": "black"
+          },
+          {
+            "region": "广州",
+            "z": 9,
+            "x": 417,
+            "y": 222,
+            "http": 200,
+            "result": "black"
+          },
+          {
+            "region": "悉尼",
+            "z": 8,
+            "x": 235,
+            "y": 153,
+            "http": 200,
+            "result": "image",
+            "actual": "2027-01-02",
+            "pixels": "71c5cad9736ce7a5aee6c49539b27a27fb0bea51394ba805c0e0807b802cdd2b"
+          },
+          {
+            "region": "伦敦",
+            "z": 8,
+            "x": 127,
+            "y": 85,
+            "http": 200,
+            "result": "black"
+          },
+          {
+            "region": "洛杉矶",
+            "z": 8,
+            "x": 43,
+            "y": 102,
+            "http": 200,
+            "result": "black"
+          },
+          {
+            "region": "布宜诺斯艾利斯",
+            "z": 8,
+            "x": 86,
+            "y": 154,
+            "http": 200,
+            "result": "black"
+          }
+        ]
+      },
       {
         "date": "2027-01-01",
         "checks": [
